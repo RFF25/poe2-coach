@@ -90,6 +90,22 @@ After that: the second Attack Speed (Rare/Unique) node (+19.7% at 7 points in to
 3. Then the lightning side, for the elemental goal: 55802 and 58814 again (as set II nodes) → Lightning ×2 → Lightning Penetration → **Flash Storm** (+30% shock chance, 15% lightning penetration). That's 6 set II slots, paid for as set I grows.
 4. Later: **Spreading Shocks**, 7 points from 58109.
 
+**Set II route, revised after the refund (2026-12-20).** RF moved the Giantslayer trunk into set I. Set II has 6 open slots, and its clear is Bloodied Blade into Charged Slash. From Ready Stance, Charged Slash is a spin that is 75% lightning, plus 5 chaining lightning projectiles. Both the spin and Bloodied Blade are area damage. With 54099 global (also the first step to Daresso), spend the 6 slots as:
+- Attack Area (36522) → **Area Damage** (3999, +10% attack area damage) → Attack Area (4577) → **Authority**. This is the same 4 points as the 3× Attack Area route. It gives up 6% area for 10% area damage.
+- Then from 3999: Area Damage and Armour Break (37665) → **Crushing Judgement** (+25% attack area damage). 2 points.
+
+Total: +27% attack area, +41% attack area damage, +10% cooldown recovery.
+
+Next for set II:
+- The lightning line from 54099 (4784, 54200, 62323: +36% lightning, 3 points), which also hits the projectiles.
+- Ripping Blade once the Daresso path reaches 37963.
+- Spreading Shocks later.
+
+Skip:
+- Shock chance nodes. Charged Slash already has 325% more shock chance.
+- Blade Capacitor and Blade Transistor, unless something creates Buried Blades.
+- Flash Storm in set II. With 55802 and 58814 now in set I, set II would have to buy both again.
+
 **Set I (boss), in order:** 52354 (Attack Damage vs Rare/Unique), then 6596 (Attack Speed vs Rare/Unique), then 35118 → **Cull the Hordes** (36341). After that, **Initiative** (7 points from 56608) or **Grandstanding** (3 points from 58109; Intimidate is in both sets, so weigh taking it globally).
 
 **Why not keep the whole trunk global and go Flash Storm first?** That works and costs the same once both branches are in. Through level ~65, with both branches, both layouts cost about 14 points. But the global trunk makes set II pay for Authority with 3 more points before set I needs them. Moving the two nodes now gets set II to Authority sooner, for the same points in the long run.
