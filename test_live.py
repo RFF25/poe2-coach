@@ -5,6 +5,11 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'.advisor/python'))
 from lupa.luajit21 import LuaRuntime
+import io
+import json
+import tempfile
+import urllib.error
+import headless_sync
 import live_planner
 from live_planner import PLANNER, EXTENSION
 
@@ -112,6 +117,78 @@ assert(n==0 and f['advisor-status.txt']:find('No character'))
         """)
 
 HOOKED = 'local AdvisorSync'
+
+SETTINGS = ('<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2><Misc theme="dark"/>'
+            '<Accounts lastAccountName="RF#1" lastRealm="poe2" lastToken="old" lastRefreshToken="r1" tokenExpiry="1000"/>'
+            '</PathOfBuilding2>')
+
+class Reply(io.BytesIO):
+    def __enter__(self): return self
+    def __exit__(self, *a): self.close()
+
+class Opener:
+    """Stands in for urlopen: records each request and answers from a list."""
+    def __init__(self, *answers):
+        self.answers, self.seen = list(answers), []
+    def __call__(self, req, timeout=None):
+        self.seen.append(req)
+        answer = self.answers.pop(0)
+        if isinstance(answer, int):
+            raise urllib.error.HTTPError(req.full_url, answer, 'no', {'Retry-After': '30'}, None)
+        return Reply(json.dumps(answer).encode())
+
+class HeadlessTests(unittest.TestCase):
+    def settings(self):
+        folder = Path(tempfile.mkdtemp())
+        path = folder/'Settings.xml'
+        path.write_text(SETTINGS, encoding='utf-8')
+        return path
+
+    def test_valid_token_is_not_refreshed(self):
+        login = headless_sync.load_login(self.settings())
+        self.assertEqual(login, dict(token='old', refresh='r1', expiry=1000))
+        opener = Opener()
+        self.assertEqual(headless_sync.fresh(login, now=600, opener=opener), (login, False))
+        self.assertEqual(opener.seen, [])
+
+    def test_expired_token_is_refreshed_and_saved_for_pob(self):
+        path = self.settings()
+        opener = Opener(dict(access_token='new', refresh_token='r2', expires_in=36000))
+        login, changed = headless_sync.fresh(headless_sync.load_login(path), now=900, opener=opener)
+        self.assertTrue(changed)
+        self.assertEqual(login, dict(token='new', refresh='r2', expiry=36900))
+        sent = opener.seen[0]
+        self.assertEqual(sent.full_url, headless_sync.TOKEN_URL)
+        self.assertIn(b'grant_type=refresh_token', sent.data)
+        self.assertIn(b'refresh_token=r1', sent.data)
+        headless_sync.save_login(login, path)
+        self.assertEqual(headless_sync.load_login(path), login)
+        text = path.read_text(encoding='utf-8')
+        self.assertIn('theme="dark"', text)
+        self.assertIn('lastAccountName="RF#1"', text)
+
+    def test_refused_login_asks_to_log_in_again(self):
+        login = dict(token='', refresh='r1', expiry=0)
+        with self.assertRaisesRegex(headless_sync.SyncError, 'Log in again'):
+            headless_sync.fresh(login, now=0, opener=Opener(400))
+
+    def test_missing_login_says_how_to_add_one(self):
+        path = self.settings()
+        path.write_text('<PathOfBuilding2><Accounts/></PathOfBuilding2>', encoding='utf-8')
+        with self.assertRaisesRegex(headless_sync.SyncError, 'Authorize'):
+            headless_sync.load_login(path)
+
+    def test_download_sends_token_and_checks_the_name(self):
+        login = dict(token='new', refresh='r2', expiry=0)
+        opener = Opener(dict(character=dict(name='Mithrilborne')))
+        body = headless_sync.download('Mithrilborne', login, opener=opener)
+        self.assertEqual(json.loads(body)['character']['name'], 'Mithrilborne')
+        self.assertEqual(opener.seen[0].full_url, headless_sync.API+'Mithrilborne')
+        self.assertEqual(opener.seen[0].get_header('Authorization'), 'Bearer new')
+        with self.assertRaisesRegex(headless_sync.SyncError, 'did not return'):
+            headless_sync.download('Mithrilborne', login, opener=Opener(dict(character=dict(name='Other'))))
+        with self.assertRaisesRegex(headless_sync.SyncError, 'slow down'):
+            headless_sync.download('Mithrilborne', login, opener=Opener(429))
 
 class PatchTests(unittest.TestCase):
     SHAPE = ('function main:Shutdown()\r\nend\r\n\r\nfunction main:OnFrame()\r\n\tself.screenW = 1\r\n'
