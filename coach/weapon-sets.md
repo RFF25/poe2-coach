@@ -47,7 +47,13 @@ Method: the app's fight sim adds each reachable branch, up to 8 points away, to 
 
 **Strength nodes:** keep all 8. You have 72 Strength against 45 required, so 27 is spare. But 7 of the 8 are path nodes to the branches below, and the 8th (the tip) is where both set branches start.
 
-**Full Counter:** keep it global, where it is. Cutting Parried duration by 40% costs about 5% damage. Moving it into set I would spend set I points better used on Giantslayer.
+**Audit of existing global nodes (the only candidates to move):**
+- Adrenaline Rush: clear only. Move it to set II now (see above).
+- Full Counter and Parry Debuff Duration: Parry is set I only, so these only work in set I. Moving them frees 2 global points (~+7% via 1-point nodes), but it costs 2 set I points, and Giantslayer's last two nodes are worth ~14%. Move them only once set I has points beyond the Giantslayer branch.
+- Cross Strike shows 0% in the sim only because the sim assumes every hit lands. Its accuracy and movement speed help both sets, so keep it global.
+- Remorseless, Heavy Weaponry, Ricochet, Blade Flurry, Coated Arms, and the dual-wield, one-handed, melee and attack nodes help both sword sets. Keep them global.
+
+**Full Counter, for now:** keep it global. Cutting Parried duration by 40% costs about 5% damage. Moving it into set I would spend set I points better used on Giantslayer.
 
 **Shared trunk, global:** the +5 Strength node (2847) after the chain's tip starts both set branches. Take it globally, so neither set pays for it twice.
 
@@ -58,8 +64,9 @@ After that: the second Attack Speed (Rare/Unique) node (+19.7% at 7 points in to
 
 **Set II pool (clear), in order**
 1. From the trunk node: Attribute (54099) → Attack Area ×3 (+6% each) → **Authority** (+15% attack area, +10% cooldown recovery). 5 points. With Ruin's splash, area is what clears.
-2. Lightning Damage (+12%, 1 point, next to your Strength chain).
-3. Later: Lightning ×3 → Shock Chance → **Spreading Shocks** (Shock spreads to nearby enemies), for the elemental side.
+2. **Adrenaline Rush**, refunded from global and retaken here (8% attack speed and 4% movement speed on kill). It's worth 0% on bosses in the sim, so it's a set II node. This frees 1 global point, worth +3.7% via a 1-point node. It's a removable leaf.
+3. Lightning Damage (+12%, 1 point, next to your Strength chain).
+4. Later: Lightning ×3 → Shock Chance → **Spreading Shocks** (Shock spreads to nearby enemies), for the elemental side.
 
 **Global points, next ~12 levels, in order**
 1. The trunk node (2847). 1 point.
