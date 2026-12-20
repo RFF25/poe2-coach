@@ -40,33 +40,33 @@ Checked with the app's fight sim on the level 30 save: boss level 30, 20-second 
 
 Boss order: Charged Slash until the boss is Shocked (usually 1) → Intimidate → Parry the boss's swing → Bloodied Blade (consumes Parried, enters Blood Stance) → Sword Slash from Blood Stance. Loop: hold Bloodied Blade into Ready Stance → Sword Slash from Ready Stance, and weave in Intimidate on cooldown. Don't refresh Shock with Charged Slash inside the loop. Even with a guaranteed Shock, it costs 1.5 to 4.5% over 20 seconds because it breaks the Ready Stance rhythm. Re-apply it only in downtime. One Shocking Charged Slash before the parry is worth +16% over the first 6 seconds. (PoB rates Charged Slash at an 18.6% Shock chance per use against a level 30 boss. In play it has Shocked in one hit.) Shock and Intimidate go on before the parry, while you wait for the boss to swing. In the sim, casting Intimidate after the parry costs 25% of the first 6 seconds' damage, because its 0.8s cast eats the 2.8s Parried window. Cast after the Charged Slashes, its empowered shockwaves (not modelled) land on Bloodied Blade and Sword Slash while the boss takes Parried's +50% attack damage.
 
-### Passives
-Rule: a node goes into a set's pool only if just that set uses it. Anything both sword sets use stays global.
+### Passives (sim-ranked 2026-12-20, level 30 save)
+Method: the app's fight sim adds each reachable branch, up to 8 points away, to the level 30 save and scores the boss fight with the current rotation. Gains are boss damage over 20 seconds. Set II branches can't be scored this way, because the sim doesn't model clear, so they are ranked by reasoning.
 
-**Global (keep):** all dual-wield, one-handed, melee and attack damage nodes, Blade Flurry, Cross Strike, Coated Arms, Ricochet, Heavy Weaponry, Remorseless and Adrenaline Rush.
+**What the sim overturned:** Volatile Catalyst (~+1% for 2 points), Bleeding Out (+0.9% for 4) and Electrocuting Exposure (+1% for 4) are poor buys. Generic attack damage and the Rare/Unique cluster are far better. One caveat: the sim opens with a single parry. Repeated parries in a real fight would make Parried magnitude worth more, but not enough to change the order. The app's passive search also holds Parried fixed, so Parried nodes always score zero there. That's a known gap.
 
-**Move into set I:** Full Counter (+30% Parried duration, +20% Parry area) and the Parry Debuff Duration node in front of it. Parry is set I only now, so these do nothing in set II. Both are a removable branch. Moving them frees 2 global points.
+**Strength nodes:** keep all 8. You have 72 Strength against 45 required, so 27 is spare. But 7 of the 8 are path nodes to the branches below, and the 8th (the tip) is where both set branches start.
 
-**Where each pool starts** (from the level 30 tree):
-- Volatile Catalyst branches off **Remorseless**.
-- The lightning branch (set II) leaves from the 4th of the +5 Strength nodes past Adrenaline Rush.
-- The bleed branch (set I) leaves from the last +5 Strength node at the tip of that chain.
-- Full Counter already hangs off the Parry Debuff Duration node.
+**Full Counter:** keep it global, where it is. Cutting Parried duration by 40% costs about 5% damage. Moving it into set I would spend set I points better used on Giantslayer.
 
-**Set I pool, in order:**
-1. Cooldown Recovery Rate (+5% Parried magnitude) → **Volatile Catalyst** (+15% Parried magnitude, +15% Parried duration). 2 points.
-2. Full Counter and Parry Debuff Duration, moved from global. 2 points.
-3. Bleeding Damage → Attack Damage against Bleeding Enemies ×2 → **Bleeding Out** (bleed deals damage 10% faster, 15% longer). 4 points. Take as much as the pool allows.
-4. Later: the Bleeding Damage ×3 path → **Slicing Stance** (+40% bleed magnitude for skills used while Readied). 5 points.
+**Shared trunk, global:** the +5 Strength node (2847) after the chain's tip starts both set branches. Take it globally, so neither set pays for it twice.
 
-**Set II pool, in order:**
-1. Lightning Damage → Electrocute Buildup ×2 → **Electrocuting Exposure** (gain 25% of Physical Damage as extra Lightning against Electrocuted enemies). 4 points. This is the elemental swordsman node for physical swords.
-2. The other branch from Lightning Damage: two +12% Lightning Damage nodes → **Coursing Energy** (lightning hits on Shocked Ground build Electrocution; Blade Conduit makes Shocked Ground). 3 points.
-3. Later: Warcry Duration ×2 → **Grandstanding** (+20% Intimidate effect, +20% warcry area). 3 points.
+**Set I pool (boss), in order: the Giantslayer branch, 6 points, +25% boss damage**
+From the trunk node: Attribute (55802) → Attribute (58814) → Attack Damage (+16% vs Rare/Unique) → Attack Damage (+16% vs Rare/Unique) → Attack Speed (+4% while a Rare/Unique is in your Presence) → **Giantslayer** (+30% damage with Hits against Rare/Unique).
+Every node here only works on rares and uniques, which makes it the ideal set I material.
+After that: the second Attack Speed (Rare/Unique) node (+19.7% at 7 points in total), then the Ready Stance cluster to **Initiative** (+14.7% for 7).
 
-**Global points freed by the move:** spend them on defense, for example Armour and Evasion ×2 → **Saqawal's Hide** (+7% Lightning Resistance in total, plus armour and evasion). That's 3 points.
+**Set II pool (clear), in order**
+1. From the trunk node: Attribute (54099) → Attack Area ×3 (+6% each) → **Authority** (+15% attack area, +10% cooldown recovery). 5 points. With Ruin's splash, area is what clears.
+2. Lightning Damage (+12%, 1 point, next to your Strength chain).
+3. Later: Lightning ×3 → Shock Chance → **Spreading Shocks** (Shock spreads to nearby enemies), for the elemental side.
 
-**Check the 8 "+5 Strength" nodes.** Manifold Master cuts Martial Weapon attribute requirements by 20%. In PoB, refund them one at a time until a gem or item requirement turns red. Every point that frees goes to defense.
+**Global points, next ~12 levels, in order**
+1. The trunk node (2847). 1 point.
+2. Four 1-point nodes next to your tree: Attack Damage, Melee Damage and Dual Wielding Damage ×2. **+3.7% each.**
+3. Attribute → Attack Damage and Accuracy ×3 → **Unexpected Finesse** (+20% attack damage). 5 points, **+16%**.
+4. Armour and Evasion ×2 → **Saqawal's Hide** (+7% Lightning Resistance in total). 3 points. Take it sooner if resistances run short.
+5. Then **Prolonged Assault** (5 points, +11.5%).
 
 ## While leveling (one pair of swords, locked to sets I and II)
 With the same swords in both sets, the sets differ only by **set passives, mastery and which skills are bound to them**. So split them by situation: boss or packs.
