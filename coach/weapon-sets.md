@@ -38,7 +38,7 @@ Checked with the app's fight sim on the level 30 save: boss level 30, 20-second 
 | Drop | Perforate | | **−2.4% when added.** 162 per use against Sword Slash's 282 at the same speed |
 | Don't add | Engage | | **−24%** against Bloodied Blade as the Parried spender |
 
-Boss order: Charged Slash ×2 (Shock) → Parry the boss's swing → Bloodied Blade (consumes Parried, enters Blood Stance) → Sword Slash from Blood Stance. Loop: hold Bloodied Blade into Ready Stance → Sword Slash from Ready Stance, and weave in Intimidate on cooldown. Shock goes on before the parry, so no hit lands between the parry and the payoff.
+Boss order: Charged Slash ×2 (Shock) → Intimidate → Parry the boss's swing → Bloodied Blade (consumes Parried, enters Blood Stance) → Sword Slash from Blood Stance. Loop: hold Bloodied Blade into Ready Stance → Sword Slash from Ready Stance, and weave in Intimidate on cooldown. Shock and Intimidate go on before the parry, while you wait for the boss to swing. In the sim, casting Intimidate after the parry costs 25% of the first 6 seconds' damage, because its 0.8s cast eats the 2.8s Parried window. Cast after the Charged Slashes, its empowered shockwaves (not modelled) land on Bloodied Blade and Sword Slash while the boss takes Parried's +50% attack damage.
 
 ### Passives
 Rule: a node goes into a set's pool only if just that set uses it. Anything both sword sets use stays global.
