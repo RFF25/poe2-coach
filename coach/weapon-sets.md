@@ -94,7 +94,17 @@ After that: the second Attack Speed (Rare/Unique) node (+19.7% at 7 points in to
 
 **Why not keep the whole trunk global and go Flash Storm first?** That works and costs the same once both branches are in. Through level ~65, with both branches, both layouts cost about 14 points. But the global trunk makes set II pay for Authority with 3 more points before set I needs them. Moving the two nodes now gets set II to Authority sooner, for the same points in the long run.
 
-**~Level 65 target.** Global: the four 1-point nodes, Unexpected Finesse, Saqawal's Hide and Prolonged Assault (~17 points). Set II: Adrenaline Rush, Movement Speed, Authority, Flash Storm, Spreading Shocks (~20 set slots). Set I: the Rare/Unique cluster, Cull the Hordes, Initiative and Grandstanding, filling the slots set II's growth pays for. This needs a set point cap of ~20, which the quest books should reach by then.
+**Global sword path to Spirit of Daresso (RF's pick, 2026-12-20).** 8 points from 2847: Attribute (54099) → Attribute (8493) → Sword Damage 12% (45824) → Sword Speed 3% (61441) → Sword Speed 3% (54138) → Sword Damage 12% (37963) → Jewel Socket (2491) → **Spirit of Daresso** (46565: sword skills used from Ready Stance have a 20% chance to be Echoed). Hand estimate, ±30%:
+- The four sword nodes are worth about +15% boss damage.
+- Daresso is worth about +9%. Sword Slash from Ready Stance is about half the boss loop, and this assumes an echo is a free full repeat.
+- A jewel adds 4 to 8%.
+- That's about 3 to 3.5% per point, in every set. The 1-point nodes give 3.7%, Unexpected Finesse 3.2% and Prolonged Assault 2.3%.
+
+PoB 0.26 doesn't parse "Echoed" (`ModCache.lua` leaves it unsupported), so the app's sim scores Daresso at 0. Global order: the four 1-point nodes, then this path, then Unexpected Finesse, then Prolonged Assault.
+
+The path makes 54099 shared, so set II's Authority branch then costs 4 points (36522, 9737, 24813, 20397). Ripping Blade (59263, 1 point off 37963; up to +20% sword attack speed from kills) becomes a cheap set II node, and Heavy Blade (27290) a later one. 55802 and 58814 are not on this path, so the advice to move them into set I stands.
+
+**~Level 65 target.** Global: the four 1-point nodes, the Daresso path, Unexpected Finesse, Saqawal's Hide and Prolonged Assault (~25 points). Set II: Adrenaline Rush, Movement Speed, Authority, Flash Storm, Spreading Shocks (~20 set slots). Set I: the Rare/Unique cluster, Cull the Hordes, Initiative and Grandstanding, filling the slots set II's growth pays for. This needs a set point cap of ~20, which the quest books should reach by then.
 
 ## While leveling (one pair of swords, locked to sets I and II)
 With the same swords in both sets, the sets differ only by **set passives, mastery and which skills are bound to them**. So split them by situation: boss or packs.
