@@ -75,6 +75,27 @@ After that: the second Attack Speed (Rare/Unique) node (+19.7% at 7 points in to
 4. Armour and Evasion ×2 → **Saqawal's Hide** (+7% Lightning Resistance in total). 3 points. Take it sooner if resistances run short.
 5. Then **Prolonged Assault** (5 points, +11.5%).
 
+### Level 32 update: where sets I and II go next (2026-12-20)
+**How set points are paid for.** Each passive point spent as a weapon set point buys one node in set I *and* one in set II. You pay for the bigger set, and the smaller set's spare slots are free. PoB counts it the same way (`Build.lua`, `EstimatePlayerProgress`). At level 32, set I has 4 nodes and set II has 2 (plus each set's free mastery), so **set II has 2 free slots right now**. The cap on set points comes from quest books plus Manifold Master's 6. Check the in-game counter before going past ~10.
+
+**Rule that follows:** a node that only one set uses belongs in that set, not in the global tree. Re-taking it there costs no extra points (refund 1 global, spend 1 set point), and it gives the other set one more free slot. A node both sets use stays global, because putting it in each set would spend two set slots.
+
+**The bottom Strength trunk (2847 → 55802 → 58814).** Today only set I uses it, to reach Giantslayer. The other Strength nodes (21755, 48635, 49657, 52125, 54282, 56608, 58109, 63526) are paths for the global tree, so keep those.
+- **Keep 2847 global.** Set II's Authority branch starts from it.
+- **Move 55802 and 58814 into set I** (refund them globally, re-take them as set I nodes). It costs no points, and set II gets 2 more free slots, 4 in total. In game you may have to unallocate the four set I nodes beyond them first, then re-take everything in set I. At level 32 that only costs a little gold.
+
+**Set II (clear), in order**
+1. Now, with the 4 free slots: Attribute (54099) → Attack Area ×3 (36522, 9737, 24813), for +18% attack area. With Ruin, splash area is what clears packs.
+2. The next point you spend on a set node: **Authority** (20397) in set II, for +15% area and 10% cooldown recovery, and Attack Damage vs Rare/Unique (52354, +16%) in set I.
+3. Then the lightning side, for the elemental goal: 55802 and 58814 again (as set II nodes) → Lightning ×2 → Lightning Penetration → **Flash Storm** (+30% shock chance, 15% lightning penetration). That's 6 set II slots, paid for as set I grows.
+4. Later: **Spreading Shocks**, 7 points from 58109.
+
+**Set I (boss), in order:** 52354 (Attack Damage vs Rare/Unique), then 6596 (Attack Speed vs Rare/Unique), then 35118 → **Cull the Hordes** (36341). After that, **Initiative** (7 points from 56608) or **Grandstanding** (3 points from 58109; Intimidate is in both sets, so weigh taking it globally).
+
+**Why not keep the whole trunk global and go Flash Storm first?** That works and costs the same once both branches are in. Through level ~65, with both branches, both layouts cost about 14 points. But the global trunk makes set II pay for Authority with 3 more points before set I needs them. Moving the two nodes now gets set II to Authority sooner, for the same points in the long run.
+
+**~Level 65 target.** Global: the four 1-point nodes, Unexpected Finesse, Saqawal's Hide and Prolonged Assault (~17 points). Set II: Adrenaline Rush, Movement Speed, Authority, Flash Storm, Spreading Shocks (~20 set slots). Set I: the Rare/Unique cluster, Cull the Hordes, Initiative and Grandstanding, filling the slots set II's growth pays for. This needs a set point cap of ~20, which the quest books should reach by then.
+
 ## While leveling (one pair of swords, locked to sets I and II)
 With the same swords in both sets, the sets differ only by **set passives, mastery and which skills are bound to them**. So split them by situation: boss or packs.
 
