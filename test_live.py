@@ -190,6 +190,44 @@ class HeadlessTests(unittest.TestCase):
         with self.assertRaisesRegex(headless_sync.SyncError, 'slow down'):
             headless_sync.download('Mithrilborne', login, opener=Opener(429))
 
+class WatchTests(unittest.TestCase):
+    def setUp(self):
+        self.saved = {k: getattr(headless_sync, k) for k in ('sync', 'planner_open', 'status')}
+        self.playing = live_planner.playing
+        self.calls, self.notes = [], []
+        headless_sync.sync = lambda locked=False: self.calls.append(locked)
+        headless_sync.status = self.notes.append
+        headless_sync.planner_open = lambda: False
+        live_planner.playing = lambda: True
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(headless_sync, k, v)
+        live_planner.playing = self.playing
+
+    def test_refreshes_once_per_interval_while_playing(self):
+        due = headless_sync.tick(0, 100)
+        self.assertEqual((due, self.calls), (100 + headless_sync.INTERVAL, [True]))
+        self.assertEqual(headless_sync.tick(due, 200), due)
+        self.assertEqual(headless_sync.tick(due, due), due + headless_sync.INTERVAL)
+        self.assertEqual(len(self.calls), 2)
+
+    def test_waits_without_the_game_or_with_pob_open(self):
+        live_planner.playing = lambda: False
+        self.assertEqual(headless_sync.tick(0, 100), 0)
+        live_planner.playing = lambda: True
+        headless_sync.planner_open = lambda: True
+        self.assertEqual(headless_sync.tick(0, 100), 0)
+        self.assertEqual(self.calls, [])
+        self.assertIn('Path of Building is open', self.notes[-1])
+
+    def test_a_refused_login_waits_a_full_interval(self):
+        def refuse(locked=False):
+            raise headless_sync.SyncError('GGG refused the saved login. Log in again in the live planner.')
+        headless_sync.sync = refuse
+        self.assertEqual(headless_sync.tick(0, 100), 100 + headless_sync.INTERVAL)
+        self.assertIn('Log in again', self.notes[-1])
+
 class PatchTests(unittest.TestCase):
     SHAPE = ('function main:Shutdown()\r\nend\r\n\r\nfunction main:OnFrame()\r\n\tself.screenW = 1\r\n'
              '\tself:CallMode("OnFrame", self.inputEvents, self.viewPort)\r\nend\r\n')

@@ -107,7 +107,7 @@ def imported(xml, char, name):
         raise SyncError('The headless import failed: ' + p.stderr.decode('utf-8', 'replace').strip()[-300:])
     return p.stdout.split(b'ADVISOR_RESULT=', 1)[1].rstrip(b'\r\n')
 
-def sync():
+def sync(locked=False):
     name = live_planner.chosen()
     if not name:
         raise SyncError('No character set. Put its name in .advisor/character.txt.')
@@ -116,7 +116,8 @@ def sync():
     sources = [p for p in (live, build) if p.exists()]
     if not sources:
         raise SyncError(f'Save {name} in the live planner as Builds/{name}.xml first.')
-    hold()  # released when this process exits
+    if not locked:
+        hold()  # released when this process exits
     if planner_open():
         raise SyncError('Close Path of Building first. It saves its own copy of the login when it exits.')
     login, changed = fresh(load_login())
@@ -130,15 +131,50 @@ def sync():
     live_planner.publish(stage, live)
     return live
 
-def main():
+INTERVAL = 900  # one character download per 15 minutes of play, like the live planner
+POLL = 30
+
+def status(text):
+    live_planner.write(live_planner.STATUS, text)
+
+def tick(due, now):
+    """One pass of the watcher. Returns when the next refresh is due."""
+    if not live_planner.playing() or (PLANNER / 'pause-sync.txt').exists():
+        return due
+    if now < due:
+        return due
+    if planner_open():
+        status('Waiting · Path of Building is open')
+        return due
     try:
+        sync(locked=True)
+        status('Saved ' + time.strftime('%Y-%m-%d %H:%M:%S') + ' (headless)')
+    except SyncError as err:
+        status('Headless refresh stopped · ' + str(err))
+    except (OSError, ValueError, ET.ParseError, subprocess.SubprocessError) as err:
+        status('Headless refresh failed · ' + str(err)[:200])
+    return now + INTERVAL
+
+def watch():
+    """Refresh every 15 minutes while PoE2 runs. Holds the live planner's lock the whole time."""
+    hold()
+    status('Headless refresh waiting for PoE2')
+    due = 0
+    while True:
+        due = tick(due, time.time())
+        time.sleep(POLL)
+
+def main(args=sys.argv[1:]):
+    try:
+        if args == ['--watch']:
+            watch()
         live = sync()
     except SyncError as err:
         print(err)
-        live_planner.write(live_planner.STATUS, 'Headless refresh stopped · ' + str(err))
+        status('Headless refresh stopped · ' + str(err))
         return 1
     stamp = time.strftime('%Y-%m-%d %H:%M:%S')
-    live_planner.write(live_planner.STATUS, 'Saved ' + stamp + ' (headless)')
+    status('Saved ' + stamp + ' (headless)')
     print(f'Saved {live} at {stamp}')
     return 0
 
