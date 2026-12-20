@@ -17,6 +17,21 @@ gate=threading.Lock()
 batch_gate=threading.Lock()
 plan_gate=threading.Lock()
 LIMIT=4*1024*1024
+# compare.lua and plan.lua patch two gaps in this PoB release (melee flags, second-weapon hits).
+# A newer engine may fix them upstream, so the results say when the engine differs.
+ENGINE='0.26.0'
+
+@lru_cache(maxsize=1)
+def engine():
+    try:
+        return ET.parse(ROOT/'.advisor/pob/manifest.xml').getroot().find('Version').get('number','?')
+    except (OSError,ET.ParseError,AttributeError):
+        return '?'
+
+def stamped(report):
+    version=engine()
+    note='' if version==ENGINE else f'Path of Building {version} is not the {ENGINE} release these corrections were written for. Check the numbers in PoB.'
+    return dict(report,engine=version,engineWarning=note)
 
 def saves(docs):
     folders=[ROOT/'.advisor/planner/Builds',ROOT/'Builds']
@@ -133,7 +148,7 @@ def allocate(report):
 
 def compare(docs,uid,group,slot,enemy='boss',scene_for=lambda name:None):
     if uid=='sample':
-        return calculate(b'',group,slot)
+        return stamped(calculate(b'',group,slot))
     for token,path,_ in saves(docs):
         if token==uid:
             try:
@@ -142,7 +157,7 @@ def compare(docs,uid,group,slot,enemy='boss',scene_for=lambda name:None):
                 break
             if raw and len(raw)<=LIMIT:
                 scene=scene_for(path.stem)
-                return dict(calculate(configure(raw,scene,enemy),group,slot),scene=scene)
+                return stamped(dict(calculate(configure(raw,scene,enemy),group,slot),scene=scene))
     raise HTTPException(409,'Snapshot changed. Refresh to use the latest save.')
 
 def latest(docs,player):

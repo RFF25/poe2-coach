@@ -11,6 +11,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from trials import Trial
+import settings
 import whatif
 
 ROOT = Path(__file__).resolve().parent
@@ -134,7 +135,8 @@ class Journal:
             if row['player']:
                 names[row['player']] = row['detail'] or names.get(row['player'], '')
         if player not in names:
-            player = 'Mithrilborne' if 'Mithrilborne' in names else next(reversed(names), '')
+            pinned = settings.character()
+            player = pinned if pinned in names else next(reversed(names), '')
         level, cls, last_area, last_seen = None, '', {}, None
         fight, peak = None, 0
         current = None

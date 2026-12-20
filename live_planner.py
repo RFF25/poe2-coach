@@ -6,11 +6,11 @@ import subprocess
 import time
 from pathlib import Path
 from xml.etree import ElementTree as ET
+import settings
 
 ROOT = Path(__file__).resolve().parent
 PLANNER = ROOT / '.advisor/planner'
-BUILD = PLANNER / 'Builds/Mithrilborne.xml'
-LIVE = BUILD.parent / 'Live/Mithrilborne.xml'
+EXTENSION = ROOT / 'pob-ext/AdvisorSync.lua'
 READY = PLANNER / 'advisor-ready.xml'
 PULSE = PLANNER / 'advisor-game.txt'
 STATUS = PLANNER / 'advisor-status.txt'
@@ -46,6 +46,55 @@ def playing():
     finally:
         kernel.CloseHandle(snap)
 
+# Three small hooks in PoB's Modules/Main.lua load pob-ext/AdvisorSync.lua. A PoB update replaces
+# Main.lua, so the hooks are reapplied on every launch. Each anchor must appear exactly once.
+MARK = 'AdvisorSync'
+HOOKS = (
+    ('function main:OnFrame()\n', 'before',
+     'local AdvisorSync\nlocal advisorStart = os.getenv("ADVISOR_LIVE") == "1"\n'),
+    ('function main:OnFrame()\n', 'after',
+     '\tif advisorStart then\n\t\tadvisorStart = false\n\t\tAdvisorSync = dofile("AdvisorSync.lua")\n'
+     '\t\tself:SetMode("BUILD", self.userPath.."AdvisorLive.xml", "AdvisorLive")\n\tend\n'),
+    ('\tself:CallMode("OnFrame", self.inputEvents, self.viewPort)\n', 'after',
+     '\tif AdvisorSync then AdvisorSync(self) end\n'),
+)
+
+def patch_main(text):
+    """Return Main.lua with the hooks in place, keeping its line endings. Raises if PoB changed shape."""
+    if MARK in text:
+        return text
+    crlf = '\r\n' in text
+    text = text.replace('\r\n', '\n')
+    for anchor, where, hook in HOOKS:
+        if text.count(anchor) != 1:
+            raise ValueError('Path of Building changed Main.lua. Update HOOKS in live_planner.py.')
+        text = text.replace(anchor, hook + anchor if where == 'before' else anchor + hook)
+    return text.replace('\n', '\r\n') if crlf else text
+
+def install(planner=PLANNER):
+    """Copy the extension in and hook Main.lua. Safe to run on every launch."""
+    target = planner / 'AdvisorSync.lua'
+    source = EXTENSION.read_bytes()
+    if not target.exists() or target.read_bytes() != source:
+        target.write_bytes(source)
+    main = planner / 'Modules/Main.lua'
+    text = main.read_bytes().decode('utf-8')
+    patched = patch_main(text)
+    if patched != text:
+        backup = main.with_name('Main.lua.original')
+        backup.write_bytes(text.encode('utf-8'))
+        tmp = main.with_suffix('.tmp')
+        tmp.write_bytes(patched.encode('utf-8'))
+        tmp.replace(main)
+
+def chosen(planner=PLANNER):
+    """The configured character, else the newest save in the planner's Builds folder."""
+    name = settings.character()
+    if name:
+        return name
+    saves = [p for p in (planner / 'Builds').glob('*.xml') if settings.NAME.fullmatch(p.stem)]
+    return max(saves, key=lambda p: p.stat().st_mtime_ns).stem if saves else ''
+
 def write(path,text):
     tmp=path.with_suffix('.tmp')
     tmp.write_text(text,encoding='utf-8')
@@ -60,22 +109,35 @@ def publish(source,destination):
     source.replace(destination)
 
 def main():
+    def fail(text):
+        ctypes.windll.user32.MessageBoxW(0,text,'Advisor',16)
+    name=chosen()
+    if not name:
+        fail('Save your character in the live planner as Builds/<name>.xml, or put its name in .advisor/character.txt.')
+        return
+    build=PLANNER/'Builds'/(name+'.xml')
+    live=build.parent/'Live'/(name+'.xml')
     kernel=ctypes.WinDLL('kernel32',use_last_error=True)
     kernel.CreateMutexW.restype=ctypes.c_void_p
-    mutex=kernel.CreateMutexW(None,False,'Local\\AdvisorLiveMithrilborne')
+    mutex=kernel.CreateMutexW(None,False,'Local\\AdvisorLivePlanner')
     if not mutex or ctypes.get_last_error()==183:
         return
-    if not BUILD.exists() or 'AdvisorSync' not in (PLANNER/'Modules/Main.lua').read_text(encoding='utf8'):
-        ctypes.windll.user32.MessageBoxW(0,'Check Mithrilborne.xml and the PoB sync extension after updates.','Advisor',16)
+    if not build.exists():
+        fail(f'Save {name} in the live planner as Builds/{name}.xml first.')
         return
-    latest=max([p for p in (LIVE,BUILD) if p.exists()],key=lambda p:p.stat().st_mtime_ns)
+    try:
+        install()
+    except (OSError,ValueError,UnicodeDecodeError) as err:
+        fail(f'Could not install the PoB sync extension: {err}')
+        return
+    latest=max([p for p in (live,build) if p.exists()],key=lambda p:p.stat().st_mtime_ns)
     shutil.copyfile(latest,PLANNER/'AdvisorLive.xml')
     write(PULSE,'0')
     write(STATUS,'Waiting for PoE2')
     if READY.exists():
         READY.replace(PLANNER/'advisor-previous.xml')
     child=subprocess.Popen([str(PLANNER/'Path of Building-PoE2.exe')],cwd=PLANNER,
-                           env={**os.environ,'ADVISOR_LIVE':'1'})
+                           env={**os.environ,'ADVISOR_LIVE':'1','ADVISOR_CHARACTER':name})
     try:
         while child.poll() is None:
             try:
@@ -83,7 +145,7 @@ def main():
                 write(PULSE,str(int(time.time())) if active else '0')
                 if READY.exists():
                     if active:
-                        publish(READY,LIVE)
+                        publish(READY,live)
                         write(STATUS,'Saved '+time.strftime('%Y-%m-%d %H:%M:%S'))
                     else:
                         READY.replace(PLANNER/'advisor-previous.xml')
