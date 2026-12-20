@@ -17,6 +17,48 @@ Exact text comes from PoB-PoE2 v0.26.0 data (`src/TreeData/1_0/tree.lua`, `src/D
   - Malice and Consideration fit this build less.
 - **Unverified across a swap:** whether Ready or Blood Stance and charges survive it, and how long the swap takes. Until tested, keep each combo chain inside one set.
 
+## Core split (decided 2026-12-20, from the level 30 save)
+RF's layout: **set I** is dual wield for bosses and single targets, and **Parry lives only here**. **Set II** is dual wield for area damage and clearing. **Set III** is a ranged buff and debuff niche, to be decided later. The same swords are locked to sets I and II.
+
+### Masteries
+- Set I: **Conviction** (already taken). Physical Hits are Lucky, which suits a physical bleed boss set. Final Strikes can be performed twice. The tree already stretches Parried by +40%, so Determination's +1s matters less. Test Conviction against Determination in Combat lab before changing.
+- Set II: **Ruin**. Strikes deal Splash Damage, and warcries Empower an additional Attack.
+
+### Skills and supports
+| Bound to | Skill | Supports |
+|---|---|---|
+| I only | Parry | Steadfast I, Prolonged Duration I |
+| I only | Arcane Parry | (drop Brutality I: it strips non-physical damage and adds nothing to a buff) |
+| I only | Bloodied Blade | Rapid Attacks I, Rage I |
+| I only | Perforate | Retaliate I, Rapid Attacks I |
+| I only | Engage (add, tier 1) | Rapid Attacks I |
+| II only | Charged Slash | Lightning Attunement, Elemental Armament II |
+| II only | Sword Slash | Rapid Attacks I, Elemental Armament I |
+| II only | Blade Conduit (at level 31) | Magnified Area I |
+| Both | Rending Dash, Intimidate, War Banner | unchanged |
+
+### Passives
+Rule: a node goes into a set's pool only if just that set uses it. Anything both sword sets use stays global.
+
+**Global (keep):** all dual-wield, one-handed, melee and attack damage nodes, Blade Flurry, Cross Strike, Coated Arms, Ricochet, Heavy Weaponry, Remorseless and Adrenaline Rush.
+
+**Move into set I:** Full Counter (+30% Parried duration, +20% Parry area) and the Parry Debuff Duration node in front of it. Parry is set I only now, so these do nothing in set II. Both are a removable branch. Moving them frees 2 global points.
+
+**Set I pool, in order:**
+1. Cooldown Recovery Rate (+5% Parried magnitude) → **Volatile Catalyst** (+15% Parried magnitude, +15% Parried duration). 2 points.
+2. Full Counter and Parry Debuff Duration, moved from global. 2 points.
+3. Bleeding Damage → Attack Damage against Bleeding Enemies ×2 → **Bleeding Out** (bleed deals damage 10% faster, 15% longer). 4 points. Take as much as the pool allows.
+4. Later: the Bleeding Damage ×3 path → **Slicing Stance** (+40% bleed magnitude for skills used while Readied). 5 points.
+
+**Set II pool, in order:**
+1. Lightning Damage → Electrocute Buildup ×2 → **Electrocuting Exposure** (gain 25% of Physical Damage as extra Lightning against Electrocuted enemies). 4 points. This is the elemental swordsman node for physical swords.
+2. The other branch from Lightning Damage: two +12% Lightning Damage nodes → **Coursing Energy** (lightning hits on Shocked Ground build Electrocution; Blade Conduit makes Shocked Ground). 3 points.
+3. Later: Warcry Duration ×2 → **Grandstanding** (+20% Intimidate effect, +20% warcry area). 3 points.
+
+**Global points freed by the move:** spend them on defense, for example Armour and Evasion ×2 → **Saqawal's Hide** (+7% Lightning Resistance in total, plus armour and evasion). That's 3 points.
+
+**Check the 8 "+5 Strength" nodes.** Manifold Master cuts Martial Weapon attribute requirements by 20%. In PoB, refund them one at a time until a gem or item requirement turns red. Every point that frees goes to defense.
+
 ## While leveling (one pair of swords, locked to sets I and II)
 With the same swords in both sets, the sets differ only by **set passives, mastery and which skills are bound to them**. So split them by situation: boss or packs.
 
