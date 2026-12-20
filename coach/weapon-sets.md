@@ -4,7 +4,8 @@ Exact text comes from PoB-PoE2 v0.26.0 data (`src/TreeData/1_0/tree.lua`, `src/D
 
 ## How the mechanics work
 - **Skills are bound to sets.** In each skill gem's details, tick set I, II or III. Using a skill bound to another set swaps to that set automatically, so you rarely press the swap key yourself.
-- **Weapon-set passives** are nodes allocated to one set only. They work only while that set is held. The tree's set selector (top left) shows how many each set has. A Book of Specialisation gives these points. (**Unverified:** each set has its own pool of that size, so one point means one node in every set. Check the counter.)
+- **Weapon-set passives** are nodes allocated to one set only. They work only while that set is held. Each set has its own pool (poe2db: "dedicated Passive Skill Points that can be allocated differently in each Weapon Set"). Filling set I's pool costs set II nothing.
+- **An item can be equipped in only one set.** The same two swords cannot sit in sets I and II at the same time. Players have asked for this since 2024 and it hasn't been added.
 - **Manifold Master** (taken): "Gain an additional Weapon Set. Select 1 free Weapon Mastery for each Weapon Set. Martial Weapons have 20% reduced Attribute Requirements. 6 Passive Skill Points become Weapon Set Skill Points."
 - **The Weapon Masteries** are free, one per set, and active only on that set. The ones that matter here:
   - Determination: Intimidate enemies in your Presence on kill. Parried Debuff lasts +1 second. Strikes are Vampirically Boosted once every 6 seconds.
@@ -15,12 +16,21 @@ Exact text comes from PoB-PoE2 v0.26.0 data (`src/TreeData/1_0/tree.lua`, `src/D
   - Malice and Consideration fit this build less.
 - **Unverified across a swap:** whether Ready or Blood Stance and charges survive it, and how long the swap takes. Until tested, keep each combo chain inside one set.
 
-## The plan: three sets, three jobs
+## While leveling (one good pair of swords)
+| Set | Weapons | Mastery | Set passives |
+|---|---|---|---|
+| I · Duel | Your good dual swords, with every damage skill bound here | Determination | Move every sword-only node here: sword damage, dual-wield nodes, bleed, parry. That frees global points for life and resistances. |
+| II · Crossbow | The Dyad Crossbow you own | Bombardment | Projectile and crossbow nodes. Only nodes this set uses. |
+| III · Spare | Empty for now. Later, two cheap vendor swords with "Adds # to # Lightning Damage" | Ruin | Fill it once real swords go here. |
+
+The main gain while leveling is moving sword-only nodes from the global tree into set I's pool. You get the same power for fewer global points. Masteries are free, so pick all three now.
+
+## The plan: three sets, three jobs (once you own a second pair)
 | Set | Weapons | Job | Mastery | Skills |
 |---|---|---|---|---|
 | I · Duel | Dual swords (current pair) | Single-target parry sequence | Determination (Parried 2s → 3s) | Parry, Engage, Bloodied Blade, Perforate, Sword Slash |
-| II · Storm | A second pair of swords with added Lightning damage | Lightning burst and clear | Ruin | Charged Slash, Rending Dash, Intimidate; Blade Conduit at level 31; Shock and Awe later |
-| III · Crossbow | Dyad Crossbow (owned) | Opener and primer from range | Bombardment (Pinpoint if cooldowns matter more) | Galvanic Rounds (Shock, chains), Permafrost Bolts (Freeze), Crossbow Shot |
+| II · Storm (set III while leveling) | A second pair of swords with added Lightning damage | Lightning burst and clear | Ruin | Charged Slash, Rending Dash, Intimidate; Blade Conduit at level 31; Shock and Awe later |
+| III · Crossbow (set II while leveling) | Dyad Crossbow (owned) | Opener and primer from range | Bombardment (Pinpoint if cooldowns matter more) | Galvanic Rounds (Shock, chains), Permafrost Bolts (Freeze), Crossbow Shot |
 
 Why: sets I and II keep dual wield as the core (goal 1). Set II and the crossbow make it elemental, with lightning as the spine (goal 3). The crossbow is a different weapon that sets up the swords: it Shocks or Freezes before you close in, and later it feeds the Conduit (goal 4).
 
