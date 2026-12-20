@@ -104,6 +104,11 @@ PoB 0.26 doesn't parse "Echoed" (`ModCache.lua` leaves it unsupported), so the a
 
 The path makes 54099 shared, so set II's Authority branch then costs 4 points (36522, 9737, 24813, 20397). Ripping Blade (59263, 1 point off 37963; up to +20% sword attack speed from kills) becomes a cheap set II node, and Heavy Blade (27290) a later one. 55802 and 58814 are not on this path, so the advice to move them into set I stands.
 
+**Set III stays open for a crossbow or bow (RF, 2026-12-20).** Set points pay for the biggest set, so set III gets free slots up to the size of set I or set II, whichever is bigger. As long as set III stays no bigger than that, it costs no passive points. It doesn't compete with sets I and II for points. Its catch is reach, not cost.
+- The sword nodes, Daresso, and the dual-wield, one-handed and melee nodes do nothing for set III. Generic attack damage, Unexpected Finesse and **Prolonged Assault** (+16% skill effect duration, buffs expire 10% slower) do help it. For a buff/debuff set, Prolonged Assault is worth more than its 2.3% per point for sets I and II suggests.
+- Keep set III's pool flexible with weapon-agnostic debuff nodes until the weapon is picked: Exposure/Slow ×2 → **Alchemical Oil** (+40% exposure effect), 3 points from 54282.
+- Reach decides the parked weapon comparison. Crossbow nodes are 1 to 4 points from the trunk. Crossbow Damage (3717) sits next to 55802, and Bolt Speed → Specialised Shots sits next to 63526. The nearest bow notable is 12 points away. If set III goes crossbow, it would re-take 55802 in its own pool. That's free while set III is the smallest set.
+
 **~Level 65 target.** Global: the four 1-point nodes, the Daresso path, Unexpected Finesse, Saqawal's Hide and Prolonged Assault (~25 points). Set II: Adrenaline Rush, Movement Speed, Authority, Flash Storm, Spreading Shocks (~20 set slots). Set I: the Rare/Unique cluster, Cull the Hordes, Initiative and Grandstanding, filling the slots set II's growth pays for. This needs a set point cap of ~20, which the quest books should reach by then.
 
 ## While leveling (one pair of swords, locked to sets I and II)
