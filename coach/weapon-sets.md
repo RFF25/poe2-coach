@@ -106,6 +106,18 @@ Skip:
 - Blade Capacitor and Blade Transistor, unless something creates Buried Blades.
 - Flash Storm in set II. With 55802 and 58814 now in set I, set II would have to buy both again.
 
+**Next points, one ranked list (level 33 save, 2026-12-20).** Every level gives one passive point. You can spend it globally, or as a weapon set point while you're under the Weapon Set Point maximum (quest books plus Manifold Master's 6). A set point buys one node in set I **and** one in set II (and set III), so it beats a 1-point global node whenever both sets have a decent node to take. Sets I and II are level at 8 points each.
+1. Set point: I Attack Damage vs Rare/Unique (52354, +16%) | II Area Damage (59480, +10% attack area damage)
+2. Set point: I Attack Speed vs Rare/Unique (41171) | II Lightning Damage (4784, +12%)
+3. Set point: I Attack Speed vs Rare/Unique (6596) | II Lightning Damage (54200, +12%)
+4. to 7. Global 1-point nodes: Attack Damage (19223), Melee Damage (53996), Dual Wielding Damage (65424, then 63267). +3.7% each, both sword sets.
+8. Set point: I Cull the Hordes (36341, from 41171) | II Lightning Damage (62323, +12%)
+9. to 15. Global: the Daresso path (8493 → … → Spirit of Daresso, 7 points).
+16. Set point: II Ripping Blade (59263, now next to 37963). Revisit set I's pick then: Initiative or Grandstanding.
+Then Unexpected Finesse, then Prolonged Assault.
+
+When the set point counter is full, skip the set lines and carry on with the global ones.
+
 **Set I (boss), in order:** 52354 (Attack Damage vs Rare/Unique), then 6596 (Attack Speed vs Rare/Unique), then 35118 → **Cull the Hordes** (36341). After that, **Initiative** (7 points from 56608) or **Grandstanding** (3 points from 58109; Intimidate is in both sets, so weigh taking it globally).
 
 **Why not keep the whole trunk global and go Flash Storm first?** That works and costs the same once both branches are in. Through level ~65, with both branches, both layouts cost about 14 points. But the global trunk makes set II pay for Authority with 3 more points before set I needs them. Moving the two nodes now gets set II to Authority sooner, for the same points in the long run.
