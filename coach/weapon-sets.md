@@ -25,17 +25,20 @@ RF's layout: **set I** is dual wield for bosses and single targets, and **Parry 
 - Set II: **Ruin**. Strikes deal Splash Damage, and warcries Empower an additional Attack.
 
 ### Skills and supports
-| Bound to | Skill | Supports |
-|---|---|---|
-| I only | Parry | Steadfast I, Prolonged Duration I |
-| I only | Arcane Parry | (drop Brutality I: it strips non-physical damage and adds nothing to a buff) |
-| I only | Bloodied Blade | Rapid Attacks I, Rage I |
-| I only | Perforate | Retaliate I, Rapid Attacks I |
-| I only | Engage (add, tier 1) | Rapid Attacks I |
-| II only | Charged Slash | Lightning Attunement, Elemental Armament II |
-| II only | Sword Slash | Rapid Attacks I, Elemental Armament I |
-| II only | Blade Conduit (at level 31) | Magnified Area I |
-| Both | Rending Dash, Intimidate, War Banner | unchanged |
+Checked with the app's fight sim on the level 30 save: boss level 30, 20-second fight opening with a parry. Damage per use: Sword Slash 282, Bloodied Blade 270, Charged Slash 249, Perforate 162, Rending Dash 147.
+
+| Bound to | Skill | Supports | Sim verdict |
+|---|---|---|---|
+| I only | Parry | Steadfast I, Prolonged Duration I | Opens the fight |
+| I only | Arcane Parry | drop Brutality I | Buff, not scored |
+| I only | Bloodied Blade | Rapid Attacks I, Rage I | **The Parried spender.** +10.6% when added to the loop |
+| Both | Sword Slash | Rapid Attacks I, Elemental Armament I | Filler in both sets, used from Ready or Blood Stance |
+| Both | Charged Slash | Lightning Attunement, Elemental Armament II | Applies Shock before the parry |
+| Both | Rending Dash, Intimidate, War Banner | unchanged | Intimidate +7.3%, Rending Dash +3.8% |
+| Drop | Perforate | | **−2.4% when added.** 162 per use against Sword Slash's 282 at the same speed |
+| Don't add | Engage | | **−24%** against Bloodied Blade as the Parried spender |
+
+Boss order: Charged Slash ×2 (Shock) → Parry the boss's swing → Bloodied Blade (consumes Parried, enters Blood Stance) → Sword Slash from Blood Stance. Loop: hold Bloodied Blade into Ready Stance → Sword Slash from Ready Stance, and weave in Intimidate on cooldown. Shock goes on before the parry, so no hit lands between the parry and the payoff.
 
 ### Passives
 Rule: a node goes into a set's pool only if just that set uses it. Anything both sword sets use stays global.
@@ -43,6 +46,12 @@ Rule: a node goes into a set's pool only if just that set uses it. Anything both
 **Global (keep):** all dual-wield, one-handed, melee and attack damage nodes, Blade Flurry, Cross Strike, Coated Arms, Ricochet, Heavy Weaponry, Remorseless and Adrenaline Rush.
 
 **Move into set I:** Full Counter (+30% Parried duration, +20% Parry area) and the Parry Debuff Duration node in front of it. Parry is set I only now, so these do nothing in set II. Both are a removable branch. Moving them frees 2 global points.
+
+**Where each pool starts** (from the level 30 tree):
+- Volatile Catalyst branches off **Remorseless**.
+- The lightning branch (set II) leaves from the 4th of the +5 Strength nodes past Adrenaline Rush.
+- The bleed branch (set I) leaves from the last +5 Strength node at the tip of that chain.
+- Full Counter already hangs off the Parry Debuff Duration node.
 
 **Set I pool, in order:**
 1. Cooldown Recovery Rate (+5% Parried magnitude) → **Volatile Catalyst** (+15% Parried magnitude, +15% Parried duration). 2 points.
