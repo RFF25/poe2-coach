@@ -1,0 +1,21 @@
+.selectors{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+.selectors label{color:var(--gold);font-size:.95em;min-width:0}
+.selectors select{display:block;width:100%;margin-top:.5em;font-size:1em}
+#what p{margin:.85em 0}
+#importGuide{border-top:1px solid var(--line);padding-top:1em}
+#importGuide li{padding:.3em}
+#swapStatus{color:var(--mint)}
+#results .head{flex-wrap:wrap}
+#filterGems{max-width:22em}
+.swapScroll{overflow:auto;max-height:45vh}
+#what table{border-collapse:separate;border-spacing:0;width:100%;font-size:.91em;font-variant-numeric:tabular-nums}
+#what td,#what th{text-align:right;padding:.66em;border-bottom:1px solid var(--line);white-space:nowrap}
+#what th{background:#182831;position:sticky;top:0;color:var(--muted)}
+#what td:first-child,#what th:first-child{text-align:left}
+.baseline{background:#302b22;color:var(--gold)}
+.pinned{background:#193332}
+.gain{color:var(--mint)}.loss{color:#ee9685}
+@media(max-width:780px){.selectors{grid-template-columns:1fr}}
+@media(max-width:1380px){#connection span{display:none}.bar nav.tabs{margin-left:0;gap:0}}
+#scoredAgainst{color:var(--gold)}
+@media(min-width:781px) and (max-width:1100px){.selectors{grid-template-columns:1fr 1fr}}

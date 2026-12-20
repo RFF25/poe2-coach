@@ -1,0 +1,26 @@
+#play .card{padding:1.25em 1.5em}
+#play .card h2{font-size:1.42em}
+#play .advice{background:linear-gradient(120deg,#102325,#1a3435);border-color:#35524d}
+#play .advice h2{margin:.48em 0 .3em;font-size:1.85em}
+#play .advice p{color:#cee0de;line-height:1.55}
+#play .card>p{margin:.55em 0}
+#play button,#play .gem svg{color:var(--gold)}
+#play .autoRows{margin-top:.75em;max-height:15.2em;overflow:auto;scrollbar-width:thin}
+#play .event{min-height:2.75em}
+#play .event b{min-width:0;overflow-wrap:anywhere}
+#play .risk{display:grid;grid-template-columns:1.5fr 1fr 2em;align-items:center;gap:.8em;margin-top:.8em;font-size:.94em}
+.risk meter{width:100%;height:.85em}
+.risk meter::-webkit-meter-bar{background:#293c42;border:0}
+.risk meter::-webkit-meter-optimum-value{background:#df9b78}
+.risk b{color:#edbc9f;text-align:right}
+#elapsedPlay{color:var(--mint);font-variant-numeric:tabular-nums}
+#play .limits{font-size:.82em;margin-top:1.1em}
+@media(max-width:1240px){#connection span{display:none}nav.tabs{margin-left:0;gap:0}}
+@media(max-width:650px){#play .head{flex-wrap:wrap}.bar nav.tabs button{padding-inline:.4em}#play .card{padding:1em}}
+#play #survival .lead{color:#e6eded;line-height:1.55}
+#play #survival .stale{color:#f2b096}
+#play .hit{grid-template-columns:1.9fr 1fr 2.6em;margin-top:.55em}
+#play .hit.weak span,#play .hit.weak b{color:#f49989}
+#play .hit small{margin-left:.4em}
+.hit meter::-webkit-meter-optimum-value{background:#6da596}
+.hit.weak meter::-webkit-meter-optimum-value{background:#f49989}

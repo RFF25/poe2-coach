@@ -1,0 +1,32 @@
+#build .card{padding:1.25em 1.5em}
+#build .card h2{font-size:1.42em}
+#build h3{font-size:1em;font-weight:600;color:var(--gold);margin:1.3em 0 .35em}
+#build .card>p{margin:.55em 0;line-height:1.5}
+#build .advice{background:linear-gradient(120deg,#102325,#1a3435);border-color:#35524d}
+#build .advice h2{margin:.48em 0 .3em;font-size:1.85em}
+#build .advice p{color:#cee0de}
+#build .lead{color:#e6eded}
+#build .stale{color:#f2b096;margin-bottom:1em}
+#build .limits{font-size:.82em;margin:1.1em 0;line-height:1.55}
+#build .miniStats strong.gain{color:var(--mint)}
+#build .miniStats strong.loss{color:#ee9685}
+.chain{list-style:none;display:flex;flex-wrap:wrap;gap:.5em 1.9em;padding:0;margin:.8em 0}
+.chain li{position:relative;background:#0c161d;border:1px solid var(--line);border-radius:7px;padding:.5em .85em}
+.chain li:not(:last-child):after{content:"→";position:absolute;right:-1.45em;top:.5em;color:var(--gold)}
+.chain b,.target b,.nodes b{font-weight:500;color:#e6eded}
+.chain small,.target small,.nodes small{display:block;font-size:.85em;margin-top:.15em}
+.chain small:empty{display:none}
+.nodes{padding-left:1.5em;margin:.6em 0}
+.nodes li{padding:.32em 0}
+.nodes li::marker{color:var(--gold)}
+.target{display:grid;grid-template-columns:1fr auto auto;gap:1em;align-items:center;padding:.55em 0;border-bottom:1px solid var(--line)}
+.target span{min-width:0;overflow-wrap:anywhere}
+.target em{font-style:normal;color:var(--muted);font-size:.9em;white-space:nowrap}
+.target strong{font-weight:600;color:var(--mint);text-align:right}
+.target strong.loss{color:#ee9685}
+.target .inGuide,.inGuide{font-size:.75em;color:var(--gold);border:1px solid #786141;border-radius:4px;padding:.08em .45em;white-space:nowrap}
+#build table{border-collapse:collapse;width:100%;font-size:.91em;font-variant-numeric:tabular-nums}
+#build td,#build th{text-align:right;padding:.55em .5em;border-bottom:1px solid var(--line)}
+#build th{color:var(--muted);font-weight:500}
+#build td:first-child,#build th:first-child{text-align:left}
+@media(max-width:650px){#build .card{padding:1em}.target{grid-template-columns:1fr auto}.target em{grid-column:1}}

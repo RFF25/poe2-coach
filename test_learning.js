@@ -1,0 +1,56 @@
+'use strict';
+const assert=require('node:assert/strict');
+const L=require('./web/learning.js');
+const M=require('./web/model.js');
+const db=L.upgrade({pair:M.example(),target:'Boss 1',context:'test',trials:[],seconds:10});
+const c=L.remember(db,L.setting(db,22,10));
+c.change='First attack';c.price=5;c.budget=10;
+function add(i,dps,overrides={}){
+  const seq=c.pair[i], expected=M.simulate(seq,10).total;
+  const r={i,level:22,seconds:10,window:10,seq,target:'BOSS 1',context:'test',
+    dps,actual:dps*10,expected,gap:M.gap(dps*10,expected),...overrides};
+  db.trials.unshift(r);return r;
+}
+const live=()=>L.evaluate(db,c);
+assert.equal(live().result,'collect');
+for(const extra of [{level:23},{excluded:true},{window:9.9},{seconds:11},{target:'different'},{context:'changed'}])add(0,9999,extra);
+for(const dps of [170,180,190])add(0,dps);
+for(const dps of [230,240,250])add(1,dps);
+assert.equal(live().result,'B');
+assert.equal(live().sides[0].n,3);
+assert.equal(live().sides[0].forecast,180);
+assert.match(L.priceCheck(live()),/12 extra DPS/);
+c.budget=3;
+assert.match(L.priceCheck(live()),/Over budget/);
+c.budget=10;
+const odd=add(1,160);
+assert.equal(live().result,'mixed');
+assert.match(L.priceCheck(live()),/Hold off/);
+odd.excluded=true;
+assert.equal(live().result,'B');
+const holdout=add(0,180);
+assert.deepEqual(L.checkForecast(db.trials).n,1);
+assert.equal(L.checkForecast(db.trials).personal,0);
+holdout.excluded=true;
+assert.equal(L.checkForecast(db.trials).n,0);
+db.threshold=45;
+assert.equal(live().result,'small');
+db.threshold=5;
+const copy={...c,level:23};
+for(const r of live().runs) db.trials.unshift({...r,level:23});
+const p=L.patterns([live(),live(),L.evaluate(db,copy)]);
+assert.equal(p[0].n,2);
+// The level 23 outlier above overlaps B, so only the first comparison has a leader.
+assert.equal(p[0].wins,1);
+db.trials.find(r=>r.level===23&&r.dps===9999).excluded=true;
+assert.equal(L.patterns([live(),L.evaluate(db,copy)])[0].wins,2);
+assert.match(L.transfer(db,L.evaluate(db,copy)),/level 22/);
+assert.equal(L.transfer(db,live()),'');
+db.trials[0].friction='mana';db.trials[1].friction='mana';
+assert.match(L.coach(L.evaluate(db,copy),5),/cheaper/);
+const session={start:'test',events:[{kind:'area',code:'1',name:'Zone'},{kind:'death',t:'now'},{kind:'level',level:5},{kind:'death',t:'later'}]};
+const review=L.review(session,[{session:'test',dps:1},{session:'other',dps:3}]);
+assert.equal(review.hotspot.times.length,2);
+assert.equal(review.rows.length,1);
+assert.equal(L.upgrade({target:c.target,pair:c.pair,seconds:10,trials:[add(0,100,{target:c.target})]}).scenarios.length,1);
+console.log('Learning, budgets, deduplication, forecast checks and reviews passed.');

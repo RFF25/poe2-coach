@@ -1,0 +1,35 @@
+#insights{overflow-wrap:anywhere}
+#insights .card{padding:1.35em 1.48em}
+.insightGrid,.insightStack,.trialMeta{display:grid;gap:1em;align-items:start;min-width:0}
+.insightGrid{grid-template-columns:1.15fr 1fr}
+.trialMeta{grid-template-columns:1fr 1fr;gap:0 1em}
+#insights .head,#insights .actions{flex-wrap:wrap}
+#insights .card h2{font-size:1.42em}
+#insights .card p{line-height:1.55;margin-top:.74em;color:#b7c6ce}
+#insights .card h3{font-weight:500;font-size:1.12em}
+#insights .advice{background:radial-gradient(ellipse at 90% 0,#233f3d,transparent 80%),#122325;border-color:#35524d}
+#insights .advice .eyebrow{color:var(--mint)}
+#insights .advice h2{margin-top:.4em;font-size:1.9em}
+#insights .advice p{color:#d9e6e4;font-size:1em}
+#insights article{margin-top:1.1em;padding-top:1.1em}
+#insights .money,#records,#writeNote,#insights summary{color:var(--gold)}
+#writeNote{margin-top:1em}
+#insights summary{margin-top:.6em;cursor:pointer}
+.side{display:flex;align-items:center;gap:.65em;padding:.5em 0;border-bottom:1px solid var(--line);font-size:.92em}
+.side span{min-width:0;flex:1}
+.side strong{font-weight:500;font-variant-numeric:tabular-nums}
+.side b{color:var(--ink)}
+.miniStats{display:flex;align-items:center;justify-content:space-around;background:#0c161d;border:1px solid var(--line);border-radius:7px;padding:1em 0;margin:1.1em 0}
+.miniStats>div{text-align:center;flex:1}
+.miniStats>div+div{border-left:1px solid var(--line)}
+.miniStats strong{display:block;font:1.85em var(--serif);color:var(--gold)}
+.miniStats small{display:block;margin-top:.3em}
+.memo{border-left:2px solid var(--mint);padding-left:.85em}
+#sessionReview{max-width:100%}
+#storageError{color:#ffc5a3;padding:.6em}
+#storageError button{color:white;text-decoration:underline}
+#scenarioForm .primary,#takeaway button{margin-top:1em}
+#trialForm summary{cursor:pointer;color:var(--mint);margin:.5em 0}
+@media(max-width:1120px){nav.tabs{margin-left:.25em;gap:0}#connection span{display:none}}
+@media(max-width:950px){.insightGrid{grid-template-columns:1fr}.insightStack{display:contents}.advice{order:-2}.sessionReview{order:-1}}
+@media(max-width:580px){.trialMeta{grid-template-columns:1fr}.bar nav.tabs button{font-size:.9em}#insights .card{padding:1em}.miniStats small{font-size:.77em}}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exile’s Advisor</title>
+<link rel="icon" href="/dusk.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/lab.css">
+<link rel="stylesheet" href="/insights.css">
+<link rel="stylesheet" href="/play.css">
+<link rel="stylesheet" href="/whatif.css">
+<link rel="stylesheet" href="/build.css">
+<script src="/whatif.js" defer></script>
+<script src="/survival.js" defer></script>
+<script src="/build.js" defer></script>
+<script src="/play.js" defer></script>
+<script src="/model.js" defer></script>
+<script src="/learning.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/insights.js" defer></script>
+<script src="/lab.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="16"/><path d="M24 1 30 18 47 24 30 30 24 47 18 30 1 24 18 18Z M10 10 18 14 M38 10 30 14 M10 38 18 34 M38 38 30 34"/></g><path fill="currentColor" d="M24 11 28 24 24 37 20 24Z"/></svg>Exile’s Advisor</div>
+<nav class="tabs"><button id="playNav">Play</button><button id="buildNav">Build</button><button id="whatNav">What if?</button><button id="labNav">Combat lab</button><button id="insightsNav">Insights</button><button id="journalNav">Journal &amp; guides</button></nav>
+<div class="grow"></div><button id="connection" title="Tracking details">Connecting…</button>
+<button class="icon" id="config" title="Character and build" aria-label="Character and build"></button>
+<button class="icon" id="expand" title="Toggle full screen" aria-label="Toggle full screen"></button>
+</div></header>
+<main class="wrap">
+<div id="warning" role="alert" hidden></div>
+<div id="storageError" role="alert" hidden></div>
+<section id="hero" aria-live="polite"><h1>Reading the journal…</h1></section>
+<section id="lab" hidden></section>
+<section id="play" hidden></section>
+<section id="build" hidden></section>
+<section id="what" hidden></section>
+<section id="insights" hidden></section>
+<div id="layout" hidden>
+<div class="stack">
+<section class="card" id="focus" aria-live="polite"></section>
+<section class="card" id="road"></section>
+</div>
+<section class="card" id="journal">
+<div class="head"><h2 id="journalTitle">Activity</h2><select id="period" aria-label="Activity period"></select></div>
+<div id="stats"></div>
+<div class="filters"><span class="eyebrow" id="feedTitle">Event log</span><div class="grow"></div><button id="all" aria-pressed="true">All</button><button id="key" aria-pressed="false">Highlights</button></div>
+<div id="feed" role="region" tabindex="0" aria-label="Events newest first"></div>
+</section>
+</div>
+<footer><span id="saved">Local journal &nbsp;·&nbsp; Read-only game access</span><button id="info">Tracking details</button></footer>
+</main>
+<dialog id="modal"><div class="head"><h2 id="dialogTitle"></h2><button class="icon" id="close" aria-label="Close"></button></div><div id="content"></div></dialog>
+</body></html>
