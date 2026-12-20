@@ -1,0 +1,4 @@
+# Store text with LF. Windows checkouts get CRLF, so edits from Windows tools no longer show as changes.
+* text=auto
+*.cmd text eol=crlf
+*.png binary

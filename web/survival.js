@@ -6,7 +6,7 @@ const Survival=(()=>{
     if(!r.enemy)return '';
     const who={None:'Normal monsters',Boss:'Boss',Pinnacle:'Endgame boss',Uber:'Uber boss'}[r.enemy.kind]||r.enemy.kind;
     const where=r.scene&&r.scene.level===r.enemy.level&&r.enemy.kind!=='Pinnacle'?' ('+r.scene.area+')':'';
-    return who+' · Level '+r.enemy.level+where+' · '+r.enemy.penalty+'% campaign resistance';
+    return who+' · Level '+r.enemy.level+where+' · '+r.enemy.penalty+'% campaign resistance'+(r.engineWarning?'. '+r.engineWarning.replace(/\.$/,''):'');
   }
   function advise(r){
     // Chaos stays in the table. It is too rare in the campaign to lead the advice.

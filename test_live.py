@@ -1,82 +1,149 @@
+"""The PoB sync extension in pob-ext/ and the Main.lua hooks that load it. No PoB window is opened."""
 from pathlib import Path
 import sys
-sys.path.insert(0,'.advisor/python')
+import unittest
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'.advisor/python'))
 from lupa.luajit21 import LuaRuntime
-from live_planner import PLANNER
+import live_planner
+from live_planner import PLANNER, EXTENSION
 
-lua=LuaRuntime()
-lua.execute("data={questRewards={}}")
-tick=lua.execute((PLANNER/'AdvisorSync.lua').read_text())
-lua.globals().tick=tick
-lua.execute("""
-local f,now,n,trees,items={},10000,0,0,0
-os.time=function()return now end
-os.rename=function(a,b) f[b]=f[a];return true end
-io.open=function(path,mode)
-  return {read=function()return f[path] end,write=function(_,v) f[path]=v;return true end,close=function()return true end}
-end
-local char={name='Mithrilborne',skills={},equipment={},passives={}}
-local t={charImportMode='GETACCOUNTNAME',controls={charSelect={list={{char=char}},selIndex=1}}}
-function t:DownloadCharacterList() n=n+1;self.charImportMode='SELECTCHAR' end
-function t:DownloadCharacter(cb) cb(char) end
-function t:ImportPassiveTreeAndJewels() trees=trees+1 end
-function t:ImportItemsAndSkills() items=items+1 end
-local b={importTab=t,dbFileName='AdvisorLive.xml',ResetModFlags=function()end,SaveDB=function()return 'xml' end,configTab={input={}}}
-local a={mode='BUILD',modes={BUILD=b},userPath='',popups={}}
-local function frame(seconds,live)
-  now=now+seconds
-  f['advisor-game.txt']=live and now or 0
-  tick(a)
-end
-frame(1,false);assert(n==0)
-b.unsaved=true;frame(1,true);assert(n==0)
-b.unsaved=false;frame(1,true);frame(1,true);frame(1,true)
-assert(n==1 and trees==1 and items==1 and f['advisor-ready.xml']=='xml')
-frame(897,true);assert(n==1)
-frame(1,true);assert(n==2)
-frame(1,false);assert(trees==1)
-frame(900,true);char.name='Other';frame(1,true);assert(trees==1)
-""")
-print('Timer, game gate, character checks and simulated save passed')
+# PoB's own quest table. The planner and the headless engine ship the same file.
+QUESTS = next((p for p in (PLANNER/'Data/QuestRewards.lua', ROOT/'.advisor/pob/src/Data/QuestRewards.lua') if p.exists()), None)
+UPSTREAM = ROOT/'.advisor/pob/src/Modules/Main.lua'
 
-# Quest rewards: PoE2 1.0 sends them as hidden passive hashes (PoB-PoE2 issue #2835).
-lua=LuaRuntime()
-g=lua.globals()
-g.data=lua.table(questRewards=lua.execute((PLANNER/'Data/QuestRewards.lua').read_text(encoding='utf8')))
-g.tick=lua.execute((PLANNER/'AdvisorSync.lua').read_text(encoding='utf8'))
-lua.execute("""
-local f,now={},10000
+def load(lua, name='Mithrilborne'):
+    """Load the extension as PoB would, with the character the live planner passes in."""
+    lua.globals().ADVISOR_NAME = name
+    lua.execute("local real=os.getenv; os.getenv=function(k) if k=='ADVISOR_CHARACTER' then return ADVISOR_NAME end return real(k) end")
+    return lua.execute(EXTENSION.read_text(encoding='utf8'))
+
+class SyncTests(unittest.TestCase):
+    def test_timer_game_gate_and_character(self):
+        lua=LuaRuntime()
+        lua.execute("data={questRewards={}}")
+        tick=load(lua)
+        lua.globals().tick=tick
+        lua.execute("""
+        local f,now,n,trees,items={},10000,0,0,0
+        os.time=function()return now end
+        os.rename=function(a,b) f[b]=f[a];return true end
+        io.open=function(path,mode)
+          return {read=function()return f[path] end,write=function(_,v) f[path]=v;return true end,close=function()return true end}
+        end
+        local char={name='Mithrilborne',skills={},equipment={},passives={}}
+        local t={charImportMode='GETACCOUNTNAME',controls={charSelect={list={{char=char}},selIndex=1}}}
+        function t:DownloadCharacterList() n=n+1;self.charImportMode='SELECTCHAR' end
+        function t:DownloadCharacter(cb) cb(char) end
+        function t:ImportPassiveTreeAndJewels() trees=trees+1 end
+        function t:ImportItemsAndSkills() items=items+1 end
+        local b={importTab=t,dbFileName='AdvisorLive.xml',ResetModFlags=function()end,SaveDB=function()return 'xml' end,configTab={input={}}}
+        local a={mode='BUILD',modes={BUILD=b},userPath='',popups={}}
+        local function frame(seconds,live)
+          now=now+seconds
+          f['advisor-game.txt']=live and now or 0
+          tick(a)
+        end
+        frame(1,false);assert(n==0)
+        b.unsaved=true;frame(1,true);assert(n==0)
+        b.unsaved=false;frame(1,true);frame(1,true);frame(1,true)
+        assert(n==1 and trees==1 and items==1 and f['advisor-ready.xml']=='xml')
+        frame(897,true);assert(n==1)
+        frame(1,true);assert(n==2)
+        frame(1,false);assert(trees==1)
+        frame(900,true);char.name='Other';frame(1,true);assert(trees==1)
+        """)
+
+    def test_no_character_never_imports(self):
+        lua=LuaRuntime()
+        lua.execute("data={questRewards={}}")
+        lua.globals().tick=load(lua,'')
+        lua.execute("""
+local f,now,n={},10000,0
 os.time=function()return now end
-os.rename=function(a,b) f[b]=f[a];return true end
 io.open=function(path) return {read=function()return f[path] end,write=function(_,v) f[path]=v;return true end,close=function()return true end} end
-local passives={hashes={2394,34570,46213,17386,22820},
-  skill_overrides={['22820']={stats={'+1 [Charm] Slot','30% increased [Charm] Charges gained'}}}}
-local char={name='Mithrilborne',skills={},equipment={},passives=passives}
-local input={}
-input['questAct 3Azak BogIgnagduk']=true            -- the game says no: cleared
-input['questAct 4Eye of HinekoraSilent Hall']=true  -- not in the table: kept
-input['questAct 2Valley of the TitansMedallion']='None'
-local built=0
-local c={input=input,BuildModList=function() built=built+1 end,UpdateControls=function()end}
-local t={charImportMode='GETACCOUNTNAME',controls={charSelect={list={{char=char}},selIndex=1}}}
-function t:DownloadCharacterList() self.charImportMode='SELECTCHAR' end
-function t:DownloadCharacter(cb) cb(char) end
-function t:ImportPassiveTreeAndJewels()  -- PoB's own import clears everything
-  for k in pairs(input) do input[k]=(type(input[k])=='string') and 'None' or false end
-end
-function t:ImportItemsAndSkills() end
-local b={importTab=t,dbFileName='AdvisorLive.xml',ResetModFlags=function()end,SaveDB=function()return 'xml' end,configTab=c}
-local a={mode='BUILD',modes={BUILD=b},userPath='',popups={}}
-for i=1,4 do now=now+1;f['advisor-game.txt']=now;b.buildFlag=false;tick(a) end
-assert(f['advisor-ready.xml']=='xml','sync did not finish: '..tostring(f['advisor-status.txt']))
-assert(input['questAct 1ClearfellBeira']==true)
-assert(input['questAct 1FreythornKing In The Mists']==true)
-assert(input['questAct 1Ogham ManorCandlemass']==true)
-assert(input['questAct 2Spires of DesharSisters of Garukhan Shrine']==false)
-assert(input['questAct 3Azak BogIgnagduk']==false)
-assert(input['questAct 4Eye of HinekoraSilent Hall']==true)
-assert(input['questAct 2Valley of the TitansMedallion']:find('Charm Charges Gained'),input['questAct 2Valley of the TitansMedallion'])
-assert(input['questAct 3Venom CryptsVenom Draught']=='None')
-assert(built==1)
+local t={charImportMode='GETACCOUNTNAME'}
+function t:DownloadCharacterList() n=n+1 end
+local a={mode='BUILD',modes={BUILD={importTab=t,dbFileName='AdvisorLive.xml'}},userPath='',popups={}}
+for i=1,3 do now=now+1;f['advisor-game.txt']=now;tick(a) end
+assert(n==0 and f['advisor-status.txt']:find('No character'))
 """)
-print('Quest rewards from hidden passives passed')
+
+    @unittest.skipUnless(QUESTS, 'Path of Building is not installed under .advisor')
+    def test_quest_rewards_from_hidden_passives(self):
+        lua=LuaRuntime()
+        g=lua.globals()
+        g.data=lua.table(questRewards=lua.execute(QUESTS.read_text(encoding='utf8')))
+        g.tick=load(lua)
+        lua.execute("""
+        local f,now={},10000
+        os.time=function()return now end
+        os.rename=function(a,b) f[b]=f[a];return true end
+        io.open=function(path) return {read=function()return f[path] end,write=function(_,v) f[path]=v;return true end,close=function()return true end} end
+        local passives={hashes={2394,34570,46213,17386,22820},
+          skill_overrides={['22820']={stats={'+1 [Charm] Slot','30% increased [Charm] Charges gained'}}}}
+        local char={name='Mithrilborne',skills={},equipment={},passives=passives}
+        local input={}
+        input['questAct 3Azak BogIgnagduk']=true            -- the game says no: cleared
+        input['questAct 4Eye of HinekoraSilent Hall']=true  -- not in the table: kept
+        input['questAct 2Valley of the TitansMedallion']='None'
+        local built=0
+        local c={input=input,BuildModList=function() built=built+1 end,UpdateControls=function()end}
+        local t={charImportMode='GETACCOUNTNAME',controls={charSelect={list={{char=char}},selIndex=1}}}
+        function t:DownloadCharacterList() self.charImportMode='SELECTCHAR' end
+        function t:DownloadCharacter(cb) cb(char) end
+        function t:ImportPassiveTreeAndJewels()  -- PoB's own import clears everything
+          for k in pairs(input) do input[k]=(type(input[k])=='string') and 'None' or false end
+        end
+        function t:ImportItemsAndSkills() end
+        local b={importTab=t,dbFileName='AdvisorLive.xml',ResetModFlags=function()end,SaveDB=function()return 'xml' end,configTab=c}
+        local a={mode='BUILD',modes={BUILD=b},userPath='',popups={}}
+        for i=1,4 do now=now+1;f['advisor-game.txt']=now;b.buildFlag=false;tick(a) end
+        assert(f['advisor-ready.xml']=='xml','sync did not finish: '..tostring(f['advisor-status.txt']))
+        assert(input['questAct 1ClearfellBeira']==true)
+        assert(input['questAct 1FreythornKing In The Mists']==true)
+        assert(input['questAct 1Ogham ManorCandlemass']==true)
+        assert(input['questAct 2Spires of DesharSisters of Garukhan Shrine']==false)
+        assert(input['questAct 3Azak BogIgnagduk']==false)
+        assert(input['questAct 4Eye of HinekoraSilent Hall']==true)
+        assert(input['questAct 2Valley of the TitansMedallion']:find('Charm Charges Gained'),input['questAct 2Valley of the TitansMedallion'])
+        assert(input['questAct 3Venom CryptsVenom Draught']=='None')
+        assert(built==1)
+        """)
+
+HOOKED = 'local AdvisorSync'
+
+class PatchTests(unittest.TestCase):
+    SHAPE = ('function main:Shutdown()\r\nend\r\n\r\nfunction main:OnFrame()\r\n\tself.screenW = 1\r\n'
+             '\tself:CallMode("OnFrame", self.inputEvents, self.viewPort)\r\nend\r\n')
+
+    def test_hooks_once_and_keeps_line_endings(self):
+        out=live_planner.patch_main(self.SHAPE)
+        self.assertEqual(out.count(HOOKED),1)
+        self.assertEqual(out.count('\r\n'),out.count('\n'))
+        self.assertLess(out.index(HOOKED),out.index('function main:OnFrame'))
+        self.assertLess(out.index('CallMode("OnFrame"'),out.index('if AdvisorSync then AdvisorSync(self) end'))
+        self.assertEqual(live_planner.patch_main(out),out)
+
+    def test_refuses_an_unknown_shape(self):
+        with self.assertRaises(ValueError):
+            live_planner.patch_main('function main:OnFrame()\nend\n')
+
+    def test_install_copies_extension_and_backs_up(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            planner=Path(tmp)
+            (planner/'Modules').mkdir()
+            (planner/'Modules/Main.lua').write_bytes(self.SHAPE.encode())
+            live_planner.install(planner)
+            live_planner.install(planner)
+            self.assertEqual((planner/'AdvisorSync.lua').read_bytes(),EXTENSION.read_bytes())
+            self.assertEqual((planner/'Modules/Main.lua.original').read_bytes(),self.SHAPE.encode())
+            self.assertEqual((planner/'Modules/Main.lua').read_text().count(HOOKED),1)
+
+    @unittest.skipUnless(UPSTREAM.exists(), 'Headless PoB is not installed under .advisor')
+    def test_upstream_main_still_matches(self):
+        self.assertIn(HOOKED,live_planner.patch_main(UPSTREAM.read_bytes().decode('utf-8')))
+
+if __name__=='__main__':
+    unittest.main()

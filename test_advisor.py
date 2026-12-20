@@ -92,6 +92,22 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(builds[0]['targets'][0]['lo'],22)
         self.assertEqual(errors,['bad.build'])
 
+    def test_engine_version_warning(self):
+        import whatif
+        from unittest import mock
+        with mock.patch.object(whatif,'engine',return_value=whatif.ENGINE):
+            self.assertEqual(whatif.stamped({'a':1})['engineWarning'],'')
+        with mock.patch.object(whatif,'engine',return_value='0.27.0'):
+            self.assertIn('0.27.0',whatif.stamped({'a':1})['engineWarning'])
+
+    def test_pinned_character(self):
+        import settings
+        from unittest import mock
+        with mock.patch.dict('os.environ',{'ADVISOR_CHARACTER':'New_Hero'}):
+            self.assertEqual(settings.character(),'New_Hero')
+        with mock.patch.dict('os.environ',{'ADVISOR_CHARACTER':'../evil'}):
+            self.assertEqual(settings.character(),'')
+
     def test_memory(self):
         from fastapi import HTTPException
         self.assertEqual(self.j.profile('One')['revision'],0)
