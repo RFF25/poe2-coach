@@ -74,3 +74,9 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 - Leave out Sword Slash (a weapon attack) and Mortar Cannon (a meta gem). The grenade carries a note instead.
 - Don't add a `description` field.
 - The other two `.build` files there are RF's downloads. Don't touch them.
+
+## The loot filter
+RF uses NeverSink's `3-STRICT`, a local file in `Documents\My Games\Path of Exile 2`, updated to 1.0.1a on 2026-12-21. The old files are in `.advisor/backup/`.
+- **It doesn't update itself.** A patch that renames an item makes the game reject the whole filter. The cure is the newest release from NeverSink's GitHub, then reselecting it in game. Patch 1.0.0c did this with the Crimson currencies.
+- **Keep 3-STRICT** (sample drops run through each file, 2026-12-21). In the campaign it shows the same gear and currency as the softer ones, including blue swords for essences. It hides only trial keys under item level 45. `4-VERY-STRICT` and up hide blue swords, small gold piles and later low currency.
+- **From area level 65**, every version except `0-SOFT` hides ordinary blue gear. Look again then if RF is still hunting blue swords.
