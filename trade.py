@@ -4,6 +4,7 @@
   python trade.py --max 5            rank every slot with a link for each, up to 5 exalted (or the same value)
   python trade.py boots --max 5      one slot
   python trade.py boots --max 1 --currency divine
+  python trade.py boots --max 1 --speed 25  boots with at least this much movement speed
   python trade.py boots --max 5 --aim 0.9   ask for more when a search finds hundreds
 
 Nothing here contacts the trade site. The whole search is packed into the link, the way Path of Building does it,
@@ -77,7 +78,7 @@ def weights(mods):
     found += [(i, m['weight']) for m in mods for i in m.get('also', [])]
     return found[:MOST]
 
-def query(row, price, currency=None, aim=.5):
+def query(row, price, currency=None, aim=.5, rare=False):
     """The search itself, in the trade site's own format. No currency means exalted orbs or the same value in others."""
     cost = {'max': int(price) if price == int(price) else price}
     if currency:
@@ -87,6 +88,8 @@ def query(row, price, currency=None, aim=.5):
         'req_filters': {'filters': {'lvl': {'max': row['level']}, **{k: {'max': v} for k, v in row['wear'].items()}}},
         'trade_filters': {'filters': {'price': cost}},
     }
+    if rare:
+        filters['type_filters']['filters']['rarity'] = {'option': 'rare'}
     if row.get('physical'):  # any damage type counts, so an elemental sword isn't hidden
         filters['equipment_filters'] = {'filters': {'dps': {'min': round(row['physical'])}}}
     for group in filters.values():
@@ -106,6 +109,13 @@ def link(league, search):
     packed = base64.urlsafe_b64encode(gzip.compress(json.dumps(search, separators=(',', ':')).encode(), mtime=0))
     return f"https://www.pathofexile.com/trade2/search/poe2/{quote(league, safe='')}/{packed.decode()}"
 
+def faster(row, speed):
+    """Raise the movement speed a pair of boots must have."""
+    for m in row.get('must', []):
+        if m['text'] == '#% increased movement speed':
+            m['min'] = max(m['min'], speed)
+    return row
+
 def reason(row):
     fair = row['fair']
     text = (f"{row['slot']}: replace {row['worn']}. A fair rare is about {fair['damage']:+.0f}% boss damage and "
@@ -121,6 +131,8 @@ def main(args=None):
     ask.add_argument('--max', type=float, help='price ceiling. Without it there are no links.')
     ask.add_argument('--currency', help='exalted, divine, chaos... Leave out for exalted orbs or the same value.')
     ask.add_argument('--aim', type=float, default=.5, help='how much of a fair buy to demand. 0.5 is half. Raise it when a search finds hundreds.')
+    ask.add_argument('--speed', type=int, default=0, help='least movement speed on boots. 30 needs level 52, 35 needs level 65.')
+    ask.add_argument('--rare', action='store_true', help='yellow items only. Leave it off unless RF asks, so uniques show up.')
     got = ask.parse_args(args)
     slot = find(' '.join(got.slot))
     if got.slot and not slot:
@@ -142,6 +154,7 @@ def main(args=None):
     raw = whatif.configure(raw, None, 'boss')
     with ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(lambda s: score(raw, s), [slot] if slot else SLOTS))
+    rows = [faster(row, got.speed) for row in rows]
     remember(name, rows, now.worn(root), f'{datetime.now():%Y-%m-%d}')
     rows.sort(key=lambda r: -r['fair']['score'] if 'fair' in r else 999)
     for n, row in enumerate(rows, 1):
@@ -150,7 +163,7 @@ def main(args=None):
             continue
         print(f'\n{n}. {reason(row)}' if not slot else f'\n{reason(row)}')
         if got.max and row['mods']:
-            print('   ' + link(league, query(row, got.max, got.currency, got.aim)))
+            print('   ' + link(league, query(row, got.max, got.currency, got.aim, got.rare)))
     return 0
 
 if __name__ == '__main__':

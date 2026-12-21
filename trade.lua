@@ -116,8 +116,8 @@ return function(json,number,enemy)
     end
     local have=0
     for _,line in ipairs(worn.explicitModLines) do have=math.max(have,tonumber(line.line:match('^(%d+)%% increased Movement Speed')) or 0) end
-    -- One step slower than the worn boots is fine: RF should see great boots that give up 5%.
-    if have>5 then demand('#% increased movement speed',have-5) end
+    -- Movement speed matters most to RF on boots (2026-12-21), so never offer slower ones.
+    if have>0 then demand('#% increased movement speed',have) end
     for _,m in ipairs(must) do
       m.any=also(m.id)
       if m.text:match('^# to %a+$') and m.text~='# to spirit' then

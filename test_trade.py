@@ -52,6 +52,12 @@ class Links(unittest.TestCase):
         self.assertEqual([f['id'] for f in weights['filters']], ['explicit.stat_1', 'explicit.stat_2', 'fractured.stat_1'])
         self.assertEqual((must['type'], must['value'], len(must['filters'])), ('count', {'min': 1}, 2))
 
+    def test_boots_can_ask_for_more_speed_and_yellow_only(self):
+        row = trade.faster(json.loads(json.dumps(ROW)), 25)
+        self.assertEqual(row['must'][0]['min'], 25)
+        self.assertEqual(trade.faster(row, 0)['must'][0]['min'], 25)
+        self.assertEqual(trade.query(row, 1, rare=True)['filters']['type_filters']['filters']['rarity'], {'option': 'rare'})
+
     def test_a_worn_item_better_than_a_fair_buy_is_still_the_floor(self):
         self.assertEqual(trade.least(dict(ROW, blank={'score': -50})), 50)
 
