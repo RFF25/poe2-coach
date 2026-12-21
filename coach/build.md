@@ -66,6 +66,19 @@ Rules:
 - Damage is roughly half spin, half bolts. Area scales the spin; lightning scales both.
 - After a parry you're in set 1. Swap by hand to clear with set 2's passives.
 
+## Using Frenzy Charges
+RF asked how to get more from them (2026-12-21). A charge does nothing by itself; you hold up to 3 for 15 seconds. Rending Dash is the only source today: 1 per normal or magic kill, 2 per rare, 3 per unique. So packs supply them steadily and a lone boss doesn't. Bloodied Blade spends one per use.
+
+- **To try in the free skill slot: Echoing Strikes** (tier 9 skill gem, no Spirit). It spends every charge, and the next Strike gets one afterimage plus one per charge, each repeating it in another place at full damage (PoB data). Charged Slash is a Strike. By hand on PoB hits, that Charged Slash is worth 1.6 times its damage per second with 1 charge and 2.5 times with 3 if the copies overlap; spread out, it's reach. Costs 0.8 seconds, 45 mana and a 10.8 second cooldown at gem level 11. See test 15.
+  - **Order with it:** Blade Conduit, hold Bloodied Blade, Rending Dash, Echoing Strikes, Charged Slash. Bloodied Blade goes before the dash so it doesn't eat the new charges. On cooldown, use the normal sequence.
+  - It and Time of Need want the same slot in Act 5.
+- **Bosses:** walk in with a charge and use the Frenzy opener above. Don't plan on refilling.
+- **Eviscerate** (tier 11): three charges before the first parry are +30% over 10 seconds and +14% over 20, if both swords hit. It does nothing without charges, and it's the popular Master at Arms skill, so it's RF's call.
+- **Wind Blades support** (tier 5, green) on Sword Slash, set off by Rending Dash: +17% boss damage over 10 seconds and +24% over 20 as an added support, no charges needed. It costs about 45 mana a second against 30 regenerated. `unlock.py` can't see it.
+- **Skip** the Frenzy damage passives (9 points; the plan's own do as well and add toughness) and Bait and Switch (it costs Karui Artefacts).
+
+These numbers are from a subagent's own timeline on PoB hits, not `sequence.lua`, with mana ignored.
+
 ## Passive rules
 `now.py` lists the next milestone's missing nodes by set. The whole path is in `endgame-plan.md`.
 

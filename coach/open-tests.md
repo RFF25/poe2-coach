@@ -16,6 +16,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
 | 13 | Does Blood Stance count as Ready Stance? | Parry, Bloodied Blade, Sword Slash, about 15 times, and watch for a repeated Sword Slash. Spirit of Daresso gives a 20% chance from Ready Stance only | About half of Balanced's boss gain (+142% or +67%), and whether Initiative or Flash Storm is the better buy. **Run it before milestone M2 (about level 55)** |
+| 15 | Does Echoing Strikes copy Charged Slash's spin and bolts? | Cut it from a spare level 11 uncut skill gem into Mortar Cannon's slot. Blade Conduit, hold Bloodied Blade, Rending Dash, Echoing Strikes, Charged Slash. Watch for extra spins and bolts, then try a lone rare | Whether Frenzy gets a real use in packs |
 
 ## Numbers to look up in game
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
@@ -30,12 +31,14 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - Concentrated Area on Sword Slash: does the tooltip damage go up about 30%, and is the shorter reach a problem?
 
 ## Next revision of the endgame plan
+- A guide site (poe2duelist.com, 2026-12-18) also says Blood Stance counts as Ready Stance. That supports test 13 but doesn't replace it.
 - If test 13 fails, search again with Ready Stance off for Sword Slash. Flash Storm and Lightning Rod come back into play.
 - Look at set 3 again when better gear or a new idea comes up. The totem's two unrun tests (does it keep firing, and keep set 3's passives, after a swap) only matter if the crossbow comes back.
 - Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500).
 - Re-run with better weapons at each milestone.
 
 ## Fixes the app needs
+- `sequence.lua` may give Engage 1 Frenzy Charge where the data says 2 at gem levels 11 and 12 (from the Frenzy research, not checked).
 - `sequence.lua` keeps Parried until a consuming skill lands. If test 2 says any hit removes it, fix that.
 - The app never sets "enemy is Bleeding", so passives against bleeding enemies score 0.
 - Intimidate's shockwaves, War Banner, Mortar Cannon and Spirit of Daresso aren't scored.
