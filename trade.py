@@ -71,26 +71,33 @@ def least(row, aim=.5):
     worn = -row['blank']['score']
     return worn + max(0, row['fair']['sum'] - worn) * aim
 
+def weights(mods):
+    """(id, weight) for every mod, then the same mods from other sources while there is room, best mods first."""
+    found = [(m['id'], m['weight']) for m in mods]
+    found += [(i, m['weight']) for m in mods for i in m.get('also', [])]
+    return found[:MOST]
+
 def query(row, price, currency=None, aim=.5):
     """The search itself, in the trade site's own format. No currency means exalted orbs or the same value in others."""
     cost = {'max': int(price) if price == int(price) else price}
     if currency:
         cost['option'] = currency
     filters = {
-        'type_filters': {'filters': {'category': {'option': row['category']}, 'rarity': {'option': 'nonunique'}}},
+        'type_filters': {'filters': {'category': {'option': row['category']}}},
         'req_filters': {'filters': {'lvl': {'max': row['level']}, **{k: {'max': v} for k, v in row['wear'].items()}}},
         'trade_filters': {'filters': {'price': cost}},
     }
-    if row.get('physical'):
-        filters['equipment_filters'] = {'filters': {'pdps': {'min': round(row['physical'])}}}
+    if row.get('physical'):  # any damage type counts, so an elemental sword isn't hidden
+        filters['equipment_filters'] = {'filters': {'dps': {'min': round(row['physical'])}}}
     for group in filters.values():
         group['disabled'] = False  # the site still shows them unticked, but RF confirmed they apply
     return {
         'status': {'option': 'securable'},  # instant buyout: no whispering to sellers
         'stats': [
             {'type': 'weight', 'value': {'min': round(least(row, aim), 1)},
-             'filters': [{'id': m['id'], 'value': {'weight': round(m['weight'], 3)}} for m in row['mods'][:MOST]]},
-            {'type': 'and', 'filters': [{'id': m['id'], 'value': {'min': m['min']}} for m in row['must'] ]},
+             'filters': [{'id': i, 'value': {'weight': round(w, 3)}} for i, w in weights(row['mods'])]},
+            *({'type': 'count', 'value': {'min': 1},
+               'filters': [{'id': i, 'value': {'min': m['min']}} for i in [m['id'], *m.get('any', [])]]} for m in row['must']),
         ],
         'filters': filters,
     }

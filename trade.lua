@@ -87,6 +87,15 @@ return function(json,number,enemy)
       end
     end
 
+    -- The site files the same mod under other ids when it was fractured, desecrated or crafted. Miss those and good items vanish.
+    local function also(id)
+      local out,hash={},id:match('^explicit%.(.+)')
+      for _,source in ipairs({'fractured','desecrated','crafted'}) do
+        if hash and known[source..'.'..hash] then out[#out+1]=source..'.'..hash end
+      end
+      return out
+    end
+
     -- What the other gear and gems stop working without. A replacement has to bring these itself.
     local before,after=calc(nil,false),calc({repSlotName=slot,repItem=item({})},false)
     local must={}
@@ -107,7 +116,15 @@ return function(json,number,enemy)
     end
     local have=0
     for _,line in ipairs(worn.explicitModLines) do have=math.max(have,tonumber(line.line:match('^(%d+)%% increased Movement Speed')) or 0) end
-    if have>0 then demand('#% increased movement speed',have) end
+    -- One step slower than the worn boots is fine: RF should see great boots that give up 5%.
+    if have>5 then demand('#% increased movement speed',have-5) end
+    for _,m in ipairs(must) do
+      m.any=also(m.id)
+      if m.text:match('^# to %a+$') and m.text~='# to spirit' then
+        local all=explicitId['# to all attributes']
+        if all then m.any[#m.any+1]=all for _,id in ipairs(also(all)) do m.any[#m.any+1]=id end end
+      end
+    end
     table.sort(must,function(a,b) return a.text<b.text end)
 
     -- A fair buy: two prefixes and two suffixes, one tier below the best this level allows, with what it must have.
@@ -133,10 +150,10 @@ return function(json,number,enemy)
     end
     local fair,fairDamage,fairSafe=value(lines)
     local mods={}
-    for _,s in pairs(stats) do if s.gain>LEAST then mods[#mods+1]=s end end
+    for _,s in pairs(stats) do if s.gain>LEAST then s.also=also(s.id) mods[#mods+1]=s end end
     table.sort(mods,function(a,b) if a.gain==b.gain then return a.id<b.id end return a.gain>b.gain end)
     return json.encode({slot=slot,level=level,enemy=enemy,category=category,worn=worn.title or worn.name,base=worn.baseName,
-      -- Stat weights can't see a better or worse weapon base, so the search also asks for this much physical damage per second.
+      -- Stat weights can't see a better or worse weapon base, so the search also asks for this much damage per second.
       physical=worn.weaponData and worn.weaponData[1] and worn.weaponData[1].PhysicalDPS or nil,
       blank={score=blank,damage=blankDamage,safe=blankSafe},mods=mods,must=must,wear=wear,
       fair={score=fair,damage=fairDamage,safe=fairSafe,sum=sum,lines=lines}})

@@ -40,7 +40,17 @@ class Links(unittest.TestCase):
         self.assertTrue(all(g['disabled'] is False for g in filters.values()))
         self.assertEqual(trade.query(ROW, 1, 'divine')['filters']['trade_filters']['filters']['price'], {'max': 1, 'option': 'divine'})
         sword = trade.query(dict(ROW, physical=61.6), 5)
-        self.assertEqual(sword['filters']['equipment_filters'], {'filters': {'pdps': {'min': 62}}, 'disabled': False})
+        self.assertEqual(sword['filters']['equipment_filters'], {'filters': {'dps': {'min': 62}}, 'disabled': False})
+
+    def test_good_items_are_not_hidden(self):
+        filters = trade.query(ROW, 5)['filters']
+        self.assertNotIn('min', filters['req_filters']['filters']['lvl'])
+        self.assertNotIn('rarity', filters['type_filters']['filters'])
+        row = dict(ROW, mods=[{'id': 'explicit.stat_1', 'weight': 2, 'also': ['fractured.stat_1']}, {'id': 'explicit.stat_2', 'weight': 1}],
+                   must=[dict(ROW['must'][0], any=['fractured.stat_2250533757'])])
+        weights, must = trade.query(row, 5)['stats']
+        self.assertEqual([f['id'] for f in weights['filters']], ['explicit.stat_1', 'explicit.stat_2', 'fractured.stat_1'])
+        self.assertEqual((must['type'], must['value'], len(must['filters'])), ('count', {'min': 1}, 2))
 
     def test_a_worn_item_better_than_a_fair_buy_is_still_the_floor(self):
         self.assertEqual(trade.least(dict(ROW, blank={'score': -50})), 50)
