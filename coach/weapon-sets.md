@@ -111,7 +111,7 @@ Skip:
 2. Set point: I Attack Speed vs Rare/Unique (41171) | II Lightning Damage (54200, +12%)
 3. Set point: I Attack Speed vs Rare/Unique (6596) | II Lightning Damage (62323, +12%)
 4. to 7. Global 1-point nodes: Attack Damage (19223), Melee Damage (53996), Dual Wielding Damage (65424, then 63267). +3.7% each, both sword sets.
-8. Set point: I Cull the Hordes (36341, from 41171) | II Area Damage (59480, +10%). **Cull the Hordes does nothing without a Culling Strike source**: the Attrition spirit gem (it grants Culling Strike after about 38s against a rare or unique) or the Culling Strike I support. Culling Strike culls Rare enemies at 10% life and Unique ones at 5% (PoB `Misc.lua`), and Cull the Hordes raises that to 14% and 7%. With the support, that's about +7% effective damage on bosses and more on rares. Without it, skip the node.
+8. Set point: I Cull the Hordes (36341, from 41171) | II Area Damage (59480, +10%). Cull the Hordes raises the culling threshold. **Rending Dash culls**, so it's the source. Culling Strike culls Rare enemies at 10% life and Unique ones at 5% (PoB `Misc.lua`), and Cull the Hordes raises that to 14% and 7%. It counts only when Rending Dash fires from set I, so leave Rending Dash unbound (in both sets). Habit: Rending Dash a boss or rare when the game highlights it as cullable. Attrition, a spirit gem, also grants Culling Strike after about 38s against a rare or unique.
 9. to 15. Global: the Daresso path (8493 → … → Spirit of Daresso, 7 points).
 16. Set point: II Ripping Blade (59263, now next to 37963). Revisit set I's pick then: Initiative or Grandstanding.
 Then Unexpected Finesse, then Prolonged Assault.
