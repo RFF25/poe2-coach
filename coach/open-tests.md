@@ -5,7 +5,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 ## Quick checks in game
 | # | Test | How | What it decides |
 |---|---|---|---|
-| 1 | Is Herald of Thunder on? | Look at its buff icon. It needs 65 Dexterity; the save shows 64 | Whether 30 Spirit is doing anything |
+| 1 | Is Herald of Thunder on? | Look at its buff icon. It needs 65 Dexterity. RF had 64, and after refunding passives on 2026-12-21 has 79, so it should now be on in every set | Whether 30 Spirit is doing anything |
 | 2 | Does the first hit after a parry remove Parried? | Parry, hit once with Sword Slash, watch the Parried icon | The rule that nothing goes between Parry and Bloodied Blade |
 | 3 | Does Parried last through Intimidate? | Parry → Intimidate → Bloodied Blade. Does it still explode and enter Blood Stance? | Whether Intimidate goes after or before the parry |
 | 4 | Which attacks does Intimidate empower? | Same sequence; watch which hits release shockwaves | The same, and the Ruby jewel pick |
