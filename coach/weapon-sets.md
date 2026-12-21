@@ -425,3 +425,14 @@ Set III now holds a Bombard Crossbow ("Rage Core") with "Grenade Skills Fire an 
   - no `weapon_set` means global
 - Meta gems (Mortar Cannon) aren't supported, so the socketed grenade carries a note instead.
 - RF's file: `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - Exiles Advisor.build`. The game reads that folder on start.
+
+## Set III has one job: the crossbow (2026-12-21)
+
+RF caught a conflict: the plan put two loadouts on set III, the crossbow for Mortar Cannon and the "in the thick" Parry trial. Set III holds one pair of weapons, and Parry can't be used with a crossbow. In PoB-PoE2 v0.26.0, `ParrySwordPlayer` is DualWieldOnly, OnlyGrantedFromOffhand, and its weaponTypes are One Hand Sword and Two Hand Sword. So the two plans can't share the set.
+
+**Decision: set III is the crossbow.** The Parry trial is dropped, and this replaces the step 2 defence nodes and the ranking above.
+- The Parry trial bought defence only. The sim found no damage from it, and swapping in to parry costs time in the parry window.
+- The crossbow gives about +7% now with Explosive Grenade placed pre-fight. It has the strongest long-term play, the Sulphite station, and it adds the variety RF asked for without touching the swords.
+- Parry and Intimidate stay bound to set I. Full Counter (20827) and Parry Debuff Duration (29558) are still refunded from set I. They were worth 0.0% there (the first Bloodied Blade hit consumes Parried), and the 2 points go to the bleeding-enemy line for +6%. That gain never depended on the trial.
+- Set III passives are grenade nodes only: 52274 → 3109 → Cluster Bombs (29514) next, then 36169 → 48429 → Grenadier (58714) if the Cluster Bombs test shows the totem keeps set III passives. Leave the remaining set III points unspent until Sulphite or the test result. They cost nothing to bank, because you pay only for the biggest set.
+- plan_build.py and the in-game build file were updated to match. Set III now has 6 nodes.
