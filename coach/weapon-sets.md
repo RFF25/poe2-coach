@@ -289,3 +289,20 @@ Note: Pit Fighter (Blood of the Arena) causes Blood Loss, not Bleeding. Bosses b
 - The banner passives (Bannerman, Reinforced Rallying) only help a banner placed from set III, which now means a manual swap before each placement. Not worth set slots or global points yet.
 - **Manifold Master stays.** It turns 6 passive points into weapon set points, which sets I and II use. That's its value, and set III doesn't have to earn anything.
 - Revisit set III when a skill turns up whose effect is fixed at cast and is worth a swap: a bigger warcry, or a debuff with its own scaling nodes.
+
+## Pushing harder: every boss split, judged (2026-12-21, level 44 sim)
+**The rule that decides all of them.** Set slots are free up to the size of the biggest set (set II, 15 now). So set I and set III can each hold about 15 boss nodes. But a node only helps skills fired from its own set. Any skill that moves to set III takes its share of set I's generic boss nodes with it (Rare/Unique cluster, Giantslayer, the bleeding-enemy line), so set III has to copy about 13 of them before it can specialise. That leaves set III about 2 specialist slots today. Every split also adds swaps.
+
+Sim facts: Sword Slash 76% of boss damage, Bloodied Blade 18% (hits and bleed), Blade Conduit 6%. Parried is 2.8 seconds at +50% and **is consumed by the first Bloodied Blade hit**.
+
+| Split | What moves to set III | Upside | Cost | Verdict |
+|---|---|---|---|---|
+| Bleed set | Bloodied Blade plus bleed nodes | Bleed is ~10% of the fight. ~2 spare slots of bleed magnitude ≈ +1.5% | ~26 swaps per fight (Bloodied Blade fires ~13 times); Blood and Ready Stance across a swap unverified | No |
+| Parry set | Parry, Full Counter, Parried nodes, Determination mastery | Parried is consumed by one hit, so duration (and Determination's +1s) is near-worthless. +35% magnitude ≈ +11% on one hit per parry ≈ under 0.5% of the fight | 2 swaps per parry | No |
+| Bleed and Parry together | Both of the above | The sum of two small upsides | Every loop swaps | No |
+| Sword Slash moves out | Sword Slash plus hit nodes | None. It's 76% of the damage, so it is set I | Same swaps | No |
+| Different element burst | A new cold or fire skill | Needs a new main skill | Breaks the lightning-swordsman identity | No |
+
+**The one real structural edge** of an extra set is an extra free mastery. It only pays for effects fixed at the moment of use. Determination's fixed effect is Parried +1s, which the consume makes worthless.
+
+**When a split would flip:** when set I runs out of good boss nodes while set II keeps growing. Set I still has the bleeding-enemy line, the physical line to Quick Sand, Sand in the Eyes and Initiative ahead of it, so that is a long way off. Re-check around level 70.
