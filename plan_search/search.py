@@ -11,6 +11,7 @@ import collections
 import heapq
 import json
 import math
+import os
 import random
 import time
 from multiprocessing import Pool
@@ -23,7 +24,7 @@ import graph
 import profiles
 
 GLOBAL, SET = 84, 30
-WORKERS = 4        # about 1.3 GB each. RF's game needs the rest
+WORKERS = int(os.environ.get("SEARCH_WORKERS", 4))  # about 1.3 GB each. The game needs the rest
 # Keystones that change how the build plays, and Careful Consideration (17955), which only helps until something hits you.
 NEVER = {17955, 25100, 28492, 32349, 9085, 33255, 56605, 14540, 19288, 33369}
 KEYS = ('boss', 'clear', 'tough1', 'tough2')
