@@ -174,3 +174,10 @@ Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem
 - Don't put Blade Conduit between Bloodied Blade and Charged Slash. It isn't flagged to keep Ready Stance, so it probably drops it (unverified). Rending Dash is flagged to keep it.
 - With a Frenzy Charge, Bloodied Blade explodes every enemy it hits and enters Blood Stance, not Ready Stance. **Unverified:** whether Charged Slash still spins from Blood Stance. If not, follow with Sword Slash.
 - Bloodied Blade, Charged Slash and Blade Conduit are unbound, so they stay in whichever set is active. Binding Rending Dash to set II makes the dash swap to set II at the start of each pack.
+
+### Is Herald of Thunder pulling its weight? (2026-12-20)
+Shock chance per use against a normal level 34 enemy, per PoB: Charged Slash without Ready Stance 28%, **from Ready Stance 0%**, Blade Conduit's hit 11%, Sword Slash, Bloodied Blade and Rending Dash under 1%. So with only Bloodied Blade into Charged Slash, the Herald almost never triggers.
+- What makes it work here is Blade Conduit's **Shocked Ground** (4 of every 6 seconds), not the nova hit. Kill enemies while they stand in it.
+- With Blade Conduit on cooldown, one Charged Slash without Ready Stance is the next best Shock.
+- Each trigger covers the next 2 attack hits, for bolts of 47% weapon damage at level 6. It goes to 3 hits at level 11 (character level 41).
+- Keep it for now, since its 30 Spirit in set II has no other use yet. If bolts are still rare with Blade Conduit first, look at Herald of Blood (tier 4, 30 Spirit) with the next uncut spirit gem, since the build bleeds more than it Shocks.
