@@ -12,7 +12,7 @@ How to play it is in `build.md`. The goals are in `goals.md`. Swords do the core
 - **About half the boss gain rests on one unchecked thing: does Blood Stance count as Ready Stance?** An online database says yes. If it doesn't, the boss gain at level 90 is **+67% instead of +142%**. Clear and toughness don't change. The in-game test is number 13 in `open-tests.md`. **Run it before M2.**
 - **Bloodied Blade's mana cost has no fix yet**: about 154 of 500 mana at level 90.
 - **The biggest physical hit RF survives barely moves**: +4% in set 1 at M4. Passives here add armour, evasion and resistances. Life has to come from gear.
-- **Set 3 is not decided.** The totem and its 12 passives stay for now. RF will choose later; the comparison is in `build.md`.
+- **Set 3 is not decided.** The totem and its 12 passives stay for now. RF will choose later, from a blank page; what has been measured so far is in `build.md`.
 
 ## What the tree is worth
 Against the passives RF has now. Level 90, a level 83 boss, fair level 90 gear and the planned supports (all assumed). Boss is the fight sim, clear is set 2 on packs, toughness is the average of the four biggest hits and the hit pool, half with resistances short of the cap and half with better gear.
