@@ -161,7 +161,18 @@ RF compares drops better than the tool. Use this for what the build needs from e
 ### Runes
 - The Storm Rune in Blood Beak is right: about +1.1% in the boss sim and +2.8% on Charged Slash over Lesser Iron.
 - Keep physical in Viper Needle. Storm there lowers Sword Slash and Bloodied Blade.
-- **Upgrade to watch for:** a regular Tempered Rune beats Storm in Blood Beak, and is the upgrade for Viper Needle too. Greater versions later. From about level 50: Perfect Storm, Farrul's Rune of the Hunt for bosses, Saqawal's Rune of the Sky for the lightning theme.
+- **Greater runes: Greater Tempered first, in both swords** (adds 9 to 12 physical damage). Sim, live save of 2026-12-21, against Storm in Blood Beak and Lesser Iron in Viper Needle. The Balanced tree gives the same order.
+
+  | Rune | In Blood Beak: boss / clear | In Viper Needle: boss / clear |
+  |---|---|---|
+  | **Greater Tempered** | +6.0% / +2.4% | +3.6% / +2.9% |
+  | Tempered | +3.6% / +0.5% | +1.2% / +0.9% |
+  | Greater Storm | +1.5% / +2.6% | +0.8% / +4.7% |
+  | Greater Iron | +0.1% / -2.3% | +1.0% / +0.7% |
+  | Greater Desert, Greater Glacial | about 0 / -1 to -2% | -1% / 0 to +1% |
+
+  Blood Beak gains most because its 59% increased physical multiplies the added damage. Greater Iron only gives 18% against Lesser Iron's 14%.
+- **From about level 50:** Farrul's Rune of the Hunt for bosses, Saqawal's Rune of the Sky for elemental damage, Perfect Storm. Not scored yet.
 - A socketed rune can be overwritten, which destroys the old one. It can't be taken out.
 - "Bonded" lines on runes do nothing for a Duelist.
 - Current rune values are in `.advisor/planner/Data/ModRunes.lua`. The copy under `.advisor/pob` is older.
