@@ -103,6 +103,22 @@ Three ideas have been measured. They are reference data, not a shortlist (level 
 
 The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% fire and cold resistance. A crest or tower shield grants Raise Shield; a targe or buckler grants Parry instead.
 
+**The emergency version** (RF, 2026-12-21: intrigued by the shield as a rarely used button for when they're almost dead). Hold the shield, drink the flask, go back. 20 set 3 passives on Balanced M1, sim plus hand sums for healing:
+
+| In set 3, near death | Healing with the flask | 2% to 50% life | Toughness against set 2 |
+|---|---|---|---|
+| Set 2 as it is | 214 a second | 2.1 seconds | |
+| Shield, all toughness passives | 214 a second | 2.7 seconds | +120% |
+| **Shield, healing and toughness** | 525 a second | about 1 second | +96% |
+
+- **First 10 points, all SET 3 and all connected today:** Attribute 28370 and 7628, Life Regeneration on Low Life 23650 and 13562, **Desperate Times** 56616; Life Regeneration 11916, **Hard to Kill** 50609; Armour and Evasion 24009 and 34433, **Defiance** 32354. By hand they give about 445 healing a second.
+- **Then:** Backup Plan (36170, 53853), Life Flask 63725, 64757 and 16358, Inspiring Leader (64471, 28175, 48026, 20842, 4661).
+- **They take nothing from sets 1 and 2 or the global tree.** Set 3 fills up free to the size of the other two, 17 today. The cost is refunding the 12 grenade passives.
+- At level 90 with 30 points: 770 a second against 214 with the same flask, and toughness +41% near death.
+- **The freed skill slot:** Time of Need is steady healing in every set, not a rescue: 226 life every 8.9 seconds at gem level 12, on a timer RF can't trigger. It takes 30 of the 39 spare Spirit, so it rules out Vitality I.
+- **What it can't fix:** a hit that kills from full life, attacks that can't be blocked, and being Heavy Stunned while blocking.
+- **Unverified:** whether the flask can be drunk with the shield up, whether set 3's flask passives count on a flask drunk there, and whether letting go returns to the last set by itself.
+
 - **Points:** set 3 can hold up to 30 at level 90, free alongside sets 1 and 2. The 12 grenade passives taken now would need refunding to use all 30 on something else.
 - **The totem's older +7% was too high.** PoB's data gives its grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02. The range above is one grenade landing against all three. PoB hits, timing by hand.
 - **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21).

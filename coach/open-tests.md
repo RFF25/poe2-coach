@@ -18,7 +18,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
 | 13 | Does Blood Stance count as Ready Stance? | Parry, Bloodied Blade, Sword Slash, about 15 times, and watch for a repeated Sword Slash. Spirit of Daresso gives a 20% chance from Ready Stance only | About half of Balanced's boss gain (+142% or +67%), and whether Initiative or Flash Storm is the better buy. **Run it before milestone M2 (about level 55)** |
-| 14 | Does Raise Shield from set 3 feel good? | Any cheap tower shield RF meets the Strength for, plus one sword, in set 3. Bind Raise Shield to set 3 and hold it through a boss slam, then attack from set 1. No refund needed; the crossbow comes out while testing | Whether set 3 becomes the shield set (`build.md`) |
+| 14 | Does Raise Shield from set 3 feel good? | Any cheap tower shield RF meets the Strength for, plus one sword, in set 3. Bind Raise Shield to set 3 and hold it through a boss slam, then attack from set 1. Also drink the life flask with the shield up, and see which set you're in after letting go. No refund needed; the crossbow comes out while testing | Whether set 3 becomes the shield set (`build.md`) |
 
 ## Numbers to look up in game
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
