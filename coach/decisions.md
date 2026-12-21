@@ -7,7 +7,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 ## 2026-12-21
 - **RF: gear check-ins every 3 to 5 levels, set by how weak each slot is**, replacing one trip every 5 to 10 levels. No background trade searches.
 - **RF: spend little on gear while leveling.** The limits are in `goals.md`. Gear bought in the high 40s is soon replaced.
-- **Trade links are made offline and RF opens them.** `trade.py` packs the search into the link the way Path of Building does. GGG's terms forbid bots and data gathering on its site, so the coach never contacts it. RF opened the first one, for boots, and it worked.
+- **Trade links are made offline and RF opens them.** `trade.py` packs the search into the link the way Path of Building does. GGG's terms forbid bots and data gathering on its site, so the coach never contacts it. RF tested them: the price, requirement and weapon damage limits apply even though the site shows those groups unticked (39 sword results, about 5,700 with them off).
 - **RF corrected the goals.** Elemental damage is the principle; lightning is only how Charged Slash meets it today. Set 3 can hold anything, as long as all three sets get used. The one firm rule: nothing that isn't a sword should be relied on for core DPS. RF doesn't want the plan drifting into the most popular meta build.
 - **RF: the target is everything**: clear, bosses and survivability.
 - **RF: open to trading if the coach does nearly all of it.** Self-found until then. How the work splits is in `goals.md`.

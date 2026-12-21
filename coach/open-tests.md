@@ -17,7 +17,6 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 10 | How many times do Charged Slash's bolts chain? | Compare the gem tooltip with and without Volt or Chain I | The full screen clear goal |
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
-| 13 | Do `trade.py` weapon links keep every filter? | RF opens a sword link and clicks Show Filters. Are Equipment Filters, Requirements and Trade Filters ticked, with a physical DPS minimum, level and attribute maximums, and the price? | Whether sword searches skip weak bases, and all searches keep to the price and skip gear RF can't wear |
 
 ## Numbers to look up in game
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
