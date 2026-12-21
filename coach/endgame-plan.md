@@ -8,7 +8,7 @@ Built 2026-12-21 from the level 47 save (11:08 AM headless refresh). This is a w
 
 **Progress:** `python now.py` compares the live character with this plan and lists what is missing from the next milestone. The "at level 47" figures below are where the plan started.
 
-How to play it is in `coach/build.md`. The goals still hold (see `coach/goals.md`): dual-wield swords as the identity, set II for lightning clear, set III for the crossbow.
+How to play it is in `coach/build.md`. The goals still hold (see `coach/goals.md`): dual-wield swords for the core damage, all three sets used, and some elemental damage. This plan meets them with lightning clear in set II and a crossbow in set III. Both are choices a revision may change.
 
 ## Point budget
 - **Level 90 gives 114 passive points:** 89 from levels, 24 from quests, and 1 from the ascendancy's Passive Points node.

@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-21
+- **RF corrected the goals.** Elemental damage is the principle; lightning is only how Charged Slash meets it today. Set 3 can hold anything, as long as all three sets get used. The one firm rule: nothing that isn't a sword should be relied on for core DPS. RF doesn't want the plan drifting into the most popular meta build.
 - **RF: the target is everything**: clear, bosses and survivability.
 - **RF: open to trading if the coach does nearly all of it.** Self-found until then. How the work splits is in `goals.md`.
 - **RF: the coach is the product, not the dashboard.** RF never uses the dashboard and gets the value from talking builds through with a coach who knows the current character.
@@ -15,7 +16,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 - **First full endgame plan, to level 90** (`endgame-plan.md`): 84 global points, 30 in each sword set, 18 free ones in set 3. The bleeding-enemy nodes moved from set 1 to global, so packs get them too.
 - **Last four ascendancy points: Karui Artefacts** (+200 life) by way of Attack Damage and Traditions of Combat, plus Attack Speed. It replaces the earlier Abundance idea. Vaal Artefacts is the fallback if attributes run short.
 - **Initiative should come before Prolonged Assault.** +10.1% for 7 points against +5.4% for 5 in the boss sim. The plan's search missed it because Ready Stance was off. Not in the tree yet.
-- **Set 3 is the crossbow, and nothing else.** RF caught that the plan gave it two jobs. Parry needs dual swords, so a parry set can't also hold a crossbow. The "in the thick" parry and defence trial is dropped; it bought no damage.
+- **Set 3 has one job, the crossbow, in the current plan.** RF caught that the plan gave it two jobs. Parry needs dual swords, so a parry set can't also hold a crossbow. The "in the thick" parry and defence trial is dropped; it bought no damage.
 - **RF: name the set in every note** (SET 1, SET 2, SET 3, GLOBAL), no colours.
 - **In-game file numbering:** 0 is set 3, 1 is set 1, 2 is set 2 (RF tested).
 - **Heavy Swing and Heft are the best upgrades for Sword Slash**, found by comparing with Diztualist's level 71 dual-sword bleed build. Copying that build's tree isn't worth it: +11 to 17% for 34 more points. RF hasn't answered on the supports.

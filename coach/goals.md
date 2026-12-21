@@ -1,21 +1,25 @@
 # RF's goals and preferences
 
-These are standing. Advice should serve them, and should say plainly when a goal costs real power. RF set goals 1 to 4 on 2026-12-20; the rest came out of RF's own messages on 2026-12-15 to 12-21.
+These are standing. Advice should serve them, and should say plainly when a goal costs real power. RF first set them on 2026-12-20 and corrected them on 2026-12-21.
 
 ## Build goals
-1. **The main weapon set or sets are dual wield.** Do not default to a two-hander. Dual swords are the identity and feel of the build. RF's line (2026-12-21): a two-hander isn't banned for being meta. The build must not slowly become a two-hander build.
-2. **Variety in weapon sets and gems.** This is why RF took Master at Arms. Using all three sets for different jobs is the point.
-3. **An elemental (lightning) swordsman is preferred**, not required.
-4. **Ideally one set isn't dual wield.** It should complement the core damage sequence in an interesting way, not be a backup or another main damage set.
+Principles come from RF. How the build meets them today is a choice, and can change if something serves them better.
 
-5. **Good at everything** (RF, 2026-12-21): clear, bosses and survivability. Don't trade one away to win another without saying so.
+1. **Swords do the core damage.** Dual wield is the identity and feel of the build. Anything that isn't a sword shouldn't be relied on for core DPS. A two-hander isn't banned for being meta, but the build must not slowly become a two-hander build.
+2. **All three weapon sets get used**, for different jobs. This is why RF took Master at Arms, and it matters more than what any one set holds. **Set 3 can be anything that earns its place**, within goal 1.
+   - Today: a crossbow grenade totem, later firing Sulphite Grenades to boost the swords. It was picked as the most valuable realistic option, not as a rule.
+3. **Elemental damage is part of the build.** Any element counts.
+   - Today: lightning, because Charged Slash clears with it. That isn't a commitment to lightning.
+4. **Good at everything**: clear, bosses and survivability. Don't trade one away to win another without saying so.
 
-RF knowingly plays off-meta and doesn't want to follow the meta. Only borrow pieces that fit this build.
+**When goals clash**, RF hasn't set an order. Show what each side costs and let RF choose.
+
+**Not a meta copy.** RF knowingly plays off-meta. RF's worry (2026-12-21) is the plan turning into the latest or most clicked build online. Popularity is never a reason. Every borrowed piece has to name the goal it serves.
 
 ## Play preferences
 - **Bosses die fast.** Effects that ramp up over a fight, such as Attrition, are poor picks.
 - **Clear:** RF wants a full screen clear from one ability, Charged Slash. The complaint is reach, not damage: bolts should bounce more and further.
-- Set 3 needs no trash clear. A boss setup or burst is preferred.
+- For set 3, RF has leaned toward a boss setup or burst over more trash clear.
 - Spear animations feel too slow.
 - RF parries well and builds the boss sequence around the parry.
 

@@ -26,7 +26,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - Set 1: dual swords, bosses. Set 2: the same swords, packs. Set 3: crossbow, a support set.
 - Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash. Then loop Bloodied Blade into Sword Slash.
 - Packs: Rending Dash, Blade Conduit, then Bloodied Blade into Charged Slash.
-- Dual wield is the identity. A two-hander isn't banned, but the build must not slowly turn into a two-hander build.
+- Swords do the core damage, and dual wield is the identity. Set 3's crossbow and lightning are today's choices, not rules (`coach/goals.md`). A two-hander isn't banned, but the build must not slowly turn into a two-hander build.
 
 ## How to coach RF
 - **Keep one complete endgame plan** (decided 2026-12-21): every passive, all three weapon set trees as full paths, ascendancy, gems and jewels. When we learn something, revise the whole path. Don't hand out a few nodes at a time.
