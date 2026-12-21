@@ -113,3 +113,9 @@ RF didn't cut Elemental Armament II or Lightning Attunement. Spare supports owne
 - Support 3 → **Close Combat I** (Sword Slash).
 - Support 2 → **Brutality II** (Sword Slash). It's worth ~4% over the spare Brutality I.
 - Support 2 → **Elemental Penetration** (Blade Conduit, replacing Rapid Attacks I). Boss-neutral in the sim's opener, +43% on every Blade Conduit hit, which matters most for set II clear.
+
+## Leftover supports (2026-12-20)
+- **Herald of Thunder: leave its sockets empty for now.** Of the leftovers, PoB only lets Brutality I and Life Leech I support it. Its bolts convert 100% of physical to lightning, so Life Leech I (physical damage only) has nothing to leech, and Brutality I halves the lightning. On Blade Conduit, which converts the same way, Brutality I costs 17% of the hit and Elemental Armament I adds 20%. PoB doesn't calculate the bolt itself correctly, so this comes from the gem text and that comparison.
+- Next cheap uncut support (level 1 or higher): a second Elemental Armament I or Lightning Attunement for the Herald.
+- **Arcane Parry has empty sockets: Brutality I + Life Leech I.** Arcane Wave is a physical hit from the main hand (Blood Beak). Neither support has a reservation multiplier in PoB's data, so Spirit should stay at 30. PoB can't score the wave.
+- The rest fit only skills whose sockets are already full. Infernal Empowerment fits Intimidate, and Charge Profusion fits Rending Dash.
