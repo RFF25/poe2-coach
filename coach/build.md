@@ -155,7 +155,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
 
 **The 39 spare Spirit from Viper Idol (level 47, 2026-12-21).** RF has no open skill slot, so it goes into supports on the buffs already running, not a fourth buff. RF is leaning this way; nothing is socketed yet.
-1. **Vitality I** (tier 1, red, 20 Spirit) on Herald of Blood, in place of Lightning Attunement: 1% of life per second, about 9 at 897 life, all the time. The swap costs 0.5% pack damage (level 49) and no orb.
+1. **Vitality I** (tier 1, red, 20 Spirit) on Herald of Blood, in place of Lightning Attunement: 1% of life per second, about 9 at 897 life, all the time. The swap costs 0.5% pack damage (level 49) and no orb. Vitality on Blood of the Arena and Clarity I on Herald of Blood gives the same result.
 2. **Cannibalism I** (tier 3, red, 15 Spirit) on Herald of Thunder, in place of Lightning Attunement: 2% of life per kill, about 18, for 0.6% pack damage. With both, and Clarity I kept, 135 of 139 Spirit is used.
 - **One Spirit support per skill** is the working rule, from RF's game (see `open-tests.md`). Blood of the Arena holds Clarity I, and every other support that fits it costs Spirit except Physical Mastery, so its open sockets have little use.
 - **Each Spirit support works once per rank** across the whole character (GGG developer post, 2025-08-31).
