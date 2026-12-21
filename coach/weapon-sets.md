@@ -395,3 +395,16 @@ Set III now holds a Bombard Crossbow ("Rage Core") with "Grenade Skills Fire an 
 - Placing it costs a swap, a cast and a swap back, about 1 second every 12 seconds. That's about 8% of sword time. **Recast mid-fight, it's break-even.**
 - **Verdict: yes, with Explosive Grenade (tier 1, cheap), placed before the fight starts only.** That makes the first 12 seconds free, for about +7%. Don't recast it mid-fight.
 - The real payoff: it runs test #1 of the Sulphite plan now (does the totem keep firing after you swap back to set I?).
+
+## Spending set III's 16 points (2026-12-21)
+**The rule that shapes this:** set III passives only work while set III is held. Effects fixed when you place or cast something likely keep them. Whether the totem keeps set III's bonuses after you swap away is unknown. Spend the first points on a node that shows the answer.
+
+**1. Test first, 3 points: 52274 Grenade Damage → 3109 Grenade Area → Cluster Bombs (29514)**, +1 grenade projectile. Place Mortar Cannon from set III and count the grenades per volley. Swap to set I and count again.
+- Same count: set III passives stick to the totem, so build the grenade line (step 3).
+- Count drops: they don't, so grenade nodes are wasted outside set III. Put the rest into step 2.
+
+**2. If Parry and Intimidate are bound to set III (the defence trial), about 12 points:** 29558 → Full Counter (20827), 14572, 57039 → Volatile Catalyst (11037), 4846 → 46092 → Grandstanding (14865), 38779 → Feel no Pain (44836), 9825 → Natural Immunity (934). These work for sure, because you hold set III while parrying. If you're not running the trial, skip this and keep the points for step 3.
+
+**3. If the test passes:** 23373 → 23428 Grenade Damage; 55802 → 3717 → 35653 → Repeating Explosives (15% chance a grenade goes off twice); Grenadier (+1 cooldown use); Trained Turrets (+20% totem duration, 6 points).
+- **Don't take Utility Ordnance yet.** Its 80% reduced grenade damage kills Explosive Grenade. It's for when Sulphite arrives, since a buff grenade needs no damage.
+- Totem-presence notables (Fortified Location, Ramako's Solstice, Tawhoa's Cultivation) buff *you* while a totem is out. In set III that's only while you hold the crossbow, so they're near-worthless there.
