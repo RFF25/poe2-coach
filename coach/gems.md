@@ -246,3 +246,13 @@ Scratch copy of the sim, first hit ends Parried, Rapid Attacks I on Sword Slash:
 | No parry + Blood Rage (0.6s cast, at 20+ Rage) | 21,750 | 48,184 | 101,930 |
 
 The Combat Frenzy row assumes every Pin lands and doesn't charge for the time spent on Rending Dash, so the real gain is lower.
+
+## Herald of Blood supports (level 40 save, 2026-12-20 23:17)
+RF is cutting Herald of Blood 10 now, in place of Arcane Parry. **Supports: Magnified Area I (blue, tier 1) + Brutality I (red, moved from Arcane Parry).**
+- Explosion hit per PoB, one support at a time, base 311: Deadly Herald +33%, Brutality II +29%, Brutality I +22%, Chaos Attunement +22%, Lightning Attunement +18%, Close Combat I +13%. Magnified Area I adds 35% area.
+- **Deadly Herald costs 20 extra Spirit.** RF has 72, and War Banner + Herald of Blood use 60, so it doesn't fit.
+- Third socket: Chaos Attunement (blue, tier 3). All green and blue: Lightning Attunement instead of Brutality I.
+- If mana runs short without Arcane Parry's leech: Clarity I (blue, 30% increased mana regeneration, 10 Spirit) instead of Brutality I.
+- The supports don't change the 16% bleed bonus, so they only help clear.
+- **Attributes at level 40:** Str 68, Dex 64, Int 27. There were 14 red supports, which need 70 Str, so one may be disabled. After this swap it's 13 reds (65). Room for about 6 more greens and 3 more blues, counting Magnified Area I.
+- Level 40 layout in the save: Sword Slash 10 [Close Combat I, Brutality II, Rapid Attacks I], Bloodied Blade 10 [Rapid Attacks I, Rage I, Brutality II], Charged Slash 10 [Lightning Attunement, Elemental Armament II, Volt], Blade Conduit 9 [Elemental Armament II, Elemental Penetration], Rending Dash 10 [Brutality II, Cooldown Recovery I], Intimidate 9 [Raging Cry, Tireless], War Banner 9 [Magnified Area I, Prolonged Duration I], Herald of Thunder 6 [Elemental Armament I], Parry 10 [Steadfast I, Brutality I].
