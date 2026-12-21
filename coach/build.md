@@ -124,6 +124,7 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 - **Now:** life first (110 is +11% toughness in set 3), then fire, cold and lightning resistance (23 to 28% is +7 to 9% each), then Strength.
 - **Later, once resistances are capped:** life still first, then "Armour also applies to Elemental Damage", block chance, physical damage reduction and maximum resistances. Resistance rolls stop counting.
 - **Stun Threshold** scores 0 in the sim but should slow the stun bar while blocking. Count it as a tiebreak.
+- **Recommended to RF, not confirmed bought:** Hate Bastion, a Stone Tower Shield for 1 Regal (30% block, 63 life, 18% cold resistance, 4% physical damage reduction). Set 3 is 38% tougher than set 2 with it (level 49, 2026-12-21).
 - With 70 life and two resistances near 20%, set 3 is 42% tougher than set 2 on the 14:48 save, before any set 3 passives. A plain one is +18%.
 - `trade.py` doesn't cover this slot. The search was built by hand with its `link`: shield, rare, Strength 45 to 94, level up to 48, weighted sum at least 16.
 
