@@ -1,4 +1,13 @@
-# Exile’s Advisor
+# Path of Exile 2 coach
+
+A coach that knows the live character. Open a Claude Code session in this folder and talk while you play. `CLAUDE.md` tells the session what to read and do, and `coach/` holds the goals, the build, the plan to level 90 and every decision.
+
+1. Before playing, double-click **Start Headless Sync.cmd**. It refreshes the character every 15 minutes while the game runs.
+2. `python now.py` prints the character right now: stats, gems, gear, passives by weapon set, and what is missing from the plan. `--fresh` downloads the character first, `--gear` adds item mods.
+
+Everything below is reference for the older dashboard and the engine setup. The dashboard still works but isn't used.
+
+# Exile’s Advisor (the dashboard)
 
 Double-click **Start Advisor.cmd** on Windows. It starts a loopback server and opens a dedicated Chrome or Edge window on the first secondary screen. Use the full-screen button to fill the monitor. Close the window to stop watching. The server winds down after five minutes without dashboard requests. Reopening the launcher picks up missed log lines.
 
@@ -36,7 +45,7 @@ The helper checks Windows process names every three seconds. Only a running PoE2
 ### Refresh without the planner window
 **Refresh Character.cmd** refreshes the same character once, with no PoB window. It reuses the GGG login the live planner's PoB saved in `.advisor/planner/Settings.xml`, downloads the character from GGG's API, imports it with the headless engine (`sync.lua`, the same import and quest-reward fix as the live planner) and updates Live/<character>.xml. It refuses to run while the live planner or any PoB from the planner folder is open: GGG issues a new refresh token on every refresh, and PoB rewrites Settings.xml when it exits, so only one of them may hold the login. A refreshed token is saved back to Settings.xml straight away, so the planner keeps working afterwards. If GGG refuses the login (unused for about a week, or revoked), log in again once in the live planner. The script uses PoB's own OAuth client, so to GGG it is Path of Building reading your character.
 
-**Start Headless Sync.cmd** keeps it running in the background instead of the live planner. While PoE2 runs, it refreshes once at the start and then every 15 minutes: one character download each time, plus a token refresh roughly every ten hours, which is light on GGG's rate limits. Each refresh also renews the login, so regular use keeps the login alive. It holds the live planner's lock, so the two never run together. If you open Path of Building from the planner folder, it skips refreshes until PoB is closed again. `pause-sync.txt` pauses it the same way it pauses the live planner. Status is in `.advisor/planner/advisor-status.txt`. To stop it, end the pythonw process.
+**Start Headless Sync.cmd** keeps it running in the background instead of the live planner. While PoE2 runs, it refreshes once at the start and then every 15 minutes: one character download each time, plus a token refresh roughly every ten hours, which is light on GGG's rate limits. Each refresh also renews the login, so regular use keeps the login alive. It holds the live planner's lock, so the two never run together. If you open Path of Building from the planner folder, it skips refreshes until PoB is closed again. `pause-sync.txt` pauses it the same way it pauses the live planner. Status is in `.advisor/planner/advisor-status.txt`. `now.py --fresh` asks it for an early refresh, at most once a minute. To stop it, end the pythonw process.
 
 All skills runs automatically for matching saves. The active tab checks every five seconds. Other tabs check the pinned character every 30 seconds. Refresh Items and Skills and, when needed, Passive Tree and Jewels in the same PoB build and press Ctrl+S. Saving alone does not fetch current gear. The Advisor never reuses PoB credentials.
 
@@ -92,11 +101,11 @@ To override defaults, set `POE2_LOG` to the full Client.txt path, `POE2_BUILDS` 
 
 ## Development
 
-Python 3.12 with FastAPI, Uvicorn and Pillow. Run `python -m pip install -r requirements.txt` on a fresh machine. `python advisor.py` serves the dashboard. Run `python -m unittest -v test_advisor test_scene test_plan test_sequence test_live`, `node test_model.js`, `node test_learning.js` and `node test_survival.js` for synthetic tests. Cases that need the local engine, the planner or a real save are skipped without them. `test_sequence` and `test_live` need `lupa` (kept in `.advisor/python`). `python check_ui.py` additionally needs Playwright, Edge and this installation's two build files and the original character's log history. It uses an isolated journal, a simulated timer and headless browsers.
+Python 3.12 with FastAPI, Uvicorn and Pillow. Run `python -m pip install -r requirements.txt` on a fresh machine. `python advisor.py` serves the dashboard. Run `python -m unittest -v test_advisor test_scene test_plan test_sequence test_live test_now`, `node test_model.js`, `node test_learning.js` and `node test_survival.js` for synthetic tests. Cases that need the local engine, the planner or a real save are skipped without them. `test_sequence` and `test_live` need `lupa` (kept in `.advisor/python`). `python check_ui.py` additionally needs Playwright, Edge and this installation's two build files and the original character's log history. It uses an isolated journal, a simulated timer and headless browsers.
 
 [GGG third-party guidelines](https://www.pathofexile.com/developer/docs) · [Act 2 area reference](https://poe2db.tw/us/Act_2)
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
 
 ## Your own build file
-`python plan_build.py .advisor/planner/Builds/Live/Mithrilborne.xml Mithrilborne-plan.xml` writes a Path of Building build from the live save. It has three tree sets (Now, Next, Target) with weapon set I, II and III nodes, a note on each planned node, the boss config the coach sims with, and a Notes tab with the rotation and open tests. The planned nodes are the `NEXT` and `TARGET` lists in the script; keep them in step with `coach/weapon-sets.md`. Import it in Path of Building with Import/Export Build, or put it in the Builds folder (not Builds/Live, which the planner overwrites).
+`python plan_build.py .advisor/planner/Builds/Live/Mithrilborne.xml Mithrilborne-plan.xml` writes a Path of Building build from the live save. It has three tree sets (Now, Next, Target) with weapon set I, II and III nodes, a note on each planned node, the boss config the coach sims with, and a Notes tab with the rotation and open tests. The planned nodes are the `NEXT` and `TARGET` lists in the script; they predate `coach/endgame-plan.json`, which `build_file.py` uses instead. Import it in Path of Building with Import/Export Build, or put it in the Builds folder (not Builds/Live, which the planner overwrites).

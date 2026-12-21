@@ -132,20 +132,26 @@ def sync(locked=False):
     return live
 
 INTERVAL = 900  # one character download per 15 minutes of play, like the live planner
-POLL = 30
+POLL = 5
+ASK = PLANNER / 'refresh-request.txt'  # now.py --fresh writes this to ask for a refresh early
+ASK_GAP = 60  # and never gets one within a minute of the last
 
 def status(text):
     live_planner.write(live_planner.STATUS, text)
 
 def tick(due, now):
     """One pass of the watcher. Returns when the next refresh is due."""
-    if not live_planner.playing() or (PLANNER / 'pause-sync.txt').exists():
+    if (PLANNER / 'pause-sync.txt').exists():
         return due
-    if now < due:
+    asked = ASK.exists()
+    if now < (due - INTERVAL + ASK_GAP if asked else due):
+        return due
+    if not asked and not live_planner.playing():
         return due
     if planner_open():
         status('Waiting · Path of Building is open')
         return due
+    ASK.unlink(missing_ok=True)
     try:
         sync(locked=True)
         status('Saved ' + time.strftime('%Y-%m-%d %H:%M:%S') + ' (headless)')
@@ -156,7 +162,7 @@ def tick(due, now):
     return now + INTERVAL
 
 def watch():
-    """Refresh every 15 minutes while PoE2 runs. Holds the live planner's lock the whole time."""
+    """Refresh every 15 minutes while PoE2 runs, or when asked. Holds the live planner's lock the whole time."""
     hold()
     status('Headless refresh waiting for PoE2')
     due = 0

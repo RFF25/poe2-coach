@@ -1,0 +1,160 @@
+# The build: how it works and what to change
+
+What RF is wearing, socketing and allocating changes hourly, so it isn't written here. **Run `python now.py` for that.** This file holds what the save can't show: which set each skill fires from, how to play the sequences, the rules behind the layout, and what to change next.
+
+Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** are in `open-tests.md`. The path to level 90 is in `endgame-plan.md`. Numbers come from the level 47 save of 2026-12-21 unless they say otherwise.
+
+## The three sets
+| Set | Weapons | Job | Mastery |
+|---|---|---|---|
+| **1** | Dual swords | Bosses, rares and the parry | Conviction: Physical Damage with Hits is Lucky, Final Strikes can be performed twice, 20% of Blood Loss leeched on killing blow |
+| **2** | The same two swords | Packs | Ruin: Strikes deal Splash Damage, 1 Glory per kill, warcries Empower one more attack |
+| **3** | Bombard Crossbow "Rage Core" (grenade skills fire one more projectile) | Support: a grenade totem placed before the fight | Pinpoint is free to take (level 47) |
+
+### Which set each skill fires from
+| Skill | Bound to | Why |
+|---|---|---|
+| Parry | **Set 1 only** | It needs dual swords, so it can never share a set with the crossbow |
+| Intimidate | Set 1 | Part of the boss sequence |
+| Bloodied Blade, Sword Slash, Charged Slash, Blade Conduit | Unbound | They fire from whichever sword set is in hand |
+| Rending Dash | Unbound | It culls, and Cull the Hordes is a set 1 passive, so on bosses it should fire from set 1 |
+| Mortar Cannon (Explosive Grenade socketed inside) | Set 3 only | |
+| War Banner, Herald of Blood, Herald of Thunder, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
+
+The character import doesn't show bindings. Ask RF; don't infer them from the save.
+
+## How weapon sets work
+- A skill bound to one set swaps you to that set when you press it. An unbound skill fires from the current set.
+- Any weapon can sit in any mix of sets (RF confirmed). Each mastery can be in one set only (RF confirmed), and it isn't tied to the weapon held.
+- **A weapon set point buys one node in each set.** You pay for the biggest set only. Smaller sets fill up to that size for free.
+- **A set passive only helps skills fired from that set.** Moving a skill to another set costs it every node it leaves behind.
+- A node only one set uses belongs in that set. A node both sword sets use belongs in the global tree.
+- Manifold Master turns 6 passive points into weapon set points. Sets 1 and 2 use them, so it pays for itself even if set 3 does nothing.
+
+## Boss sequence
+**Before the fight (set 3):** place Mortar Cannon while walking in, then swap to set 1. Don't recast it mid-fight; that is break-even at best.
+
+**Opener:** Blade Conduit → **Parry** → Intimidate → **Bloodied Blade** → **Sword Slash**
+1. **Blade Conduit** leaves Shocked Ground under the boss while you wait for its swing.
+2. **Parry** the swing. The boss is Parried: it takes 50% more attack damage.
+3. **Intimidate.** Uniques count as 20 power, so it empowers at least 2 attacks. RF wants those to be the next two.
+4. **Bloodied Blade** spends Parried and puts you in Blood Stance.
+5. **Sword Slash** right away. From Blood Stance it releases a blood wave that sets the big bleed.
+
+**Loop:** Bloodied Blade → Sword Slash. Use Blade Conduit and Intimidate on cooldown, after a Sword Slash.
+
+**Finish:** Rending Dash when the boss is in cull range.
+
+Rules:
+- **Nothing that hits goes between Parry and Bloodied Blade.** The first hit after a parry probably removes Parried (unverified). A warcry isn't a hit.
+- **Nothing at all goes between Bloodied Blade and Sword Slash.** It ends Blood Stance and loses the bleed.
+- Don't use Charged Slash on bosses. RF dropped the old "Charged Slash until Shocked" opener.
+
+**The Intimidate question.** RF chose Intimidate after the parry. An earlier sim scored that 25% worse over the first 6 seconds, because the 0.8 second cast eats into the Parried window. That sim doesn't count Intimidate's empowered shockwaves, which are the whole reason for the order, so it can't settle it. If Parried runs out before Bloodied Blade lands, cast Intimidate before the parry instead.
+
+**Frenzy opener:** kill something with Rending Dash just before the boss. The Frenzy Charge lets Bloodied Blade enter Blood Stance with no parry. Open Bloodied Blade → Sword Slash, and save the parry for about 8 seconds in, when the bleed ends. Sim: +19% over the first 10 seconds against opening with neither, about the same as a parry.
+
+## Pack sequence (set 2)
+1. **Rending Dash** in. Each kill gives a Frenzy Charge.
+2. **Blade Conduit** in the middle of the pack.
+3. **Bloodied Blade**, held, for Ready Stance.
+4. **Charged Slash**: the spin plus 5 lightning bolts that chain.
+5. Repeat 3 and 4. Small packs only need 3 and 4.
+
+- From Ready Stance, Charged Slash can't Shock. Herald of Thunder needs a Shocked kill, so Blade Conduit's Shocked Ground has to supply it.
+- Damage is roughly half spin, half bolts. Area scales the spin; lightning scales both.
+- After a parry you're in set 1. Swap by hand to clear with set 2's passives.
+
+## Passive rules
+`now.py` lists the next milestone's missing nodes by set. The whole path is in `endgame-plan.md`.
+
+Warnings that hold at every stage:
+- Stop the bleeding-enemy line before Bleeding Out (18308, about +1.2%), and set 2's lightning line before Coursing Energy (50687).
+- No Utility Ordnance (17303) until Sulphite Grenade: it takes 80% off grenade damage.
+- No Flash Grenade ever: Sand in the Eyes turns your own Blind on you.
+- Spirit of Daresso scores 0 in the sim because PoB doesn't read "Echoed". By hand it's about +9%.
+- Initiative (23227) beats Prolonged Assault. The plan's search missed that; see its "Known gap".
+
+Skip:
+- Sword Range 10783 and 9762: +0.1 m and no damage; they lead nowhere.
+- The Rage cluster and Battle Trance: about 1.4% per point, only at full Rage.
+- Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
+
+## Set 3's long-term goal: the Sulphite station
+**Mortar Cannon firing Sulphite Grenade.** Standing in its blast gives you 30% of damage as extra lightning and +15% to all resistances. Estimate: **+25 to 30% boss damage**. The swords still do the damage, and it pushes the build toward lightning.
+- Sulphite is tier 0, so it probably can't be cut from an uncut gem. **It has to be found. Watch for it.**
+- Until then the station runs Explosive Grenade: about +7% if placed before the fight (hand estimate).
+- When it arrives, spend set 3's free slots on grenade cooldown: 17026 → Utility Ordnance (17303). Grenadier and 23373 are already taken.
+
+## Node names for a Duelist
+Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortless Grace, 14572 and 57039 are Block and Parry Debuff Magnitude, 38779 is Stun Threshold.
+
+## Gems: what to cut next
+This is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
+1. **Heavy Swing** (tier 4, red) on Sword Slash, replacing Rapid Attacks I: **+17 to 20% boss damage** (level 47).
+2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF had 68.
+   - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
+   - At five sockets, Heavy Swing gives way to Close Combat II, Chaos Attunement and Culling Strike II. Heft stays, so if only one of the two gets cut, cut Heft.
+   - RF hasn't said yes or no yet.
+3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
+4. Third sockets, in order: **Herald of Blood + Chaos Attunement** (tier 3, blue), **Intimidate + Infernal Empowerment** (owned), **Rending Dash + Close Combat I** (tier 3, green).
+5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
+6. Third socket on Herald of Thunder: Elemental Focus (tier 3, blue).
+
+**All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
+
+**Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
+
+**At 110 Spirit:** Deadly Herald (+20 Spirit) on Herald of Blood, only with a third socket. Or Vitality I on Blood of the Arena instead of Clarity I.
+
+**Untested idea for clear:** Eviscerate (tier 11). RF has spare level 11 uncut skill gems, so trying it is cheap.
+
+**Spare supports RF owned on 2026-12-20:** Brutality I ×2, Charge Profusion ×2, Infernal Empowerment, Life Leech I, Sharpened Blades, Vampirism. Ask before counting on them.
+
+## Gems: rules
+- The same support can go on several skills. Two versions of one support (Elemental Armament I and II) can't share a skill.
+- "Tier" is the uncut gem level needed to cut it, from PoB-PoE2 v0.26.0 (`src/Data/Gems.lua`). An uncut gem of level N cuts anything of tier N or lower. The Roman numeral isn't the tier: Rapid Attacks II is tier 4.
+- **Each support costs about 5 of its colour's attribute.** `now.py` shows what you have against what you need.
+- Skill gem level caps: 9 at character level 31, 10 at 36, 11 at 41.
+- Sword Slash comes from the sword, not a gem. It gets its third socket by itself once another skill has three (RF confirmed), so it never needs a Jeweller's Orb.
+- Brutality halves elemental damage, so it never goes on Blade Conduit, Charged Slash or Herald of Thunder.
+- Blade Conduit's Shocked Ground feeds the whole sequence. Never put Elemental Focus on it: it stops the skill inflicting Shock.
+- Score Heralds and clear skills against a normal enemy, not a boss.
+
+## Gems: out, and why
+| Gem | Why |
+|---|---|
+| Perforate | Weakest thing to weave into the loop; 20% less damage while dual wielding |
+| Engage | 24% worse than Bloodied Blade as the skill that spends Parried |
+| Arcane Parry | Its Spirit is better spent on Herald of Blood. Bring it back only if mana runs dry on bosses |
+| Attrition | 1% more hit damage per 2 seconds; bosses die too fast |
+| Blood Rage | Spends all Rage, which is worth more as damage (about 14% worse over 10 seconds) |
+| Combat Frenzy | Needs Freeze, Electrocute or Pin, and only pays in fights over 20 seconds |
+| Cyclone | 11% worse in the boss loop, and replaces the core skills |
+| Gladiator's Prowess | Swapped in for Bloodied Blade it is about a tie (+1.6%) |
+
+## Gear
+RF compares drops better than the tool. Use this for what the build needs from each slot.
+- **Main hand:** high physical damage, and +levels to melee skills. Blood Beak has 59% increased physical and +1.
+- **Off hand:** makes the strongest bleed, so it wants physical damage too.
+- **Set 3 crossbow:** a Bombard base, for the extra grenade.
+- **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
+- **Helmet:** Wings of Caelyn gives Rage on melee hit.
+
+### Runes
+- The Storm Rune in Blood Beak is right: about +1.1% in the boss sim and +2.8% on Charged Slash over Lesser Iron.
+- Keep physical in Viper Needle. Storm there lowers Sword Slash and Bloodied Blade.
+- **Upgrade to watch for:** a regular Tempered Rune beats Storm in Blood Beak, and is the upgrade for Viper Needle too. Greater versions later. From about level 50: Perfect Storm, Farrul's Rune of the Hunt for bosses, Saqawal's Rune of the Sky for the lightning theme.
+- A socketed rune can be overwritten, which destroys the old one. It can't be taken out.
+- "Bonded" lines on runes do nothing for a Duelist.
+- Current rune values are in `.advisor/planner/Data/ModRunes.lua`. The copy under `.advisor/pob` is older.
+
+### Jewel
+- The Ruby on the way to Spirit of Daresso: Empowered Attacks deal 18% increased damage. That beats the Emerald with 3% attack speed as long as Intimidate's empowered hits land on Bloodied Blade and Sword Slash, which is test 4 in `open-tests.md`.
+
+## Defences: the build's weak side
+- At level 47: 851 life, low armour and evasion, resistances about 10 to 15% each. `now.py` shows resistances about 30 lower, because PoB always applies the endgame penalty.
+- The tree has almost no defence. The level 71 dual-sword build RF compared against has six defensive passives.
+- In order: resistances on the rings, boots and belt, which cost no passives; then Saqawal's Hide (3 points, first milestone of the plan). RF wants survivability as much as damage (`goals.md`), so the plan needs more than this.
+- **Unclaimed on 2026-12-20:** the shrine in the Spires of Deshar (Act 2), +10% lightning resistance for good. Check that RF has taken it.
+- Sustain comes from Pit Fighter's leech, Conviction's leech on kill, and life per hit and per kill on the swords.

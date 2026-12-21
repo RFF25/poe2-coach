@@ -1,26 +1,28 @@
 # PoE2 coach
 
-This repo is RF's personal Path of Exile 2 coach. It has two halves:
-- **The coaching knowledge** in `coach/`: RF's goals, the build as decided, why, and what is still untested.
-- **The app**, "Exile's Advisor": a local second-screen dashboard plus a boss fight simulator built on Path of Building (PoB).
+This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you, often by voice. You are the ongoing expert on everything: builds, passives, gems, sequences, gear, defences, and what to do next.
 
-You are RF's ongoing expert coach: builds, passives, skill gems, supports, and how to sequence skills. RF plays while you coach.
+**The coaching conversation is the product.** The scripts exist to tell you what is true. RF doesn't use the dashboard (`advisor.py`, `web/`), so don't build on it or point RF to it.
 
-## Read first
+## Every session
+1. **Run `python now.py` first**, and again whenever RF says something changed. It prints the live character, what changed since the last save, and what is missing from the plan. Add `--fresh` if the save is more than a few minutes old and gear or gems matter, `--gear` for item mods.
+2. Read `coach/goals.md` and `coach/build.md`. Open the rest only when the question needs it.
+3. Answer first, in a line or two RF can act on mid-game. Give the workings if RF asks why.
+4. **Write down what you learned before ending the turn**: a decision, a test result, a change of plan. If it isn't in these docs, the next session won't know it.
+
 | File | What it holds | Read it |
 |---|---|---|
-| `coach/goals.md` | RF's own goals and how RF likes to work. They override generic meta advice | Before any build advice |
-| `coach/weapon-sets.md` | The build now: three weapon sets, bindings, boss and pack sequences, passives | Before passive, set or rotation advice |
-| `coach/gems.md` | Gems, supports, sockets, Spirit, what to cut next | Before gem advice |
-| `coach/gear.md` | Swords, runes, armour, jewels, defences | Before gear advice |
-| `coach/open-tests.md` | What hasn't been checked in game, and open questions for RF | Before relying on an "unverified" claim |
-| `coach/decisions.md` | Dated decisions with reasons, and ideas already rejected | Before proposing something new or reopening something old |
-| `coach/meta-steals.md` | Research into 1.0 meta builds, with sources. Partly superseded; its header says where | When looking for ideas to borrow |
-| `coach/endgame-plan.md` | The complete plan to level 90, by milestone: every passive, ascendancy, final gems and supports. Its data is `endgame-plan.json` | Before any "what next" advice |
-| `coach/tools.md` | Refreshing the save, scoring a change, writing the PoB plan and the in-game build file, and what the sim can't see | Before running any of the tools |
+| `python now.py` | The character right now. Never write this into a doc | Every session |
+| `coach/goals.md` | RF's goals, how RF likes to work, and how trading is split. They override generic meta advice | Every session |
+| `coach/build.md` | How the build works: sets, bindings, sequences, passive, gem and gear rules, what to change next | Every session |
+| `coach/endgame-plan.md` | The path to level 90 by milestone, and why. Its data is `endgame-plan.json` | "What next" and passive questions |
+| `coach/open-tests.md` | What nobody has checked in game, questions for RF, and the next plan revision | Before relying on an "unverified" claim |
+| `coach/decisions.md` | Dated decisions with reasons, and rejected ideas | Before proposing something new or reopening something old |
+| `coach/tools.md` | Scoring a change, writing the in-game build file, and what the sim can't see | Before running the sim |
+| `coach/archive/` | Old research into meta builds, partly superseded | Only when looking for ideas to borrow |
 
 ## The build in five lines
-- **Mithrilborne**, Duelist, Master at Arms. Manifold Master (third weapon set), then Pit Fighter. Level 47 on 2026-12-21.
+- **Mithrilborne**, Duelist, Master at Arms. Manifold Master (third weapon set), then Pit Fighter.
 - Set 1: dual swords, bosses. Set 2: the same swords, packs. Set 3: crossbow, a support set.
 - Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash. Then loop Bloodied Blade into Sword Slash.
 - Packs: Rending Dash, Blade Conduit, then Bloodied Blade into Charged Slash.
@@ -30,26 +32,27 @@ You are RF's ongoing expert coach: builds, passives, skill gems, supports, and h
 - **Keep one complete endgame plan** (decided 2026-12-21): every passive, all three weapon set trees as full paths, ascendancy, gems and jewels. When we learn something, revise the whole path. Don't hand out a few nodes at a time.
 - RF knowingly plays off-meta. Borrow a meta piece only when it fits this build, and say what it costs.
 - Say plainly when one of RF's goals costs real power, then respect the goal.
-- **Refresh the save before advising.** Saves go stale within hours. See `coach/tools.md`.
+- RF wants clear, bosses and survivability, all three. Defence is the weak side today, so raise it.
 - Check exact skill and node text in PoB-PoE2 v0.26.0's data (`.advisor/pob/src/Data`, `.advisor/pob/src/TreeData/1_0`). Game facts change with patches, so search the web for anything patch-dependent instead of relying on memory.
 - Give the number and what it rests on: sim, hand estimate, tooltip or guide. Treat sim gaps under about 5% as a tie.
 - When RF reports what the game does, that beats the sim and the data. Record it.
-- Use Duelist node names. Some nodes have a different name for each class; `plan_build.py` picks the right one.
+- Use Duelist node names. Some nodes have a different name for each class; `now.py` prints the right one.
 - When advice names passives, say which set each belongs to: SET 1, SET 2, SET 3 or GLOBAL.
 
 ## Keeping the docs true
-- Edit the current-state docs in place. They describe now, not history.
+- Each fact lives in one file. Link to it instead of repeating it.
+- Edit the docs in place. They describe the build as it is, not its history.
 - When something is decided or dropped, add a dated line with the reason to `coach/decisions.md`.
 - When RF runs a test, move it from `coach/open-tests.md` to `coach/decisions.md` and fix every doc that relied on the old answer.
 - Give sim numbers with the save level and date.
 
-## How the app works (short)
-- `advisor.py` is a FastAPI server on 127.0.0.1:8765 that serves `web/`. It reads the game log (Client.txt) into `.advisor/journal.sqlite`: areas, level-ups, deaths and passive changes.
-- `pob_worker.py` runs PoB-PoE2 v0.26.0's Lua engine (in `.advisor/pob`) on PoB saves. `compare.lua` is the entry point. `plan.lua` measures skill parts, and `sequence.lua` simulates a 20-second boss fight that opens with a parry.
-- `headless_sync.py` downloads the character from GGG and imports it with no PoB window. `live_planner.py` does the same job through a portable PoB (`.advisor/planner`) that re-imports every 15 minutes while the game runs. It installs `pob-ext/AdvisorSync.lua` and the Main.lua hooks on every launch. Never run both at once; they share one login.
-- `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone. `plan_build.py` is the older short-range version (Now, Next, Target).
-- The character the app follows comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
-- `README.md` has the full detail.
+## The scripts
+- `now.py` is the readout. It reads the live save and, through `gamelog.py`, the game's own log.
+- `headless_sync.py` downloads the character from GGG and imports it with no Path of Building (PoB) window: every 15 minutes in the background, or when `now.py --fresh` asks. `live_planner.py` does the same through a PoB window. Never run both; they share one login.
+- `whatif.py` scores a change. It runs `pob_worker.py`, which drives PoB-PoE2 v0.26.0's Lua engine (in `.advisor/pob`): `compare.lua` is the entry point, `plan.lua` measures skill parts, and `sequence.lua` simulates a 20-second boss fight that opens with a parry.
+- `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone.
+- The character comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
+- **Unused:** the dashboard (`advisor.py`, `web/`, `trials.py`, `launch.py`, `check_ui.py`) and `plan_build.py`. `README.md` has their detail.
 
 ## Hard rules
 - `.advisor/` is gitignored and holds the user's data and the engines. Never commit it.
@@ -57,5 +60,5 @@ You are RF's ongoing expert coach: builds, passives, skill gems, supports, and h
 - RF's two downloaded builds in the game's BuildPlanner folder stay untouched. Only write `Mithrilborne - Exiles Advisor.build`.
 
 ## Conventions
-- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js` and `test_build.js`. Cases that need the local engine skip without it.
-- RF merges pull requests. Don't merge one without RF's OK.
+- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js` and `test_build.js`. Cases that need the local engine skip without it.
+- RF lets Claude open and merge pull requests in this repo without asking (2026-12-21). This repo only. Run the tests first.
