@@ -278,3 +278,14 @@ Note: Pit Fighter (Blood of the Arena) causes Blood Loss, not Bleeding. Bosses b
 1. Lock a sword to set III. Does the game allow a third lock?
 2. Can set III take Ruin while set II has it?
 3. Place War Banner from set III, swap to set I, and compare Sword Slash's tooltip inside and outside the banner.
+
+## Set III test results (RF, 2026-12-21) and the revised call
+1. **Weapons mix freely across sets.** Any weapon can sit in any combination of sets. So set III can hold the two swords at no gear cost.
+2. **Masteries are one per set.** Set III can't take Ruin while set II has it.
+3. **The banner bonus survives the swap, but War Banner bound to set III starves Glory.** Cause: War Banner is a persistent skill ("While active, Attacking enemies builds Glory", PoB skill text). Bound to set III, it's only active while set III is held, so attacks from sets I and II build no Glory for it.
+
+**Revised call: park set III. Bind War Banner to all sets again, and leave Intimidate unbound too.**
+- With the banner out, set III's job shrinks to Intimidate. Grandstanding there is about +1.8% boss damage while Intimidate is up, paid for with two swaps every 8 seconds. That is about break-even at best.
+- The banner passives (Bannerman, Reinforced Rallying) only help a banner placed from set III, which now means a manual swap before each placement. Not worth set slots or global points yet.
+- **Manifold Master stays.** It turns 6 passive points into weapon set points, which sets I and II use. That's its value, and set III doesn't have to earn anything.
+- Revisit set III when a skill turns up whose effect is fixed at cast and is worth a swap: a bigger warcry, or a debuff with its own scaling nodes.
