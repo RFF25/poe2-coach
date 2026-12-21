@@ -328,3 +328,22 @@ RF's version differs from the splits above. Only the skills whose own damage doe
    - Mastery: Consideration (+15% block) while parrying.
    - **Swap into set III before the boss swings** (manual swap while you wait), so Parry fires instantly. Bloodied Blade then swaps you back to set I.
    - Keep it if parry timing feels the same and the swaps don't break the rhythm. Drop it if they do. Step 1's gain stays either way.
+
+## "Deploy once, lasts the fight" skills for set III (RF's idea, 2026-12-21)
+Checked against PoB-PoE2 v0.26.0 skill and gem data. "Tier" is the uncut gem level needed; RF has a level 9 uncut.
+
+| Skill | Weapon | Tier | What it leaves behind | Fit |
+|---|---|---|---|---|
+| Artillery Ballista | Crossbow | — | Totem, 12s, Pinning and Maiming bolts | Bosses resist Pin (poise). 12s means ~2 recasts per fight, so 4 swaps. Scales off crossbow, projectile and totem nodes the build doesn't have. **No** |
+| Siege Ballista | Crossbow | — | Totem, 12s, exploding bolts | A damage skill with the same scaling problem. **No** |
+| Mortar Cannon + Sulphite Grenade | Crossbow | 11 + 0 | Totem, 12s, firing Sulphite: you gain 30% of damage as extra Lightning and +15% all resistances while in the blast | **The best idea on the list**, and fully elemental-swordsman. Blocked for now: Sulphite is tier 0 (not from uncut gems) and Mortar Cannon needs a level 11 uncut. Revisit if a Sulphite gem turns up |
+| Ancestral Warrior Totem | Mace | — | Totem using a socketed mace skill | Needs endurance charges and mace skills. **No** |
+| Storm Lance | Spear | — | Lodged spear that zaps lightning | Damage, short-lived. **No** |
+| Bloodhound's Mark | Any | 9 | Mark that lasts **as long as the target has Blood Loss**. Pit Fighter puts Blood Loss on every physical hit, so it lasts the whole fight. Blood Loss builds Heavy Stun (300%), and a Heavy Stun triggers a Blood Explosion | Fits the concept exactly, works with swords, no set III needed. But boss poise is huge (Sword Slash builds ~0.7% Heavy Stun per hit at level 35), so even with the mark expect ~1 Heavy Stun per 60+ hits. **Watch it for long fights, don't buy yet** |
+| Curses (Vulnerability, Elemental Weakness) | Any | — | Curse for a duration | Bosses take 50% less curse effect, and boss armour is tiny at this level. **No** |
+
+**Do totems keep working after you swap away?** Not in the data. One-minute test if it ever matters: place a ballista from set III, swap to set I, and watch whether it keeps firing.
+
+**Verdict:** no crossbow totem for now. The concept is right, but the totems that exist are 12-second damage or Pin tools, and the one that fits (Mortar Cannon with Sulphite) is gated by gems. Set III's live candidate stays the "in the thick" Parry and defence trial.
+
+**Off to the side (for sets I and II, not set III):** Shock and Awe (one- or two-handed sword) builds Glory by Shocking, then buffs your swords with lightning for a duration (added lightning plus Charged Bolts on melee hit). It's the elemental-swordsman version of War Banner. Worth a look when choosing gems.
