@@ -104,14 +104,14 @@ This is for the sockets you have now. The final five supports for each skill are
 
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
 
-**The 39 spare Spirit from Viper Idol (level 47, 2026-12-21): Time of Need**, 30 Spirit, bound to all sets. RF hasn't said yes or no yet.
-- At gem level 11 it heals 194 life every 9 seconds, about 22% of RF's 873, and removes curses and elemental ailments. At gem level 8, the lowest it can be cut at, it heals 117.
-- It is cut from an uncut Spirit gem, not a skill gem. By PoB's formula, level 11 needs 58 Strength and 24 Intelligence; RF has 104 and 43. The Intelligence comes from Apocalypse Grip.
-- **Then, if mana holds up without it:** drop Clarity I and put Cannibalism I (tier 3, red, 15 Spirit) in Time of Need's socket. It recovers 2% of life per kill. Total 135 of 139.
-- From gem data and by hand, not the sim: the sim can't score healing. It doesn't stop one-shots.
-- If the amulet or Blood Hide goes, so does the Spirit for this. Drop Time of Need first.
-
-**At 110 Spirit:** Deadly Herald (+20 Spirit) on Herald of Blood, only with a third socket. Or Vitality I on Blood of the Arena instead of Clarity I.
+**The 39 spare Spirit from Viper Idol (level 47, 2026-12-21).** RF has no open skill slot, so it goes into supports on the buffs already running, not a fourth buff. RF is leaning this way; nothing is socketed yet.
+1. **Vitality I** (tier 1, red, 20 Spirit) in Blood of the Arena's second socket: 1% of life per second, about 9 at 873 life, all the time. The save shows only Clarity I there; that the second socket is open is unverified. If it isn't, Vitality replaces Clarity.
+2. **Cannibalism I** (tier 3, red, 15 Spirit) in place of Clarity I, if mana holds up: 2% of life per kill, about 17. With both, 125 of 139 Spirit is used.
+- Keep both War Banner supports. The banner gives 25% more attack damage and 25% attack speed for 10 seconds, so Prolonged Duration I earns its place.
+- **Deadly Herald** (tier 3, green, 20 Spirit) on Herald of Blood is the damage option: +14% explosion damage in place of Lightning Attunement, +33% in place of Magnified Area II but with less reach (PoB, normal enemy). It doesn't fit beside Vitality. Better with a third socket.
+- **Time of Need** (30 Spirit, tier 8 uncut Spirit gem) heals more on bosses: 194 life every 9 seconds at gem level 11, and it clears curses and ailments. It needs a skill slot. Look again if set 3's totem goes.
+- Healing numbers are from gem data and by hand. The sim can't score them.
+- If the amulet or Blood Hide goes, so does the Spirit for this.
 
 **Untested idea for clear:** Eviscerate (tier 11). RF has spare level 11 uncut skill gems, so trying it is cheap.
 

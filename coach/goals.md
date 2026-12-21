@@ -29,7 +29,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 - Goal-level guidance and full paths beat a list of similarly named small nodes.
 - **RF is better than the tool at comparing gear.** Spend effort on skills, passives, sequences and combination maths, which can't be done in your head and which the game has no combat log for. RF still asks gear questions, and those deserve real answers.
 - RF catches real errors by asking "why". Check the mechanism again before defending a number.
-- RF has plenty of leftover level 11 uncut skill gems (2026-12-21), so skill gems aren't the constraint. Rare supports, sockets, Spirit and attributes are.
+- RF has plenty of leftover level 11 uncut skill gems (2026-12-21), so skill gems aren't the constraint. **Skill slots are full** (RF, 2026-12-21, counting Mortar Cannon and its grenade), so a new skill has to replace one. Rare supports, sockets, Spirit and attributes are also tight.
 - RF isn't following a guide (2026-12-19). The two other builds in the BuildPlanner folder are references.
 
 ## Finding gear and trading (RF, 2026-12-21)
