@@ -139,6 +139,11 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 
 **The freed skill slot:** Mortar Cannon's. Keep it for Time of Need once Act 5's 40 Spirit is in (see "Spirit" below). It heals on a timer in every set, so it isn't a shield button. Not now: RF has 4 free Spirit, and no running buff is worth dropping for it.
 
+**Raise Shield's supports** (PoB data, 2026-12-21). Blocking too much damage while it's raised can Heavy Stun RF, which is the way the button fails.
+1. **Steadfast II** (tier 3): 50% more Stun Threshold and double the Ailment Threshold while holding it. Steadfast I (tier 1) has only the stun part.
+2. **Mobility** (tier 3): cuts the 50% walking slow while holding it to about 37%, so RF can walk out behind the shield.
+- Cheap uncut supports do; don't spend the level 4s. Vanguard (Guard when the bash stuns) and damage supports don't fit a button RF only holds.
+
 **A different buff in set 3 only?** RF asked whether Time of Need should replace a buff just for the shield (2026-12-21). No.
 - It heals once every 8.9 seconds, and the shield is up for about 2, so it would usually miss. Nothing found says it heals on the swap.
 - Players reported set swaps delaying it for minutes. The 1.0.0 patch notes list a fix for its timer slowing down on swaps. Watch for it if RF runs it in Act 5.
