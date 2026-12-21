@@ -188,14 +188,22 @@ Bloodied Blade already has its third socket. Fight sim, level 34 save with the f
 | Order | Skill | Third support | Gain |
 |---|---|---|---|
 | Now, no orb needed | Sword Slash | Rapid Attacks I (owned) | **+5.1% boss.** RF confirmed in game (2026-12-20) that Sword Slash goes to 3 sockets on its own once any other skill has 3 |
-| 1 | Charged Slash | Close Combat I (tier 3, green) | Hit +12%, mostly clear |
+| 1 | Charged Slash | Chain I (tier 1, green) | +1 bounce, -30% damage after the first bounce. Replaces the earlier Close Combat I pick: RF wants the bolts to bounce more and further |
 | 2 | Blade Conduit | Lightning Attunement (tier 1, green) | Hit 1160 → 1325, about +1% boss, more Shock and clear |
 | 3 | Intimidate | Infernal Empowerment (owned) | Empowered kills combust. Not scored |
 | 4 | Rending Dash | A Brutality | Hit +19 to 25%, tiny on bosses |
 
-- Charged Slash moved ahead of Blade Conduit (2026-12-20) because RF uses it constantly. Per use, its third support adds about 55 damage and Blade Conduit's about 165 every 6 seconds, so Charged Slash wins past 3 uses per Blade Conduit. Blade Conduit is still about 1% better on bosses. With an orb but no level 3 uncut support, do Blade Conduit first.
+- Charged Slash is ahead of Blade Conduit (2026-12-20) because RF uses it constantly for clear. Blade Conduit is still about 1% better on bosses.
 - Not on Blade Conduit: Cooldown Recovery I or Close Combat I. Both lower the fight score by about 3%, probably from the extra mana.
 - Skip Parry, Arcane Parry, War Banner and Herald of Thunder.
 - **First Greater Jeweller's Orb (4 sockets) → Bloodied Blade with Open Wound.** Sword Slash may follow to 4 the same way (unverified).
 
 **Open Wound** (tier 1, red: enemies bleeding from the skill take 15% more physical damage from all sources) is the best next support cut. On Bloodied Blade in place of Brutality II it's worth about +5% over the 8 to 10 seconds after a parry and +1.3% over 20 seconds with one parry. As a fourth support it's about +9% and +5%. Estimate: added to a copy of the sim by hand, assuming 90% of the damage is physical and that Bloodied Blade's explosion bleed carries it.
+
+## Charged Slash: more bounces, further away (2026-12-20)
+RF's complaint is reach, not damage. A bolt only chains to an enemy within about 6 metres (PoE2 wiki), so more chains is the way to reach further. Base is 3 chains.
+1. **Volt** (tier 2, green) replaces Lightning Attunement: 4 charge per metre moved, up to 40. At full charge (10 metres), +1 chain and 40% of damage gained as Lightning. Mana cost +20%.
+2. **Chain I** (tier 1, green) in the third socket: +1 chain every time, 30% less damage after chaining. Take it out first if later bounces stop killing.
+- Final set: Elemental Armament II, Volt, Chain I. That's 5 chains on the first slash into a pack and 4 if RF hasn't moved.
+- Skip Chain II (+2 chains, -50%), Projectile Acceleration (speed only) and Ricochet I (terrain only).
+- PoB accepts all of these on Charged Slash but doesn't show the extra chains, so they need an in-game tooltip check. The passives that give lightning skills a chance to chain are more than 22 points away.
