@@ -1,0 +1,274 @@
+-- Keep one Path of Building session alive and score many passive trees in it.
+-- engine.py loads this once with a save, then calls SCORE with a tree as often as it likes.
+local xml, root = ...
+package.path='../runtime/lua/?.lua;../runtime/lua/?/init.lua;./?.lua'
+package.cpath='../runtime/?.dll'
+arg={}
+io.read=function() end
+print=function() end
+dofile('HeadlessWrapper.lua')
+-- The same gap compare.lua fills: PoB 0.26.0 ships the new sword skills with blank flags.
+-- Area is filled in too. RF's Charged Slash tooltip showed Attack Area Damage does reach it.
+for _,effect in pairs(data.skills) do
+  if effect.skillTypes and effect.skillTypes[SkillType.Melee] and effect.skillTypes[SkillType.Attack] and effect.statSets then
+    local blank=true
+    for _,set in ipairs(effect.statSets) do blank=blank and not next(set.baseFlags or {}) end
+    if blank then
+      for _,set in ipairs(effect.statSets) do
+        local shot,area=false,false
+        for _,s in ipairs(set.constantStats or {}) do shot=shot or s[1]=='base_number_of_projectiles' end
+        for _,s in ipairs(set.stats or {}) do area=area or s=='is_area_damage' end
+        if not shot then set.baseFlags={melee=true,area=area or nil} end
+      end
+    end
+  end
+end
+-- Lines PoB can't score, or scores wrongly, swapped for what they are worth on average in RF's fight. Hand estimates:
+local STANDIN={
+  -- PoB credits this on every hit. This build crits about 6% of the time.
+  {'Magnitude of Bleeding you inflict with Critical Hits',{}},
+  -- PoB drops it. War Banner stands about 60% of a fight (10 seconds, refilled by about 10 hits on a boss).
+  {'Banners also grant %+25%% to all Elemental Resistances',{'+15% to all Elemental Resistances'}},
+  -- A buff worth 30% armour and bleeding 10% faster for 8 seconds (poe2db), after each parry: about 60% of a fight.
+  {'Gain Champion of Theopolis for 8 seconds',{'18% increased Armour','Bleeding you inflict deals Damage 6% faster'}},
+}
+local function honest(tree,nodes)
+  for _,n in pairs(nodes) do
+    local lines,changed={},false
+    for _,line in ipairs(n.sd or {}) do
+      local swap
+      for _,s in ipairs(STANDIN) do if line:match(s[1]) then swap=s[2] end end
+      changed=changed or swap~=nil
+      for _,l in ipairs(swap or {line}) do lines[#lines+1]=l end
+    end
+    if changed then n.sd=lines tree:ProcessStats(n) end
+  end
+end
+local json=require('dkjson')
+local M=dofile(root..'/sequence.lua')
+loadBuildFromXML(xml,'Plan search')
+runCallback('OnFrame')
+honest(build.spec.tree,build.spec.tree.nodes)
+honest(build.spec.tree,build.spec.nodes)
+local groups=build.skillsTab.socketGroupList
+local config=build.configTab
+local input=config.configSets[config.activeConfigSetId].input
+
+local function find(id)
+  for i,g in ipairs(groups) do
+    local gem=g.gemList[1]
+    if gem and g.enabled and (gem.skillId==id or gem.gemData and gem.gemData.grantedEffectId==id) then return i end
+  end
+end
+local SS,BB,BC,CS=find('MeleeSwordSwordPlayer'),find('ChannelledBloodiedBladePlayer'),find('BladeConduitPlayer'),find('ChargedSlashPlayer')
+assert(SS and BB and BC and CS,'The save is missing a core skill')
+
+local ATTR={Str=1,Dex=2,Int=3}
+local function plant(tree,attrs)
+  local spec=build.spec
+  local list,modes={}, {}
+  for _,p in ipairs(tree) do
+    list[#list+1]=p[1]
+    if p[2]~=0 then modes[p[1]]=p[2] end
+  end
+  for id,which in pairs(attrs or {}) do spec:SwitchAttributeNode(tonumber(id),ATTR[which]) end
+  spec:ImportFromNodeList(nil,spec.curClassId,spec.curAscendClassId,0,list,modes,spec.hashOverrides or {},{})
+end
+
+-- PoB only doubles two-weapon skills that also carry a dual wield damage penalty.
+local both,effects={}, {}
+for _,gi in ipairs({SS,BB,BC,CS}) do
+  build.mainSocketGroup=gi
+  build.buildFlag=true
+  runCallback('OnFrame')
+  local skill=groups[gi].displaySkillList[groups[gi].mainActiveSkill or 1]
+  local effect,src=skill.activeEffect.grantedEffect,skill.activeEffect.srcInstance
+  src.statSet=src.statSet or {}
+  effects[gi],both[gi]={effect=effect,src=src},{}
+  for n,s in ipairs(effect.statSets) do
+    local hits,known=false,false
+    for _,x in ipairs(s.stats or {}) do hits=hits or x=='display_skill_hits_with_both_weapons_when_dual_wielding' end
+    for _,x in ipairs(s.constantStats or {}) do known=known or x[1]=='active_skill_damage_+%_final_while_dual_wielding' end
+    both[gi][n]=hits and not known
+  end
+end
+local calc
+local function open(gi,set)
+  for i,g in ipairs(groups) do
+    if i==SS or i==BB or i==BC or i==CS then g.set1,g.set2,g.set3=set==1,set==2,set==3 end
+  end
+  build.itemsTab.activeItemSet.weaponSet=set
+  build.mainSocketGroup=gi
+  return effects[gi].effect,effects[gi].src
+end
+
+-- Every part of one skill as sequence.lua wants it. Stance parts are measured Readied.
+local free
+local adding,removing -- passives to count on top of the planted tree (connected or not), or to leave out
+-- wanted lists the parts to measure. The first one also gives the character's own stats if stats is true.
+local function measure(gi,set,wanted,stats)
+  local effect,src=open(gi,set)
+  local k={id=effect.id,name=effect.name,cost=0,cooldown=0,parts={},rage=0,dual=true}
+  for i,n in ipairs(wanted) do
+    src.statSet[effect.id]=n
+    local cond={'UsedSkillFromReadyStanceRecently'}
+    if (M.stanceParts[effect.id] or {})[n] then cond[2]='Readied' end
+    local o=calc({conditions=cond,addNodes=adding,removeNodes=removing},false,nil,not (stats and i==1))
+    local speed=o.Speed or 0
+    local part={hit=speed>0 and (o.TotalDPS or 0)/speed*(both[gi][n] and 2 or 1) or 0,time=speed>0 and 1/speed or 0,
+      bleed=o.BleedDPS or 0,bleedTime=o.BleedDuration or 0,shock=math.min(1,(o.ShockChance or 0)/100),
+      area=o.AreaOfEffectMod or 1,chain=o.ChainMax or 0,projectiles=o.ProjectileCount or 0}
+    if i==1 then
+      k.cost,k.cooldown=o.ManaCost or 0,o.Cooldown or 0
+      k.out=o
+    end
+    if k.cooldown>0 then part.time=free or .5 end
+    k.parts[n]=part
+  end
+  src.statSet[effect.id]=1
+  if gi==SS and set==1 then free=k.parts[1].time end
+  return k
+end
+
+-- The same blend whatif.py uses: the biggest hit of each type RF can take, and the overall hit pool.
+local function tough(o)
+  local sum,n=0,0
+  for _,t in ipairs({'Physical','Fire','Cold','Lightning'}) do
+    local v=o[t..'MaximumHitTaken']
+    if v and v>0 and v<math.huge then sum=sum+math.log(v) n=n+1 end
+  end
+  return math.exp((sum/n+math.log(o.TotalEHP))/2)
+end
+local KEEP={'Life','Mana','Armour','Evasion','EnergyShield','FireResist','ColdResist','LightningResist','ChaosResist','TotalEHP',
+  'PhysicalMaximumHitTaken','FireMaximumHitTaken','ColdMaximumHitTaken','LightningMaximumHitTaken','ChaosMaximumHitTaken',
+  'LifeRegenRecovery','LifeLeechRate','LifeLeechGainRate','ManaRegenRecovery','ManaUnreserved','Str','Dex','Int','ReqStr','ReqDex','ReqInt','SpiritUnreserved','MovementSpeedMod',
+  'EffectiveBlockChance','DeflectionRating','DeflectChance','EvadeChance','PhysicalDamageReduction','StunThreshold'}
+local function stats(o) local r={} for _,k in ipairs(KEEP) do local v=o[k] if type(v)=='number' and v<math.huge then r[k]=v end end return r end
+
+local fx
+local function states()
+  open(SS,1)
+  local function state(key,value)
+    local before=calc({conditions={}},false).TotalDPS
+    local old=input[key]
+    input[key]=value
+    config:BuildModList()
+    local after=calc({conditions={}},false).TotalDPS
+    input[key]=old
+    config:BuildModList()
+    return after/before
+  end
+  fx={intimidated=state('conditionEnemyIntimidated',true),shocked=state('conditionEnemyShocked',true),rage=1}
+end
+
+-- Packs: normal enemies, with kills in the last few seconds. Bosses: neither. Extra settings come from the caller.
+local PACK={enemyIsBoss='None',conditionKilledRecently=true,multiplierKilledRecently=10}
+local function settings(pack,extra)
+  local old={}
+  for _,set in ipairs({pack and PACK or {},extra or {}}) do
+    for k,v in pairs(set) do if old[k]==nil then old[k]={input[k]} end input[k]=v end
+  end
+  config:BuildModList()
+  return function() for k,v in pairs(old) do input[k]=v[1] end config:BuildModList() end
+end
+local function settle(q)
+  plant(q.tree,q.attrs)
+  open(SS,1)
+  build.buildFlag=true
+  runCallback('OnFrame')
+  calc=build.calcsTab:GetMiscCalculator(build)
+end
+local function run(q)
+  if q.toughOnly then
+    local undo=settings(false,q.set)
+    local a,b=measure(SS,1,{1},true),measure(CS,2,{2},true)
+    undo()
+    return json.encode({tough1=tough(a.out),tough2=tough(b.out),set1=stats(a.out),set2=stats(b.out)})
+  end
+  local r={}
+  if not q.only or q.only==1 then
+    local undo=settings(false,q.set)
+    if not fx then states() end
+    free=nil
+    local kit={skills={measure(SS,1,{1,2,3},true),measure(BB,1,{1,2}),measure(BC,1,{1})},free=1,delay=.15,rage=0,parry={duration=2,more=50}}
+    local o=kit.skills[1].out
+    -- Mana is a gear and flask question, so it is reported and never limits the score.
+    kit.mana,kit.regen=1e9,0
+    r.manaCost=kit.skills[2].cost
+    for _,k in ipairs(kit.skills) do for _,p in ipairs(k.parts) do p.fx=fx end end
+    -- RF's own order: Blade Conduit is already down, so the fight starts on the parry.
+    -- One fixed length would reward whatever finishes just in time, so average fights of 12 to 24 seconds.
+    local plan,f={opener={2,1},loop={2,1,3}}
+    local sum,n=0,0
+    for window=12,24 do f=M.simulate(kit,plan,window,{parried=true}) sum=sum+f.total/window n=n+1 end
+    -- That is one parry at the start. RF parries again when they can, so half the score is a parry every 7 to 9 seconds.
+    local again=0
+    for window=7,9 do again=again+M.simulate(kit,plan,window,{parried=true}).total/window/3 end
+    r.boss,r.burst=(sum/n+again)/2,M.simulate(kit,plan,6,{parried=true}).total/6
+    r.tough1,r.set1=tough(o),stats(o)
+    if q.detail then
+      r.parts={}
+      for i,k in ipairs(kit.skills) do r.parts[i]={name=k.name,cost=k.cost,cooldown=k.cooldown,parts={}} for n,p in ipairs(k.parts) do r.parts[i].parts[n]={hit=p.hit,time=p.time,bleed=p.bleed,bleedTime=p.bleedTime,area=p.area} end end
+      r.uses=f.uses r.bleed=f.bleed r.fx=fx
+    end
+    undo()
+  end
+  if not q.only or q.only==2 then
+    local undo=settings(true,q.set)
+    local bb,cs=measure(BB,2,{1}),measure(CS,2,{2,3})
+    -- One pack cycle: hold Bloodied Blade for Ready Stance, then Charged Slash. Three spin hits, two already counted.
+    local spin,bolt=cs.parts[2],cs.parts[3]
+    local time=bb.parts[1].time+spin.time
+    r.clearHit=spin.hit*1.5+bolt.hit
+    r.clear=(spin.hit*1.5*spin.area^.5+bolt.hit)/time
+    r.area,r.chain=spin.area,bolt.chain
+    if q.detail then r.clearParts={spin=spin.hit*1.5,bolt=bolt.hit,time=time,projectiles=bolt.projectiles} end
+    undo()
+    -- Judge toughness against the same boss in both sets. Small pack hits flatter armour, and they aren't what kills RF.
+    undo=settings(false,q.set)
+    cs=measure(CS,2,{2},true)
+    r.tough2,r.set2=tough(cs.out),stats(cs.out)
+    undo()
+  end
+  return json.encode(r)
+end
+-- Each candidate alone on top of one tree, as if it were global: {{node,node...},...}. Returns a line per candidate.
+VALUES=function(text)
+  local q=json.decode(text)
+  local ok,out=pcall(function()
+    settle(q)
+    local rows={}
+    for i,list in ipairs(q.tries) do
+      adding,removing={}, {}
+      -- A negative id means: the same tree without that node.
+      for _,id in ipairs(list) do
+        local n=build.spec.nodes[math.abs(id)]
+        if id<0 then removing[n]=true else n.allocMode=n.allocMode or 0 adding[n]=true end
+      end
+      if not next(adding) then adding=nil end
+      if not next(removing) then removing=nil end
+      rows[i]=run(q)
+      adding,removing=nil,nil
+      if i%40==0 then collectgarbage() end -- each worker would otherwise grow past a gigabyte
+    end
+    return '['..table.concat(rows,',')..']'
+  end)
+  adding,removing=nil,nil
+  return ok and out or json.encode({error=tostring(out)})
+end
+SCORE=function(text)
+  local q=json.decode(text)
+  local ok,out=pcall(function() settle(q) return run(q) end)
+  return ok and out or json.encode({error=tostring(out)})
+end
+-- What the passives say, with this class's own names and text.
+NODES=function()
+  local out={}
+  for id,n in pairs(build.spec.nodes) do
+    if type(id)=='number' and not n.ascendancyName and n.type~='ClassStart' then
+      out[#out+1]={id=id,name=n.dn or n.name,type=n.type,stats=n.sd,attr=n.isAttribute or nil}
+    end
+  end
+  return json.encode(out)
+end
+return 'ready'

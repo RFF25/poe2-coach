@@ -1,27 +1,63 @@
-import re,collections
-T=open('/home/user/pob/src/TreeData/1_0/tree.lua').read()
-blocks=re.findall(r'\n\t\t\[\d+\]=\{\n((?:(?!\n\t\t\},).)*?\n\t\t\tskill=(\d+),(?:(?!\n\t\t\},).)*)',T,re.S)
-N={}
-for b,s in blocks:
-    nid=int(s)
-    name=re.search(r'\bname="([^"]*)"',b)
-    head=b.split('options=')[0] if 'options=' in b else b
-    stats=re.findall(r'\[\d+\]="((?:[^"\\]|\\.)*)"',head.split('stats=')[1].split('\n\t\t\t}')[0]) if 'stats=' in head else []
-    duel=None
-    if 'options=' in b and 'Duelist=' in b:
-        db=b.split('Duelist=')[1]
-        dn=re.search(r'\bname="([^"]*)"',db); ds=re.findall(r'\[\d+\]="((?:[^"\\]|\\.)*)"',db.split('stats=')[1].split('\n\t\t\t\t}')[0]) if 'stats=' in db else []
-        duel=(dn.group(1) if dn else None, ds)
-    conns=[int(x) for x in re.findall(r'\bid=(\d+)', b.split('connections=')[1].split('\n\t\t\t}')[0])] if 'connections=' in b else []
-    sid=re.search(r'\bstringId="([^"]*)"',b)
-    N[nid]=dict(name=(duel[0] if duel and duel[0] else name.group(1) if name else '?'),stats=[x.replace('\\n',' ; ') for x in (duel[1] if duel and duel[1] else stats)],
-        conns=conns, asc='ascendancyName' in b, start='classesStart' in b, img='isOnlyImage=true' in b,
-        kind='K' if 'isKeystone=true' in b else 'N' if 'isNotable=true' in b else 'J' if 'isJewelSocket=true' in b else 's',
-        sid=sid.group(1) if sid else None, attr='isAttribute=true' in b)
-G=collections.defaultdict(set)
-for k,v in N.items():
-    if v['asc'] or v['img']: continue
-    for c in v['conns']:
-        if c in N and not N[c]['asc'] and not N[c]['img']:
-            G[k].add(c); G[c].add(k)
-def nm(n): return f"{n} {N[n]['name']}"
+"""The Duelist passive tree as a graph, read from PoB's tree.lua."""
+import collections
+import re
+
+import engine
+
+START = 50986  # the Duelist start
+
+def load():
+    """(neighbours, info). info: node -> name, stats, kind ('N' notable, 'K' keystone, 'J' jewel, 'A' attribute, 's' small)."""
+    text = (engine.POB / 'src/TreeData/1_0/tree.lua').read_text(encoding='utf-8').replace('\r\n', '\n')
+    info, links = {}, {}
+    for nid, body in re.findall(r'\n\t\t\[(\d+)\]=\{\n(.*?)\n\t\t\}', text, re.S):
+        body = '\n' + body
+        own = lambda key: re.search(r'\n\t\t\t' + key, body)
+        if own('ascendancyName') or own('isOnlyImage'):
+            continue
+        # A switchable node carries another name and text for each class. Prefer the Duelist's.
+        source, depth = body, r'\n\t\t\t'
+        mine = re.search(r'\n\t\t\t\t(?:\[")?Duelist(?:"\])?=\{(.*?)\n\t\t\t\t\}', body, re.S)
+        if mine:
+            source, depth = '\n' + mine[1], r'\n\t\t\t\t\t'
+        name = re.search(depth + r'name="([^"]*)"', source) or re.search(r'\bname="([^"]*)"', body)
+        stats = re.search(depth + r'stats=\{(.*?)\n\t+\}', source, re.S)
+        kind = ('J' if own('isJewelSocket=true') else 'K' if own('isKeystone=true') else 'N' if own('isNotable=true')
+                else 'A' if own('isAttribute=true') else 's')
+        joined = re.search(r'\n\t\t\tconnections=\{(.*?)\n\t\t\t\}', body, re.S)
+        info[int(nid)] = dict(name=name[1] if name else '?', kind=kind, start=bool(own('classesStart')),
+                              stats=re.findall(r'"((?:[^"\\]|\\.)*)"', stats[1]) if stats else [])
+        links[int(nid)] = [int(x) for x in re.findall(r'\bid=(\d+)', joined[1])] if joined else []
+    near = collections.defaultdict(set)
+    for a, others in links.items():
+        for b in others:
+            if b in info:
+                near[a].add(b)
+                near[b].add(a)
+    return near, info
+
+def loose(tree, near):
+    """Nodes that don't connect to the start: a set's node may lean on global nodes and its own set, never another set."""
+    bad = []
+    for mode in (0, 1, 2, 3):
+        usable = {n for n, m in tree.items() if m in (0, mode)} | {START}
+        seen, queue = {START}, [START]
+        while queue:
+            for v in near[queue.pop()]:
+                if v in usable and v not in seen:
+                    seen.add(v)
+                    queue.append(v)
+        bad += [n for n, m in tree.items() if m == mode and n in near and n not in seen]
+    return bad
+
+def distance(tree, near, info, limit):
+    dist = {n: 0 for n in tree if n in near} | {START: 0}
+    queue = collections.deque(dist)
+    while queue:
+        u = queue.popleft()
+        if dist[u] < limit:
+            for v in near[u]:
+                if v not in dist and not info[v]['start']:
+                    dist[v] = dist[u] + 1
+                    queue.append(v)
+    return dist
