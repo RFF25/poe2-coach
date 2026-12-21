@@ -148,8 +148,8 @@ Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem
 
 **Uncut skill gems**
 1. Any level 5 to 8 → **Galvanic Rounds** (tier 5), which opens set III. RF has no crossbow skill yet. Don't spend a 9 on it unless nothing lower drops.
-2. Level 9 → **Intimidate** 6 → 9: its shockwaves hit 21% harder (62% → 75%) in both sword sets, which the sim doesn't count. Mana cost goes from 33 to 42.
-3. Level 9 → **Charged Slash** 8 → 9 (+6% hit): set II's main clear skill.
+2. Level 9 → **Charged Slash** 8 → 9 (+6% hit): set II's main clear skill. First because RF's goal is a full screen clear from it.
+3. Level 9 → **Intimidate** 6 → 9: its shockwaves hit 21% harder (62% → 75%) in both sword sets, which the sim doesn't count. Mana cost goes from 33 to 42.
 4. Level 9 → **Rending Dash** 7 → 9 (+13% hit).
 5. From level 36, level 10s → Bloodied Blade, then Blade Conduit (+5 to 6% each), then Charged Slash.
 - Don't unlock: Gladiator's Prowess (−0.5% woven in), Cyclone (−11%), Engage, Perforate, Haemorrhage. Echoing Strikes needs Frenzy Charges. Rending Dash makes them on kills, but Bloodied Blade spends them too, so it's a possible later clear pick and not a priority.
@@ -207,3 +207,9 @@ RF's complaint is reach, not damage. A bolt only chains to an enemy within about
 - Final set: Elemental Armament II, Volt, Chain I. That's 5 chains on the first slash into a pack and 4 if RF hasn't moved.
 - Skip Chain II (+2 chains, -50%), Projectile Acceleration (speed only) and Ricochet I (terrain only).
 - PoB accepts all of these on Charged Slash but doesn't show the extra chains, so they need an in-game tooltip check. The passives that give lightning skills a chance to chain are more than 22 points away.
+
+### Goal: full screen clear from Charged Slash (RF, 2026-12-20)
+- **Quality is the best upgrade: 0.1 chains per 1%, so +2 chains at 20% with no damage penalty** (PoB data). The gem is at 0%. The PoE2 wiki says a Gemcutter's Prism adds 5% (older guides say 1%), so 2 prisms per chain. All prisms go here.
+- Order: Volt, prisms, Chain I with the next Jeweller's Orb, level 9 uncut, then Multishot II (tier 2: +2 bolts, -25% damage, -20% attack speed) if it ever gets a fourth socket.
+- With the first four, 5 bolts chain 7 times instead of 3: up to 40 hits per slash instead of 20. Each chain needs another enemy within about 6 metres, and the bolts only come from Ready Stance.
+- To test later: Echoing Strikes (tier 9, 11.2 second cooldown, needs a Frenzy Charge). Charged Slash is tagged Strike, but whether the afterimages throw bolts is unconfirmed.
