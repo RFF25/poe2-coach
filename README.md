@@ -97,3 +97,6 @@ Python 3.12 with FastAPI, Uvicorn and Pillow. Run `python -m pip install -r requ
 [GGG third-party guidelines](https://www.pathofexile.com/developer/docs) · [Act 2 area reference](https://poe2db.tw/us/Act_2)
 
 This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
+## Your own build file
+`python plan_build.py .advisor/planner/Builds/Live/Mithrilborne.xml Mithrilborne-plan.xml` writes a Path of Building build from the live save. It has three tree sets (Now, Next, Target) with weapon set I, II and III nodes, a note on each planned node, the boss config the coach sims with, and a Notes tab with the rotation and open tests. The plan comes from `coach/weapon-sets.md`. Import it in Path of Building with Import/Export Build, or put it in the Builds folder (not Builds/Live, which the planner overwrites).
