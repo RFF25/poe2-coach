@@ -347,3 +347,11 @@ Checked against PoB-PoE2 v0.26.0 skill and gem data. "Tier" is the uncut gem lev
 **Verdict:** no crossbow totem for now. The concept is right, but the totems that exist are 12-second damage or Pin tools, and the one that fits (Mortar Cannon with Sulphite) is gated by gems. Set III's live candidate stays the "in the thick" Parry and defence trial.
 
 **Off to the side (for sets I and II, not set III):** Shock and Awe (one- or two-handed sword) builds Glory by Shocking, then buffs your swords with lightning for a duration (added lightning plus Charged Bolts on melee hit). It's the elemental-swordsman version of War Banner. Worth a look when choosing gems.
+
+## Spending 2 leftover weapon set points (2026-12-21)
+- **Both points: 21721 then 55066, in set I *and* set II.** That's +12% attack damage against bleeding enemies per node.
+  - Set I: +6.1% boss damage in the sim.
+  - Set II: the clear opens with Bloodied Blade, so Charged Slash mostly hits bleeding enemies. Projectiles that chain into fresh packs don't get it.
+- Not Coagulation (9290). In the sim it only reaches 6.6% for 4 points, against 9.3% for 3 points to 19796. The notable itself adds almost nothing: it scales Blood Ground, which the build barely makes.
+- Flash Storm for set II is 6 points from set II's tree (it would re-buy 55802 and 58814), so it's not a 2-point option.
+- Mortar Cannon does nothing on its own. It's a totem that fires a socketed grenade skill with faster cooldowns. Sulphite Grenade is the crossbow grenade whose blast gives 30% of damage as extra lightning. It's tier 0, so it can't be cut from an uncut gem.
