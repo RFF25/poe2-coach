@@ -40,6 +40,7 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 - **Spending while leveling** (RF agreed, 2026-12-21). Gear bought now gets replaced within 15 to 20 levels, so keep it cheap. Starting numbers, until real prices say otherwise:
   - About 1 exalted per slot, up to about 3 for the off-hand sword.
   - Only for a gain of at least 10%.
-  - One shopping trip every 5 to 10 levels, not item by item.
+  - One shopping trip at a time, not item by item. **How soon to look again depends on the gear** (RF, 2026-12-21): each check-in sets the next one for each slot, 3 to 5 levels later. A slot that is still weak gets 3, a strong one gets 5 or is left alone. An amazing sword doesn't need a look 3 levels later; weak armour does.
+  - Never on a timer. Shop at a check-in or when RF asks, and bring it up between fights or in town, not mid-map.
   - Save the bulk of the currency for about level 65, when gear starts to last.
 - Say when self-found is good enough. Trading is a tool, not the default.
