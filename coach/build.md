@@ -124,7 +124,9 @@ Three ideas have been measured. They are reference data, not a shortlist (level 
 
 The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% fire and cold resistance. A crest or tower shield grants Raise Shield; a targe or buckler grants Parry instead.
 
-**The freed skill slot:** Mortar Cannon's. Time of Need heals 226 life every 8.9 seconds at gem level 12 in every set, but takes 30 Spirit and RF has 4 free. Look again after Act 5's 40 Spirit.
+**The freed skill slot:** Mortar Cannon's. Keep it for Time of Need once Act 5's 40 Spirit is in (see "Spirit" below). It heals on a timer in every set, so it isn't a shield button. Not now: RF has 4 free Spirit, and no running buff is worth dropping for it.
+
+**Levelling the buffs instead** (gem data, 2026-12-21): War Banner gains only radius from 10 to 12. Herald of Thunder 12 gives 13% more damage and a third charged hit, but needs 82 Dexterity and RF has 79. Herald of Blood 12 gives about 13% more hit damage and fits today. Heralds are a small part of pack damage, so all of these are small.
 
 **Buying the shield** (RF asked for a very cheap rare, 2026-12-21; bought for 1 Regal and worn in set 3).
 - **Only pure Strength tower shields.** They grant Raise Shield, and RF's Strength covers them (48 to 69 at these levels). Targes and bucklers grant Parry. Crests need Intelligence RF doesn't have.
@@ -166,7 +168,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - **Vitality II** (tier 4, 40 Spirit) gives 18, but RF has 39 free, 1 short. It fits only if Clarity I comes out, which costs 15% of mana regeneration (30 a second to about 25.6). The nearest passive that saves Spirit is 5 points away (Herald Reservation 22188), so wait for the Act 5 Spirit below.
 2. **Cannibalism I** (tier 3, red, 15 Spirit) in one of Blood of the Arena's open sockets: 2% of life per kill, about 18, with no orb and nothing removed. With Vitality I and Clarity I, 135 of 139 Spirit is used.
 - **"This support can't be socketed into this skill" can just mean not enough Spirit** (RF worked it out, 2026-12-21). A skill can hold several Spirit supports. Check the cost first.
-- **Act 5 gives +40 more Spirit for good:** kill the boss of the Blighted Crypt, then use the Gemcrust Skull it drops (several 1.0 guides, 2026-12-21; PoB has the same +40 but still places it in Kriar Village, from before 1.0). RF's 139 is 60 from Acts 1 and 3, 42 from Blood Hide and 37 from Viper Idol. At 179, upgrade Vitality I to II and Cannibalism I to II, and keep Clarity I: 170 used.
+- **Act 5 gives +40 more Spirit for good:** kill the boss of the Blighted Crypt, then use the Gemcrust Skull it drops (several 1.0 guides, 2026-12-21; PoB has the same +40 but still places it in Kriar Village, from before 1.0). RF's 139 is 60 from Acts 1 and 3, 42 from Blood Hide and 37 from Viper Idol. At 179, put **Time of Need** (30) in Mortar Cannon's old slot first: at gem level 12 it heals 226 every 8.9 seconds, about 25 a second, against 9 more from Vitality II for 20 Spirit. RF has a level 12 uncut Spirit gem to keep for it.
 - **Each Spirit support works once per rank** across the whole character (GGG developer post, 2025-08-31).
 - Keep both War Banner supports. The banner gives 25% more attack damage and 25% attack speed for 10 seconds, so Prolonged Duration I earns its place.
 - **Deadly Herald** (tier 3, green, 20 Spirit) on Herald of Blood is the damage option: +14% explosion damage in place of Lightning Attunement, +33% in place of Magnified Area II but with less reach (PoB, normal enemy). It doesn't fit beside Vitality. Better with a third socket.
