@@ -1,0 +1,101 @@
+# Skills and support gems for Mithrilborne
+
+Checked 2026-12-20 on the level 33 save (headless refresh, 6:56 PM). Numbers come from the app's fight sim: a level 33 boss, 20 seconds, opening with a parry, supports up to tier 2. Gem tiers and requirements come from PoB-PoE2 v0.26.0 (`src/Data/Gems.lua`). Set plan and passives: `coach/weapon-sets.md`.
+
+## Rules that shape the layout
+- **Duplicate supports are allowed** since 0.3 (The Third Edict). The same support can sit on several skills. Two supports of one family (Elemental Armament I and II) can't share one skill.
+- **Uncut gems.** An uncut skill gem of level N cuts any skill of tier N or lower, at level N, or raises an owned skill to N. An uncut support gem of level N cuts a support of tier N or lower. The Roman numeral is not the tier (Rapid Attacks II is tier 4).
+- **Gem level caps by character level:** gem 9 needs level 31, gem 10 needs 36, gem 11 needs 41. At level 33 the cap is 9.
+- **Spirit costs don't grow with level.** War Banner and Arcane Parry stay 30 each (60 of 61 Spirit).
+
+## What the sim found
+Base fight score = current setup. Each line was scored on its own copy of the save.
+
+| Change | Boss damage |
+|---|---|
+| Sword Slash: Elemental Armament II + Lightning Attunement (instead of Rapid Attacks I + Elemental Armament I) | **+11.0%** |
+| Sword Slash: Brutality II + Rapid Attacks I (all physical) | +11.0% (a tie, and it gives up the elemental theme) |
+| Sword Slash: Lightning Attunement + Rapid Attacks I | +5.1% |
+| Sword Slash: Elemental Armament II + Rapid Attacks I | +1.3% |
+| Every skill gem raised to 9 | +4.1% (Bloodied Blade hits 323 → 385) |
+| All of the above together, Perforate removed | **+15.1%** |
+| Add Blade Conduit 9, woven on cooldown | +8.8% on today's save, +12.4% on the upgraded one |
+
+Other weave values on the upgraded save (each added alone to the Sword Slash / Bloodied Blade loop): Bloodied Blade +20%, Intimidate +16%, Rending Dash +9%, Charged Slash +7%, Perforate negative. Bloodied Blade keeps Rapid Attacks I + Rage I (the sim's best pair). Brutality II there adds 0.4%, so leave it.
+
+Elemental Armament II with Lightning Attunement is a real pair: Attunement adds lightning, and Armament multiplies elemental damage. Either alone is worth half or less.
+
+**Blade Conduit** (tier 9 sword skill): a lightning nova of 219% damage around you with both swords, 100% converted to lightning, 6 second cooldown, leaves Shocked Ground for 4 seconds. It's the biggest single hit available (573 against Sword Slash's 408). The sim uses a plain one-hit model for it and doesn't count the Shocked Ground, so its real value is higher. **Unverified in game:** that a boss standing in Shocked Ground stays Shocked, which would make it a better Shock opener than Charged Slash.
+
+## Recommended layout
+| Bound to | Skill | Supports | Job |
+|---|---|---|---|
+| I only | Parry | Steadfast I, Prolonged Duration I | Boss opener |
+| Any set | Bloodied Blade | Rapid Attacks I, Rage I | Parried spender, pack opener |
+| Any set | **Blade Conduit (new, 9)** | Elemental Armament I, Rapid Attacks I (both freed from Sword Slash and Perforate) | Shock + nova in both sets |
+| Weapon (both) | Sword Slash | **Elemental Armament II, Lightning Attunement** | Filler from Ready/Blood Stance |
+| II (and I as opener) | Charged Slash | Lightning Attunement, Elemental Armament II | Clear spin + chains |
+| Both | Intimidate | Raging Cry, Tireless | Weave on cooldown |
+| Both | Rending Dash | Life Drain, Sharpened Blades | Gap closer, +9% when woven |
+| All | War Banner (Magnified Area I), Arcane Parry | unchanged | Spirit buffs |
+| **Remove** | Perforate | frees Retaliate I and Rapid Attacks I | |
+
+Boss order to try: Blade Conduit (Shock + Shocked Ground) → Intimidate → Parry → Bloodied Blade → Sword Slash from Blood Stance, then the Bloodied Blade / Sword Slash loop with Intimidate and Blade Conduit on cooldown. Keep Charged Slash as the opener if Shocked Ground doesn't hold the Shock.
+
+## What to cut from RF's stash (2026-12-21)
+Stash: uncut skill gems 9, 9, 8, 6; uncut support gems 3, 3, 2, 2, 2; one Lesser Jeweller's Orb (sets a skill gem to 3 support sockets).
+
+**Rule found along the way:** each socketed support costs about 5 of its colour's attribute (the save's requirements match: 8 red supports = 40 Str, 6 green = 30 Dex). With 7 Int, Magnified Area I on War Banner is the only blue support you can run. Blue picks like Elemental Penetration need that slot.
+
+**Jeweller's Orb → Bloodied Blade, third support Brutality II.** Fight sim, against today's save:
+| Option | Boss damage |
+|---|---|
+| Recommended layout, no orb | +15.5% |
+| + orb on Bloodied Blade, Brutality II (hit 385 → 471) | **+20.9%** |
+| + orb on Blade Conduit, Elemental Penetration (War Banner gives up Magnified Area) | +17.0% |
+| Elemental Penetration replacing Rapid Attacks I on Blade Conduit, no orb | +17.0% (same, so this one doesn't need the orb) |
+| + orb on Blade Conduit, Cooldown Recovery I | +15.5% |
+Sword Slash comes from the weapon, not a gem, so the orb can't target it (Jeweller's Orbs work on skill gems; unverified for weapon skills). Bloodied Blade is core in both sets for the rest of the game.
+
+**Uncut skill gems**
+1. 9 → Blade Conduit (new).
+2. 9 → Bloodied Blade 6 → 9.
+3. 8 → Charged Slash 7 → 8. For bosses, Intimidate 8 and Charged Slash 8 are both worth about 1%, so the tie goes to set II's main clear skill, which the sim can't score.
+4. The level 6 gem is an **uncut spirit gem** (RF, 2026-12-21). See Spirit below.
+
+## Spirit (61, War Banner + Arcane Parry = 60, both on all three sets)
+- **Arcane Parry only works with Parry, and Parry is set I only.** In sets II and III it reserves 30 Spirit for nothing.
+- **Spirit is reserved per weapon set** (community guides, e.g. conquestcapped's Spirit guide: a persistent skill assigned to a set needs enough unreserved Spirit in that set; not official text, **unverified in game**). If that holds, binding Arcane Parry to set I alone frees 30 Spirit in sets II and III.
+- **Level 6 spirit gem → Herald of Thunder, bound to set II only.** It's tier 4, costs 30, and fits the elemental clear: kill a Shocked enemy (Charged Slash and Blade Conduit Shock easily) and your next attack hits release lightning bolts around them.
+- Don't spend it on Arcane Parry 5 → 6. That only raises Arcane Wave from 158% to 170% damage, and the Spirit cost stays 30.
+- **Next spirit gem: Attrition for set I** (tier 4, 30), in place of Arcane Parry. It gives +1% more hit damage against Rares and Uniques per second you've fought them, up to +45% at level 6, and Culling Strike after 38 seconds. That's about +10% averaged over a 20-second fight and far more on long bosses. Hand estimate: the fight sim doesn't model it.
+- Set III keeps War Banner and 30 free Spirit for a debuff skill once the weapon is chosen.
+- Test in game: unbind Arcane Parry from sets II and III, cut Herald of Thunder, bind it to set II and check it activates.
+
+**Uncut support gems**
+- 2 → Elemental Armament II (Sword Slash).
+- 2 → Lightning Attunement (Sword Slash).
+- 2 → Brutality II (Bloodied Blade's third socket).
+- 3 → Cooldown Recovery I on Rending Dash, replacing Sharpened Blades (+59% Rending Dash damage per PoB with Brutality; not checked in the fight sim).
+- 3 → hold, or Close Combat I if Sword Slash goes physical (below).
+
+**The elemental cost on Sword Slash.** At tier 3, the fight sim's best Sword Slash pair is Brutality II + Close Combat I, **+7% boss damage** over Elemental Armament II + Lightning Attunement. The recommendation stays elemental because of goal 3. To go physical instead: lvl 2 → Brutality II (a second copy), lvl 3 → Close Combat I, and skip Elemental Armament II and Lightning Attunement.
+
+**Not modelled yet:** Blood Beak (RF's new main hand: +1 to melee skills, high physical damage) isn't in a save. Re-check the Sword Slash choice once the sync picks it up, since more physical damage favours Brutality.
+
+## Re-check with Blood Beak (level 34 save, 2026-12-20 7:44 PM)
+RF's cuts so far: Blade Conduit 9 (no supports yet), Bloodied Blade 9 with the Jeweller's Orb and Brutality II, Charged Slash 8, Herald of Thunder 6, Cooldown Recovery I on Rending Dash. Blood Beak: 40% increased physical, +1 to melee skills, a little fire. Int is now 12, so one more blue support fits.
+
+Fight sim, each version scored against the save as it is:
+| Sword Slash supports (Perforate dropped, Blade Conduit given Elemental Armament I + Rapid Attacks I) | Boss damage | Sword Slash hit |
+|---|---|---|
+| Rapid Attacks I + Elemental Armament I (today) | −0.3% | 545 |
+| Elemental Armament II + Lightning Attunement | +12.8% | 621 |
+| Brutality II + Rapid Attacks I | +13.8% | 648 |
+| **Brutality II + Close Combat I** | **+22.6%** | 729 |
+
+**Blood Beak flipped the Sword Slash pick to physical:** Brutality II + Close Combat I beats the elemental pair by about 9%. The elemental side is carried by Blade Conduit, Charged Slash and Herald of Thunder.
+
+Supporting Blade Conduit (Elemental Armament I + Rapid Attacks I) raises its hit from 677 to 812. Perforate now scores +6% when woven alone, the lowest of every weave (Bloodied Blade +21%, Blade Conduit +15%, Intimidate +14%, Charged Slash +12%, Rending Dash +8%), so it stays out.
+
+Remaining stash if Elemental Armament II and Lightning Attunement weren't cut yet: support 3 → Close Combat I; support 2 → Brutality II (Sword Slash); support 2 → Elemental Penetration on Blade Conduit in place of Rapid Attacks I (+1.5% in the earlier check, and the Int now allows it).
