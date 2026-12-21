@@ -15,7 +15,7 @@ Current as of the level 47 save on 2026-12-21. RF compares gear better than the 
 ## Runes
 - The Storm Rune in Blood Beak is right: about +1.1% in the boss sim and +2.8% on Charged Slash over Lesser Iron.
 - Keep physical in Viper Needle. Storm there lowers Sword Slash and Bloodied Blade.
-- **Upgrade to watch for:** a regular Tempered Rune beats Storm in Blood Beak, and is the upgrade for Viper Needle too. Greater versions later.
+- **Upgrade to watch for:** a regular Tempered Rune beats Storm in Blood Beak, and is the upgrade for Viper Needle too. Greater versions later. From about level 50: Perfect Storm, Farrul's Rune of the Hunt for bosses, Saqawal's Rune of the Sky for the lightning theme.
 - A socketed rune can be overwritten, which destroys the old one. It can't be taken out.
 - "Bonded" lines on runes do nothing for a Duelist.
 - Current rune values are in `.advisor/planner/Data/ModRunes.lua`. The copy under `.advisor/pob` is older.
