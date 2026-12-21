@@ -306,3 +306,25 @@ Sim facts: Sword Slash 76% of boss damage, Bloodied Blade 18% (hits and bleed), 
 **The one real structural edge** of an extra set is an extra free mastery. It only pays for effects fixed at the moment of use. Determination's fixed effect is Parried +1s, which the consume makes worthless.
 
 **When a split would flip:** when set I runs out of good boss nodes while set II keeps growing. Set I still has the bleeding-enemy line, the physical line to Quick Sand, Sand in the Eyes and Initiative ahead of it, so that is a long way off. Re-check around level 70.
+
+## RF's split: set III "in the thick" (Parry, Intimidate, defence), set I pure damage (2026-12-21)
+RF's version differs from the splits above. Only the skills whose own damage doesn't matter (Parry, Intimidate) move. Set III gets no boss passives, and set I's damage chain (Bloodied Blade into Sword Slash) never leaves set I.
+
+**Sim, level 44 save, boss marked as bleeding:**
+- Removing Full Counter and Parry Debuff Duration from set I: **0.0% change.** Parried drops from 2.8 to 2.0 seconds, but the first Bloodied Blade hit uses it up either way.
+- Spending the 2 freed set I slots on 21721 and 55066 (attack damage vs bleeding): **+6.1%** (112,695 → 119,589 over 20 seconds).
+
+**The catch, second-order:** that +6.1% doesn't need the split. Refunding the two parry nodes from set I gets it with no set III at all. So the split itself is only worth what set III adds on top:
+- Defence that is live while set III is held, which is exactly while you wait to parry a boss swing.
+- Intimidate with Grandstanding (about +1.8% while up).
+- Parried magnitude (under +0.5%).
+- Against that: 2 swaps per parry. And if the auto-swap delays Parry, mistimed parries.
+
+**Verdict:**
+1. **Do now, no split needed:** refund Full Counter (20827) and Parry Debuff Duration (29558) from set I, and take 21721 and 55066 there. Free +6%.
+2. **Then trial RF's split.** It's the first split that passes the rule. Set III slots are free, so it costs nothing to try.
+   - Bind Parry and Intimidate to set III only. Hold the two swords there (or a sword and a buckler for block).
+   - Set III nodes, about 11: Full Counter and 29558 (Parry area hits more enemies, which is the "AoE debuff" idea), 14572 and 57039 → Volatile Catalyst (Parried magnitude and block), 4846 → 46092 → Grandstanding, 38779 → Feel no Pain (20% stun threshold).
+   - Mastery: Consideration (+15% block) while parrying.
+   - **Swap into set III before the boss swings** (manual swap while you wait), so Parry fires instantly. Bloodied Blade then swaps you back to set I.
+   - Keep it if parry timing feels the same and the swaps don't break the rhythm. Drop it if they do. Step 1's gain stays either way.
