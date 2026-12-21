@@ -265,3 +265,17 @@ RF is cutting Herald of Blood 10 now, in place of Arcane Parry. **Supports: Magn
 - At 110 Spirit: Deadly Herald on Herald of Blood (+20 Spirit, +33% explosion hit).
 - Next uncut spirit gem: Combat Frenzy for set I, only for bosses over 20 seconds, with Pin on Rending Dash. RF has 64 Dex: level 9 needs 57, level 10 needs 65.
 - Without Blood Hide (42 Spirit), about 60 is left: War Banner + Herald of Blood. That makes Titanrot workable for physical bosses.
+
+## Herald supports, socket by socket (level 42 save, 2026-12-21)
+Replaces the earlier Herald of Blood support picks. Scored against normal level 42 pack monsters, because the Heralds fire on kills.
+
+| Gem | Socket 1 | Socket 2 | Socket 3 |
+|---|---|---|---|
+| Herald of Blood | Magnified Area I (blue, +35% area) | Lightning Attunement (green, +30%) | Chaos Attunement (blue, tier 3; +53% with Lightning Attunement) |
+| Herald of Thunder | Elemental Armament I (red, owned) | Lightning Attunement (green; +48% for the pair) | Elemental Focus (blue, tier 3; about 25% more on top, by hand) |
+
+- Cut now: 2x Lightning Attunement and 1x Magnified Area I (all tier 1). Brutality I (+22%) fills in on Herald of Blood until then.
+- Attributes with the two-socket setup: 12 red (60 of 68 Str), 8 green (40 of 64 Dex), 3 blue (15 of 27 Int). Both third sockets take blue to 25.
+- **Deadly Herald at 110 Spirit needs a third socket.** With Lightning Attunement and Magnified Area I it's +75%. In place of Lightning Attunement it's only +36% against +30%.
+- Elemental Penetration on Herald of Thunder is +43% against a boss but 0% against normal monsters. Concentrated Area is +36% on Herald of Blood but halves the area.
+- If only one gets done, do Herald of Blood first. Herald of Thunder needs a Shocked kill.
