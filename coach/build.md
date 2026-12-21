@@ -87,9 +87,21 @@ Three ideas have been measured. They are reference data, not a shortlist (level 
 
 | Idea | Boss damage | Toughness | Skill slots | Unverified |
 |---|---|---|---|---|
-| Mortar Cannon with Explosive Grenade, placed once before the fight (**in place today**) | +1 to 4% over 24 seconds today, +1 to 2% at level 90 | none | Uses Mortar Cannon's and its grenade's | Whether it keeps firing, and keeps set 3's passives, after a swap |
-| Dual swords with defensive passives; Parry fires from set 3, and Intimidate brings back set 1 | not scored | +31% over set 1 with 18 points, +58% with 30, only while in set 3 | Frees those | Whether the opener survives the swap |
-| Dual swords; Blade Conduit fires from set 3 | +1 to 2% | none | Frees those | Swapping back to set 1 costs a press |
+| Mortar Cannon with Explosive Grenade, placed once before the fight (**in place today**) | +1 to 4% over 24 seconds today, +1 to 2% at level 90 | none | Uses one: the grenade sits inside Mortar Cannon | Whether it keeps firing, and keeps set 3's passives, after a swap |
+| Dual swords with defensive passives; Parry fires from set 3, and Intimidate brings back set 1 | not scored | +31% over set 1 with 18 points, +58% with 30, only while in set 3 | Frees it | Whether the opener survives the swap |
+| Dual swords; Blade Conduit fires from set 3 | +1 to 2% | none | Frees it | Swapping back to set 1 costs a press |
+
+**Second round, from a blank page** (level 48 save, 2026-12-21). RF hasn't chosen. The coach recommends the shield.
+
+| Idea | What it adds | Costs | Unverified |
+|---|---|---|---|
+| **Sword and shield.** Raise Shield comes with the shield and blocks while held. Only that button uses set 3 | Toughness while in set 3, against set 2: +48% with no passives, about +105% with 20 (Balanced M1), +75% at level 90 with 30. No damage | The totem (1 to 4% boss damage), a shield, refunding 12 grenade passives | Swap speed; how much a boss slam Heavy Stuns through the block |
+| **Run-in set.** The same two swords with movement passives; Rending Dash bound to set 3 | +13% movement and +13% toughness over set 2 with 20 points; +16% and +3% at level 90 | The totem, the refund, and a press to get back to set 2 | Whether same-sword swaps are instant |
+| **Sword field.** Earthrend from Ready Stance plants swords for 8 seconds; 9 points of Buried Blade passives in sets 1 and 2 | +18% boss, +24% clear while five are up. Replanting costs about 1.5 seconds in 8, so about +5% on bosses by hand | Mortar Cannon's slot, and 9 points Balanced spends better | How many swords one Earthrend plants |
+| Seething Metal on top of the sword field | About +5%: one sword every 2 seconds, about 675 damage each | 30 Spirit and a second skill slot | |
+| Sniper's Mark in the freed slot | About +7% if a boss is never parried, +1 to 3% if it is, before its 0.5 second cast | A skill slot | |
+
+The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% fire and cold resistance. A crest or tower shield grants Raise Shield; a targe or buckler grants Parry instead.
 
 - **Points:** set 3 can hold up to 30 at level 90, free alongside sets 1 and 2. The 12 grenade passives taken now would need refunding to use all 30 on something else.
 - **The totem's older +7% was too high.** PoB's data gives its grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02. The range above is one grenade landing against all three. PoB hits, timing by hand.
