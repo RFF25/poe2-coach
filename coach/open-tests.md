@@ -28,7 +28,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - What should set 3 be? It is fully open, and RF wants to revisit it after the Balanced plan lands. Three ideas already measured are in `build.md`, "Set 3", as reference only.
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
-- **Is it one Spirit support per skill?** RF's reading of why Vitality I was refused on Blood of the Arena, which holds Clarity I and has open sockets (2026-12-21). PoB and exiledb.com both list the pair as allowed. Herald of Blood then refused Vitality too, with no Spirit support on it. Either Vitality was already on Blood of the Arena by then (once per character), or a skill with full sockets gives the same message. The 15:31 save shows no Vitality anywhere, but GGG's copy can lag the game. Check the next save after an area change.
+- **Is it one Spirit support per skill?** RF's reading of why Vitality I was refused on Blood of the Arena, which holds Clarity I and has open sockets (2026-12-21). PoB and exiledb.com both list the pair as allowed. Herald of Blood then refused Vitality too, with an open third socket (RF spent the orb there) and no Spirit support on it. The likely reason is that Vitality was already on Blood of the Arena by then (once per character). The 15:31 save shows no Vitality anywhere, but GGG's copy can lag the game. Check the next save after an area change.
 - Does Sword Slash get its fourth socket by itself once another skill has four? It did at three. The Next unlock card assumes yes.
 - Concentrated Area on Sword Slash: does the tooltip damage go up about 30%, and is the shorter reach a problem?
 
