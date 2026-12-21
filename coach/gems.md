@@ -61,7 +61,16 @@ Sword Slash comes from the weapon, not a gem, so the orb can't target it (Jewell
 1. 9 → Blade Conduit (new).
 2. 9 → Bloodied Blade 6 → 9.
 3. 8 → Charged Slash 7 → 8. For bosses, Intimidate 8 and Charged Slash 8 are both worth about 1%, so the tie goes to set II's main clear skill, which the sim can't score.
-4. 6 → Galvanic Rounds (tier 5) for the set III crossbow: Shock from range. Nothing you own is below 6. Hold it instead if set III goes bow.
+4. The level 6 gem is an **uncut spirit gem** (RF, 2026-12-21). See Spirit below.
+
+## Spirit (61, War Banner + Arcane Parry = 60, both on all three sets)
+- **Arcane Parry only works with Parry, and Parry is set I only.** In sets II and III it reserves 30 Spirit for nothing.
+- **Spirit is reserved per weapon set** (community guides, e.g. conquestcapped's Spirit guide: a persistent skill assigned to a set needs enough unreserved Spirit in that set; not official text, **unverified in game**). If that holds, binding Arcane Parry to set I alone frees 30 Spirit in sets II and III.
+- **Level 6 spirit gem → Herald of Thunder, bound to set II only.** It's tier 4, costs 30, and fits the elemental clear: kill a Shocked enemy (Charged Slash and Blade Conduit Shock easily) and your next attack hits release lightning bolts around them.
+- Don't spend it on Arcane Parry 5 → 6. That only raises Arcane Wave from 158% to 170% damage, and the Spirit cost stays 30.
+- **Next spirit gem: Attrition for set I** (tier 4, 30), in place of Arcane Parry. It gives +1% more hit damage against Rares and Uniques per second you've fought them, up to +45% at level 6, and Culling Strike after 38 seconds. That's about +10% averaged over a 20-second fight and far more on long bosses. Hand estimate: the fight sim doesn't model it.
+- Set III keeps War Banner and 30 free Spirit for a debuff skill once the weapon is chosen.
+- Test in game: unbind Arcane Parry from sets II and III, cut Herald of Thunder, bind it to set II and check it activates.
 
 **Uncut support gems**
 - 2 → Elemental Armament II (Sword Slash).
