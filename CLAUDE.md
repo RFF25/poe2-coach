@@ -50,6 +50,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - `now.py` is the readout. It reads the live save and, through `gamelog.py`, the game's own log.
 - `headless_sync.py` downloads the character from GGG and imports it with no Path of Building (PoB) window: every 15 minutes in the background, or when `now.py --fresh` asks. `live_planner.py` does the same through a PoB window. Never run both; they share one login.
 - `whatif.py` scores a change. It runs `pob_worker.py`, which drives PoB-PoE2 v0.26.0's Lua engine (in `.advisor/pob`): `compare.lua` is the entry point, `plan.lua` measures skill parts, and `sequence.lua` simulates a 20-second boss fight that opens with a parry.
+- `trade.py` ranks gear slots and prints a trade site link for RF to open. `trade.lua` scores the mods through `plan.lua`. It never contacts the trade site, and neither should you.
 - `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone.
 - The character comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
 - **Unused:** the dashboard (`advisor.py`, `web/`, `trials.py`, `launch.py`, `check_ui.py`) and `plan_build.py`. `README.md` has their detail.
@@ -60,5 +61,5 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - RF's two downloaded builds in the game's BuildPlanner folder stay untouched. Only write `Mithrilborne - Exiles Advisor.build`.
 
 ## Conventions
-- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js` and `test_build.js`. Cases that need the local engine skip without it.
+- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now test_trade`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js` and `test_build.js`. Cases that need the local engine skip without it.
 - RF lets Claude open and merge pull requests in this repo without asking (2026-12-21). This repo only. Run the tests first.

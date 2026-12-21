@@ -1,0 +1,85 @@
+import base64
+import contextlib
+import gzip
+import io
+import json
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import unquote
+import trade
+import whatif
+
+ROW = {'slot': 'Boots', 'worn': 'Old Boots', 'category': 'armour.boots', 'level': 47, 'wear': {'str': 68, 'dex': 64, 'int': 27},
+       'blank': {'score': -4}, 'fair': {'score': 28, 'damage': 0, 'safe': 19, 'sum': 30, 'lines': ['+90 to maximum Life']},
+       'mods': [{'id': f'explicit.stat_{n}', 'weight': 1 / 3} for n in range(40)],
+       'must': [{'id': 'explicit.stat_2250533757', 'text': '#% increased movement speed', 'min': 20}]}
+LIVE = whatif.ROOT / '.advisor/planner/Builds/Live/Mithrilborne.xml'
+
+class Links(unittest.TestCase):
+    def test_slot_names(self):
+        for said, slot in (('boots', 'Boots'), ('ring', 'Ring 1'), ('Ring 2', 'Ring 2'), ('body', 'Body Armour'), ('weapon2', 'Weapon 2')):
+            self.assertEqual(trade.find(said), slot)
+        self.assertIsNone(trade.find('hat'))
+        self.assertIsNone(trade.find(''))
+
+    def test_search_asks_for_a_real_upgrade_within_the_ceiling(self):
+        search = trade.query(ROW, 5.0)
+        weights, must = search['stats']
+        self.assertEqual(weights['value'], {'min': 17})  # 4 for the worn pair, plus half of the other 26
+        self.assertEqual(len(weights['filters']), trade.MOST)
+        self.assertEqual(must['filters'], [{'id': 'explicit.stat_2250533757', 'value': {'min': 20}}])
+        filters = search['filters']
+        self.assertEqual(filters['trade_filters']['filters']['price'], {'max': 5})
+        self.assertEqual(filters['req_filters']['filters']['lvl'], {'max': 47})
+        self.assertEqual(filters['req_filters']['filters']['int'], {'max': 27})
+        self.assertEqual(trade.query(ROW, 5, aim=1)['stats'][0]['value'], {'min': 30})
+        self.assertNotIn('equipment_filters', filters)
+        self.assertEqual(trade.query(ROW, 1, 'divine')['filters']['trade_filters']['filters']['price'], {'max': 1, 'option': 'divine'})
+        sword = trade.query(dict(ROW, physical=61.6), 5)
+        self.assertEqual(sword['filters']['equipment_filters']['filters'], {'pdps': {'min': 62}})
+
+    def test_a_worn_item_better_than_a_fair_buy_is_still_the_floor(self):
+        self.assertEqual(trade.least(dict(ROW, blank={'score': -50})), 50)
+
+    def test_link_holds_the_whole_search(self):
+        search = trade.query(ROW, 5)
+        url = trade.link('Conquerors of Wraeclast', search)
+        league, packed = url.removeprefix('https://www.pathofexile.com/trade2/search/poe2/').split('/')
+        self.assertEqual(unquote(league), 'Conquerors of Wraeclast')
+        self.assertEqual(json.loads(gzip.decompress(base64.urlsafe_b64decode(packed))), search)
+
+    def test_reason(self):
+        text = trade.reason(ROW)
+        self.assertIn('+19% survivability', text)
+        self.assertIn('Must have 20% increased movement speed.', text)
+        self.assertNotIn('Not worth', text)
+        self.assertIn('Not worth a trip', trade.reason(dict(ROW, fair=dict(ROW['fair'], score=4))))
+
+    def test_bad_price_is_refused(self):
+        for bad in (['boots', '--max', '0'], ['hat', '--max', '5']):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                trade.main(bad)
+
+@unittest.skipUnless(LIVE.exists() and (whatif.ROOT / '.advisor/pob').exists(), 'needs the local engine and save')
+class Engine(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        raw = whatif.configure(LIVE.read_bytes(), None, 'boss')
+        with ThreadPoolExecutor(2) as pool:
+            cls.sword, cls.belt = pool.map(lambda s: trade.score(raw, s), ('Weapon 1', 'Belt'))
+
+    def test_weights_are_usable(self):
+        for row in (self.sword, self.belt):
+            self.assertNotIn('error', row)
+            self.assertTrue(row['mods'])
+            self.assertTrue(all(m['weight'] > 0 and '.stat_' in m['id'] for m in row['mods']))
+        self.assertGreater(self.sword['physical'], 0)
+        self.assertGreater(max(m['damage'] for m in self.sword['mods']), 2)
+
+    def test_life_and_resistances_count_as_survivability(self):
+        found = {m['template']: m for m in self.belt['mods'] if m['id'].startswith('explicit')}
+        self.assertGreater(found['# to maximum life']['safe'], 0)
+        self.assertEqual(found['# to maximum life']['damage'], 0)
+
+if __name__ == '__main__':
+    unittest.main()

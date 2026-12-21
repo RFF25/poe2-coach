@@ -1,0 +1,124 @@
+"""Rank the worn gear by what a fair buy would add, and make trade site links that RF opens.
+
+  python trade.py                    rank every slot, no links
+  python trade.py --max 5            rank every slot with a link for each, up to 5 exalted (or the same value)
+  python trade.py boots --max 5      one slot
+  python trade.py boots --max 1 --currency divine
+  python trade.py boots --max 5 --aim 0.9   ask for more when a search finds hundreds
+
+Nothing here contacts the trade site. The whole search is packed into the link, the way Path of Building does it,
+and it opens in RF's own browser. GGG's terms forbid bots and data gathering on the site, so keep it that way.
+"""
+import argparse
+import base64
+import gzip
+import json
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import quote
+from xml.etree import ElementTree as ET
+import headless_sync
+import settings
+import whatif
+
+ROOT = Path(__file__).resolve().parent
+SLOTS = ('Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Belt')  # as in trade.lua
+MOST = 25     # The site refuses searches that are too complex. Path of Building budgets for about 30 stats.
+SMALL = 5     # A gain under this many points is a tie, the same line the coach draws for the sim.
+
+def find(text):
+    """'boots' -> 'Boots'. A bare 'ring' or 'weapon' means the first one."""
+    wanted = ''.join(text.lower().split())
+    return next((s for s in SLOTS if ''.join(s.lower().split()).startswith(wanted)), None) if wanted else None
+
+def score(raw, slot):
+    """Ask the engine about one slot. Runs below normal priority, because RF may be playing."""
+    done = subprocess.run([str(Path(sys.executable).with_name('python.exe')), '-B', str(ROOT / 'pob_worker.py'),
+                           '-4', str(SLOTS.index(slot) + 1)], cwd=ROOT, input=raw, capture_output=True, timeout=120,
+                          creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+    if done.returncode:
+        return dict(slot=slot, error=done.stderr.decode('utf-8', 'replace').strip().splitlines()[-1])
+    return json.loads(done.stdout.split(b'ADVISOR_RESULT=')[-1].splitlines()[0])
+
+def least(row, aim=.5):
+    """The weighted sum a result has to reach: what the worn item is worth, plus a share of what a fair buy adds."""
+    worn = -row['blank']['score']
+    return worn + max(0, row['fair']['sum'] - worn) * aim
+
+def query(row, price, currency=None, aim=.5):
+    """The search itself, in the trade site's own format. No currency means exalted orbs or the same value in others."""
+    cost = {'max': int(price) if price == int(price) else price}
+    if currency:
+        cost['option'] = currency
+    filters = {
+        'type_filters': {'filters': {'category': {'option': row['category']}, 'rarity': {'option': 'nonunique'}}},
+        'req_filters': {'filters': {'lvl': {'max': row['level']}, **{k: {'max': v} for k, v in row['wear'].items()}}},
+        'trade_filters': {'filters': {'price': cost}},
+    }
+    if row.get('physical'):
+        filters['equipment_filters'] = {'filters': {'pdps': {'min': round(row['physical'])}}}
+    return {
+        'status': {'option': 'securable'},  # instant buyout: no whispering to sellers
+        'stats': [
+            {'type': 'weight', 'value': {'min': round(least(row, aim), 1)},
+             'filters': [{'id': m['id'], 'value': {'weight': round(m['weight'], 3)}} for m in row['mods'][:MOST]]},
+            {'type': 'and', 'filters': [{'id': m['id'], 'value': {'min': m['min']}} for m in row['must'] ]},
+        ],
+        'filters': filters,
+    }
+
+def link(league, search):
+    packed = base64.urlsafe_b64encode(gzip.compress(json.dumps(search, separators=(',', ':')).encode(), mtime=0))
+    return f"https://www.pathofexile.com/trade2/search/poe2/{quote(league, safe='')}/{packed.decode()}"
+
+def reason(row):
+    fair = row['fair']
+    text = (f"{row['slot']}: replace {row['worn']}. A fair rare is about {fair['damage']:+.0f}% boss damage and "
+            f"{fair['safe']:+.0f}% survivability ({', '.join(fair['lines'])}).")
+    if row['must']:
+        text += ' Must have ' + ' and '.join(m['text'].replace('#', str(m['min'])).replace(' to ', ' ') for m in row['must']) + '.'
+    return text + (' Not worth a trip.' if fair['score'] < SMALL else '')
+
+def main(args=None):
+    sys.stdout.reconfigure(encoding='utf-8')
+    ask = argparse.ArgumentParser(description='Rank gear slots and make trade links.')
+    ask.add_argument('slot', nargs='*', help='one slot, such as boots or ring 2. Leave out for all of them.')
+    ask.add_argument('--max', type=float, help='price ceiling. Without it there are no links.')
+    ask.add_argument('--currency', help='exalted, divine, chaos... Leave out for exalted orbs or the same value.')
+    ask.add_argument('--aim', type=float, default=.5, help='how much of a fair buy to demand. 0.5 is half. Raise it when a search finds hundreds.')
+    got = ask.parse_args(args)
+    slot = find(' '.join(got.slot))
+    if got.slot and not slot:
+        ask.error(f"No slot called {' '.join(got.slot)}. Try: {', '.join(SLOTS)}")
+    if got.max is not None and got.max <= 0:
+        ask.error('The price ceiling has to be above zero.')
+    name = settings.character() or headless_sync.live_planner.chosen()
+    live = headless_sync.PLANNER / 'Builds/Live' / f'{name}.xml'
+    if not live.exists():
+        print(f'No save for {name}. Run: python now.py --fresh')
+        return 1
+    raw = live.read_bytes()
+    root = ET.fromstring(raw)
+    league = (root.find('Import').get('lastLeague') if root.find('Import') is not None else '') or ''
+    if got.max and not league:
+        print('The save does not name a league, so there can be no link. Run: python now.py --fresh')
+        return 1
+    print(f"{name}, level {root.find('Build').get('level')}, {league}. Save: {datetime.fromtimestamp(live.stat().st_mtime):%Y-%m-%d %H:%M}")
+    raw = whatif.configure(raw, None, 'boss')
+    with ThreadPoolExecutor(4) as pool:
+        rows = list(pool.map(lambda s: score(raw, s), [slot] if slot else SLOTS))
+    rows.sort(key=lambda r: -r['fair']['score'] if 'fair' in r else 999)
+    for n, row in enumerate(rows, 1):
+        if 'error' in row:
+            print(f"\n{row['slot']}: could not score it. {row['error']}")
+            continue
+        print(f'\n{n}. {reason(row)}' if not slot else f'\n{reason(row)}')
+        if got.max and row['mods']:
+            print('   ' + link(league, query(row, got.max, got.currency, got.aim)))
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -28,6 +28,21 @@ It prints level, stats, attribute shortfalls, skills and supports, gear, passive
 4. Set `tier` high enough. Searches capped at tier 2 missed Heavy Swing and Heft, the biggest gem upgrade so far.
 5. For passives against bleeding enemies, add the PoB setting `conditionEnemyBleeding` to the copy. The app doesn't set it.
 
+## Find an upgrade on the trade site
+```
+python trade.py                  rank every slot by what a fair buy would add
+python trade.py boots --max 5    one link, up to 5 exalted or the same value in other currencies
+python trade.py --max 5          the ranking with a link for every slot
+```
+Run `now.py --fresh` first if gear changed. All ten slots take about 20 seconds. Give RF one link, not ten, and only when the gain is worth stopping for. RF opened a boots link on 2026-12-21 and it worked: 682 matches from 2 Orbs of Augmentation up. The attribute limits and the weapon damage minimum are newer and unconfirmed (test 13 in `open-tests.md`).
+- **How it scores:** `trade.lua` puts each mod that can roll at RF's level on a blank copy of the worn base. It measures boss damage with the same fight as above, and survivability from the biggest hit of each type RF can take plus the overall hit pool. Resistances use the campaign penalty at RF's level, so each point counts at its real worth. 1% survivability counts as 1.5% damage, because defence is the weak side (`SAFE` in `trade.lua`).
+- **A fair buy** is a rare with two good prefixes and two good suffixes, one tier below the best for RF's level. It sets the ranking. It isn't a listing anyone has seen, and prices are unknown.
+- **What the link asks for:** instant buyout, usable at RF's level and attributes, under the price ceiling, and at least the worn item's worth plus half of what a fair buy adds. It also demands whatever RF can't lose: Spirit on the body armour, attributes other gear needs, the movement speed on the boots.
+- **Hundreds of matches** means the floor is too low: add `--aim 0.9`. The default 0.5 asks for half of what a fair buy adds.
+- **After buying one piece, refresh and run it again.** Life and resistance on one slot change what the next slot should bring.
+- **It can't see** life leech, life on hit or on kill, charm slots, rarity, mana comfort, clear speed, or runes RF could move over. It skips the set 3 crossbow, flasks, charms and jewels.
+- **Rules:** GGG's terms (7c, 7f, checked 2026-12-21) forbid bots and data extraction on its site, and its developer docs refuse access to internal website APIs. They say nothing about making a link a person opens. So the script never contacts the site: no fetching listings, no opening links in the coach's browser, no automated buying.
+
 ## What the sim can and can't tell you
 Trust the order of options and large gaps. Treat gaps under about 5% as a tie. Ignore the absolute numbers.
 

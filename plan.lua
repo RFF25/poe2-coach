@@ -1,6 +1,6 @@
 -- Judge skills, passives and supports by one number: damage over a 20 second fight that opens with a parry.
 -- Path of Building measures every skill part. sequence.lua works out what order to use them in.
-return function(options,json,tier,enemy)
+return function(options,json,tier,enemy,gear)
   local M=dofile('../../../sequence.lua')
   local WINDOW,BURST,REACH,POINTS=20,6,6,5
   local TIER_LEVEL={[1]=1,[3]=6,[5]=14,[7]=22,[9]=31,[11]=41,[13]=52}
@@ -244,6 +244,8 @@ return function(options,json,tier,enemy)
     k.rage=baseRage+rage
     return fight(k,plan)/base-1, math.exp(survival(list[1].out)-baseSafe)-1
   end
+  -- trade.lua scores worn gear on the same fight and stops here.
+  if gear then return gear(judge,calc,rageIn) end
   local tested=0
   local function tryNodes(set)
     local rage=0

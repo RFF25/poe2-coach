@@ -17,6 +17,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 10 | How many times do Charged Slash's bolts chain? | Compare the gem tooltip with and without Volt or Chain I | The full screen clear goal |
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
+| 13 | Do `trade.py` weapon links keep every filter? | RF opens a sword link and clicks Show Filters. Is there a physical DPS minimum, and are there Str, Dex and Int maximums? | Whether sword searches skip weak bases, and all searches skip gear RF can't wear |
 
 ## Numbers to look up in game
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
@@ -25,6 +26,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 ## Questions for RF
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
+- How much currency would RF spend on one slot? It sets the ceiling for `trade.py`.
 
 ## Next revision of the endgame plan
 - **Give survivability a bigger share.** The search weighed global nodes 45% boss, 30% clear, 25% toughness, and the result gains only 14% toughness by level 90. RF wants all three.

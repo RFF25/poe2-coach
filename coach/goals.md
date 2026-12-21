@@ -35,5 +35,6 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 ## Finding gear and trading (RF, 2026-12-21)
 RF plays self-found now and is open to trading **if the coach does almost all the work**. RF won't spend time searching the trade site.
 - **The coach:** notices when a slot is holding the build back, decides exactly what to look for, sets a price ceiling, and hands over one ready search. Only bring it up when the gain is worth stopping for.
+- The tool for this is `trade.py`; see `tools.md`.
 - **RF:** opens the link and buys. The trade site blocks the coach's browser with a bot check, and the coach can't buy in game.
 - Say when self-found is good enough. Trading is a tool, not the default.

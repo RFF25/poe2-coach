@@ -58,6 +58,7 @@ end
 chosen=chosen or options[1]
 assert(chosen,'No active gem group')
 if groupNo==-1 then return dofile('../../../pairs.lua')(options,json,slot,enemy) end
+if groupNo==-4 then return dofile('../../../plan.lua')(options,json,1,enemy,dofile('../../../trade.lua')(json,slot,enemy)) end
 if groupNo==-3 then return dofile('../../../plan.lua')(options,json,slot,enemy) end
 build.mainSocketGroup=chosen.id
 build.buildFlag=true
