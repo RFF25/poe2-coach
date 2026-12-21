@@ -44,4 +44,5 @@ RF plays self-found now and is open to trading **if the coach does almost all th
   - One shopping trip at a time, not item by item. **How soon to look again depends on the gear** (RF, 2026-12-21): each check-in sets the next one for each slot, 3 to 5 levels later. A slot that is still weak gets 3, a strong one gets 5 or is left alone. An amazing sword doesn't need a look 3 levels later; weak armour does.
   - Never on a timer. Shop at a check-in or when RF asks. **Mid-map is a good time to prepare it**: have the slots, limits and links ready, so RF can look when they reach town. RF ignores the chat while fighting, so it doesn't interrupt.
   - Save the bulk of the currency for about level 65, when gear starts to last.
+- **The coach can't see RF's stash.** The login it uses covers characters only, and no stash access for PoE2 turned up (2026-12-21). RF pastes items instead.
 - Say when self-found is good enough. Trading is a tool, not the default.
