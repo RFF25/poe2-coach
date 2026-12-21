@@ -1,4 +1,4 @@
--- Runs only in the dedicated portable UI. All account operations stay inside PoB.
+-- Runs in the dedicated portable UI. headless_sync.py reuses import() without the window.
 -- Source of truth: pob-ext/AdvisorSync.lua in the repo. live_planner.py copies it into the planner.
 -- live_planner.py passes the character to refresh. Without one, nothing is imported.
 local NAME=os.getenv('ADVISOR_CHARACTER') or ''
@@ -70,6 +70,15 @@ local function quests(b,before,passives)
     c:BuildModList();c:UpdateControls();c.modFlag=true;b.buildFlag=true
   end
 end
+-- Import a character from GGG's API into build b, keeping the quest rewards PoB would untick.
+local function import(b,char)
+  local t=b.importTab
+  local before={}
+  for k,v in pairs(b.configTab.input) do if tostring(k):match('^quest') then before[k]=v end end
+  t:ImportPassiveTreeAndJewels(char)
+  t:ImportItemsAndSkills(char)
+  quests(b,before,char.passives)
+end
 local last,stage,started=0,'wait',0
 local function status(s) write('advisor-status.txt',s) end
 local function tick(app)
@@ -121,19 +130,14 @@ local function tick(app)
       if not active() or app.mode~='BUILD' or b.importTab~=t or b.unsaved or app.popups[1]
          or char.name~=NAME or not char.passives or not char.skills or not char.equipment then return end
       stage='failed'
-      local ok=pcall(function()
-        local before={}
-        for k,v in pairs(b.configTab.input) do if tostring(k):match('^quest') then before[k]=v end end
-        t:ImportPassiveTreeAndJewels(char)
-        t:ImportItemsAndSkills(char)
-        quests(b,before,char.passives)
-      end)
+      local ok=pcall(import,b,char)
       if ok and not app.popups[1] then stage='save'
       else status('Import incomplete · review Path of Building') end
     end)
   end
 end
-return function(app)
+-- Callable from Main.lua's hook. headless_sync.py's sync.lua reuses import() so both routes match.
+return setmetatable({import=import},{__call=function(_,app)
   if stage=='failed' then return end
   if not pcall(tick,app) then stage='failed';pcall(status,'Sync paused · reopen the live planner') end
-end
+end})
