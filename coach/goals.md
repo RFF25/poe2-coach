@@ -7,7 +7,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 
 1. **Swords do the core damage.** Dual wield is the identity and feel of the build. Anything that isn't a sword shouldn't be relied on for core DPS. A two-hander isn't banned for being meta, but the build must not slowly become a two-hander build.
 2. **All three weapon sets get used**, for different jobs. This is why RF took Master at Arms, and it matters more than what any one set holds. **Set 3 can be anything that earns its place**, within goal 1.
-   - Today: a crossbow grenade totem, later firing Sulphite Grenades to boost the swords. It was picked as the most valuable realistic option, not as a rule.
+   - Today: a crossbow grenade totem placed before the fight. It was picked as the most valuable realistic option, not as a rule, and it is up for review now that Sulphite Grenade is out.
 3. **Elemental damage is part of the build.** Any element counts.
    - Today: lightning, because Charged Slash clears with it. That isn't a commitment to lightning.
 4. **Good at everything**: clear, bosses and survivability. Don't trade one away to win another without saying so.
@@ -37,9 +37,12 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 - **The coach:** notices when a slot is holding the build back, decides exactly what to look for, sets a price ceiling, and hands over one ready search. Only bring it up when the gain is worth stopping for.
 - The tool for this is `trade.py`; see `tools.md`.
 - **RF:** opens the link and buys. The trade site blocks the coach's browser with a bot check, and the coach can't buy in game.
-- **Spending while leveling** (RF agreed, 2026-12-21). Gear bought now gets replaced within 15 to 20 levels, so keep it cheap. Starting numbers, until real prices say otherwise:
+- **Spending while leveling** (RF agreed, 2026-12-21). Gear bought now gets replaced within 15 to 20 levels, so keep it cheap. These are defaults, not hard rules; RF decides each time:
   - About 1 exalted per slot, up to about 3 for the off-hand sword.
-  - Only for a gain of at least 10%.
-  - One shopping trip every 5 to 10 levels, not item by item.
+  - **10% is the bar for showing RF a deal, not a reason to buy.** Under it, don't mention it. Over it, give the gain and the price and let RF judge. RF probably wouldn't spend 1 exalted on 11%.
+  - The big wins come from stale gear: a piece 15 levels old can be a massive upgrade. Look for those first.
+  - One shopping trip at a time, not item by item. **How soon to look again depends on the gear** (RF, 2026-12-21): each check-in sets the next one for each slot, 3 to 5 levels later. A slot that is still weak gets 3, a strong one gets 5 or is left alone. An amazing sword doesn't need a look 3 levels later; weak armour does.
+  - Never on a timer. Shop at a check-in or when RF asks. **Mid-map is a good time to prepare it**: have the slots, limits and links ready, so RF can look when they reach town. RF ignores the chat while fighting, so it doesn't interrupt.
   - Save the bulk of the currency for about level 65, when gear starts to last.
+- **The coach can't see RF's stash.** The login it uses covers characters only, and no stash access for PoE2 turned up (2026-12-21). RF pastes items instead.
 - Say when self-found is good enough. Trading is a tool, not the default.

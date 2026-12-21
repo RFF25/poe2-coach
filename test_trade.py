@@ -3,9 +3,12 @@ import contextlib
 import gzip
 import io
 import json
+import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.parse import unquote
+import now
 import trade
 import whatif
 
@@ -37,7 +40,17 @@ class Links(unittest.TestCase):
         self.assertTrue(all(g['disabled'] is False for g in filters.values()))
         self.assertEqual(trade.query(ROW, 1, 'divine')['filters']['trade_filters']['filters']['price'], {'max': 1, 'option': 'divine'})
         sword = trade.query(dict(ROW, physical=61.6), 5)
-        self.assertEqual(sword['filters']['equipment_filters'], {'filters': {'pdps': {'min': 62}}, 'disabled': False})
+        self.assertEqual(sword['filters']['equipment_filters'], {'filters': {'dps': {'min': 62}}, 'disabled': False})
+
+    def test_good_items_are_not_hidden(self):
+        filters = trade.query(ROW, 5)['filters']
+        self.assertNotIn('min', filters['req_filters']['filters']['lvl'])
+        self.assertNotIn('rarity', filters['type_filters']['filters'])
+        row = dict(ROW, mods=[{'id': 'explicit.stat_1', 'weight': 2, 'also': ['fractured.stat_1']}, {'id': 'explicit.stat_2', 'weight': 1}],
+                   must=[dict(ROW['must'][0], any=['fractured.stat_2250533757'])])
+        weights, must = trade.query(row, 5)['stats']
+        self.assertEqual([f['id'] for f in weights['filters']], ['explicit.stat_1', 'explicit.stat_2', 'fractured.stat_1'])
+        self.assertEqual((must['type'], must['value'], len(must['filters'])), ('count', {'min': 1}, 2))
 
     def test_a_worn_item_better_than_a_fair_buy_is_still_the_floor(self):
         self.assertEqual(trade.least(dict(ROW, blank={'score': -50})), 50)
@@ -56,6 +69,19 @@ class Links(unittest.TestCase):
         self.assertNotIn('Not worth', text)
         self.assertIn('Not worth a trip', trade.reason(dict(ROW, fair=dict(ROW['fair'], damage=-5, safe=14))))
         self.assertNotIn('Not worth', trade.reason(dict(ROW, fair=dict(ROW['fair'], damage=3, safe=7))))
+
+    def test_weaker_slots_are_checked_sooner(self):
+        self.assertEqual([trade.wait(g) for g in (35, 20, 19.9, 10, 9.9, -3)], [3, 3, 4, 4, 5, 5])
+
+    def test_checks_are_saved_for_now_to_read(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'checks.json'
+            trade.remember('Hero', [ROW, {'slot': 'Belt', 'error': 'x'}], {'Boots': 'Old Boots'}, '2026-12-21', path)
+            trade.remember('Other', [ROW], {}, '2026-12-21', path)
+            trade.remember('Hero', [dict(ROW, slot='Helmet')], {'Helmet': 'Hat'}, '2026-12-21', path)
+            saved = now.checks('Hero', path)
+        self.assertEqual(set(saved), {'Boots', 'Helmet'})
+        self.assertEqual(saved['Boots'], dict(level=47, date='2026-12-21', gain=19, next=51, item='Old Boots'))
 
     def test_bad_price_is_refused(self):
         for bad in (['boots', '--max', '0'], ['hat', '--max', '5']):

@@ -61,6 +61,30 @@ class Now(unittest.TestCase):
         self.assertIn('Taken but not in the plan: Odd Node 9', text)
         self.assertIn('In a different set than planned: Two 2', text)
 
+class GearCheck(unittest.TestCase):
+    ITEMS = {'Boots': 'old', 'Belt': 'rope'}
+    SAVED = {'Boots': {'next': 50, 'item': 'old'}, 'Belt': {'next': 52, 'item': 'rope'}}
+
+    def test_due_and_not_due(self):
+        line = lambda level, saved=self.SAVED, items=self.ITEMS: now.gear_check(items, saved, level)
+        self.assertIn('due now, none recorded', line(47, {}))
+        self.assertEqual(line(49), 'Gear check: next at level 50')
+        self.assertIn('due now for Boots. Run', line(50))
+        self.assertIn('due now for Boots, Belt. Run', line(52))
+        self.assertIn('due now for Ring 1.', line(49, items=dict(self.ITEMS, **{'Ring 1': 'new'})))
+
+    def test_a_changed_item_is_not_judged_by_its_old_check(self):
+        text = now.gear_check({'Boots': 'new', 'Belt': 'rope'}, self.SAVED, 50)
+        self.assertEqual(text, 'Gear check: next at level 52. Changed since the last check: Boots')
+        self.assertIn('due now.', now.gear_check({'Boots': 'new'}, self.SAVED, 47))
+
+    def test_missing_or_broken_file_means_due(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'checks.json'
+            self.assertEqual(now.checks('Hero', path), {})
+            path.write_text('{oops')
+            self.assertEqual(now.checks('Hero', path), {})
+
 class Ask(unittest.TestCase):
     def test_a_request_refreshes_early_but_not_within_a_minute(self):
         with tempfile.TemporaryDirectory() as folder:

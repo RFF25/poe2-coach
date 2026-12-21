@@ -9,7 +9,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 2 | Does the first hit after a parry remove Parried? | Parry, hit once with Sword Slash, watch the Parried icon | The rule that nothing goes between Parry and Bloodied Blade |
 | 3 | Does Parried last through Intimidate? | Parry → Intimidate → Bloodied Blade. Does it still explode and enter Blood Stance? | Whether Intimidate goes after or before the parry |
 | 4 | Which attacks does Intimidate empower? | Same sequence; watch which hits release shockwaves | The same, and the Ruby jewel pick |
-| 5 | Does the grenade totem keep firing after a swap? | Place Mortar Cannon from set 3, swap to set 1, watch | All of set 3, including the Sulphite plan |
+| 5 | Does the grenade totem keep firing after a swap? | Place Mortar Cannon from set 3, swap to set 1, watch | Whether the crossbow is worth keeping in set 3 |
 | 6 | Does the totem keep set 3's passives? | Count grenades per volley in set 3, swap to set 1, count again (Cluster Bombs adds one) | Whether set 3's banked points go into grenade nodes |
 | 7 | Does Shocked Ground keep a boss Shocked? | Blade Conduit under a boss; watch the Shock icon | Blade Conduit as the opener in place of Charged Slash |
 | 8 | Does Glory carry into a boss room? | Fill it on the last pack, then enter | Opening every boss with War Banner |
@@ -17,13 +17,13 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 10 | How many times do Charged Slash's bolts chain? | Compare the gem tooltip with and without Volt or Chain I | The full screen clear goal |
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
-| 13 | Do `trade.py` weapon links keep every filter? | RF opens a sword link and clicks Show Filters. Are Equipment Filters, Requirements and Trade Filters ticked, with a physical DPS minimum, level and attribute maximums, and the price? | Whether sword searches skip weak bases, and all searches keep to the price and skip gear RF can't wear |
 
 ## Numbers to look up in game
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
 - What the passive tooltip leaves out: it doesn't list every skill a node affects. Compare gem tooltip damage between sets instead.
 
 ## Questions for RF
+- Does the crossbow stay in set 3 without Sulphite Grenade? Wait for the plan revision's comparison.
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
 

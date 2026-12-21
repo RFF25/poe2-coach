@@ -70,7 +70,7 @@ Rules:
 
 Warnings that hold at every stage:
 - Stop the bleeding-enemy line before Bleeding Out (18308, about +1.2%), and set 2's lightning line before Coursing Energy (50687).
-- No Utility Ordnance (17303) until Sulphite Grenade: it takes 80% off grenade damage.
+- No Utility Ordnance (17303): it takes 80% off grenade damage.
 - No Flash Grenade ever: Sand in the Eyes turns your own Blind on you.
 - Spirit of Daresso scores 0 in the sim because PoB doesn't read "Echoed". By hand it's about +9%.
 - Initiative (23227) beats Prolonged Assault. The plan's search missed that; see its "Known gap".
@@ -80,11 +80,10 @@ Skip:
 - The Rage cluster and Battle Trance: about 1.4% per point, only at full Rage.
 - Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
 
-## Set 3's long-term goal: the Sulphite station
-**Mortar Cannon firing Sulphite Grenade.** Standing in its blast gives you 30% of damage as extra lightning and +15% to all resistances. Estimate: **+25 to 30% boss damage**. The swords still do the damage, and it pushes the build toward lightning.
-- Sulphite is tier 0, so it probably can't be cut from an uncut gem. **It has to be found. Watch for it.**
-- Until then the station runs Explosive Grenade: about +7% if placed before the fight (hand estimate).
-- When it arrives, spend set 3's free slots on grenade cooldown: 17026 → Utility Ordnance (17303). Grenadier and 23373 are already taken.
+## Set 3: what it is worth today
+- **Now:** Mortar Cannon with Explosive Grenade, placed once before the fight. About +7% boss damage (hand estimate).
+- **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21). It was the main reason to invest in the crossbow, at an estimated +25 to 30%.
+- **Open:** whether the crossbow still earns the slot. The plan revision compares it with other uses. The 12 grenade nodes already taken cost nothing extra while set 3 is the smallest set.
 
 ## Node names for a Duelist
 Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortless Grace, 14572 and 57039 are Block and Parry Debuff Magnitude, 38779 is Stun Threshold.

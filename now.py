@@ -21,6 +21,8 @@ import settings
 ROOT = Path(__file__).resolve().parent
 PLAN = ROOT / 'coach/endgame-plan.json'
 TREE = ROOT / '.advisor/pob/src/TreeData/1_0/tree.lua'
+CHECKS = ROOT / '.advisor/gear-checks.json'  # written by trade.py
+SLOTS = ('Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Belt')  # as in trade.lua
 SETS = {0: 'GLOBAL', 1: 'SET 1', 2: 'SET 2', 3: 'SET 3'}
 TAIL = 4_000_000  # bytes of log to read: several play sessions
 HEADER = re.compile(r'(Rarity|Unique ID|Item Level|LevelReq|Implicits|Quality|Armour|Evasion|Energy Shield|Ward|Sockets|Rune): ?')
@@ -80,6 +82,30 @@ def gear(root):
         yield (slot.get('name'), ', '.join(lines[1:first]), [l[6:] for l in lines if l.startswith('Rune: ')],
                [l for l in lines[first:] if not HEADER.match(l)])
 
+def worn(root):
+    """slot -> text that changes when the item does, for the slots trade.py ranks."""
+    return {slot: ' | '.join([name, *mods]) for slot, name, _, mods in gear(root) if slot in SLOTS}
+
+def checks(name, path=None):
+    """slot -> what trade.py last saved for this character."""
+    try:
+        return json.loads((path or CHECKS).read_text(encoding='utf-8')).get(name, {})
+    except (OSError, ValueError):
+        return {}
+
+def gear_check(items, saved, level):
+    """One line: which slots are due for a trade.py ranking, or when the next one is."""
+    if not saved:
+        return 'Gear check: due now, none recorded. Run python trade.py'
+    changed = [s for s in items if s in saved and saved[s]['item'] != items[s]]
+    due = [s for s in items if s not in saved or s not in changed and saved[s]['next'] <= level]
+    later = [saved[s]['next'] for s in items if s in saved and s not in changed]
+    if due or not later:
+        text = f"Gear check: due now{' for ' + ', '.join(due) if due else ''}. Run python trade.py"
+    else:
+        text = f'Gear check: next at level {min(later)}'
+    return text + (f". Changed since the last check: {', '.join(changed)}" if changed else '')
+
 def events(name, path=None, tail=TAIL):
     """(time, kind, detail, number) from the end of the log, keeping only this character's levels and deaths."""
     try:
@@ -118,7 +144,7 @@ def refresh(live, wait=45):
     return ('Refresh not answered: the background sync is older than this feature, paused, or blocked by an open '
             'Path of Building. Restart Start Headless Sync.cmd. Showing the last save.')
 
-def report(root, saved, log, plan, names, full=False, now=None):
+def report(root, saved, log, plan, names, full=False, now=None, checked=None):
     now = now or datetime.now()
     build = root.find('Build')
     stat = {s.get('stat'): float(s.get('value')) for s in build.findall('PlayerStat')
@@ -135,6 +161,7 @@ def report(root, saved, log, plan, names, full=False, now=None):
     if deaths:
         today = [e for e in deaths if e[0].date() == now.date()]
         out.append(f"Deaths today: {len(today)}. Last death: {deaths[-1][0]:%m-%d %H:%M}")
+    out.append(gear_check(worn(root), checked, level))
     changes = [e for e in log if e[0] > saved and e[1] in ('passive', 'refund', 'level')]
     out += ['', 'SINCE THE SAVE (from the log)'] if changes else []
     for t, kind, detail, number in changes:
@@ -196,7 +223,7 @@ def main(args=sys.argv[1:]):
     print(name + (f'\n{problem}' if problem else ''))
     print(report(root, datetime.fromtimestamp(live.stat().st_mtime), events(name),
                  json.loads(PLAN.read_text(encoding='utf-8')), node_names(root.find('Build').get('className')),
-                 '--gear' in args))
+                 '--gear' in args, checked=checks(name)))
     return 0
 
 if __name__ == '__main__':
