@@ -119,3 +119,11 @@ RF didn't cut Elemental Armament II or Lightning Attunement. Spare supports owne
 - Next cheap uncut support (level 1 or higher): a second Elemental Armament I or Lightning Attunement for the Herald.
 - **Arcane Parry has empty sockets: Brutality I + Life Leech I.** Arcane Wave is a physical hit from the main hand (Blood Beak). Neither support has a reservation multiplier in PoB's data, so Spirit should stay at 30. PoB can't score the wave.
 - The rest fit only skills whose sockets are already full. Infernal Empowerment fits Intimidate, and Charge Profusion fits Rending Dash.
+
+## War Banner's second socket: Prolonged Duration I (2026-12-20)
+- At level 6 a placed banner lasts 10 seconds and gives 25% more attack damage, 25% attack speed and 50% accuracy. It costs 100 Glory, and Glory from hitting Uniques is halved. **Prolonged Duration I (red) makes it 13 seconds.**
+- **Move the copy from Parry.** Bloodied Blade spends Parried right after the parry, and Miracle Fang already adds 1 second to it. The fight sim's 2.8 second window counts neither Fang nor this support.
+- Fill Parry's free socket with the second spare Brutality I (Parry hit 192 → 229 in PoB).
+- Alternatives that need an uncut: Glorious Carnage (red, tier 1, +1 Glory per kill) for clear; Vitality I (red, tier 1, 1% life regeneration per second) for survival.
+- Skip Precision I: PoB already shows 100% hit chance against a level 34 boss.
+- None of the stash leftovers fit War Banner. The banner's own value isn't in the fight sim; these numbers are from the gem data.
