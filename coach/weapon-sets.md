@@ -107,10 +107,9 @@ Skip:
 - Flash Storm in set II. With 55802 and 58814 now in set I, set II would have to buy both again.
 
 **Next points, one ranked list (level 33 save, 2026-12-20).** Every level gives one passive point. You can spend it globally, or as a weapon set point while you're under the Weapon Set Point maximum (quest books plus Manifold Master's 6). A set point buys one node in set I **and** one in set II (and set III), so it beats a 1-point global node whenever both sets have a decent node to take. Sets I and II are level at 8 points each.
-(First refund 37665 and Crushing Judgement in set II, and take Lightning Damage 4784 and 54200 with the freed slots. See the Charged Slash split below.)
-1. Set point: I Attack Damage vs Rare/Unique (52354, +16%) | II Lightning Damage (62323, +12%)
-2. Set point: I Attack Speed vs Rare/Unique (41171) | II Shock Chance (22937), the path to Blade Transistor, only if you use Buried Blades. Otherwise re-take Crushing Judgement's route once the damage check confirms area damage reaches Charged Slash.
-3. Set point: I Attack Speed vs Rare/Unique (6596) | II: pick then
+1. Set point: I Attack Damage vs Rare/Unique (52354, +16%) | II Lightning Damage (4784, +12%)
+2. Set point: I Attack Speed vs Rare/Unique (41171) | II Lightning Damage (54200, +12%)
+3. Set point: I Attack Speed vs Rare/Unique (6596) | II Lightning Damage (62323, +12%)
 4. to 7. Global 1-point nodes: Attack Damage (19223), Melee Damage (53996), Dual Wielding Damage (65424, then 63267). +3.7% each, both sword sets.
 8. Set point: I Cull the Hordes (36341, from 41171) | II Area Damage (59480, +10%), if the damage check below confirms Charged Slash takes area damage
 9. to 15. Global: the Daresso path (8493 → … → Spirit of Daresso, 7 points).
@@ -124,15 +123,6 @@ When the set point counter is full, skip the set lines and carry on with the glo
 The decisive check is to read Charged Slash's damage on its gem tooltip bound to set I, then bound to set II. Do the same for Bloodied Blade as a control, since it's known to take the +41% area damage. If Charged Slash gains about as much as Bloodied Blade in set II, area damage applies to it.
 
 Until then, the lightning line goes first in set II, because it certainly hits Charged Slash. Area *size* (Attack Area, Authority) applies either way, since Charged Slash has the AoE tag.
-
-**Charged Slash's damage split, and the set II fix (2026-12-21).** Measured in PoB on the level 33 save, per hit on one target: Ready Stance spin 200 (75% lightning), each projectile 97 (100% lightning; 5 projectiles that chain 3 times), plain slash 175. Bloodied Blade hits for 61 and 69 per part, so Charged Slash carries set II's clear.
-- **Tight pack, everything inside the spin:** the spin does about two thirds of the damage. It's more if its "hits 2 additional times while dual wielding" display stat means real extra hits, which PoB 0.26 doesn't model.
-- **Spread pack:** the projectiles reach enemies outside the spin and do about 60%.
-- So it's roughly 50/50. The one stat that scales both halves is **lightning damage**.
-
-The game's tooltip says "Attack Area Damage" doesn't reach Charged Slash. PoB 0.26 can't check this either way, because it leaves these skills' area flag blank. Area size still widens the spin.
-
-**Fix:** refund Area Damage and Armour Break (37665) and Crushing Judgement in set II. Re-spend the 2 freed set II slots on Lightning Damage 4784 and 54200 (+24% lightning on all of Charged Slash). This costs no passive points, because set II has slots spare against set I. Keep the route to Authority, since Area Damage 3999 is a path node. The next set point's set II pick is Lightning Damage 62323. The ranked list above shifts by one: 62323 comes first, then Area Damage 59480 is dropped.
 
 **Set I (boss), in order:** 52354 (Attack Damage vs Rare/Unique), then 6596 (Attack Speed vs Rare/Unique), then 35118 → **Cull the Hordes** (36341). After that, **Initiative** (7 points from 56608) or **Grandstanding** (3 points from 58109; Intimidate is in both sets, so weigh taking it globally).
 
