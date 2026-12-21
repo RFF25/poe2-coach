@@ -155,9 +155,10 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
 
 **The 39 spare Spirit from Viper Idol (level 47, 2026-12-21).** RF has no open skill slot, so it goes into supports on the buffs already running, not a fourth buff. RF is leaning this way; nothing is socketed yet.
-1. **Vitality I** (tier 1, red, 20 Spirit) on Herald of Blood, in place of Lightning Attunement: 1% of life per second, about 9 at 897 life, all the time. The swap costs 0.5% pack damage (level 49) and no orb. Vitality on Blood of the Arena and Clarity I on Herald of Blood gives the same result.
-2. **Cannibalism I** (tier 3, red, 15 Spirit) on Herald of Thunder, in place of Lightning Attunement: 2% of life per kill, about 18, for 0.6% pack damage. With both, and Clarity I kept, 135 of 139 Spirit is used.
-- **One Spirit support per skill** is the working rule, from RF's game (see `open-tests.md`). Blood of the Arena holds Clarity I, and every other support that fits it costs Spirit except Physical Mastery, so its open sockets have little use.
+1. **Vitality I** (tier 1, red, 20 Spirit) in Herald of Blood's third slot, which RF opened on 2026-12-21: 1% of life per second, about 9 at 897 life, all the time.
+   - **Vitality II** (tier 4, 40 Spirit) gives 18, but RF has 39 free, 1 short. It fits only if Clarity I comes out, which costs 15% of mana regeneration (30 a second to about 25.6). The nearest passive that saves Spirit is 5 points away (Herald Reservation 22188), so wait for the 1 Spirit to come from gear.
+2. **Cannibalism I** (tier 3, red, 15 Spirit) in one of Blood of the Arena's open sockets: 2% of life per kill, about 18, with no orb and nothing removed. With Vitality I and Clarity I, 135 of 139 Spirit is used.
+- **"This support can't be socketed into this skill" can just mean not enough Spirit** (RF worked it out, 2026-12-21). A skill can hold several Spirit supports. Check the cost first.
 - **Each Spirit support works once per rank** across the whole character (GGG developer post, 2025-08-31).
 - Keep both War Banner supports. The banner gives 25% more attack damage and 25% attack speed for 10 seconds, so Prolonged Duration I earns its place.
 - **Deadly Herald** (tier 3, green, 20 Spirit) on Herald of Blood is the damage option: +14% explosion damage in place of Lightning Attunement, +33% in place of Magnified Area II but with less reach (PoB, normal enemy). It doesn't fit beside Vitality. Better with a third socket.

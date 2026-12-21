@@ -382,10 +382,6 @@ SUPPORTS=function(text)
       local taken={}
       for n=2,#own do entry.supports[n-1]=own[n].gemData.name taken[own[n].gemData.gemFamily or own[n].gemData.name]=n end
       local better,healing={},{}
-      -- A skill takes one Spirit-costing support (RF, 2026-12-21: Vitality refused beside Clarity).
-      local function costs(e) return ((e.levels[1] or {}).spiritReservationFlat or 0)>0 end
-      local spirited
-      for n=2,#own do if costs(own[n].gemData.grantedEffect) then spirited=true end end
       for _,g in pairs(data.gems) do
         local e=g.grantedEffect
         local fits=e.support and not e.fromItem and not e.fromTree and not e.hidden and not e.legacy and not e.isLineage and (g.Tier or 0)>=1
@@ -394,10 +390,10 @@ SUPPORTS=function(text)
         if fits and calcLib.canGrantedEffectSupportActiveSkill(e,s.skill) then
           local gem={gemData=g,gemId=g.id,nameSpec=g.name,skillId=g.grantedEffectId,level=build.skillsTab:ProcessGemLevel(g),quality=0,count=1,enabled=true,enableGlobal1=true,enableGlobal2=true}
           local n=taken[g.gemFamily or g.name]
-          if not n and not (spirited and costs(e)) then
+          if not n then
             local v=with(s,changed(own,#own+1,gem))
             if v then entry.add[#entry.add+1]=about(v,g) better[#better+1]={v=v,g=g,gem=gem} if v.regen>0 then healing[#healing+1]={g=g,gem=gem} end end
-          elseif n and own[n].gemData~=g then
+          elseif own[n].gemData~=g then
             -- Another version of a support already there can only take that socket.
             local v=with(s,changed(own,n,gem))
             if v then about(v,g,own[n]).out=own[n].gemData.name entry.swap[#entry.swap+1]=v end
