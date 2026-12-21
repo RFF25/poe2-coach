@@ -47,7 +47,7 @@ def main():
         for part in ('set1', 'set2'):
             x = s[part]
             print(f"{'':10} {part}: life {x['Life']:.0f} armour {x['Armour']:.0f} evasion {x['Evasion']:.0f} hit pool {x['TotalEHP']:.0f}",
-                  ' '.join(f"{k} {x[k + 'MaximumHitTaken']:.0f}" for k in ('Physical', 'Fire', 'Lightning')), f"str {x['Str']:.0f} dex {x['Dex']:.0f} int {x['Int']:.0f}")
+                  ' '.join(f"{k} {x[k + 'MaximumHitTaken']:.0f}" for k in ('Physical', 'Fire', 'Lightning')), ' '.join(f"{a.lower()} {x[a]:.0f} of {x['Req' + a]:.0f} needed" for a in ('Str', 'Dex', 'Int')))
         loose = graph.loose(tree, near)
         print(f"{'':10} points {[sum(m == i for n, m in tree.items() if n in near and n != graph.START) for i in range(4)]}", f'NOT CONNECTED {loose}' if loose else 'all connected',
               f"bloodied blade costs {s['manaCost']:.0f} mana of {s['set1']['ManaUnreserved']:.0f}")
