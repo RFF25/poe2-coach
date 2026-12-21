@@ -2,13 +2,22 @@
 
 `README.md` has the full detail. This is what a coaching session needs. Run everything from the repo folder.
 
-## Refresh the character
-- **One refresh:** `Refresh Character.cmd`, or `python headless_sync.py`. It downloads Mithrilborne from GGG and updates `.advisor/planner/Builds/Live/Mithrilborne.xml`.
-- **Every 15 minutes while the game runs:** `Start Headless Sync.cmd`. It has to be started again after a reboot.
-- The last result is in `.advisor/planner/advisor-status.txt`. Check its time before trusting the save.
+## See the character now
+```
+python now.py          the character as last refreshed, plus everything the game log saw since
+python now.py --fresh  download the character from GGG first
+python now.py --gear   add every mod on the worn gear
+```
+It prints level, stats, attribute shortfalls, skills and supports, gear, passives by set, and what is missing from the plan's next milestone.
+- **Passives, level-ups, deaths and areas** come from the game log and are live to the second.
+- **Gear and gems** come from the save, so use `--fresh` when RF has just changed some. If a change is missing, it may need an area change in game first (unverified).
+- **Skill bindings** are in neither. PoB's save has set flags on each skill, but they are PoB's own defaults, not the game's. Ask RF.
+
+## Keep it refreshed
+- `Start Headless Sync.cmd` runs in the background and refreshes every 15 minutes while the game runs. `--fresh` asks it for an early refresh, at most once a minute. Start it again after a reboot.
+- With nothing in the background, `--fresh` does the refresh itself.
 - It won't run while Path of Building from the planner folder is open, because both would use the same login.
 - If GGG refuses the login, RF signs in again once in the live planner.
-- The import doesn't show which set each skill is bound to. Ask RF.
 
 ## Score a gem, gear or passive change
 1. Copy the live save into memory and edit the copy. Never edit the live save.
@@ -29,14 +38,6 @@ It plays a 20-second fight against one boss that opens with a parry. It doesn't 
 - Spirit of Daresso. PoB doesn't read "Echoed", so it scores 0.
 - Area damage on the new sword skills. PoB leaves their area flag blank. RF's tooltip check showed area damage does reach Charged Slash.
 - Parried ending on the first hit. The sim keeps it until a consuming skill lands, so it overrates anything else used after a parry.
-
-## Write the Path of Building plan
-```
-python plan_build.py .advisor/planner/Builds/Live/Mithrilborne.xml .advisor/planner/Builds/Mithrilborne-plan.xml
-```
-It makes a build with three trees (Now, Next, Target), a note on each planned node, and a Notes tab. The planned nodes are the `NEXT` and `TARGET` lists inside the script, so change those when the plan changes. Keep the output out of `Builds/Live`, which the sync overwrites.
-
-That plan only looks a few points ahead. For the whole path to level 90, use the endgame plan below.
 
 ## The endgame plan
 `coach/endgame-plan.json` holds every planned node, its set and its milestone. To change the plan, edit that file, update `coach/endgame-plan.md` to match, then write both outputs:

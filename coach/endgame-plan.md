@@ -6,7 +6,9 @@ Built 2026-12-21 from the level 47 save (11:08 AM headless refresh). This is a w
 - **In-game build file:** `python build_file.py coach/endgame-plan.json "<BuildPlanner>/Mithrilborne - Exiles Advisor.build"`.
 - **PoB plan:** add `--pob .advisor/planner/Builds/Live/Mithrilborne.xml .advisor/planner/Builds/Mithrilborne-endgame.xml`. That gives one tree per milestone, after the save's own tree.
 
-The goals still hold (see `coach/goals.md`): dual-wield swords as the identity, set II for lightning clear, set III for the crossbow.
+**Progress:** `python now.py` compares the live character with this plan and lists what is missing from the next milestone. The "at level 47" figures below are where the plan started.
+
+How to play it is in `coach/build.md`. The goals still hold (see `coach/goals.md`): dual-wield swords as the identity, set II for lightning clear, set III for the crossbow.
 
 ## Point budget
 - **Level 90 gives 114 passive points:** 89 from levels, 24 from quests, and 1 from the ascendancy's Passive Points node.
@@ -127,11 +129,6 @@ PoB, level 47 gear, skill gems at 20/20%. Gains are against your current support
 ## Jewels
 - **Sockets:** 2491 is already taken, and 59740 comes at M4 via Coagulation.
 - **Mods to look for:** attack damage, dual wield or sword damage, attack speed, and physical or lightning damage. Take resistances or attributes if gear leaves a gap. **Unverified:** which jewel bases and mods exist in 1.0. Check the trade site before buying.
-
-## Rotation
-Full detail and rules: `coach/weapon-sets.md`.
-- **Boss (set I):** Blade Conduit → Parry → Intimidate → Bloodied Blade → Sword Slash, then loop Bloodied Blade into Sword Slash. Place Mortar Cannon from set III while walking in, before the fight.
-- **Packs (set II):** Rending Dash → Blade Conduit → Bloodied Blade (Ready Stance) → Charged Slash.
 
 ## Known gap: Initiative was scored without Ready Stance
 The search didn't switch on PoB's "Are you Readied?" or "Used a Skill from Ready Stance Recently?" settings, so **Initiative** (23227) and the three nodes before it looked worthless. Both sword sets fight from Ready Stance. The app's boss sim does count it. On the M4 tree without Prolonged Assault (level 47 gear, 2026-12-21):

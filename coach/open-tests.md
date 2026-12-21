@@ -23,13 +23,13 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - What the passive tooltip leaves out: it doesn't list every skill a node affects. Compare gem tooltip damage between sets instead.
 
 ## Questions for RF
-- Endgame target: pinnacle bosses, mapping, or both?
-- Solo self-found or trade?
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
 
 ## Next revision of the endgame plan
+- **Give survivability a bigger share.** The search weighed global nodes 45% boss, 30% clear, 25% toughness, and the result gains only 14% toughness by level 90. RF wants all three.
 - Fit Initiative in ahead of Prolonged Assault (see the plan's "Known gap"), then check the other Ready Stance nodes with those settings on.
+- Look at Wasting (51213): 8 more points after Prolonged Assault, about +12% boss damage, passing a jewel socket. Comes after Unexpected Finesse and Initiative.
 - Take Inspiring Leader (+25% elemental resistances near a banner) if gear can't cap resistances.
 - Re-run with better weapons at each milestone.
 

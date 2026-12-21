@@ -5,6 +5,11 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-21
+- **RF: the target is everything**: clear, bosses and survivability.
+- **RF: open to trading if the coach does nearly all of it.** Self-found until then. How the work splits is in `goals.md`.
+- **RF: the coach is the product, not the dashboard.** RF never uses the dashboard and gets the value from talking builds through with a coach who knows the current character.
+- **The character's current state left the docs.** `now.py` reads it from the save and the game log. The tables here were out of date within an hour. Weapon sets, gems and gear merged into `build.md`, and the meta research went to `archive/`.
+- **RF: Claude may open and merge pull requests in this repo** without asking each time.
 - **RF: coaching moves to local Claude Code sessions in this repo.** The docs here replace the project's threads.
 - **RF: keep one complete endgame plan** and adjust the whole path as we learn, instead of giving out steps.
 - **First full endgame plan, to level 90** (`endgame-plan.md`): 84 global points, 30 in each sword set, 18 free ones in set 3. The bleeding-enemy nodes moved from set 1 to global, so packs get them too.
@@ -48,7 +53,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 ## Rejected, and what would reopen it
 | Idea | Why not | Reopen if |
 |---|---|---|
-| Two-hander bleed set in set 3 ("Headsman" in `meta-steals.md`) | Bleed is about 10% of boss damage. Beating the swords takes heavy investment in a two-hander, which is the drift RF wants to avoid | A strong two-hander drops and does it without investment |
+| Two-hander bleed set in set 3 ("Headsman" in `archive/meta-steals.md`) | Bleed is about 10% of boss damage. Beating the swords takes heavy investment in a two-hander, which is the drift RF wants to avoid | A strong two-hander drops and does it without investment |
 | Perforate from a two-hander | Same set, same problem | Same |
 | Banner and warcry set in set 3 | War Banner builds no Glory there, and Grandstanding alone is about break-even | A bigger warcry turns up |
 | Splitting set 1 into bleed, parry or other parts | Any skill moved out loses set 1's boss passives, and every loop needs swaps | Set 1 runs out of good nodes, around level 70 |

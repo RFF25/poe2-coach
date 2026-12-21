@@ -3,11 +3,11 @@
 > **Read as research, not as the plan.** Written on the level 34 save. What changed since (see `decisions.md`):
 > - **Set 3 is the crossbow.** Every two-hander concept here ("Headsman", "Stormbreaker", "Executioner", Perforate in set 3) was judged and turned down.
 > - **Done:** Pit Fighter, Herald of Blood, a rune in Blood Beak.
-> - **Changed:** the opener. Use the one in `weapon-sets.md`.
+> - **Changed:** the opener. Use the one in `build.md`.
 > - **Worth less than it says:** bleed is about 10% of boss damage in the later sim, not most of it, so bleed-first ideas such as Haemorrhage and Slicing Stance drop down the list.
 > - **Still live:** Greentusk (item 6), Gladiator's Prowess (item 8, about a tie in a later sim), the support upgrades (item 5), and Tempered Defences (item 10).
 
-This isn't a push toward the meta. RF plays dual wield by choice (`goals.md`), and only takes a two-hander as a niche tool for one specific skill. Below are the pieces of current Master at Arms and Duelist builds that fit Mithrilborne's own core (dual swords; set I Parry → Bloodied Blade → Sword Slash with Blood Stance bleed; set II Charged Slash, Blade Conduit and lightning). Checked against the level 34 save (`.advisor/planner/Builds/Live/Mithrilborne.xml`) and PoB-PoE2 v0.26.0 data. Read with `goals.md` and `weapon-sets.md`.
+This isn't a push toward the meta. RF plays dual wield by choice (`goals.md`), and only takes a two-hander as a niche tool for one specific skill. Below are the pieces of current Master at Arms and Duelist builds that fit Mithrilborne's own core (dual swords; set I Parry → Bloodied Blade → Sword Slash with Blood Stance bleed; set II Charged Slash, Blade Conduit and lightning). Checked against the level 34 save (`.advisor/planner/Builds/Live/Mithrilborne.xml`) and PoB-PoE2 v0.26.0 data. Read with `goals.md` and `build.md`.
 
 Labels: **verified** = exact text from PoB data or a quoted item; **unverified** = sources disagree or it needs an in-game or Combat lab check; **patch** = likely to move with balance patches.
 
@@ -32,7 +32,7 @@ League launched around 11 Dec 2026 (patch 1.0.0). Master at Arms is the most pla
   - It stacks with Conviction, which you already have ("20% of Blood Loss on enemies Leeched as Life on Killing Blow").
   - It feeds Herald of Blood (item 9).
   - Set II's Charged Slash is 75% lightning, so it leeches less there.
-- **Cost:** it delays the Conduit of the Stormy Seas route in `weapon-sets.md`.
+- **Cost:** it delays the Conduit of the Stormy Seas route in `build.md`.
 - **Evidence against Conduit now:** only about 4% of Masters at Arms take Lessons in War. Imortilize's lightning Charged Slash guide (mobalytics, 20 Dec) specced out of Conduit of the Stormy Seas in early endgame because it "feels clunky with low Attack Speed".
 - **Layout:** the tree has 8 points (from `tree.lua`): Manifold Master 2, Formative Years 2, then Defensive Styles 2 and Traditions of Combat 2 (both hang off Formative Years), or Lessons in War 2 plus 1 per warband.
   - **Meta finish:** Pit Fighter → **Abundance** ("Life Leech can Overflow maximum Life", "80% less amount of Life Leeched while on Full Life") → **Vaal Artefacts** or **Karui Artefacts**.
@@ -256,7 +256,7 @@ Earlier pass (a niche skill on a two-hander). The structural concepts above supe
   - Only Greentusk (item 6) keeps Parried up for a later big hit, and it has to be in your main hand when you hit.
 - **Costs and risks:**
   - It's three parts at 1.25 attacks per second, so it's slow. It has to beat Charged Slash's Shock in the same pre-parry gap.
-  - Whether Blood Stance or Ready Stance survives a swap is still untested (`weapon-sets.md`).
+  - Whether Blood Stance or Ready Stance survives a swap is still untested (`build.md`).
   - PoB 0.26 has no 1.0 sword uniques, so the app can't import Agnar yet. A crafted rare stand-in with the same added cold would let Combat lab score it.
   - Freezing a boss is hard, so treat the 50% cold penetration as a bonus.
 
