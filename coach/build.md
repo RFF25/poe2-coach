@@ -156,6 +156,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
 - **Helmet:** Wings of Caelyn gives Rage on melee hit.
+- **Rings (2026-12-21, level 47): Apocalypse Grip and Wrath Eye.** All three pairs with Rune Nail are within about 1% boss damage, a tie. Apocalypse Grip carries 16 Intelligence: without it RF has 12 and the gems need 24. Wrath Eye carries 25% fire resistance and the leech. Rune Nail is the spare. Before replacing Apocalypse Grip, find 12 Intelligence elsewhere.
 
 ### Runes
 - The Storm Rune in Blood Beak is right: about +1.1% in the boss sim and +2.8% on Charged Slash over Lesser Iron.

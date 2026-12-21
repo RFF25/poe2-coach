@@ -23,7 +23,7 @@ It prints level, stats, attribute shortfalls, skills and supports, gear, passive
 1. Copy the live save into memory and edit the copy. Never edit the live save.
 2. Run it through the app: `whatif.calculate(whatif.configure(raw, None, 'boss'), -3, tier)`.
    - `raw` is the save's contents. `tier` is the highest support tier to search.
-   - Compare `now.fight` between versions. Each run takes about 50 seconds.
+   - Compare `now.fight` between versions. Each run takes 50 to 100 seconds, and they run one at a time even when started together.
 3. Use `'normal'` instead of `'boss'` for Heralds and clear skills.
 4. Set `tier` high enough. Searches capped at tier 2 missed Heavy Swing and Heft, the biggest gem upgrade so far.
 5. For passives against bleeding enemies, add the PoB setting `conditionEnemyBleeding` to the copy. The app doesn't set it.

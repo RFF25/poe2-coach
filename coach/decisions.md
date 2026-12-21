@@ -5,6 +5,10 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-21
+- **RF: the level 90 plan is Balanced**, over Damage first and Tougher. Simulated over the passives RF had at level 47, with fair level 90 gear: +142% boss damage, +88% clear, +40% toughness (current plan: +67%, +89%, +15%). The tree is on branch `claude/endgame-plan-revision-efc0e0`, not yet written into `endgame-plan.md`. No skills or planned supports change. It drops the planned lightning passives (Flash Storm, Lightning Rod) for Ready Stance, bleeding and defence; RF isn't tied to lightning and asked what it buys.
+  - Lightning back in at about the same points (Flash Storm for the Initiative and Deadly Flourish group, and the old set 2 for its defence): boss +104%, clear +103%, toughness +27%. So the swap away from lightning buys about 19% more boss damage and 10% more toughness, for about 7% less clear.
+  - If Blood Stance doesn't count as Ready Stance, Balanced's boss gain falls to +67%, the same as the current plan, and lightning costs nothing on bosses. Clear and toughness don't change. So Balanced is never behind the current plan by more than a tie.
+- **RF: set 3 is decided separately, after sets 1 and 2.** Keep the totem and the 12 grenade passives until then.
 - **RF: assume Sulphite Grenade is not available.** Whether the crossbow still earns set 3 is a separate, open question.
 - **RF: gear check-ins every 3 to 5 levels, set by how weak each slot is**, replacing one trip every 5 to 10 levels. No background trade searches.
 - **RF: spend little on gear while leveling.** The limits are in `goals.md`. Gear bought in the high 40s is soon replaced.

@@ -5,7 +5,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 ## Quick checks in game
 | # | Test | How | What it decides |
 |---|---|---|---|
-| 1 | Is Herald of Thunder on? | Look at its buff icon. It needs 65 Dexterity; the save shows 64 | Whether 30 Spirit is doing anything |
+| 1 | Is Herald of Thunder on? | Look at its buff icon. It needs 65 Dexterity. RF had 64, and after refunding passives on 2026-12-21 has 79, so it should now be on in every set | Whether 30 Spirit is doing anything |
 | 2 | Does the first hit after a parry remove Parried? | Parry, hit once with Sword Slash, watch the Parried icon | The rule that nothing goes between Parry and Bloodied Blade |
 | 3 | Does Parried last through Intimidate? | Parry → Intimidate → Bloodied Blade. Does it still explode and enter Blood Stance? | Whether Intimidate goes after or before the parry |
 | 4 | Which attacks does Intimidate empower? | Same sequence; watch which hits release shockwaves | The same, and the Ruby jewel pick |
@@ -17,6 +17,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 10 | How many times do Charged Slash's bolts chain? | Compare the gem tooltip with and without Volt or Chain I | The full screen clear goal |
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
+| 13 | Does Blood Stance count as Ready Stance? | Parry, Bloodied Blade, Sword Slash, about 15 times, and watch for a repeated Sword Slash. Spirit of Daresso gives a 20% chance from Ready Stance only | About half of Balanced's boss gain (+142% or +67%), and whether Initiative or Flash Storm is the better buy |
 
 ## Numbers to look up in game
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
