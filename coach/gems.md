@@ -142,3 +142,23 @@ Fight sim, level 34 save with the final layout, 2.8 second Parried window. Damag
 - Windows of 2.8 to 5.5 seconds give the same order over 6 and 10 seconds. Over 20 seconds, squeezing in Sword Slashes before Bloodied Blade gains 1 to 2.5% at most.
 - **Rotation change:** cast Blade Conduit right after the parry, not before it, so the biggest hit gets the +50%. This replaces the boss order further up. Charged Slash goes back to being the pre-parry Shock. If the boss is slow to swing (6 seconds or more), use Blade Conduit before the parry as well.
 - The sim doesn't count Shocked Ground, and it treats the boss as Bleeding for the full 8 seconds.
+
+## Upgrade priorities for new uncuts (level 34, 2026-12-20)
+Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem skills are already 9 (the cap until level 36). In the fight sim, no other single level 9 upgrade moves boss damage by even 1%, so these go to clear and utility.
+
+**Uncut skill gems**
+1. Any level 5 to 8 → **Galvanic Rounds** (tier 5), which opens set III. RF has no crossbow skill yet. Don't spend a 9 on it unless nothing lower drops.
+2. Level 9 → **Charged Slash** 8 → 9 (+6% hit): set II's main clear skill.
+3. Level 9 → **Intimidate** 6 → 9: stronger shockwaves, which the sim doesn't count. Mana cost goes from 33 to 42.
+4. Level 9 → **Rending Dash** 7 → 9 (+13% hit).
+5. From level 36, level 10s → Bloodied Blade, then Blade Conduit (+5 to 6% each), then Charged Slash.
+- Don't unlock: Gladiator's Prowess (−0.5% woven in), Cyclone (−11%), Engage, Perforate, Haemorrhage. Echoing Strikes needs Frenzy Charges, and nothing in the build makes them.
+
+**Uncut support gems, level 3** (each also cuts any lower tier; use level 2s where the tier allows)
+1. **Elemental Armament II** (tier 2) → Blade Conduit (hit 1160 → 1209), which frees Elemental Armament I for Herald of Thunder.
+2. **Brutality II** (tier 2) → Rending Dash, replacing Life Drain (+25% damage per PoB).
+3. **Lasting Shock** (tier 2, green) → Galvanic Rounds, once it's unlocked. The spare Rapid Attacks I fills its other socket.
+4. **Glorious Carnage** (tier 1) → War Banner, only if RF wants more banners while clearing. It would replace Magnified Area I.
+- Chaos Attunement on Sword Slash is the only real tier 3 upgrade (+2% boss damage over Close Combat I), but it's a third blue support and Int is 12. Revisit at about 17 Int.
+
+**Uncut spirit gem:** Attrition for set I, as above.
