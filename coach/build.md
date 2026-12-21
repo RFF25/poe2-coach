@@ -139,6 +139,12 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 
 **The freed skill slot:** Mortar Cannon's. Keep it for Time of Need once Act 5's 40 Spirit is in (see "Spirit" below). It heals on a timer in every set, so it isn't a shield button. Not now: RF has 4 free Spirit, and no running buff is worth dropping for it.
 
+**A different buff in set 3 only?** RF asked whether Time of Need should replace a buff just for the shield (2026-12-21). No.
+- It heals once every 8.9 seconds, and the shield is up for about 2, so it would usually miss. Nothing found says it heals on the swap.
+- Players reported set swaps delaying it for minutes. The 1.0.0 patch notes list a fix for its timer slowing down on swaps. Watch for it if RF runs it in Act 5.
+- If set 3 ever gets its own buff, take out **Herald of Thunder** there: nothing attacks from set 3. Herald of Blood carries Vitality I, and War Banner needs every set for its Glory.
+- Of the other 30 Spirit buffs a level 12 gem can make, Magma Barrier fits the shield best (25% increased block chance, an Endurance Charge on a block every 4 seconds), but Raise Shield already blocks while held.
+
 **Levelling the buffs instead** (gem data, 2026-12-21): War Banner gains only radius from 10 to 12. Herald of Thunder 12 gives 13% more damage and a third charged hit, but needs 82 Dexterity and RF has 79. Herald of Blood 12 gives about 13% more hit damage and fits today. Heralds are a small part of pack damage, so all of these are small.
 
 **Buying the shield** (RF asked for a very cheap rare, 2026-12-21; bought for 1 Regal and worn in set 3).
