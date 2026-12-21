@@ -82,3 +82,20 @@ Sword Slash comes from the weapon, not a gem, so the orb can't target it (Jewell
 **The elemental cost on Sword Slash.** At tier 3, the fight sim's best Sword Slash pair is Brutality II + Close Combat I, **+7% boss damage** over Elemental Armament II + Lightning Attunement. The recommendation stays elemental because of goal 3. To go physical instead: lvl 2 → Brutality II (a second copy), lvl 3 → Close Combat I, and skip Elemental Armament II and Lightning Attunement.
 
 **Not modelled yet:** Blood Beak (RF's new main hand: +1 to melee skills, high physical damage) isn't in a save. Re-check the Sword Slash choice once the sync picks it up, since more physical damage favours Brutality.
+
+## Re-check with Blood Beak (level 34 save, 2026-12-20 7:44 PM)
+RF's cuts so far: Blade Conduit 9 (no supports yet), Bloodied Blade 9 with the Jeweller's Orb and Brutality II, Charged Slash 8, Herald of Thunder 6, Cooldown Recovery I on Rending Dash. Blood Beak: 40% increased physical, +1 to melee skills, a little fire. Int is now 12, so one more blue support fits.
+
+Fight sim, each version scored against the save as it is:
+| Sword Slash supports (Perforate dropped, Blade Conduit given Elemental Armament I + Rapid Attacks I) | Boss damage | Sword Slash hit |
+|---|---|---|
+| Rapid Attacks I + Elemental Armament I (today) | −0.3% | 545 |
+| Elemental Armament II + Lightning Attunement | +12.8% | 621 |
+| Brutality II + Rapid Attacks I | +13.8% | 648 |
+| **Brutality II + Close Combat I** | **+22.6%** | 729 |
+
+**Blood Beak flipped the Sword Slash pick to physical:** Brutality II + Close Combat I beats the elemental pair by about 9%. The elemental side is carried by Blade Conduit, Charged Slash and Herald of Thunder.
+
+Supporting Blade Conduit (Elemental Armament I + Rapid Attacks I) raises its hit from 677 to 812. Perforate now scores +6% when woven alone, the lowest of every weave (Bloodied Blade +21%, Blade Conduit +15%, Intimidate +14%, Charged Slash +12%, Rending Dash +8%), so it stays out.
+
+Remaining stash if Elemental Armament II and Lightning Attunement weren't cut yet: support 3 → Close Combat I; support 2 → Brutality II (Sword Slash); support 2 → Elemental Penetration on Blade Conduit in place of Rapid Attacks I (+1.5% in the earlier check, and the Int now allows it).
