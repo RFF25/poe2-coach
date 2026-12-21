@@ -91,7 +91,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 ## Gems: what to cut next
 This is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
 1. **Heavy Swing** (tier 4, red) on Sword Slash, replacing Rapid Attacks I: **+17 to 20% boss damage** (level 47).
-2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF had 68.
+2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF has 104 since Viper Idol and Apocalypse Grip.
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
    - At five sockets, Heavy Swing gives way to Close Combat II, Chaos Attunement and Culling Strike II. Heft stays, so if only one of the two gets cut, cut Heft.
    - RF hasn't said yes or no yet.
@@ -103,6 +103,13 @@ This is for the sockets you have now. The final five supports for each skill are
 **All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
 
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
+
+**The 39 spare Spirit from Viper Idol (level 47, 2026-12-21): Time of Need**, 30 Spirit, bound to all sets. RF hasn't said yes or no yet.
+- At gem level 11 it heals 194 life every 9 seconds, about 22% of RF's 873, and removes curses and elemental ailments. At gem level 8, the lowest it can be cut at, it heals 117.
+- It is cut from an uncut Spirit gem, not a skill gem. By PoB's formula, level 11 needs 58 Strength and 24 Intelligence; RF has 104 and 43. The Intelligence comes from Apocalypse Grip.
+- **Then, if mana holds up without it:** drop Clarity I and put Cannibalism I (tier 3, red, 15 Spirit) in Time of Need's socket. It recovers 2% of life per kill. Total 135 of 139.
+- From gem data and by hand, not the sim: the sim can't score healing. It doesn't stop one-shots.
+- If the amulet or Blood Hide goes, so does the Spirit for this. Drop Time of Need first.
 
 **At 110 Spirit:** Deadly Herald (+20 Spirit) on Herald of Blood, only with a third socket. Or Vitality I on Blood of the Arena instead of Clarity I.
 
@@ -130,6 +137,9 @@ This is for the sockets you have now. The final five supports for each skill are
 | Blood Rage | Spends all Rage, which is worth more as damage (about 14% worse over 10 seconds) |
 | Combat Frenzy | Needs Freeze, Electrocute or Pin, and only pays in fights over 20 seconds |
 | Cyclone | 11% worse in the boss loop, and replaces the core skills |
+| Herald of Ash | Overkill has to pass 20% of the enemy's life, and Charged Slash (about 1,100 to 2,400) doesn't one-shot a level 53 enemy (about 3,100). Its blast reaches 1.2 m. Look again if packs start dying in one hit |
+| Seething Metal | Fires swords from Ready Stance, but needs Buried Blades and none of RF's skills make them. Fits the theme if one ever does |
+| Defiance Banner, Wind Dancer | 30% more of a very small armour and evasion. Wind Dancer also needs about 74 Dexterity |
 | Gladiator's Prowess | Swapped in for Bloodied Blade it is about a tie (+1.6%) |
 
 ## Gear
