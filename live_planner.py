@@ -17,8 +17,8 @@ STATUS = PLANNER / 'advisor-status.txt'
 GAME = {'pathofexilesteam.exe','pathofexile_x64steam.exe','pathofexile.exe',
         'pathofexile_x64.exe','pathofexileegs.exe','pathofexile_x64egs.exe'}
 
-def playing():
-    # POE1 uses some identical executable names. Match the installed game directory too.
+def processes(names):
+    """Full paths of running processes whose executable name is in names (lowercase)."""
     kernel=ctypes.WinDLL('kernel32')
     kernel.CreateToolhelp32Snapshot.restype=kernel.OpenProcess.restype=ctypes.c_void_p
     class Entry(ctypes.Structure):
@@ -30,21 +30,23 @@ def playing():
     try:
         more=kernel.Process32FirstW(snap,ctypes.byref(item))
         while more:
-            if item.name.lower() in GAME:
+            if item.name.lower() in names:
                 handle=ctypes.c_void_p(kernel.OpenProcess(0x1000,False,item.pid))
                 if handle:
                     try:
                         buf=ctypes.create_unicode_buffer(2048)
                         length=ctypes.c_uint32(len(buf))
                         if kernel.QueryFullProcessImageNameW(handle,0,buf,ctypes.byref(length)):
-                            if Path(buf.value).parent.name.lower()=='path of exile 2':
-                                return True
+                            yield Path(buf.value)
                     finally:
                         kernel.CloseHandle(handle)
             more=kernel.Process32NextW(snap,ctypes.byref(item))
-        return False
     finally:
         kernel.CloseHandle(snap)
+
+def playing():
+    # POE1 uses some identical executable names. Match the installed game directory too.
+    return any(path.parent.name.lower()=='path of exile 2' for path in processes(GAME))
 
 # Three small hooks in PoB's Modules/Main.lua load pob-ext/AdvisorSync.lua. A PoB update replaces
 # Main.lua, so the hooks are reapplied on every launch. Each anchor must appear exactly once.
