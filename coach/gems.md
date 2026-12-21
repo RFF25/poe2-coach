@@ -187,7 +187,7 @@ Bloodied Blade already has its third socket. Fight sim, level 34 save with the f
 
 | Order | Skill | Third support | Gain |
 |---|---|---|---|
-| Try first | Sword Slash | Rapid Attacks I (owned) | **+5.1% boss.** Only if the game lets the orb target it: it comes from the weapon, and sources conflict. The earlier "can't take it" was never confirmed in game |
+| Now, no orb needed | Sword Slash | Rapid Attacks I (owned) | **+5.1% boss.** RF confirmed in game (2026-12-20) that Sword Slash goes to 3 sockets on its own once any other skill has 3 |
 | 1 | Blade Conduit | Lightning Attunement (tier 1, green) | Hit 1160 → 1325, about +1% boss, more Shock and clear |
 | 2 | Charged Slash | Close Combat I (tier 3, green) | Hit +12%, mostly clear |
 | 3 | Intimidate | Infernal Empowerment (owned) | Empowered kills combust. Not scored |
@@ -195,6 +195,6 @@ Bloodied Blade already has its third socket. Fight sim, level 34 save with the f
 
 - Not on Blade Conduit: Cooldown Recovery I or Close Combat I. Both lower the fight score by about 3%, probably from the extra mana.
 - Skip Parry, Arcane Parry, War Banner and Herald of Thunder.
-- **First Greater Jeweller's Orb (4 sockets) → Bloodied Blade with Open Wound.**
+- **First Greater Jeweller's Orb (4 sockets) → Bloodied Blade with Open Wound.** Sword Slash may follow to 4 the same way (unverified).
 
 **Open Wound** (tier 1, red: enemies bleeding from the skill take 15% more physical damage from all sources) is the best next support cut. On Bloodied Blade in place of Brutality II it's worth about +5% over the 8 to 10 seconds after a parry and +1.3% over 20 seconds with one parry. As a fourth support it's about +9% and +5%. Estimate: added to a copy of the sim by hand, assuming 90% of the damage is physical and that Bloodied Blade's explosion bleed carries it.
