@@ -26,7 +26,6 @@ Things the build leans on that nobody has checked in game, in order of how much 
 ## Questions for RF
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
-- How much currency would RF spend on one slot? It sets the ceiling for `trade.py`.
 
 ## Next revision of the endgame plan
 - **Give survivability a bigger share.** The search weighed global nodes 45% boss, 30% clear, 25% toughness, and the result gains only 14% toughness by level 90. RF wants all three.

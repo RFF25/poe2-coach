@@ -37,4 +37,9 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 - **The coach:** notices when a slot is holding the build back, decides exactly what to look for, sets a price ceiling, and hands over one ready search. Only bring it up when the gain is worth stopping for.
 - The tool for this is `trade.py`; see `tools.md`.
 - **RF:** opens the link and buys. The trade site blocks the coach's browser with a bot check, and the coach can't buy in game.
+- **Spending while leveling** (RF agreed, 2026-12-21). Gear bought now gets replaced within 15 to 20 levels, so keep it cheap. Starting numbers, until real prices say otherwise:
+  - About 1 exalted per slot, up to about 3 for the off-hand sword.
+  - Only for a gain of at least 10%.
+  - One shopping trip every 5 to 10 levels, not item by item.
+  - Save the bulk of the currency for about level 65, when gear starts to last.
 - Say when self-found is good enough. Trading is a tool, not the default.
