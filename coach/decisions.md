@@ -1,0 +1,61 @@
+# Decisions log
+
+Newest first. Each line says what was decided and why. Older detail, with the full sim tables, is in git: `git show 86cff2a:coach/weapon-sets.md` and `git show 86cff2a:coach/gems.md`.
+
+"RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
+
+## 2026-12-21
+- **RF: coaching moves to local Claude Code sessions in this repo.** The docs here replace the project's threads.
+- **RF: keep one complete endgame plan** and adjust the whole path as we learn, instead of giving out steps.
+- **First full endgame plan, to level 90** (`endgame-plan.md`): 84 global points, 30 in each sword set, 18 free ones in set 3. The bleeding-enemy nodes moved from set 1 to global, so packs get them too.
+- **Last four ascendancy points: Karui Artefacts** (+200 life) by way of Attack Damage and Traditions of Combat, plus Attack Speed. It replaces the earlier Abundance idea. Vaal Artefacts is the fallback if attributes run short.
+- **Initiative should come before Prolonged Assault.** +10.1% for 7 points against +5.4% for 5 in the boss sim. The plan's search missed it because Ready Stance was off. Not in the tree yet.
+- **Set 3 is the crossbow, and nothing else.** RF caught that the plan gave it two jobs. Parry needs dual swords, so a parry set can't also hold a crossbow. The "in the thick" parry and defence trial is dropped; it bought no damage.
+- **RF: name the set in every note** (SET 1, SET 2, SET 3, GLOBAL), no colours.
+- **In-game file numbering:** 0 is set 3, 1 is set 1, 2 is set 2 (RF tested).
+- **Heavy Swing and Heft are the best upgrades for Sword Slash**, found by comparing with Diztualist's level 71 dual-sword bleed build. Copying that build's tree isn't worth it: +11 to 17% for 34 more points. RF hasn't answered on the supports.
+- **RF: the opener is Blade Conduit → Parry → Intimidate → Bloodied Blade → Sword Slash.** RF no longer uses Charged Slash to Shock, and pointed out that uniques count as 20 power, so Intimidate empowers at least two attacks. This replaces "Charged Slash → Intimidate → Parry". The old sim argues against Intimidate after the parry but can't see its shockwaves.
+- **Bleeding-enemy passives for set 1** (RF's catch). They had scored 0 only because the sim never marked the boss as bleeding. Really about +9.3% for 3 nodes.
+- **Full Counter and Parry Debuff Duration refunded from set 1.** 0% in the sim: one hit uses Parried up, so extra duration does nothing.
+- **War Banner stays in all three sets.** RF tested it in set 3 alone and it built no Glory. Its bonus does survive a swap.
+- **Weapons can sit in any mix of sets; each mastery fits one set** (RF tested).
+- **Mortar Cannon with Explosive Grenade, placed before the fight only.** About +7% then, break-even if recast.
+- **Long-term set 3 goal: Sulphite Grenade in Mortar Cannon**, about +25 to 30% by estimate.
+- **RF: keep Manifold Master.** Its 6 weapon set points serve sets 1 and 2 on their own.
+- **Pit Fighter as the second ascendancy pair** (RF took it), over Lessons in War. Leech was the gap, and only about 4% of Masters at Arms take Lessons in War.
+- **Attack Area Damage does reach Charged Slash.** RF's tooltip read 256 in set 1 and 290 in set 2.
+- **All three Spirit skills in every set** (War Banner, Herald of Blood, Herald of Thunder), once RF reached 102 Spirit. Arcane Parry is out.
+- **Lightning Attunement to Blade Conduit**, and Chain I to Charged Slash.
+- **Storm Rune in Blood Beak, Iron in Viper Needle.**
+
+## 2026-12-20
+- **RF: set layout.** Set 1 bosses and parry, set 2 packs, the same swords in both, set 3 a niche support set. Parry fires from set 1 only.
+- **RF: goals 1 to 4** in `goals.md`.
+- **Conviction on set 1, Ruin on set 2.** Lucky physical hits for bosses, splash for packs.
+- **RF: Spirit of Daresso as the global path.** About 3 to 3.5% per point by hand, in both sword sets.
+- **Nothing between Parry and Bloodied Blade.** Greentusk's "Hits do not remove the Parried Debuff" only makes sense if hits normally do.
+- **Sword Slash went physical** (Brutality II + Close Combat I) once Blood Beak arrived: about 9% better than the lightning pair. Blade Conduit, Charged Slash and Herald of Thunder carry the lightning theme.
+- **Perforate and Engage dropped.** Sword Slash and Bloodied Blade do their jobs better.
+- **Herald of Blood over Attrition**, because RF kills bosses fast.
+- **RF: Charged Slash should clear the whole screen.** Volt and quality go there.
+- **Rending Dash stays unbound**, so its cull uses set 1's Cull the Hordes.
+
+## 2026-12-15 to 12-19
+- **RF: focus the app on skills, passives and sequences**, not gear comparison.
+- **RF: Master at Arms with Manifold Master first**, for the third weapon set.
+- **RF isn't following a guide.**
+
+## Rejected, and what would reopen it
+| Idea | Why not | Reopen if |
+|---|---|---|
+| Two-hander bleed set in set 3 ("Headsman" in `meta-steals.md`) | Bleed is about 10% of boss damage. Beating the swords takes heavy investment in a two-hander, which is the drift RF wants to avoid | A strong two-hander drops and does it without investment |
+| Perforate from a two-hander | Same set, same problem | Same |
+| Banner and warcry set in set 3 | War Banner builds no Glory there, and Grandstanding alone is about break-even | A bigger warcry turns up |
+| Splitting set 1 into bleed, parry or other parts | Any skill moved out loses set 1's boss passives, and every loop needs swaps | Set 1 runs out of good nodes, around level 70 |
+| Crossbow primer (Galvanic Rounds, Voltaic Grenade) | Bosses resist Electrocute too well, and Blade Conduit already Shocks | |
+| Armour break, exposure or curses on bosses | Little boss armour at these levels; bosses halve exposure and curses | Boss armour gets large in endgame |
+| Other totems (ballistas, Ancestral Warrior Totem) | Need passives the build doesn't have | |
+| Spear sets | RF finds spears too slow | |
+| Conduit of the Stormy Seas (Lessons in War) | It throws one of your swords until you recall it, which breaks dual wield mid-fight | A respec is wanted for more lightning |
+| Greentusk in the main hand | Would keep Parried up for several hits, roughly +30% before losing Blood Beak's stats. Expensive and never simmed | One drops, or the price falls |
+| Rage cluster | About 1.4% per point, only at full Rage | An item adds maximum Rage |

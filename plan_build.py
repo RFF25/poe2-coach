@@ -90,10 +90,6 @@ NEXT=[  # (set, node, note)
  (1,42354,'Set I. Quick Sand: +20% physical. With 23702, 57196 and 3660 the line is about +9.6% boss damage (sim). Ignore the Sand Disk line.'),
  (2,29402,'Set II. Three "Electrocute Buildup"/Lightning nodes that all give +12% lightning damage. Scales both the Charged Slash spin (75% lightning) and its projectiles (100%).'),
  (3,29514,'Set III TEST. Cluster Bombs: +1 grenade per volley. Place Mortar Cannon from set III, count grenades, swap to set I, count again. Same count = set III passives stick to the totem.'),
- (3,20827,'Set III (defence trial). Parry and Intimidate bound to set III. Parried is consumed by the first Bloodied Blade hit, so these were worth 0% in set I (sim).'),
- (3,11037,'Set III (defence trial). Combatant: +15% Parried magnitude and duration (its 20% damage needs a shield). With Block and Parry Debuff Magnitude (57039), live while you parry from set III.'),
- (3,14865,'Set III (defence trial). Grandstanding: Intimidate 12% instead of 10% (about +1.8% while up), bigger warcry area.'),
- (3,44836,'Set III (defence trial). Effortless Grace: 20% stun threshold while you wait to parry.'),
 ]
 TARGET=[
  (1,25619,'Set I. Sand in the Eyes: +9% attack speed. Its drawback only matters if you Blind (never use Flash Grenade with it).'),
@@ -101,7 +97,6 @@ TARGET=[
  (0,31189,'Global. Unexpected Finesse: +20% attack damage (sim about +11% for 5 points).'),
  (0,23227,'Global. Initiative: Ready Stance skills gain 5% as extra physical, +10% area (sim about +11% for 6 points).'),
  (0,19442,'Global. Prolonged Assault: +16% attack damage, +16% skill duration, buffs expire slower.'),
- (3,934,'Set III (defence trial). Natural Immunity: stun threshold from Strength.'),
  (3,58714,'Set III, only if the Cluster Bombs test passed. Grenadier: +1 grenade cooldown use. Repeating Explosives is out of reach: its path runs through 55802, a set I node.'),
 ]
 notes={}
@@ -163,15 +158,14 @@ TREE SETS (top of the Tree tab):
 Points per set: now {counts(mode)}; next {counts(nxt)}; target {counts(tgt)}.
 Set points buy one node in every set, so you pay for the biggest set only. The target needs about {max(counts(tgt)['set I'],counts(tgt)['set II'],counts(tgt)['set III'])} weapon set points; check the in-game cap (quest books + Manifold Master's 6).
 
-BOSS ROTATION (set I): Charged Slash until Shocked -> Intimidate -> Parry the swing -> Bloodied Blade (consumes Parried, Blood Stance) -> Sword Slash. Loop: Bloodied Blade into Ready Stance -> Sword Slash; Intimidate on cooldown.
+BOSS ROTATION (set I): Blade Conduit (Shocked Ground) -> Parry the swing -> Intimidate -> Bloodied Blade (consumes Parried, Blood Stance) -> Sword Slash. Loop: Bloodied Blade -> Sword Slash; Blade Conduit and Intimidate on cooldown, after a Sword Slash. If Parried runs out before Bloodied Blade lands, cast Intimidate before the parry.
 Pre-fight (set III): place Mortar Cannon + Explosive Grenade while walking in. Don't recast it mid-fight (break-even).
 
-BINDINGS: War Banner in all sets (bound to set III it builds no Glory). Rending Dash unbound (Cull the Hordes is set I). Parry and Intimidate: set III if running the defence trial, otherwise set I.
+BINDINGS: War Banner in all sets (bound to set III it builds no Glory). Rending Dash unbound (Cull the Hordes is set I). Parry and Intimidate: set I. Set III is the crossbow, and Parry needs a sword, so nothing that parries goes in set III.
 
 OPEN TESTS:
  - Cluster Bombs: does the totem keep set III passives after a swap? (count grenades)
  - Does the totem keep firing after a swap to set I?
- - Defence trial: does parry timing feel the same with a pre-swap to set III?
 
 LONG TERM: Mortar Cannon + Sulphite Grenade (30% of damage gained as extra lightning while in its blast). Sulphite can't be cut from uncut gems; watch for one.
 

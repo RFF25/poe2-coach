@@ -1,16 +1,30 @@
-# Build goals (RF's own words, recorded 2026-12-20)
+# RF's goals and preferences
 
-These are standing preferences. Advice should serve them, and should say so plainly when a goal costs real power.
+These are standing. Advice should serve them, and should say plainly when a goal costs real power. RF set goals 1 to 4 on 2026-12-20; the rest came out of RF's own messages on 2026-12-15 to 12-21.
 
-1. **Main weapon set or sets are dual wield.** Do not default to a two-hander.
-2. **Variety in weapon sets and gems.** This is why RF picked Master at Arms. Using all three weapon sets for different jobs is the point, not a side feature.
-3. **An elemental swordsman is preferred** (not a hard requirement). Lean toward elemental damage on the swords.
-4. **Ideally, at least one set is not dual wield.** It should be a different weapon that is a genuinely interesting complement to the core damage sequence, not just a backup.
+## Build goals
+1. **The main weapon set or sets are dual wield.** Do not default to a two-hander. Dual swords are the identity and feel of the build. RF's line (2026-12-21): a two-hander isn't banned for being meta. The build must not slowly become a two-hander build.
+2. **Variety in weapon sets and gems.** This is why RF took Master at Arms. Using all three sets for different jobs is the point.
+3. **An elemental (lightning) swordsman is preferred**, not required.
+4. **Ideally one set isn't dual wield.** It should complement the core damage sequence in an interesting way, not be a backup or another main damage set.
 
-## What the app already optimizes (from the code)
-- Single-target boss damage over a 20-second fight that opens with a parry. Clear speed is not scored.
-- Toughness second: the biggest hit survived and the weakest resistance.
-- Changes get checked with measured A/B tests (Combat lab), not taken on faith.
+RF knowingly plays off-meta and doesn't want to follow the meta. Only borrow pieces that fit this build.
+
+## Play preferences
+- **Bosses die fast.** Effects that ramp up over a fight, such as Attrition, are poor picks.
+- **Clear:** RF wants a full screen clear from one ability, Charged Slash. The complaint is reach, not damage: bolts should bounce more and further.
+- Set 3 needs no trash clear. A boss setup or burst is preferred.
+- Spear animations feel too slow.
+- RF parries well and builds the boss sequence around the parry.
+
+## How RF likes to work
+- **One whole plan, revised as we learn** (2026-12-21). RF asked for the entire build with full paths for every set, not a step at a time.
+- Goal-level guidance and full paths beat a list of similarly named small nodes.
+- **RF is better than the tool at comparing gear.** Spend effort on skills, passives, sequences and combination maths, which can't be done in your head and which the game has no combat log for. RF still asks gear questions, and those deserve real answers.
+- RF catches real errors by asking "why". Check the mechanism again before defending a number.
+- RF has plenty of leftover level 11 uncut skill gems (2026-12-21), so skill gems aren't the constraint. Rare supports, sockets, Spirit and attributes are.
+- RF isn't following a guide (2026-12-19). The two other builds in the BuildPlanner folder are references.
 
 ## Still unknown
-- Which reference `.build` guide RF follows, and the endgame target (pinnacle bosses, mapping, SSF or trade).
+- The endgame target: pinnacle bosses, mapping, or both.
+- Solo self-found or trade.

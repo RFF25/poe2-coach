@@ -1,0 +1,1155 @@
+{
+ "name": "Mithrilborne - Exiles Advisor",
+ "author": "Exiles Advisor",
+ "ascendancy": "Duelist1",
+ "milestones": [
+  {
+   "id": "M1",
+   "points": 13,
+   "label": "next 13 points, about level 55"
+  },
+  {
+   "id": "M2",
+   "points": 29,
+   "label": "about level 65"
+  },
+  {
+   "id": "M3",
+   "points": 39,
+   "label": "about level 75"
+  },
+  {
+   "id": "M4",
+   "points": 54,
+   "label": "about level 90"
+  }
+ ],
+ "passives": [
+  {
+   "node": 244,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 2394,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 2455,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 2491,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 2847,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 3109,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 3131,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 3660,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 3999,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 4377,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 4577,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 4784,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 6596,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 8092,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 8493,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 9020,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 9217,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 13081,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 15855,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 16538,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 17340,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 17686,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 20091,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 20397,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 21755,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 23702,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 25619,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 27290,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 29514,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 35739,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 36341,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 36522,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 37665,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 37767,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 37963,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 38270,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 38564,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 40341,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 41171,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 41210,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 41512,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 42354,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 43562,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 43575,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 43578,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 44330,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 44605,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 45488,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 45824,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 46565,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 47893,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 48588,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 48635,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 49657,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 50273,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 50986,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 52125,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 52274,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 52354,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 54099,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 54138,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 54200,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 54282,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 55802,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 56608,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 57196,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 57774,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 58109,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 58814,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 59028,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 59263,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 59480,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 59915,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 61281,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 61441,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 62051,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 62323,
+   "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 63526,
+   "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 63731,
+   "set": 1,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 21721,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 55066,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 19796,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 59281,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 14394,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 35743,
+   "set": 0,
+   "milestone": "M1",
+   "note": "Saqawal's Hide: +5% to Lightning Resistance ; 25% increased Armour and Evasion Rating"
+  },
+  {
+   "node": 19223,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 65424,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 63267,
+   "set": 0,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 56978,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 64665,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 51847,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 33974,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 31189,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Unexpected Finesse: 20% increased Attack Damage ; 30% increased Accuracy Rating while moving"
+  },
+  {
+   "node": 97,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 52442,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 12465,
+   "set": 1,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 4046,
+   "set": 2,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 30040,
+   "set": 1,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 29402,
+   "set": 2,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 21274,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 39298,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 38814,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 17118,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 62510,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 56818,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 51336,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 53965,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 12337,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Flash Storm: 30% increased chance to Shock ; Damage Penetrates 15% Lightning Resistance"
+  },
+  {
+   "node": 5295,
+   "set": 0,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 56016,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Passthrough Rounds: Projectiles Pierce enemies with Fully Broken Armour ; 20% increased Physical Damage"
+  },
+  {
+   "node": 5961,
+   "set": 2,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 63445,
+   "set": 1,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 11315,
+   "set": 2,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 51048,
+   "set": 1,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 48846,
+   "set": 2,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 43843,
+   "set": 1,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 44566,
+   "set": 2,
+   "milestone": "M3",
+   "note": "Lightning Rod: 30% chance for Lightning Damage with Hits to be Lucky"
+  },
+  {
+   "node": 14254,
+   "set": 0,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 364,
+   "set": 0,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 6287,
+   "set": 0,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 14428,
+   "set": 0,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 32976,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Gem Enthusiast: 5% increased Maximum Life if you have at least 10 Red Support Gems Socketed ; 5% increased Maximum Mana if you have at least 10 Blue Support Gems Socketed ; 5% increased Movement Speed if you have at least 10 Green Support Gems Socketed"
+  },
+  {
+   "node": 17417,
+   "set": 1,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 8697,
+   "set": 2,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 3652,
+   "set": 1,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 30905,
+   "set": 2,
+   "milestone": "M3",
+   "note": ""
+  },
+  {
+   "node": 19129,
+   "set": 0,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 9290,
+   "set": 0,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 59740,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Jewel Socket:"
+  },
+  {
+   "node": 56714,
+   "set": 1,
+   "milestone": "M4",
+   "note": "Swift Flight: 15% increased Projectile Speed ; 20% increased Physical Damage"
+  },
+  {
+   "node": 54675,
+   "set": 2,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 49231,
+   "set": 1,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 34201,
+   "set": 2,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 34202,
+   "set": 0,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 14340,
+   "set": 0,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 26786,
+   "set": 0,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 30820,
+   "set": 0,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 25170,
+   "set": 0,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 19442,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Prolonged Assault: 16% increased Attack Damage ; 16% increased Skill Effect Duration ; Buffs on you expire 10% slower"
+  },
+  {
+   "node": 5049,
+   "set": 1,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 20952,
+   "set": 2,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 11153,
+   "set": 1,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 28142,
+   "set": 2,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 42177,
+   "set": 1,
+   "milestone": "M4",
+   "note": "Blurred Motion: 5% increased Attack Speed ; 10% increased Accuracy Rating ; 30% increased Evasion Rating while moving"
+  },
+  {
+   "node": 46961,
+   "set": 2,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 33946,
+   "set": 1,
+   "milestone": "M4",
+   "note": ""
+  },
+  {
+   "node": 5191,
+   "set": 2,
+   "milestone": "M4",
+   "note": "Bond of the Wolf: 6% increased Attack Speed ; Companions have 50% chance to gain Onslaught on Kill"
+  },
+  {
+   "node": 36169,
+   "set": 3,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 48429,
+   "set": 3,
+   "milestone": "M1",
+   "note": ""
+  },
+  {
+   "node": 58714,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Grenadier: Grenade Skills have +1 Cooldown Use"
+  },
+  {
+   "node": 18115,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 48856,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 17882,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Volatile Grenades: 25% reduced Grenade Detonation Time"
+  },
+  {
+   "node": 23153,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 23996,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 57785,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Trained Turrets: 20% increased Totem Duration ; 30% increased Ballista Critical Damage Bonus"
+  },
+  {
+   "node": 54985,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 14602,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Specialised Shots: 15% increased Bolt Speed ; 20% increased Damage with Crossbows"
+  },
+  {
+   "node": 23373,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 23428,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 47623,
+   "set": 3,
+   "milestone": "M2",
+   "note": ""
+  },
+  {
+   "node": 38570,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Demolitionist: Gain 4% of Damage as Extra Fire Damage for ; every different Grenade fired in the past 8 seconds"
+  }
+ ],
+ "ascendancy_nodes": [
+  {
+   "node": 62386,
+   "note": "Start."
+  },
+  {
+   "node": 30726,
+   "note": "Taken. Formative Years: Pit Fighter (Blood of the Arena)."
+  },
+  {
+   "node": 45394,
+   "note": "Taken."
+  },
+  {
+   "node": 34463,
+   "note": "Taken. +1 passive point."
+  },
+  {
+   "node": 50042,
+   "note": "Taken. Manifold Master: third weapon set, a free mastery per set, 6 passive points become weapon set points."
+  },
+  {
+   "node": 13437,
+   "set": 1,
+   "note": "Taken. Set I mastery: Conviction (lucky physical hits, Final Strikes twice)."
+  },
+  {
+   "node": 32805,
+   "set": 2,
+   "note": "Taken. Set II mastery: Ruin (Strikes splash, Glory on kill, warcries empower one more attack)."
+  },
+  {
+   "node": 49122,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Set III mastery, free: Pinpoint (20% cooldown recovery). Pick it now if set III has no mastery yet. Unverified: whether the totem keeps it after you swap back."
+  },
+  {
+   "node": 27144,
+   "milestone": "M1",
+   "note": "3rd trial, point 1. +15% attack damage."
+  },
+  {
+   "node": 34566,
+   "milestone": "M1",
+   "note": "3rd trial, point 2. Traditions of Combat: choose Karui."
+  },
+  {
+   "node": 49874,
+   "milestone": "M2",
+   "note": "4th trial, point 1. Karui Artefacts: +200 life, attacks gain physical damage from their life cost, mana flasks grant Guard."
+  },
+  {
+   "node": 42459,
+   "milestone": "M2",
+   "note": "4th trial, point 2. +4% attack speed."
+  }
+ ],
+ "skills": [
+  {
+   "id": "Metadata/Items/Gems/SkillGemBloodiedBlade",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemBrutalityTwo",
+    "Metadata/Items/Gem/SupportGemHeft",
+    "Metadata/Items/Gems/SupportGemCloseCombatTwo",
+    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemOpenWound"
+   ],
+   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II, added in that order as sockets open."
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemParrySword",
+   "supports": [
+    "Metadata/Items/Gem/SupportGemSteadfast",
+    "Metadata/Items/Gems/SupportGemBrutality"
+   ],
+   "note": "Set I. Never set III: Parry needs a sword, and set III holds the crossbow. Supports unchanged (not simmed)."
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemIntimidate",
+   "supports": [
+    "Metadata/Items/Gem/SupportGemRagingCry",
+    "Metadata/Items/Gem/SupportGemTireless"
+   ],
+   "note": "Set I. Right after the parry, so it empowers Bloodied Blade and Sword Slash. If Parried runs out first, use it before the parry. Then on cooldown."
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemChargedSlash",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemLightningInfusion",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+    "Metadata/Items/Gems/SupportGemElementalFocus",
+    "Metadata/Items/Gem/SupportGemVolt"
+   ],
+   "note": "Unbound, clear from set II. Supports in order: Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt. Swap Elemental Focus for Chain I if you want reach over damage (hit -34%). Focus stops this skill shocking, which the readied version never does anyway."
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemBladeConduit",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemElementalPenetration",
+    "Metadata/Items/Gems/SupportGemIngenuityTwo",
+    "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
+    "Metadata/Items/Gems/SupportGemLightningInfusion",
+    "Metadata/Items/Gems/SupportGemCloseCombatTwo"
+   ],
+   "note": "Unbound. Pack Shock (Shocked Ground) and boss weave, never between Bloodied Blade and Sword Slash. No Elemental Focus here: this is the Shock source."
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemRendingDash",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemBrutalityTwo",
+    "Metadata/Items/Gems/SupportGemIngenuity"
+   ],
+   "note": "Unbound. Cull the Hordes is a set I passive, so cull from set I."
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemWarBanner",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemMagnifiedEffect",
+    "Metadata/Items/Gems/SupportGemPersistence"
+   ],
+   "note": "All three sets. Bound to set III alone it builds no Glory."
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemPrimalArmament",
+    "Metadata/Items/Gems/SupportGemLightningInfusion"
+   ],
+   "note": "All three sets."
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+    "Metadata/Items/Gems/SupportGemLightningInfusion"
+   ],
+   "note": "All three sets."
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemClarity"
+   ],
+   "note": "All sets. Granted by Pit Fighter."
+  },
+  {
+   "id": "Metadata/Items/Gem/SkillGemExplosiveGrenade",
+   "supports": [],
+   "note": "NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set III, needs the crossbow). Place the totem as you walk into a boss, swap back to swords. Swap in Sulphite Grenade if you find one."
+  }
+ ],
+ "pob_notes": "Mithrilborne endgame plan (Exile's Advisor). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 per weapon set for sets I and II, 18 in set III.\nSet I: bosses (Sword Slash, Bloodied Blade, Parry). Set II: packs (Charged Slash, lightning). Set III: crossbow, Mortar Cannon with Explosive Grenade (Sulphite later).\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set III mastery: Pinpoint (free).\nBrinerot (Conduit of the Stormy Seas) is out: it throws a sword until you recall it, which breaks dual wield.\n\nConfig: boss, enemy Bleeding on.\n"
+}
