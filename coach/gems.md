@@ -40,7 +40,7 @@ Elemental Armament II with Lightning Attunement is a real pair: Attunement adds 
 | All | War Banner (Magnified Area I), Arcane Parry | unchanged | Spirit buffs |
 | **Remove** | Perforate | frees Retaliate I and Rapid Attacks I | |
 
-Boss order to try: Blade Conduit (Shock + Shocked Ground) → Intimidate → Parry → Bloodied Blade → Sword Slash from Blood Stance, then the Bloodied Blade / Sword Slash loop with Intimidate and Blade Conduit on cooldown. Keep Charged Slash as the opener if Shocked Ground doesn't hold the Shock.
+**Superseded: see "Opener, corrected 2026-12-20" below.** Boss order to try: Blade Conduit (Shock + Shocked Ground) → Intimidate → Parry → Bloodied Blade → Sword Slash from Blood Stance, then the Bloodied Blade / Sword Slash loop with Intimidate and Blade Conduit on cooldown. Keep Charged Slash as the opener if Shocked Ground doesn't hold the Shock.
 
 ## What to cut from RF's stash (2026-12-21)
 Stash: uncut skill gems 9, 9, 8, 6; uncut support gems 3, 3, 2, 2, 2; one Lesser Jeweller's Orb (sets a skill gem to 3 support sockets).
@@ -140,7 +140,9 @@ Fight sim, level 34 save with the final layout, 2.8 second Parried window. Damag
 - **Why:** consuming Parried puts you in Blood Stance, and the next Sword Slash fires a blood wave that always inflicts Bleeding: about 630 a second for 8 seconds, or 5,000 total. A plain Sword Slash with the +50% hits for about 1,100. The 50% also still applies to Bloodied Blade's own two strikes.
 - The next press after Bloodied Blade has to be Sword Slash, or the Blood Stance payoff is lost.
 - Windows of 2.8 to 5.5 seconds give the same order over 6 and 10 seconds. Over 20 seconds, squeezing in Sword Slashes before Bloodied Blade gains 1 to 2.5% at most.
-- **Rotation change:** cast Blade Conduit right after the parry, not before it, so the biggest hit gets the +50%. This replaces the boss order further up. Charged Slash goes back to being the pre-parry Shock. If the boss is slow to swing (6 seconds or more), use Blade Conduit before the parry as well.
+- **Opener, corrected 2026-12-20:** Charged Slash (Shock) → Intimidate → Parry → **Bloodied Blade → Sword Slash**. Blade Conduit goes before the parry or after that Sword Slash, never in between. This replaces every earlier boss order in this file.
+- **Why:** the first hit after a parry probably removes Parried, whichever skill it is. Greentusk's "Hits do not remove the Parried Debuff" (in PoB's data) only makes sense if hits normally do. The table above comes from a sim that keeps Parried until a consuming skill lands, so its Blade Conduit row is wrong under that rule. Not tested in game.
+- **Re-run with the first hit ending Parried** (level 34, Rapid Attacks I on Sword Slash, first 10 seconds): no parry 25,166; Bloodied Blade then Sword Slash 30,115 (+20%); Blade Conduit first 24,907 (-1%, the parry is wasted); Blade Conduit between the two 25,560 (+2%, Blood Stance is lost). Under the old rule the two best orders were within about 1%, so Bloodied Blade first is right either way.
 - The sim doesn't count Shocked Ground, and it treats the boss as Bleeding for the full 8 seconds.
 
 ## Upgrade priorities for new uncuts (level 34, 2026-12-20)
