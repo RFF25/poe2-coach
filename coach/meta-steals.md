@@ -1,5 +1,12 @@
 # What to borrow from 1.0 builds (researched 2026-12-21)
 
+> **Read as research, not as the plan.** Written on the level 34 save. What changed since (see `decisions.md`):
+> - **Set 3 is the crossbow.** Every two-hander concept here ("Headsman", "Stormbreaker", "Executioner", Perforate in set 3) was judged and turned down.
+> - **Done:** Pit Fighter, Herald of Blood, a rune in Blood Beak.
+> - **Changed:** the opener. Use the one in `weapon-sets.md`.
+> - **Worth less than it says:** bleed is about 10% of boss damage in the later sim, not most of it, so bleed-first ideas such as Haemorrhage and Slicing Stance drop down the list.
+> - **Still live:** Greentusk (item 6), Gladiator's Prowess (item 8, about a tie in a later sim), the support upgrades (item 5), and Tempered Defences (item 10).
+
 This isn't a push toward the meta. RF plays dual wield by choice (`goals.md`), and only takes a two-hander as a niche tool for one specific skill. Below are the pieces of current Master at Arms and Duelist builds that fit Mithrilborne's own core (dual swords; set I Parry → Bloodied Blade → Sword Slash with Blood Stance bleed; set II Charged Slash, Blade Conduit and lightning). Checked against the level 34 save (`.advisor/planner/Builds/Live/Mithrilborne.xml`) and PoB-PoE2 v0.26.0 data. Read with `goals.md` and `weapon-sets.md`.
 
 Labels: **verified** = exact text from PoB data or a quoted item; **unverified** = sources disagree or it needs an in-game or Combat lab check; **patch** = likely to move with balance patches.

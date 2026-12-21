@@ -158,7 +158,7 @@ TREE SETS (top of the Tree tab):
 Points per set: now {counts(mode)}; next {counts(nxt)}; target {counts(tgt)}.
 Set points buy one node in every set, so you pay for the biggest set only. The target needs about {max(counts(tgt)['set I'],counts(tgt)['set II'],counts(tgt)['set III'])} weapon set points; check the in-game cap (quest books + Manifold Master's 6).
 
-BOSS ROTATION (set I): Charged Slash until Shocked -> Intimidate -> Parry the swing -> Bloodied Blade (consumes Parried, Blood Stance) -> Sword Slash. Loop: Bloodied Blade into Ready Stance -> Sword Slash; Intimidate on cooldown.
+BOSS ROTATION (set I): Blade Conduit (Shocked Ground) -> Parry the swing -> Intimidate -> Bloodied Blade (consumes Parried, Blood Stance) -> Sword Slash. Loop: Bloodied Blade -> Sword Slash; Blade Conduit and Intimidate on cooldown, after a Sword Slash. If Parried runs out before Bloodied Blade lands, cast Intimidate before the parry.
 Pre-fight (set III): place Mortar Cannon + Explosive Grenade while walking in. Don't recast it mid-fight (break-even).
 
 BINDINGS: War Banner in all sets (bound to set III it builds no Glory). Rending Dash unbound (Cull the Hordes is set I). Parry and Intimidate: set I. Set III is the crossbow, and Parry needs a sword, so nothing that parries goes in set III.
