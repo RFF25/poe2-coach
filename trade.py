@@ -60,6 +60,8 @@ def query(row, price, currency=None, aim=.5):
     }
     if row.get('physical'):
         filters['equipment_filters'] = {'filters': {'pdps': {'min': round(row['physical'])}}}
+    for group in filters.values():
+        group['disabled'] = False  # without this the site opened these groups unticked
     return {
         'status': {'option': 'securable'},  # instant buyout: no whispering to sellers
         'stats': [

@@ -34,9 +34,10 @@ class Links(unittest.TestCase):
         self.assertEqual(filters['req_filters']['filters']['int'], {'max': 27})
         self.assertEqual(trade.query(ROW, 5, aim=1)['stats'][0]['value'], {'min': 30})
         self.assertNotIn('equipment_filters', filters)
+        self.assertTrue(all(g['disabled'] is False for g in filters.values()))
         self.assertEqual(trade.query(ROW, 1, 'divine')['filters']['trade_filters']['filters']['price'], {'max': 1, 'option': 'divine'})
         sword = trade.query(dict(ROW, physical=61.6), 5)
-        self.assertEqual(sword['filters']['equipment_filters']['filters'], {'pdps': {'min': 62}})
+        self.assertEqual(sword['filters']['equipment_filters'], {'filters': {'pdps': {'min': 62}}, 'disabled': False})
 
     def test_a_worn_item_better_than_a_fair_buy_is_still_the_floor(self):
         self.assertEqual(trade.least(dict(ROW, blank={'score': -50})), 50)
