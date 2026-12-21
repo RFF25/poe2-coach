@@ -20,7 +20,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Bloodied Blade, Blade Conduit, Rending Dash | **Sets 1 and 2** | Used in both sequences, so they fire from the sword set in hand. Not set 3: there they would fire with the shield in hand instead of taking you back. Rending Dash culls, and Cull the Hordes is a set 1 passive |
 | Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs set 2's Ruin mastery empowers one more attack |
 | Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
-| Mortar Cannon (Explosive Grenade socketed inside) | Nothing | It needs a crossbow, so it does nothing today. Its slot is free for something else |
+| Free skill slot (Mortar Cannon's, which RF dropped) | Sets 1 and 2 for Echoing Strikes; all three for Time of Need | See "Using Frenzy Charges" and "The freed skill slot" |
 | War Banner, Herald of Blood, Herald of Thunder, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
 
 The character import doesn't show bindings. Ask RF; don't infer them from the save. RF gave Sword Slash and Charged Slash's on 2026-12-21; the rest are the advice.
