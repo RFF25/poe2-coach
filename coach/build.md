@@ -137,7 +137,9 @@ This is for the sockets you have now. The final five supports for each skill are
 RF compares drops better than the tool. Use this for what the build needs from each slot.
 - **Main hand:** high physical damage, and +levels to melee skills. Blood Beak has 59% increased physical and +1.
 - **Off hand:** makes the strongest bleed, so it wants physical damage too.
-- **Set 3 crossbow:** a Bombard base, for the extra grenade.
+- **Set 3 crossbow:** a Bombard base, for the extra grenade. The grenade scales with the crossbow's average hit, all damage types together, so that matters after the base; attack speed, crit, leech and life on hit don't.
+  - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
+  - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
 - **Helmet:** Wings of Caelyn gives Rage on melee hit.
 
