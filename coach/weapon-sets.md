@@ -152,6 +152,18 @@ The path makes 54099 shared, so set II's Authority branch then costs 4 points (3
 - Keep set III's pool flexible with weapon-agnostic debuff nodes until the weapon is picked: Exposure/Slow ×2 → **Alchemical Oil** (+40% exposure effect), 3 points from 54282.
 - Reach decides the parked weapon comparison. Crossbow nodes are 1 to 4 points from the trunk. Crossbow Damage (3717) sits next to 55802, and Bolt Speed → Specialised Shots sits next to 63526. The nearest bow notable is 12 points away. If set III goes crossbow, it would re-take 55802 in its own pool. That's free while set III is the smallest set.
 
+**Set III, decided (2026-12-21, level 42): the banner and warcry set.** RF keeps Manifold Master and wants set III to earn its place without becoming a 2H bleed set (the meta drift) or a damage set.
+- **Weapon:** the crossbow you own (Glyph Core). The skills don't need it, but its mastery **Pinpoint** gives 20% cooldown recovery to skills used from set III.
+- **Skills, set III only:** **War Banner** (place it) and **Intimidate**. Both are already in all three sets. Binding them to set III makes each use swap in, apply its effect with set III's passives, and the next sword skill swaps back.
+- **Set III's 12 free slots** (free while set III stays the smallest set):
+  - Warcry Duration ×2 → **Grandstanding** (3, from 58109): +20% Intimidate effect, +20% warcry duration and area.
+  - From 56608: Attribute 15182 → Banner Duration ×2 → **Bannerman** (4): banner buffs linger 2s after leaving the area. Then Banner Duration → **Reinforced Rallying** (2 more): +15% banner aura magnitude, and it removes damaging ailments when you place a banner.
+  - 3 slots spare. **Inspiring Leader** (+25% all elemental resistances from the banner, 5 from 8493) comes once set points grow.
+- **When to swap in:** at the start of a boss or big fight, Intimidate (set III) before the Parry, as already planned. Place War Banner whenever Glory is full.
+- **Must test first:** do the banner aura and Intimidate keep set III's bonuses after you swap away, or recalculate from the set in hand? Set III slots cost no points, so allocate Grandstanding and the banner line and test. With the banner placed from set III, compare Sword Slash's tooltip damage in set I inside the banner against outside it, with and without Reinforced Rallying. If the bonus drops when you swap, the plan fails. In that case, fall back to keeping both skills in all sets, and leave set III parked.
+
+Rejected: a 2H bleed set III (Bloodied Blade's set I bleed already wins the "strongest bleed" race, and it's the meta drift), and a cold or elemental burst (a damage skill, and Freeze and Electrocute can't lock bosses at their poise).
+
 **Set III, revised (2026-12-21): no strong boss setup skill yet. Park it.** Measured in PoB against a level 35 boss:
 - **Electrocute (Voltaic Grenade, Electrocuting Arrow):** a boss's poise is base × 6 (unique), and × 3.13 more for map bosses. A Charged Slash hit carries about 150 lightning and builds about 0.8 to 2.4% Electrocute, so it takes 40 to 130 such hits. It won't proc on bosses, though it's fine on rares.
 - **Heavy Stun:** 0.7% per Sword Slash hit.
