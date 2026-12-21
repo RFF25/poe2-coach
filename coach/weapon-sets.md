@@ -236,3 +236,20 @@ Scored with the app's boss fight sim (20 seconds, opens with a parry) on the 02:
 2. Then from 23702: 63445 → 43562 Attack Speed → **Sand in the Eyes** 25619 (+9% attack speed). Its drawback only matters if you Blind enemies, which the build doesn't.
 - Dropped: 14572 Parried magnitude and Volatile Catalyst (about +1% for 2 points in the sim). Ready Stance nodes (Initiative, Deadly Flourish) help both sets, so they stay global picks.
 - **+0.1 m Sword Range (10783, 9762): skip.** They only close a loop between 38564 and 45824 (already taken), so they lead nowhere, and they add no damage.
+
+## Set III, final (2026-12-21): the utility set, not a split of set I
+RF asked to settle set III for good. The options were: a crossbow damage set, a buff/warcry/debuff set, or splitting set I's boss role into a parry set and a bleed-max set (2H or the same two swords).
+
+**Decision: set III is the utility set.** It holds the crossbow for Pinpoint (20% cooldown recovery), and binds War Banner and Intimidate, plus any future buff or debuff skill. Its passives are Grandstanding and the banner line. Pack clear stays set II and bosses stay set I.
+
+**Why not split set I (bleed-max set III with the two swords)?** Measured in the boss sim on the level 44 save:
+- Sword Slash is 72% of boss damage and Bloodied Blade 20%. Bleed is only about 10%: +10% bleed magnitude is worth about +0.7%.
+- A bleed set has to fire Bloodied Blade from set III. Its hits would then lose set I's boss nodes (Rare/Unique cluster, Giantslayer, the bleeding-enemy line), costing about 5% of boss damage. Even +100% bleed magnitude only wins back about +7%.
+- That nets roughly zero, adds about 22 swaps per 20-second fight (Bloodied Blade fires about 11 times), and leaves set I as just Parry and Sword Slash.
+- Bleed nodes don't need their own set anyway. Set I gets a free slot every time set II grows, so the best bleed nodes can go in set I.
+
+**Why not a 2H bleed set III?** Only the strongest bleed counts, so a big 2H hit would win. But that's the meta build and breaks the dual-wield goal.
+
+**What set III doesn't have to do:** Manifold Master already pays for itself through its +6 weapon set points, which sets I and II use. Set III is a bonus. If the banner test fails, keep War Banner and Intimidate unbound and leave set III parked. That is a fine outcome, not a reason to refund.
+
+Note: Pit Fighter (Blood of the Arena) causes Blood Loss, not Bleeding. Bosses bleed from Bloodied Blade.
