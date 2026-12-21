@@ -3,9 +3,12 @@ import contextlib
 import gzip
 import io
 import json
+import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.parse import unquote
+import now
 import trade
 import whatif
 
@@ -56,6 +59,19 @@ class Links(unittest.TestCase):
         self.assertNotIn('Not worth', text)
         self.assertIn('Not worth a trip', trade.reason(dict(ROW, fair=dict(ROW['fair'], damage=-5, safe=14))))
         self.assertNotIn('Not worth', trade.reason(dict(ROW, fair=dict(ROW['fair'], damage=3, safe=7))))
+
+    def test_weaker_slots_are_checked_sooner(self):
+        self.assertEqual([trade.wait(g) for g in (35, 20, 19.9, 10, 9.9, -3)], [3, 3, 4, 4, 5, 5])
+
+    def test_checks_are_saved_for_now_to_read(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'checks.json'
+            trade.remember('Hero', [ROW, {'slot': 'Belt', 'error': 'x'}], {'Boots': 'Old Boots'}, '2026-12-21', path)
+            trade.remember('Other', [ROW], {}, '2026-12-21', path)
+            trade.remember('Hero', [dict(ROW, slot='Helmet')], {'Helmet': 'Hat'}, '2026-12-21', path)
+            saved = now.checks('Hero', path)
+        self.assertEqual(set(saved), {'Boots', 'Helmet'})
+        self.assertEqual(saved['Boots'], dict(level=47, date='2026-12-21', gain=19, next=51, item='Old Boots'))
 
     def test_bad_price_is_refused(self):
         for bad in (['boots', '--max', '0'], ['hat', '--max', '5']):

@@ -21,11 +21,12 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 import headless_sync
+import now
 import settings
 import whatif
 
 ROOT = Path(__file__).resolve().parent
-SLOTS = ('Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Belt')  # as in trade.lua
+SLOTS = now.SLOTS
 MOST = 25     # The site refuses searches that are too complex. Path of Building budgets for about 30 stats.
 SMALL = 10    # RF's rule in coach/goals.md: only suggest a buy when damage and survivability together gain this many percent.
 
@@ -42,6 +43,28 @@ def score(raw, slot):
     if done.returncode:
         return dict(slot=slot, error=done.stderr.decode('utf-8', 'replace').strip().splitlines()[-1])
     return json.loads(done.stdout.split(b'ADVISOR_RESULT=')[-1].splitlines()[0])
+
+def gain(row):
+    """Percent of damage and survivability a fair buy still adds."""
+    return row['fair']['damage'] + row['fair']['safe']
+
+def wait(gained):
+    """Levels until this slot is worth another look. RF set 3 to 5; the 20% line is a guess."""
+    return 3 if gained >= 20 else 4 if gained >= SMALL else 5
+
+def remember(name, rows, items, day, path=None):
+    """Save when each scored slot is due again. now.py reads this. Slots that weren't scored keep their old entry."""
+    path = path or now.CHECKS
+    try:
+        saved = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        saved = {}
+    mine = saved.setdefault(name, {})
+    for row in rows:
+        if 'fair' in row:
+            mine[row['slot']] = dict(level=row['level'], date=day, gain=round(gain(row), 1),
+                                     next=row['level'] + wait(gain(row)), item=items.get(row['slot'], ''))
+    path.write_text(json.dumps(saved, indent=1), encoding='utf-8')
 
 def least(row, aim=.5):
     """The weighted sum a result has to reach: what the worn item is worth, plus a share of what a fair buy adds."""
@@ -82,7 +105,7 @@ def reason(row):
             f"{fair['safe']:+.0f}% survivability ({', '.join(fair['lines'])}).")
     if row['must']:
         text += ' Must have ' + ' and '.join(m['text'].replace('#', str(m['min'])).replace(' to ', ' ') for m in row['must']) + '.'
-    return text + (' Not worth a trip.' if fair['damage'] + fair['safe'] < SMALL else '')
+    return text + (' Not worth a trip.' if gain(row) < SMALL else '')
 
 def main(args=None):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -112,6 +135,7 @@ def main(args=None):
     raw = whatif.configure(raw, None, 'boss')
     with ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(lambda s: score(raw, s), [slot] if slot else SLOTS))
+    remember(name, rows, now.worn(root), f'{datetime.now():%Y-%m-%d}')
     rows.sort(key=lambda r: -r['fair']['score'] if 'fair' in r else 999)
     for n, row in enumerate(rows, 1):
         if 'error' in row:
