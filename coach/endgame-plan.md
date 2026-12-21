@@ -63,6 +63,8 @@ Inspiring Leader gives +25% to all elemental resistances while War Banner stands
 - **SET 2** (3): Armour and Evasion 21438, **Strong Chin** 10998, **Path of the Renegade** 51850.
 - **SET 3** (3, free): Armour applies to Elemental Damage 65324, **Knight of Izaro** 9863, Armour and Evasion 49280.
 
+**Why Smoke Inhalation** (RF asked, 2026-12-21). Nothing here ignites. It's taken for its second line, 15% longer damaging ailments, and bleeding is one: the big bleed goes from 8.3 to 9.3 seconds. The Fire Damage node before it is worth nothing and is the only way in. Together the two are +3% boss damage, and all three SET 1 points here are +4% (level 51 save, sim, 20-second fight). Every other 1 to 3 point route within reach was scored. The only equal one is **the crit route**, Attribute 14340, Critical Damage 26319, Critical Hit Damage 30990: also +4%, and better in the opening burst (+4% against +2%). That's a tie, so choose between them with the gear RF has when these points come up.
+
 ### Links to keep
 - SET 2's whole defence line hangs on GLOBAL 56978 and SET 2 21274. Don't refund either.
 - SET 1's Bleeding Out hangs on the GLOBAL bleeding-enemy nodes.
