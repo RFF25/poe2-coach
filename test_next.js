@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const N=require('./web/next.js');
+const v={name:'Heavy <Swing>',skill:'Dash',tier:4,boss:0,pack:.028,regen:0,mana:10,manaWas:10,text:'Hits harder.'};
+const none={picks:[],blocked:null};
+assert.equal(N.gains(v),'+3% packs');
+assert.equal(N.gains({...v,boss:-.021,regen:8.9}),'−2% bosses, +3% packs, +9 life a second');
+assert.equal(N.notes({...v,out:'Rapid',mana:12.4}),'Level 4 uncut support · replaces Rapid · mana cost 10 to 12');
+assert.match(N.notes({...v,free:true,shorter:true}),/open by itself.*half the reach/);
+const a={level:50,saved:'2026-12-21T15:00:00',unscored:['Parry'],third:{picks:[v,{...v,skill:'Herald'}],blocked:{...v,lacks:'1 more Spirit'}},swap:none,fourth:none};
+const html=N.html(a);
+assert.match(html,/<h2>Heavy &lt;Swing&gt; on Dash<\/h2>/);
+assert.match(html,/you need 1 more Spirit/);
+assert.match(html,/No swap beats/);
+assert.match(N.html({...a,third:none}),/Nothing to add/);
+assert.match(N.card({player:'Someone'}),/Ranking your next supports/);
+console.log('Next unlock card passed.');

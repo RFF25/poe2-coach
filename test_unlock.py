@@ -1,0 +1,58 @@
+"""How next supports are ranked, and one full run against the local engine when it is available."""
+import unittest
+import unlock
+LIVE = unlock.engine.LIVE
+
+def option(name, tier=1, boss=0, pack=0, regen=0, need=(0, 0, 0), spirit=0, **more):
+    return dict(name=name, tier=tier, boss=boss, pack=pack, regen=regen, need=list(need), spirit=spirit, text='', mana=0, manaWas=0, **more)
+
+def report(*rows):
+    return dict(level=50, life=1000, have=[50, 50, 50], unscored=['Parry'],
+                rows=[dict(name=n, supports=['x'] * held, add=add, swap=swap) for n, held, add, swap in rows])
+
+class RankTests(unittest.TestCase):
+    def test_groups_by_the_slot_that_opens(self):
+        a = unlock.shape(report(('Dash', 2, [option('Heft', boss=.02)], []), ('Slash', 3, [option('Heft', boss=.2)], [])))
+        self.assertEqual([v['skill'] for v in a['third']['picks']], ['Dash'])
+        self.assertEqual([v['skill'] for v in a['fourth']['picks']], ['Slash'])
+        self.assertEqual(a['fourth']['picks'][0]['slot'], 4)
+
+    def test_the_slot_that_needs_the_orb_comes_first(self):
+        r = report(('Slash', 3, [option('Heft', boss=.2)], []), ('Spin', 3, [option('Focus', pack=.1)], []))
+        r['rows'][0]['weapon'] = True
+        self.assertEqual([v['skill'] for v in unlock.shape(r)['fourth']['picks']], ['Spin', 'Slash'])
+
+    def test_one_pick_per_skill_and_one_healing_aura(self):
+        add = [option('Vitality', regen=9), option('Deadly', pack=.01)]
+        a = unlock.shape(report(('Blood', 2, add, []), ('Thunder', 2, add, [])))['third']['picks']
+        self.assertEqual([(v['skill'], v['name']) for v in a], [('Blood', 'Vitality'), ('Thunder', 'Deadly')])
+        self.assertIsNone(a[1]['cheaper'])
+
+    def test_out_of_reach_supports_are_named_but_not_picked(self):
+        add = [option('Big', pack=.3, need=(50, 50, 55)), option('Aura', regen=40, spirit=-1), option('Small', pack=.02)]
+        a = unlock.shape(report(('Dash', 2, add, [])))['third']
+        self.assertEqual([v['name'] for v in a['picks']], ['Small'])
+        self.assertEqual((a['blocked']['name'], a['blocked']['lacks']), ('Big', '5 more Intelligence'))
+
+    def test_ties_keep_reach_and_offer_the_lower_gem(self):
+        swap = [option('Concentrated Area', boss=.20, out='Rapid'), option('Heavy Swing', tier=4, boss=.18, out='Rapid')]
+        pick = unlock.shape(report(('Slash', 3, [], swap)))['swap']['picks'][0]
+        self.assertEqual((pick['name'], pick['cheaper']['name'], pick['cheaper']['shorter']), ('Heavy Swing', 'Concentrated Area', True))
+
+    def test_swaps_inside_the_margin_of_error_are_left_out(self):
+        a = unlock.shape(report(('Slash', 3, [], [option('Heft', boss=.04, out='Rapid')])))
+        self.assertEqual(a['swap']['picks'], [])
+        self.assertIn('  nothing worth more than the margin of error', list(unlock.lines(dict(a, saved=''))))
+
+    @unittest.skipUnless(LIVE.exists() and (unlock.engine.POB / 'src').is_dir(), 'needs the local engine and save')
+    def test_live_character(self):
+        a = unlock.measure(LIVE.read_bytes())
+        for group in (a['third'], a['fourth'], a['swap']):
+            for v in group['picks']:
+                self.assertFalse(v['lacks'])
+                self.assertGreater(v['worth'], 0)
+                self.assertGreaterEqual(v['tier'], 1)
+        self.assertTrue(a['third']['picks'] or a['fourth']['picks'])
+
+if __name__ == '__main__':
+    unittest.main()

@@ -5,7 +5,7 @@ A coach that knows the live character. Open a Claude Code session in this folder
 1. Before playing, double-click **Start Headless Sync.cmd**. It refreshes the character every 15 minutes while the game runs.
 2. `python now.py` prints the character right now: stats, gems, gear, passives by weapon set, and what is missing from the plan. `--fresh` downloads the character first, `--gear` adds item mods.
 
-Everything below is reference for the older dashboard and the engine setup. The dashboard still works but isn't used.
+Everything below is reference for the older dashboard and the engine setup. From the dashboard, RF uses the **Next unlock** card on the Build tab, which is where it opens.
 
 # Exile’s Advisor (the dashboard)
 
@@ -21,12 +21,16 @@ No automatic screen, keyboard, recording or clipboard monitoring occurs. Skill c
 
 ## Build
 
+**Next unlock** sits on top: the best support for the next third slot, for a swap today, and for the next fourth slot, with the gain on bosses, on packs or in life a second. `unlock.py` works it out about 30 seconds after each new save, keeps the answer in `.advisor/next-unlock.json`, and prints the same thing in a terminal. It leaves out anything RF lacks the attributes or Spirit for, and names the best of those separately.
+
+The rest of this tab opens with the **Older analysis** button, because it keeps one processor core busy for a minute or two after every area change.
+
 The Build tab judges rotation, supports, passives and new skills by one number: damage to a single boss at your level over a 20 second fight that opens with a parry. It reads the newest PoB save named after the pinned character, takes about a minute after each new save or enemy change, and runs below normal priority. Results stay in memory until the save, enemy, tier or guide changes.
 
 Path of Building measures every part of every skill: strike, shockwave, explosion, blood wave. `sequence.lua` then plays those numbers out with rules for Ready and Blood Stance, Parried, Frenzy Charges, cooldowns, mana, Rage, Shock and the strongest single Bleed. `plan.lua` connects the two and runs four searches:
 
 - **Rotation**: every loop of up to four steps (the basic attack may repeat up to four times per step), compared with holding the basic attack at three hand speeds. Loops the mana pool cannot sustain are rejected. Openers after a parry are judged on their first six seconds.
-- **Supports**: the best pair per skill in that rotation, sharing the attribute budget. It also tries a rotation built around ideal supports and shows it when it wins by 2%.
+- **Supports** (used inside the rotation and new skill scores; the page shows Next unlock instead): the best pair per skill in that rotation, sharing the attribute budget. It also tries a rotation built around ideal supports and shows it when it wins by 2%.
 - **Passives**: every target within six points, its gain per point, and the next five points spent together. Toughness averages the biggest survivable hit and PoB's effective hit pool. Passives in the chosen guide are marked.
 - **New skills**: modelled skills you do not own but could use at this level, with their own best supports.
 

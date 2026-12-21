@@ -5,7 +5,7 @@ const number=(v,places=0)=>v==null?'—':v.toLocaleString('en-US',{maximumFracti
 const percent=n=>n==null?'—':(n>0?'+':'')+number(n,1)+'%';
 const badge=i=>'<span class="letter '+color(i)+'">'+tag(i)+'</span>';
 const lab=$('lab'), modal=$('modal');
-let owner=null, db, demo, windowSec, pair, contextLevel, trialToken='', view=location.hash==='#whatif'?'what':location.hash==='#insights'?'insights':'play';
+let owner=null, db, demo, windowSec, pair, contextLevel, trialToken='', view=location.hash==='#whatif'?'what':location.hash==='#insights'?'insights':location.hash==='#play'?'play':'build';
 const L=Learning;
 let memory, reviewId='', loading='', saveCount=0;
 function storageFailure(reason,body){

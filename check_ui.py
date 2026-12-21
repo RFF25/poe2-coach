@@ -39,12 +39,14 @@ def run():
             # Legacy data lives only in this browser. Confirm it reaches the shared journal.
             page.add_init_script("""localStorage.setItem('advisor.experiments.v1.Mithrilborne',
                 JSON.stringify({pair:[null,null],seconds:10,target:'Legacy boss',trials:[]}))""")
-            page.goto(url)
+            page.goto(url+'/#play')
             page.locator('#play').wait_for()
             page.locator('#survival').filter(has_text='weakest defence').wait_for(timeout=65000)
             assert 'Level 23 (' in page.locator('#survival').inner_text()
             page.screenshot(path=original/'play.png',full_page=True)
             page.click('#buildNav')
+            page.locator('#nextUnlock h2').wait_for(timeout=120000)
+            page.click('#older')
             page.locator('#buildPassives').wait_for(timeout=240000)
             text=page.locator('#build').inner_text()
             assert 'Boss · Level 23' in text and 'After a successful parry' in text and 'NaN' not in text and 'undefined' not in text
@@ -193,7 +195,7 @@ def run():
             assert 'Lv. '+previous_level in page.locator('.library').inner_text()
             # Check a fresh profile reads the same database without copying browser storage.
             other=browser.new_page()
-            other.goto(url)
+            other.goto(url+'/#play')
             other.locator('#play').wait_for(timeout=5000)
             other.click('#insightsNav')
             assert 'Over budget' in other.locator('.library').inner_text()

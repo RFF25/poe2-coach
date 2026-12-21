@@ -19,6 +19,13 @@ It prints level, stats, attribute shortfalls, skills and supports, gear, passive
 - It won't run while Path of Building from the planner folder is open, because both would use the same login.
 - If GGG refuses the login, RF signs in again once in the live planner.
 
+## Which support next
+`python unlock.py`, or the Next unlock card on the app's Build tab. Same answer.
+- Boss is the Balanced plan's fight sim. Pack is one pack where Rending Dash, Blade Conduit, a Charged Slash cycle and each herald's hit all land once on a monster, so a skill counts for its real share.
+- One life a second counts as five extra life. That is a hand rule: the engine can't score healing.
+- **It can't score** Intimidate, War Banner, Parry or Mortar Cannon. It leaves out supports with a catch the fight can't see (Hit and Run, Expanse, Concoct, Ambrosia and others, listed in `plan_search/engine.lua`).
+- It never offers to remove a support that measures zero, such as Rage I or Volt, because those do something the engine can't see.
+
 ## Score a gem, gear or passive change
 1. Copy the live save into memory and edit the copy. Never edit the live save.
 2. Run it through the app: `whatif.calculate(whatif.configure(raw, None, 'boss'), -3, tier)`.

@@ -1,0 +1,129 @@
+"""Which support to add next, and in which skill. The Build tab's "Next unlock" card and the coach both read this.
+
+  python unlock.py          the answer for the newest save
+  python unlock.py --json   the same as data
+
+One run takes under a minute at low priority. The answer is kept until the save or the scoring changes.
+"""
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parent
+sys.path[:0] = [str(ROOT), str(ROOT / 'plan_search')]
+import engine
+import headless_sync
+import profiles
+import settings
+import whatif
+
+KEPT = engine.DATA / 'next-unlock.json'
+SOURCES = ('unlock.py', 'plan_search/engine.lua', 'plan_search/profiles.py', 'sequence.lua')
+SCRAP = 5      # Seconds of healing that count as extra life. By hand: the engine can't fight back.
+LEAST = .005   # Under half a percent is noise.
+TIE = .05      # Simulated gaps this small don't settle anything, so a swap has to beat it.
+SHORTER = {'Concentrated Area'}  # Halves the skill's reach, which the boss fight can't see, so it loses ties.
+COLORS = ('Strength', 'Dexterity', 'Intelligence')
+
+def worth(v, life):
+    """One number to rank by: boss damage, pack damage and survival count the same."""
+    return v['boss'] + v['pack'] + v['regen'] * SCRAP / life - (TIE if v['name'] in SHORTER else 0)
+
+def lacks(v, report):
+    """What stops RF using it today, in words."""
+    short = [f'{need - have:.0f} more {name}' for need, have, name in zip(v['need'], report['have'], COLORS) if need > have]
+    if v['spirit'] < 0:
+        short.append(f"{-v['spirit']:.0f} more Spirit")
+    return ' and '.join(short)
+
+def best(rows, kind, report, count, least=LEAST):
+    """The best pick for each skill, best skill first. Healing auras don't stack, so each support is suggested once."""
+    options = [dict(v, skill=r['name'], free=bool(r.get('weapon')), slot=len(r['supports']) + 1, shorter=v['name'] in SHORTER, lacks=lacks(v, report),
+                    worth=worth(v, report['life'])) for r in rows for v in r[kind]]
+    options = [v for v in options if v['worth'] > least]
+    options.sort(key=lambda v: (-v['worth'], v['skill'], v['name']))
+    picked, blocked = [], None
+    for v in options:
+        if v['lacks']:
+            blocked = blocked or v
+        elif len(picked) < count and all(v['skill'] != p['skill'] and not (v['regen'] and v['name'] == p['name']) for p in picked):
+            picked.append(v)
+    for p in picked:
+        # RF may not have a high enough uncut gem, so name the best lower one that still does half the job.
+        lower = (v for v in options if v['skill'] == p['skill'] and v['tier'] < p['tier'] and not v['lacks'] and v['worth'] >= p['worth'] / 2
+                 and not v['regen'])
+        p['cheaper'] = next((dict(v) for v in lower), None)
+    picked.sort(key=lambda p: p['free'])  # The skill to spend the orb on comes first; a slot that opens by itself comes last.
+    # Something better that only needs an attribute is worth knowing about.
+    if blocked and picked and blocked['worth'] <= max(p['worth'] for p in picked):
+        blocked = None
+    return dict(picks=picked, blocked=blocked)
+
+def shape(report):
+    """Turn every measured support into what the card shows."""
+    slots = {}
+    for row in report['rows']:
+        slots.setdefault(len(row['supports']) + 1, []).append(row)
+    return dict(level=report['level'], unscored=report['unscored'],
+                third=best(slots.get(3, []), 'add', report, 3),
+                fourth=best(slots.get(4, []), 'add', report, 3),
+                swap=best(report['rows'], 'swap', report, 2, TIE))
+
+def measure(raw):
+    level = int(whatif.checked(raw).find('Build').get('level'))
+    today = dict(level=level, enemy=level, penalty=-10 * (whatif.act_for(level) - 1), gem=None, planned=False, mods=[])
+    xml, taken = profiles.build(today, raw)
+    return shape(engine.Engine(xml)._ask('SUPPORTS', taken, None, 0, None))
+
+def answer(raw):
+    key = hashlib.sha256(raw + b''.join((ROOT / f).read_bytes() for f in SOURCES)).hexdigest()
+    try:
+        kept = json.loads(KEPT.read_text(encoding='utf-8'))
+        if kept['key'] == key:
+            return kept['answer']
+    except (OSError, ValueError, KeyError):
+        pass
+    found = measure(raw)
+    KEPT.write_text(json.dumps(dict(key=key, answer=found)), encoding='utf-8')
+    return found
+
+def gains(v):
+    said = [f"{v[k]:+.0%} {name}" for k, name in (('boss', 'boss damage'), ('pack', 'pack damage')) if abs(v[k]) >= .005]
+    return ', '.join(said + ([f"{v['regen']:+.0f} life a second"] if v['regen'] else []))
+
+def lines(a):
+    def say(v):
+        swap = f" in place of {v['out']}" if v.get('out') else ''
+        mana = f" Mana {v['manaWas']:.0f} to {v['mana']:.0f}." if v.get('mana') and v['mana'] - v['manaWas'] >= 1 else ''
+        free = ' Should open by itself once another skill has four.' if v['free'] and not swap else ''
+        return f"{v['skill']}: {v['name']} (level {v['tier']} uncut support){swap}, {gains(v)}.{mana}{free}"
+    for title, group in (('THIRD SLOT', a['third']), ('SWAP NOW, NO NEW SLOT', a['swap']), ('FOURTH SLOT', a['fourth'])):
+        yield title
+        if not group['picks']:
+            yield '  nothing worth more than the margin of error'
+        for v in group['picks']:
+            yield '  ' + say(v)
+            if v['cheaper']:
+                yield '    Or cheaper: ' + say(v['cheaper']) + (' Half the reach.' if v['cheaper']['shorter'] else '')
+        if group['blocked']:
+            yield f"  Better, but needs {group['blocked']['lacks']}: {say(group['blocked'])}"
+    yield f"Not scored: {', '.join(a['unscored'])}"
+
+def main(args=sys.argv[1:]):
+    sys.stdout.reconfigure(encoding='utf-8')
+    if '--stdin' in args:
+        raw = sys.stdin.buffer.read()
+    else:
+        name = settings.character() or headless_sync.live_planner.chosen()
+        live = headless_sync.PLANNER / 'Builds/Live' / f'{name}.xml'
+        if not live.exists():
+            print(f'No save for {name}. Run: python now.py --fresh')
+            return 1
+        raw = live.read_bytes()
+    found = answer(raw)
+    print(json.dumps(found) if '--json' in args else '\n'.join(lines(found)))
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

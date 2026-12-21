@@ -13,7 +13,5 @@ assert.deepEqual(B.merge([step('Slash',{from:'ready'}),step('Slash'),step('Slash
 assert.equal(B.hint(step('Blade',{into:'blood',consumed:true})),'uses up Parried, hold to enter Blood Stance');
 assert.equal(B.hint(step('Slash',{from:'ready'})),'spends Ready Stance');
 assert.equal(B.hint(step('Dash',{from:'ready',into:'ready'})),'');
-assert.equal(B.swap({current:['Speed I','Brutality I'],pick:['Brutality II','Speed I']}),'Swap Brutality I for Brutality II');
-assert.equal(B.swap({current:[],pick:['Rage I','Speed I']}),'Add Rage I and Speed I');
 assert.equal(B.pct(-.083),'−8%');
 console.log('Rotation verdict, hand speed, step hints and merging passed.');

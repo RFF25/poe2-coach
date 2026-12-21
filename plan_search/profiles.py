@@ -40,8 +40,8 @@ def gems():
     return out
 
 def build(name, raw=None):
-    """(xml bytes, node -> set) for one profile."""
-    p = PROFILES[name]
+    """(xml bytes, node -> set) for one profile. name can also be a profile of your own. gem=None keeps the save's gem levels."""
+    p = PROFILES[name] if isinstance(name, str) else name
     root = ET.fromstring(raw or engine.LIVE.read_bytes())
     taken = now.passives(root)
     root.find('Build').set('level', str(p['level']))
@@ -61,7 +61,8 @@ def build(name, raw=None):
         list_ = group.findall('Gem')
         if not list_ or list_[0].get('nameSpec') not in SUPPORTS:
             continue
-        list_[0].set('level', str(p['gem']))
+        if p['gem']:
+            list_[0].set('level', str(p['gem']))
         if p['planned']:
             for g in list_[1:]:
                 group.remove(g)

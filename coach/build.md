@@ -135,16 +135,21 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortless Grace, 14572 and 57039 are Block and Parry Debuff Magnitude, 38779 is Stun Threshold.
 
 ## Gems: what to cut next
-This is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
+**Run `python unlock.py` for today's ranking.** This list is the reasoning behind it. It is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
 1. **Heavy Swing** (tier 4, red) on Sword Slash, replacing Rapid Attacks I: **+17 to 20% boss damage** (level 47).
+   - **Concentrated Area** (tier 1, blue) in the same socket is the cheap version: +20% against Heavy Swing's +18% (level 49), a tie, but it halves the reach. Not checked in game.
 2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF has 104 since Viper Idol and Apocalypse Grip.
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
    - At five sockets, Heavy Swing gives way to Close Combat II, Chaos Attunement and Culling Strike II. Heft stays, so if only one of the two gets cut, cut Heft.
    - RF hasn't said yes or no yet.
 3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
-4. Third sockets, in order: **Herald of Blood + Chaos Attunement** (tier 3, blue), **Intimidate + Infernal Empowerment** (owned), **Rending Dash + Close Combat I** (tier 3, green).
+4. Third sockets are worth little damage, because the four main attacks already have three. In order (level 49, `unlock.py`):
+   - **Vitality I on Herald of Blood** (tier 1, red, 20 of the 39 spare Spirit): +9 life a second. Vitality II would give 18, but needs 40 Spirit.
+   - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
+   - **Deadly Herald on Herald of Thunder** (tier 3, green, 20 Spirit): +1% pack damage.
+   - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
+   - Fourth sockets are worth more: **Elemental Focus on Charged Slash**, +12% pack damage.
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
-6. Third socket on Herald of Thunder: Elemental Focus (tier 3, blue).
 
 **All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
 
@@ -221,6 +226,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Essence of Abrasion** (12 to 22 physical): +14% / +9%. The one to use.
 - Essence of Ice (18 to 29 cold): +6.5% / +7%, or +3.4% / +4% at level 90. Brutality II halves elemental damage on Sword Slash and Bloodied Blade.
 - Essence of Haste (18% attack speed): +4% / +6%.
+- **Cutlass** (level 45) has 27% more base damage per second than Slaughter Blade, so a Magic Cutlass is the one to look for. The rare Torment Song (27% physical, 2026-12-21) was 7 to 8% behind both worn swords as it is, 2 to 3% behind with a Greater Storm Rune, and about 11% ahead only if an Exalted Orb lands flat physical.
 - The big one is % physical: 97% adds +31% / +22%. So use Abrasion on a Magic sword that already has 85% or more. That pair alone beats Viper Needle by +26% / +15% on the same base with the same rune.
 
 ### Jewel

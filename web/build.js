@@ -29,7 +29,7 @@ const BuildPlan=(()=>{
     if(slow<=0)return {title:'Rotate '+order,text:gain+', but only if you switch quickly. If each skill change costs you more than about '+p.spare.toFixed(1)+' seconds, hold '+r.attack+' instead.'};
     return {title:'Rotate '+order,text:gain+'. It still wins at a relaxed pace ('+pct(slow)+').'};
   }
-  let html='',shown='',busy='',failed='',tab='damage',report=null;
+  let html='',shown='',busy='',failed='',tab='damage',report=null,wanted=false;
   const ask=()=>({player:data.player,tier:pref('tier.'+data.player)||'2',enemy:pref('enemy.'+data.player)||'boss',guide:plan?.file||''});
   const key=q=>JSON.stringify([q,data.scene?.level,data.scene?.act]);
   const chain=steps=>'<ol class="chain">'+merge(steps).map(s=>'<li><b>'+esc(s.name)+(s.times>1?' ×'+s.times:'')+'</b><small>'+esc(hint(s))+'</small></li>').join('')+'</ol>';
@@ -48,7 +48,7 @@ const BuildPlan=(()=>{
     return '<section class="card"><h2>'+icon('gem')+'What each skill is worth</h2><p>The best rotation that includes each skill, compared with holding '+esc(r.attack)+'.</p><div class="swapScroll"><table><thead><tr><th>Skill</th><th>Damage per use</th><th>Time</th><th>Mana</th><th>Rotation</th></tr></thead><tbody>'+
       r.skills.map((s,i)=>'<tr><td>'+esc(s.name)+(s.cooldown?' <small>'+s.cooldown.toFixed(1)+'s cooldown</small>':'')+'</td><td>'+(s.hit?Math.round(s.hit):'—')+'</td><td>'+s.time.toFixed(2)+'s</td><td>'+Math.round(s.cost)+(s.perSecond?'/s':'')+'</td><td class="'+(!i?'':s.weave>0?'gain':'loss')+'" title="'+esc((s.loop||[]).join(' → '))+'">'+(!i?'Baseline':s.weave==null?'Not enough mana':pct(s.weave))+'</td></tr>').join('')+
       '</tbody></table></div>'+(r.unused.length?'<p>Not scored: '+esc(list(r.unused))+'. They deal no damage with your current weapons, or only give a buff.</p>':'')+
-      (r.basic.length?'<p>Simple model only, special rules ignored: '+esc(list(r.basic))+'.</p>':'')+'</section>';
+      (r.basic.length?'<p>Simple model only, special rules ignored: '+esc(list(r.basic))+'.</p>':'')+(r.behind.length?'<h3>Gems below your level</h3><p>'+r.behind.map(g=>esc(g.name)+' '+g.level+' → '+g.could).join(' · ')+'</p>':'')+'</section>';
   }
   function passives(r){
     const side=r.passives[tab],next=side.next,both=n=>[n.damage>.0005&&pct(n.damage,1)+' damage',n.safe>.0005&&pct(n.safe,1)+' toughness'].filter(Boolean).join(', ');
@@ -59,19 +59,6 @@ const BuildPlan=(()=>{
       (r.guide.length?'<h3>Nearby in your guide</h3>'+r.guide.map(x=>'<div class="target"><span><b>'+esc(x.name)+'</b><small>'+esc(stats(x))+'</small></span><em>'+x.cost+(x.cost>1?' points':' point')+'</em><strong>'+both(x)+'</strong></div>').join(''):r.guided?'<p>None of your guide’s passives within six points add boss damage or toughness.</p>':'')+
       (idle.length?'<h3>Doing nothing in a boss fight</h3>'+idle.map(n=>'<div class="target"><span><b>'+esc(n.name)+'</b>'+tag(n)+'<small>'+esc(stats(n))+'</small></span></div>').join('')+'<p>These may still help while clearing. They are the first to refund if bosses are the problem.</p>':'')+'</section>';
   }
-  // Name only what changes, because most of a suggested set is usually already in place.
-  function swap(s){
-    const out=s.current.filter(x=>!s.pick.includes(x)),add=s.pick.filter(x=>!s.current.includes(x));
-    if(!add.length)return 'Remove '+list(out);
-    return out.length?'Swap '+list(out)+' for '+list(add):'Add '+list(add);
-  }
-  function supports(r){
-    const rows=list=>list.map(s=>'<div class="target"><span><b>'+esc(s.skill)+'</b><small>'+esc(s.keep?s.current.join(' + ')||'No supports':swap(s))+'</small></span><strong>'+(s.keep?'Keep':pct(s.gain,1))+'</strong></div>').join('');
-    const alt=r.rebuild;
-    return '<section class="card"><h2>'+icon('gem')+'Supports for this plan</h2><p>Up to tier '+r.tier+', within your attributes. Together: '+pct(r.supportGain,1)+' damage in a '+r.window+' second fight.</p>'+rows(r.supports)+
-      (alt?'<h3>A bigger change worth trying: '+pct(alt.gain,1)+'</h3><p>'+esc(verdict(r,alt.now).title)+'</p>'+chain(alt.now.loop)+rows(alt.supports):'')+
-      (r.behind.length?'<h3>Gems below your level</h3><p>'+r.behind.map(g=>esc(g.name)+' '+g.level+' → '+g.could).join(' · ')+'</p>':'')+'</section>';
-  }
   function fresh(r){
     if(!r.fresh.length)return '';
     return '<section class="card"><h2>'+icon('arrow')+'Skills you could pick up</h2><p>Best boss rotation with each one and good supports, compared with your best plan.</p>'+
@@ -80,7 +67,7 @@ const BuildPlan=(()=>{
   }
   function draw(r){
     const old=data.level>r.level?'<p class="stale">This save is from level '+r.level+'. You are now level '+data.level+', so reimport in Path of Building and save.</p>':'';
-    return old+'<div class="insightGrid"><div class="insightStack">'+rotation(r)+supports(r)+skills(r)+'</div><div class="insightStack">'+passives(r)+fresh(r)+'</div></div>'+
+    return old+'<div class="insightGrid"><div class="insightStack">'+rotation(r)+skills(r)+'</div><div class="insightStack">'+passives(r)+fresh(r)+'</div></div>'+
       '<p class="limits">'+esc(Survival.enemy(r))+'. '+(r.combos+r.tested).toLocaleString('en-US')+' setups measured with Path of Building, then played out in a '+r.window+' second simulated fight. Assumes every hit lands, Parried lasts '+r.parry.duration.toFixed(1)+' seconds (from community guides, not game data), entering a stance takes no longer than the skill itself, and Perforate’s drill hits three times. Ruptured bleeding, Intimidate’s shockwaves and bonuses against bleeding enemies are not counted. Attribute points on the way count as zero.</p>';
   }
   function paint(){
@@ -89,11 +76,12 @@ const BuildPlan=(()=>{
     const now=data?.player&&key(ask());
     const head='<div class="labTitle"><h2>Build</h2><span class="mode">Calculated from your save</span><div class="grow"></div></div>';
     const wait='<section class="card"><h2>'+icon('clock')+'Working out your build…</h2><p>Testing skills, supports and passives together. This takes about a minute after each new save, and runs at low priority so it will not slow the game.</p></section>';
-    box.innerHTML=head+(shown===now&&report?draw(report):failed===now?html:wait);
+    box.innerHTML=head+NextUnlock.card(data)+(!wanted?'<button id="older">Older analysis: rotation, passives and new skills</button>':shown===now&&report?draw(report):failed===now?html:wait);
+    if(!wanted)$('older').onclick=()=>{wanted=true;show()};
     for(const b of box.querySelectorAll('[data-goal]'))b.onclick=()=>{tab=b.dataset.goal;paint()};
   }
   async function load(){
-    if(!data?.player||busy)return;
+    if(!wanted||!data?.player||busy)return; // Two minutes of work after every area change, so only on request.
     const q=ask(),k=key(q);
     busy=k;
     try{
@@ -115,9 +103,9 @@ const BuildPlan=(()=>{
       if(data?.player&&k!==key(ask()))load();
     }
   }
-  function show(){paint();load()}
+  function show(){paint();load();NextUnlock.load(data?.player,paint)}
   // Keep it ready in the background. The server answers from memory until the save or the enemy changes.
-  if(typeof window!=='undefined'){setInterval(load,30000);window.addEventListener('journal-ready',()=>setTimeout(load,4000),{once:true})}
-  return {show,verdict,merge,hint,pct,swap};
+  if(typeof window!=='undefined'){setInterval(()=>{load();NextUnlock.load(data?.player,paint)},30000);window.addEventListener('journal-ready',()=>setTimeout(()=>{load();NextUnlock.load(data?.player,paint)},4000),{once:true})}
+  return {show,verdict,merge,hint,pct};
 })();
 if(typeof module!=='undefined')module.exports=BuildPlan;

@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, Response
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from trials import Trial
 from gamelog import LOG, location, parse
+import live_planner
 import settings
 import whatif
 
@@ -90,7 +91,7 @@ class Journal:
             if row['player']:
                 names[row['player']] = row['detail'] or names.get(row['player'], '')
         if player not in names:
-            pinned = settings.character()
+            pinned = live_planner.chosen()
             player = pinned if pinned in names else next(reversed(names), '')
         level, cls, last_area, last_seen = None, '', {}, None
         fight, peak = None, 0
@@ -305,6 +306,12 @@ def plan(request: Request, player: str, tier: int=2, enemy: str='boss', guide: s
         ids = set()
     return whatif.plan(DOCS,player,tier,enemy,scene_for,ids)
 
+@app.get('/api/next')
+def upcoming(request: Request, player: str):
+    if request.headers.get('x-advisor')!='compare' or not 0<len(player)<=40:
+        raise HTTPException(400)
+    return whatif.upcoming(DOCS,player)
+
 @app.get('/health')
 def health():
     global last_request
@@ -315,7 +322,7 @@ def health():
 @app.get('/')
 @app.get('/{asset}')
 def files(asset: str='index.html'):
-    if asset not in ('index.html','app.js','style.css','dusk.svg','model.js','lab.js','lab.css','learning.js','insights.js','insights.css','play.js','play.css','whatif.js','whatif.css','survival.js','build.js','build.css'):
+    if asset not in ('index.html','app.js','style.css','dusk.svg','model.js','lab.js','lab.css','learning.js','insights.js','insights.css','play.js','play.css','whatif.js','whatif.css','survival.js','build.js','build.css','next.js'):
         raise HTTPException(status_code=404)
     return FileResponse(ROOT/'web'/asset, headers={'Cache-Control':'no-cache',
         'Content-Security-Policy':"default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"})

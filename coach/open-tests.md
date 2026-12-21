@@ -28,6 +28,9 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - What should set 3 be? It is fully open, and RF wants to revisit it after the Balanced plan lands. Three ideas already measured are in `build.md`, "Set 3", as reference only.
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
+- Does Blood of the Arena show an empty second socket? If so, Vitality goes there and the third slot goes to Rending Dash.
+- Does Sword Slash get its fourth socket by itself once another skill has four? It did at three. The Next unlock card assumes yes.
+- Concentrated Area on Sword Slash: does the tooltip damage go up about 30%, and is the shorter reach a problem?
 
 ## Next revision of the endgame plan
 - If test 13 fails, search again with Ready Stance off for Sword Slash. Flash Storm and Lightning Rod come back into play.

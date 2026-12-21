@@ -271,4 +271,156 @@ NODES=function()
   end
   return json.encode(out)
 end
+-- The next support for each skill RF owns: added in a new socket, or swapped for one already there. unlock.py ranks the rows.
+-- Left out: supports whose catch the fight can't see (a cooldown, moving first, burning flask charges, needing a full flask).
+local CATCH={'^Hourglass','^Ambrosia','^Overabundance','^Deliberation','^Perfection','^Expanse','^Hit and Run','^Concoct'}
+local NEVER={BladeConduitPlayer={['Elemental Focus']=true}} -- it is the Shock source
+-- Skills outside the boss loop and the pack cycle, and the part that does the damage. 0 means it deals none itself.
+local EXTRA={HeraldOfBloodPlayer=2,HeraldOfThunderPlayer=2,RendingDashPlayer=1,WeaponmasterBloodLossReservationPlayer=0}
+local TRIES=4 -- how many of the best supports to try in place of each one already there
+SUPPORTS=function(text)
+  local q=json.decode(text)
+  local ok,out=pcall(function()
+    settle(q)
+    local undo=settings(false,q.set) states() undo()
+    local list,unscored,seen,spent={}, {}, {}, {0,0,0}
+    for gi,g in ipairs(groups) do
+      local gem=g.gemList[1]
+      local effect=gem and g.enabled and gem.gemData and gem.gemData.grantedEffect
+      if effect and not effect.support then
+        for n=2,#g.gemList do
+          local d=g.gemList[n].gemData
+          local c=d and d.grantedEffect.support and d.grantedEffect.color
+          if spent[c] then spent[c]=spent[c]+5 end
+        end
+        local main=gi==SS or gi==BB or gi==BC or gi==CS
+        if not seen[effect.id] and (main or EXTRA[effect.id]) then
+          open(SS,1) build.mainSocketGroup=gi build.buildFlag=true runCallback('OnFrame')
+          local skill=g.displaySkillList[g.mainActiveSkill or 1]
+          list[#list+1]={gi=gi,id=effect.id,name=gem.gemData.name,main=main,skill=skill,src=skill.activeEffect.srcInstance}
+        elseif not seen[effect.id] and #g.gemList>1 then unscored[#unscored+1]=gem.gemData.name end
+        seen[effect.id]=true
+      end
+    end
+    open(SS,1) build.buildFlag=true runCallback('OnFrame')
+    calc=build.calcsTab:GetMiscCalculator(build)
+    -- Everything one skill can change. Without a skill, measure it all. The rest is copied from was.
+    local function judge(s,was)
+      local r={pack={},cost={}}
+      local function fresh(gi) return not s or s.gi==gi end
+      local undo=settings(false,q.set)
+      r.kit={skills={},free=1,delay=.15,rage=0,parry={duration=2,more=50},mana=1e9,regen=0}
+      for i,k in ipairs({{SS,{1,2,3}},{BB,{1,2}},{BC,{1}}}) do
+        r.kit.skills[i]=fresh(k[1]) and measure(k[1],1,k[2]) or was.kit.skills[i]
+        for _,p in ipairs(r.kit.skills[i].parts) do p.fx=fx end
+        r.cost[k[1]]=r.kit.skills[i].cost
+      end
+      if not s or s.main then
+        -- The same boss score as run: long fights with one parry, and a parry every 7 to 9 seconds.
+        local plan,sum,again={opener={2,1},loop={2,1,3}},0,0
+        for window=12,24 do sum=sum+M.simulate(r.kit,plan,window,{parried=true}).total/window/13 end
+        for window=7,9 do again=again+M.simulate(r.kit,plan,window,{parried=true}).total/window/3 end
+        r.boss=(sum+again)/2
+      else r.boss=was.boss end
+      open(SS,1)
+      local o=calc({conditions={}},false)
+      r.regen,r.life,r.spirit=o.LifeRegenRecovery or 0,o.Life,o.SpiritUnreserved or 0
+      r.need={o.ReqStr or 0,o.ReqDex or 0,o.ReqInt or 0}
+      r.have={o.Str or 0,o.Dex or 0,o.Int or 0}
+      undo()
+      -- One pack: Rending Dash, Blade Conduit, a Charged Slash cycle and one of each herald's hits all land once on a monster.
+      undo=settings(true,q.set)
+      if fresh(BC) then r.pack[BC]=measure(BC,2,{1}).parts[1].hit else r.pack[BC]=was.pack[BC] end
+      if fresh(CS) then
+        local k=measure(CS,2,{2,3})
+        r.pack[CS],r.cost[CS]=k.parts[2].hit*1.5*k.parts[2].area^.5+k.parts[3].hit,k.cost
+      else r.pack[CS],r.cost[CS]=was.pack[CS],was.cost[CS] end
+      for _,x in ipairs(list) do if (EXTRA[x.id] or 0)>0 then
+        if fresh(x.gi) then
+          open(SS,1) build.mainSocketGroup=x.gi
+          x.src.statSet=x.src.statSet or {}
+          x.src.statSet[x.id]=EXTRA[x.id]
+          local h=calc({conditions={}},false)
+          x.src.statSet[x.id]=1
+          r.pack[x.gi]=(h.AverageDamage or 0)*(h.AreaOfEffectMod or 1)^.5
+        else r.pack[x.gi]=was.pack[x.gi] end
+      end end
+      undo()
+      r.clear=0
+      for _,v in pairs(r.pack) do r.clear=r.clear+v end
+      return r
+    end
+    local base=judge()
+    -- Score a skill with this exact list of gems, then put its own back.
+    local function with(s,gems)
+      local own=groups[s.gi].gemList
+      groups[s.gi].gemList=gems
+      local fine,r=pcall(judge,s,base)
+      groups[s.gi].gemList=own
+      if not fine then return end
+      return {boss=r.boss/base.boss-1,pack=r.clear/base.clear-1,regen=r.regen-base.regen,spirit=r.spirit,mana=r.cost[s.gi],manaWas=base.cost[s.gi]}
+    end
+    local function changed(own,n,g) -- socket n becomes g, or closes when g is nil
+      local l={}
+      for i,x in ipairs(own) do if i~=n then l[#l+1]=x elseif g then l[#l+1]=g end end
+      if g and n>#own then l[#l+1]=g end
+      return l
+    end
+    local function about(v,g,old)
+      local e=g.grantedEffect
+      v.name,v.tier,v.text,v.need=g.name,g.Tier,e.description,{unpack(base.need)}
+      if spent[e.color] then
+        local c=old and old.gemData.grantedEffect.color==e.color and 0 or 5
+        v.need[e.color]=math.max(v.need[e.color],spent[e.color]+c)
+      end
+      return v
+    end
+    local level,rows=build.characterLevel,{}
+    for _,s in ipairs(list) do
+      local own=groups[s.gi].gemList
+      local entry={name=s.name,weapon=s.gi==SS or nil,supports={},add={},swap={}}
+      local taken={}
+      for n=2,#own do entry.supports[n-1]=own[n].gemData.name taken[own[n].gemData.gemFamily or own[n].gemData.name]=n end
+      local better={}
+      for _,g in pairs(data.gems) do
+        local e=g.grantedEffect
+        local fits=e.support and not e.fromItem and not e.fromTree and not e.hidden and not e.legacy and not e.isLineage and (g.Tier or 0)>=1
+          and ((e.levels[1] or {}).levelRequirement or 0)<=level and not (NEVER[s.id] or {})[g.name]
+        for _,c in ipairs(CATCH) do fits=fits and not g.name:match(c) end
+        if fits and calcLib.canGrantedEffectSupportActiveSkill(e,s.skill) then
+          local gem={gemData=g,gemId=g.id,nameSpec=g.name,skillId=g.grantedEffectId,level=build.skillsTab:ProcessGemLevel(g),quality=0,count=1,enabled=true,enableGlobal1=true,enableGlobal2=true}
+          local n=taken[g.gemFamily or g.name]
+          if not n then
+            local v=with(s,changed(own,#own+1,gem))
+            if v then entry.add[#entry.add+1]=about(v,g) better[#better+1]={v=v,g=g,gem=gem} end
+          elseif own[n].gemData~=g then
+            -- Another version of a support already there can only take that socket.
+            local v=with(s,changed(own,n,gem))
+            if v then about(v,g,own[n]).out=own[n].gemData.name entry.swap[#entry.swap+1]=v end
+          end
+        end
+      end
+      if s.main then
+        table.sort(better,function(a,b)
+          local x,y=a.v.boss+a.v.pack,b.v.boss+b.v.pack
+          if x==y then return a.g.name<b.g.name end
+          return x>y
+        end)
+        for n=2,#own do
+          -- A support that measures zero does something the engine can't see (Rage I, Volt), so never offer to remove it.
+          local without=with(s,changed(own,n))
+          if without and without.boss+without.pack<-.003 then
+            for i=1,math.min(TRIES,#better) do
+              local v=with(s,changed(own,n,better[i].gem))
+              if v then about(v,better[i].g,own[n]).out=own[n].gemData.name entry.swap[#entry.swap+1]=v end
+            end
+          end
+        end
+      end
+      rows[#rows+1]=entry
+    end
+    return json.encode({level=level,rows=rows,unscored=unscored,have=base.have,need=base.need,spirit=base.spirit,life=base.life})
+  end)
+  return ok and out or json.encode({error=tostring(out)})
+end
 return 'ready'

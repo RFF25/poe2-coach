@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parent
 gate=threading.Lock()
 batch_gate=threading.Lock()
 plan_gate=threading.Lock()
+next_gate=threading.Lock()
 LIMIT=4*1024*1024
 # compare.lua and plan.lua patch two gaps in this PoB release (melee flags, second-weapon hits).
 # A newer engine may fix them upstream, so the results say when the engine differs.
@@ -175,6 +176,21 @@ def plan(docs,player,tier,enemy,scene_for,guide):
     """Rotation, passives, supports and new skills on one score. guide is a set of passive ids."""
     meta,uid=latest(docs,player)
     return dict(mark(compare(docs,uid,-3,tier,enemy,scene_for),guide),saved=meta['saved'])
+
+def upcoming(docs,player):
+    """The best next support for each skill. unlock.py keeps its own answer, so only a new save costs time."""
+    meta,uid=latest(docs,player)
+    path=next((p for token,p,_ in saves(docs) if token==uid),None)
+    try:
+        raw=path.read_bytes()
+        checked(raw)
+        with next_gate:
+            p=subprocess.run([str(Path(sys.executable).with_name('python.exe')),'-B',str(ROOT/'unlock.py'),'--stdin','--json'],
+                             cwd=ROOT,input=raw,capture_output=True,timeout=180,
+                             creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        return dict(json.loads(p.stdout),saved=meta['saved'])
+    except (AttributeError,OSError,subprocess.TimeoutExpired,ValueError):
+        raise HTTPException(503,'Could not rank your supports. Run python unlock.py to see why.')
 
 def mark(report,guide):
     """Flag passives the player's guide also takes, and rank the guide's own nearby ones. Leaves the cached report alone."""

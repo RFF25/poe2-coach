@@ -2,7 +2,7 @@
 
 This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you, often by voice. You are the ongoing expert on everything: builds, passives, gems, sequences, gear, defences, and what to do next.
 
-**The coaching conversation is the product.** The scripts exist to tell you what is true. RF doesn't use the dashboard (`advisor.py`, `web/`), so don't build on it or point RF to it.
+**The coaching conversation is the product.** The scripts exist to tell you what is true. The one part of the app RF asked for is the **Next unlock** card on its Build tab (2026-12-21): which support to add next, at a glance. RF hasn't used the rest, so don't point RF to it.
 
 ## Every session
 1. **Run `python now.py` first**, and again whenever RF says something changed. It prints the live character, what changed since the last save, and what is missing from the plan. Add `--fresh` if the save is more than a few minutes old and gear or gems matter, `--gear` for item mods.
@@ -50,10 +50,12 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - `now.py` is the readout. It reads the live save and, through `gamelog.py`, the game's own log.
 - `headless_sync.py` downloads the character from GGG and imports it with no Path of Building (PoB) window: every 15 minutes in the background, or when `now.py --fresh` asks. `live_planner.py` does the same through a PoB window. Never run both; they share one login.
 - `whatif.py` scores a change. It runs `pob_worker.py`, which drives PoB-PoE2 v0.26.0's Lua engine (in `.advisor/pob`): `compare.lua` is the entry point, `plan.lua` measures skill parts, and `sequence.lua` simulates a 20-second boss fight that opens with a parry.
+- `unlock.py` ranks the next support for every skill: third slot, swaps and fourth slot. The app's Next unlock card shows the same answer, so use it for any "which support" question. About 30 seconds after a new save, then instant.
 - `trade.py` ranks gear slots and prints a trade site link for RF to open. `trade.lua` scores the mods through `plan.lua`. It never contacts the trade site, and neither should you.
 - `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone.
 - The character comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
-- **Unused:** the dashboard (`advisor.py`, `web/`, `trials.py`, `launch.py`, `check_ui.py`) and `plan_build.py`. `README.md` has their detail.
+- **The app** (`advisor.py`, `web/`) opens on the Build tab, with the Next unlock card (`web/next.js`) on top.
+- **Unused:** the app's other tabs and the older analysis under the card (`plan.lua`'s page, `trials.py`, `launch.py`, `check_ui.py`) and `plan_build.py`. `README.md` has their detail.
 
 ## Hard rules
 - `.advisor/` is gitignored and holds the user's data and the engines. Never commit it.
@@ -61,5 +63,5 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - RF's two downloaded builds in the game's BuildPlanner folder stay untouched. Only write `Mithrilborne - Exiles Advisor.build`.
 
 ## Conventions
-- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now test_trade`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js` and `test_build.js`. Cases that need the local engine skip without it.
+- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now test_trade test_unlock`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js`, `test_build.js` and `test_next.js`. Cases that need the local engine skip without it.
 - RF lets Claude open and merge pull requests in this repo without asking (2026-12-21). This repo only. Run the tests first.

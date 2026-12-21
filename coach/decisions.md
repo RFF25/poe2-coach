@@ -5,6 +5,8 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-21
+- **RF asked for one glanceable card in the app: which support to add next.** It is the Next unlock card on the Build tab, and `unlock.py`. RF turned down an always-on-top window and a text file. The app now opens on that tab, and its older support list is gone because it ranked by a different fight and contradicted the card.
+- **Third sockets reordered.** Measured by each skill's real share of a pack, the heralds' damage supports add about 1%, so spare Spirit into healing comes first. Infernal Empowerment on Intimidate is dropped.
 - **RF: the level 90 plan is Balanced**, over Damage first and Tougher. Simulated over the passives RF had at level 47, with fair level 90 gear: +142% boss damage, +88% clear, +40% toughness (current plan: +67%, +89%, +15%). The tree is in `endgame-plan.md`. No skills or planned supports change. It drops the planned lightning passives (Flash Storm, Lightning Rod) for Ready Stance, bleeding and defence; RF isn't tied to lightning and asked what it buys.
   - Lightning back in at about the same points (Flash Storm for the Initiative and Deadly Flourish group, and the old set 2 for its defence): boss +104%, clear +103%, toughness +27%. So the swap away from lightning buys about 19% more boss damage and 10% more toughness, for about 7% less clear.
   - If Blood Stance doesn't count as Ready Stance, Balanced's boss gain falls to +67%, the same as the current plan, and lightning costs nothing on bosses. Clear and toughness don't change. So Balanced is never behind the current plan by more than a tie.
