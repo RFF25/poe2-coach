@@ -173,7 +173,7 @@ Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem
 - **Blade Conduit goes first because the readied Charged Slash can't Shock** (both its spin and its projectiles are flagged `never_shock`). Herald of Thunder needs a Shocked kill, so Blade Conduit has to supply it.
 - Don't put Blade Conduit between Bloodied Blade and Charged Slash. It isn't flagged to keep Ready Stance, so it probably drops it (unverified). Rending Dash is flagged to keep it.
 - With a Frenzy Charge, Bloodied Blade explodes every enemy it hits and enters Blood Stance, not Ready Stance. **Unverified:** whether Charged Slash still spins from Blood Stance. If not, follow with Sword Slash.
-- Bloodied Blade, Charged Slash and Blade Conduit are unbound, so they stay in whichever set is active. Binding Rending Dash to set II makes the dash swap to set II at the start of each pack.
+- Bloodied Blade, Charged Slash and Blade Conduit are unbound, so they stay in whichever set is active. **Keep Rending Dash unbound too** (settled in the passive-tree thread, replacing the earlier advice to bind it to set II): it culls, so on bosses it should fire from set I with Cull the Hordes. To clear with set II's area passives after a Parry, start the pack with a skill bound to set II, or swap by hand.
 
 ### Is Herald of Thunder pulling its weight? (2026-12-20)
 Shock chance per use against a normal level 34 enemy, per PoB: Charged Slash without Ready Stance 28%, **from Ready Stance 0%**, Blade Conduit's hit 11%, Sword Slash, Bloodied Blade and Rending Dash under 1%. So with only Bloodied Blade into Charged Slash, the Herald almost never triggers.
