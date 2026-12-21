@@ -127,3 +127,18 @@ RF didn't cut Elemental Armament II or Lightning Attunement. Spare supports owne
 - Alternatives that need an uncut: Glorious Carnage (red, tier 1, +1 Glory per kill) for clear; Vitality I (red, tier 1, 1% life regeneration per second) for survival.
 - Skip Precision I: PoB already shows 100% hit chance against a level 34 boss.
 - None of the stash leftovers fit War Banner. The banner's own value isn't in the fight sim; these numbers are from the gem data.
+
+## Is Bloodied Blade worth spending Parried on? Yes (2026-12-20)
+Fight sim, level 34 save with the final layout, 2.8 second Parried window. Damage over the 10 seconds after a parry, against the same loop with no parry:
+
+| What you do with Parried | Damage |
+|---|---|
+| Keep it, and only use skills that don't consume it | +10% |
+| Bloodied Blade straight away | +30% |
+| **Blade Conduit, then Bloodied Blade, then Sword Slash** | **+31%** |
+
+- **Why:** consuming Parried puts you in Blood Stance, and the next Sword Slash fires a blood wave that always inflicts Bleeding: about 630 a second for 8 seconds, or 5,000 total. A plain Sword Slash with the +50% hits for about 1,100. The 50% also still applies to Bloodied Blade's own two strikes.
+- The next press after Bloodied Blade has to be Sword Slash, or the Blood Stance payoff is lost.
+- Windows of 2.8 to 5.5 seconds give the same order over 6 and 10 seconds. Over 20 seconds, squeezing in Sword Slashes before Bloodied Blade gains 1 to 2.5% at most.
+- **Rotation change:** cast Blade Conduit right after the parry, not before it, so the biggest hit gets the +50%. This replaces the boss order further up. Charged Slash goes back to being the pre-parry Shock. If the boss is slow to swing (6 seconds or more), use Blade Conduit before the parry as well.
+- The sim doesn't count Shocked Ground, and it treats the boss as Bleeding for the full 8 seconds.
