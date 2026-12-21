@@ -289,3 +289,13 @@ RF took Pit Fighter. Blood of the Arena reserves no Spirit in PoB, and takes per
 - Nothing available makes its Blood Loss bigger.
 - **Herald of Thunder is level 10 now and needs 65 Dex. RF has 64, so it's probably disabled.**
 - Herald of Blood has Magnified Area II and an empty socket. Herald of Thunder has Elemental Armament I and an empty socket. Lightning Attunement goes in both, Herald of Blood first.
+
+## Next third socket: Blade Conduit (level 44 save, 2026-12-21 02:04)
+Three sockets already: Sword Slash, Bloodied Blade, Charged Slash.
+1. **Blade Conduit + Lightning Attunement** (tier 1, green): hit +23%, 1,114 → about 1,375 on a boss and 868 → about 1,070 on a normal monster. About +1% over a boss fight, by hand. It's the boss opener now (Shocked Ground before the parry) and a pack hit.
+   - One uncut, two upgrades: move Charged Slash's Lightning Attunement here, and cut Chain I for Charged Slash.
+   - Not Elemental Focus (+25%): the skill can't inflict Shock with it, and whether that also affects the Shocked Ground is unknown.
+2. Herald of Blood + Chaos Attunement (tier 3, blue): about +18% explosion hit on top of Lightning Attunement.
+3. Intimidate + Infernal Empowerment (owned): not scored.
+4. Rending Dash + Close Combat I (tier 3, green): +13% hit.
+- RF has since added Lightning Attunement to both Heralds and Clarity I to Blood of the Arena. Blade Conduit and Intimidate are level 10. Still 64 Dex, so Herald of Thunder 10 (65 Dex) is probably off.
