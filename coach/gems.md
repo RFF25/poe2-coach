@@ -226,3 +226,23 @@ Cut a 4th spirit gem, don't upgrade. **Herald of Blood 10** goes on set I (repla
 - Cost: Arcane Parry's 4 seconds of mana leech after a parry. Put it back in set I if mana runs dry on bosses.
 - **Fast kills:** War Banner (25% more attack damage, 25% attack speed, 10 seconds) is worth far more than this slot. Fill Glory on the last pack and place it as the boss starts. Unverified: whether Glory carries into the boss room.
 - RF hasn't confirmed Herald of Thunder is lit in set II, which would prove Spirit is counted per set.
+
+## Frenzy Charges and Combat Frenzy (2026-12-20)
+RF's two starter builds paired Herald of Blood with Combat Frenzy. **A Frenzy Charge is a parry without parrying:** Bloodied Blade spends it to explode on every enemy it hits and enter Blood Stance, so Sword Slash lands its blood wave bleed.
+- **Combat Frenzy** (tier 8, 30 Spirit): a charge on Freeze, Electrocute or Pin, every 7.1 seconds at level 10. RF inflicts none of these. It needs 65 Dex at level 10 (RF has 57). The starter version puts the Pin support on Rending Dash.
+- Skip it for now and keep Herald of Blood. Revisit for long bosses, bosses RF can't parry, or the two-handed bleed set, once RF has 65 Dex and Pin (tier 1, green) on Rending Dash.
+- Rending Dash already gives a charge per kill, so packs don't need Combat Frenzy.
+- **Free version:** kill something with Rending Dash just before the boss (charges last 15 seconds by default in PoB), open with Bloodied Blade → Sword Slash, and save the parry for when that bleed ends (8 seconds). Only the strongest bleed counts.
+- **Skip Blood Rage.** It spends all Rage, which is worth up to +31% damage on Sword Slash.
+
+Scratch copy of the sim, first hit ends Parried, Rapid Attacks I on Sword Slash:
+
+| Case | 10s | 20s | 40s |
+|---|---|---|---|
+| No parry | 25,166 | 51,335 | 102,009 |
+| No parry, start with 1 charge | 29,925 | 56,094 | 106,768 |
+| Parry | 30,115 | 56,284 | 106,958 |
+| Parry + a charge every 7.1s (best case for Combat Frenzy) | 29,666 | 60,893 | 122,556 |
+| No parry + Blood Rage (0.6s cast, at 20+ Rage) | 21,750 | 48,184 | 101,930 |
+
+The Combat Frenzy row assumes every Pin lands and doesn't charge for the time spent on Rending Dash, so the real gain is lower.
