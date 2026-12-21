@@ -355,3 +355,22 @@ Checked against PoB-PoE2 v0.26.0 skill and gem data. "Tier" is the uncut gem lev
 - Not Coagulation (9290). In the sim it only reaches 6.6% for 4 points, against 9.3% for 3 points to 19796. The notable itself adds almost nothing: it scales Blood Ground, which the build barely makes.
 - Flash Storm for set II is 6 points from set II's tree (it would re-buy 55802 and 58814), so it's not a 2-point option.
 - Mortar Cannon does nothing on its own. It's a totem that fires a socketed grenade skill with faster cooldowns. Sulphite Grenade is the crossbow grenade whose blast gives 30% of damage as extra lightning. It's tier 0, so it can't be cut from an uncut gem.
+
+## Long-term set III: the Sulphite station (2026-12-21)
+**The strongest set III play found: a crossbow with Mortar Cannon firing Sulphite Grenade.**
+- Sulphite's blast gives you and allies in it **30% of damage gained as extra Lightning**, +15% all resistances and +10% movement speed. It's a flat 30% at every gem level (PoB skill data). Its own cooldown is 4 seconds with 3 stored uses. Mortar Cannon fires it with much faster cooldown recovery, for 12 seconds.
+- Estimated value: about **+25 to 30% boss damage**. That's 30% of each sword hit added as lightning. Hits are roughly 90% of boss damage, and the bleed doesn't get it. Set II's lightning nodes scale the added lightning too. PoB doesn't model the buff, so this is an estimate.
+- It fits the goals. The swords still do all the damage, the crossbow only places a totem, and it pushes the build further toward an elemental swordsman.
+- Cost: one swap in and out to place the totem, about every 12 seconds.
+
+**What has to hold (pressure test):**
+1. The totem keeps firing after you swap away. Untested.
+2. The blasts land on you. You stand in melee next to the boss, and the totem fires at enemies, so likely yes.
+3. The buff lasts long enough between blasts. Its duration isn't in the PoB data.
+4. A Sulphite gem. It's tier 0, so it can't be cut from an uncut gem; it must drop or come from elsewhere. **Watch for it.** RF already has Mortar Cannon.
+
+**Set III's free slots for it, when it happens:** grenade cooldown nodes. Utility Ordnance (23373 → 17026 → 17303) gives 40% grenade cooldown recovery, and its 80% reduced grenade damage doesn't matter for a buff grenade. Grenadier gives +1 cooldown use. Plus totem duration nodes if any are near.
+
+**Do now:** nothing in the tree. If RF has any grenade gem, socket it in Mortar Cannon and test #1 (place it from set III, swap to set I, and watch whether it keeps firing).
+
+Ranking of set III plays: 1. Sulphite station (long-term, gated by the gem). 2. "In the thick" Parry and defence (available now, small). 3. Parked.
