@@ -35,6 +35,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 ## Finding gear and trading (RF, 2026-12-21)
 RF plays self-found now and is open to trading **if the coach does almost all the work**. RF won't spend time searching the trade site.
 - **Boots: movement speed is the one hard requirement** (RF, 2026-12-21). Never suggest slower boots. RF asked for a yellow pair above the worn 20%; link sent for 25% or more, up to 1 exalted, nothing bought yet. Look again at level 52, when 30% can be worn.
+- **Instant buyout only** (RF, 2026-12-21). Never suggest whispering a seller or trading in person. `trade.py` links already filter for it (`securable`); keep it in any link built by hand.
 - **The coach:** notices when a slot is holding the build back, decides exactly what to look for, sets a price ceiling, and hands over one ready search. Only bring it up when the gain is worth stopping for.
 - The tool for this is `trade.py`; see `tools.md`.
 - **RF:** opens the link and buys. The trade site blocks the coach's browser with a bot check, and the coach can't buy in game.
