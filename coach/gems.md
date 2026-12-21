@@ -279,3 +279,13 @@ Replaces the earlier Herald of Blood support picks. Scored against normal level 
 - **Deadly Herald at 110 Spirit needs a third socket.** With Lightning Attunement and Magnified Area I it's +75%. In place of Lightning Attunement it's only +36% against +30%.
 - Elemental Penetration on Herald of Thunder is +43% against a boss but 0% against normal monsters. Concentrated Area is +36% on Herald of Blood but halves the area.
 - If only one gets done, do Herald of Blood first. Herald of Thunder needs a Shocked kill.
+
+## Blood of the Arena supports (level 44 save, 2026-12-21 01:28)
+RF took Pit Fighter. Blood of the Arena reserves no Spirit in PoB, and takes persistent buff supports, which nearly all cost Spirit. RF has 12 of 102 spare.
+- **Now: Clarity I** (blue, tier 1, 10 Spirit): 30% increased mana regeneration. Small, but the Spirit is unused.
+- Skip Precision I (10 Spirit): Sword Slash's hit chance is already 100% against a boss.
+- At 110 Spirit: Vitality I (red, 20 Spirit, about 8 life a second) instead of Clarity I. It competes with Deadly Herald for the same Spirit.
+- Cannibalism I costs 15 Spirit (2% of life on kill). Physical Mastery (blue, tier 5) costs none but only adds one level, about 1% more leech.
+- Nothing available makes its Blood Loss bigger.
+- **Herald of Thunder is level 10 now and needs 65 Dex. RF has 64, so it's probably disabled.**
+- Herald of Blood has Magnified Area II and an empty socket. Herald of Thunder has Elemental Armament I and an empty socket. Lightning Attunement goes in both, Herald of Blood first.
