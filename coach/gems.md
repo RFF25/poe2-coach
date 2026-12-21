@@ -181,3 +181,20 @@ Shock chance per use against a normal level 34 enemy, per PoB: Charged Slash wit
 - With Blade Conduit on cooldown, one Charged Slash without Ready Stance is the next best Shock.
 - Each trigger covers the next 2 attack hits, for bolts of 47% weapon damage at level 6. It goes to 3 hits at level 11 (character level 41).
 - Keep it for now, since its 30 Spirit in set II has no other use yet. If bolts are still rare with Blade Conduit first, look at Herald of Blood (tier 4, 30 Spirit) with the next uncut spirit gem, since the build bleeds more than it Shocks.
+
+## Third socket priorities (2026-12-20)
+Bloodied Blade already has its third socket. Fight sim, level 34 save with the final layout.
+
+| Order | Skill | Third support | Gain |
+|---|---|---|---|
+| Try first | Sword Slash | Rapid Attacks I (owned) | **+5.1% boss.** Only if the game lets the orb target it: it comes from the weapon, and sources conflict. The earlier "can't take it" was never confirmed in game |
+| 1 | Blade Conduit | Lightning Attunement (tier 1, green) | Hit 1160 → 1325, about +1% boss, more Shock and clear |
+| 2 | Charged Slash | Close Combat I (tier 3, green) | Hit +12%, mostly clear |
+| 3 | Intimidate | Infernal Empowerment (owned) | Empowered kills combust. Not scored |
+| 4 | Rending Dash | A Brutality | Hit +19 to 25%, tiny on bosses |
+
+- Not on Blade Conduit: Cooldown Recovery I or Close Combat I. Both lower the fight score by about 3%, probably from the extra mana.
+- Skip Parry, Arcane Parry, War Banner and Herald of Thunder.
+- **First Greater Jeweller's Orb (4 sockets) → Bloodied Blade with Open Wound.**
+
+**Open Wound** (tier 1, red: enemies bleeding from the skill take 15% more physical damage from all sources) is the best next support cut. On Bloodied Blade in place of Brutality II it's worth about +5% over the 8 to 10 seconds after a parry and +1.3% over 20 seconds with one parry. As a fourth support it's about +9% and +5%. Estimate: added to a copy of the sim by hand, assuming 90% of the damage is physical and that Bloodied Blade's explosion bleed carries it.
