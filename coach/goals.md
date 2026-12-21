@@ -7,7 +7,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 
 1. **Swords do the core damage.** Dual wield is the identity and feel of the build. Anything that isn't a sword shouldn't be relied on for core DPS. A two-hander isn't banned for being meta, but the build must not slowly become a two-hander build.
 2. **All three weapon sets get used**, for different jobs. This is why RF took Master at Arms, and it matters more than what any one set holds. **Set 3 can be anything that earns its place**, within goal 1.
-   - Today: a crossbow grenade totem, later firing Sulphite Grenades to boost the swords. It was picked as the most valuable realistic option, not as a rule.
+   - Today: a crossbow grenade totem placed before the fight. It was picked as the most valuable realistic option, not as a rule, and it is up for review now that Sulphite Grenade is out.
 3. **Elemental damage is part of the build.** Any element counts.
    - Today: lightning, because Charged Slash clears with it. That isn't a commitment to lightning.
 4. **Good at everything**: clear, bosses and survivability. Don't trade one away to win another without saying so.

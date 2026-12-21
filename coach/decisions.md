@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-21
+- **RF: assume Sulphite Grenade is not available.** Whether the crossbow still earns set 3 is a separate, open question.
 - **RF: gear check-ins every 3 to 5 levels, set by how weak each slot is**, replacing one trip every 5 to 10 levels. No background trade searches.
 - **RF: spend little on gear while leveling.** The limits are in `goals.md`. Gear bought in the high 40s is soon replaced.
 - **Trade links are made offline and RF opens them.** `trade.py` packs the search into the link the way Path of Building does. GGG's terms forbid bots and data gathering on its site, so the coach never contacts it. RF tested them: the price, requirement and weapon damage limits apply even though the site shows those groups unticked (39 sword results, about 5,700 with them off).
@@ -29,7 +30,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 - **War Banner stays in all three sets.** RF tested it in set 3 alone and it built no Glory. Its bonus does survive a swap.
 - **Weapons can sit in any mix of sets; each mastery fits one set** (RF tested).
 - **Mortar Cannon with Explosive Grenade, placed before the fight only.** About +7% then, break-even if recast.
-- **Long-term set 3 goal: Sulphite Grenade in Mortar Cannon**, about +25 to 30% by estimate.
+- ~~Long-term set 3 goal: Sulphite Grenade in Mortar Cannon~~, about +25 to 30% by estimate. Dropped the same day, see above.
 - **RF: keep Manifold Master.** Its 6 weapon set points serve sets 1 and 2 on their own.
 - **Pit Fighter as the second ascendancy pair** (RF took it), over Lessons in War. Leech was the gap, and only about 4% of Masters at Arms take Lessons in War.
 - **Attack Area Damage does reach Charged Slash.** RF's tooltip read 256 in set 1 and 290 in set 2.
@@ -66,5 +67,6 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 | Other totems (ballistas, Ancestral Warrior Totem) | Need passives the build doesn't have | |
 | Spear sets | RF finds spears too slow | |
 | Conduit of the Stormy Seas (Lessons in War) | It throws one of your swords until you recall it, which breaks dual wield mid-fight | A respec is wanted for more lightning |
+| Sulphite Grenade in Mortar Cannon | No known way to get it in 1.0. [poe2k](https://poe2k.com/db/gems) lists it under "No known source", and PoB gives it no cut level and no item that grants it. The earlier "it has to be found" was a guess from that missing level | A patch or a player shows a real source |
 | Greentusk in the main hand | Would keep Parried up for several hits, roughly +30% before losing Blood Beak's stats. Expensive and never simmed | One drops, or the price falls |
 | Rage cluster | About 1.4% per point, only at full Rage | An item adds maximum Rage |
