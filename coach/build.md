@@ -111,20 +111,22 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 | Shield, all toughness passives | 214 a second | 2.7 seconds | +120% |
 | **Shield, healing and toughness** | 525 a second | about 1 second | +96% |
 
+- **The first 5 need no refund:** set 3 has 12 of 17 points spent (15:56 save). They end at Desperate Times, which gives 60% more flask recovery with the small node before it, when drunk on low life, plus 1.5% of life per second.
 - **First 10 points, all SET 3 and all connected today:** Attribute 28370 and 7628, Life Regeneration on Low Life 23650 and 13562, **Desperate Times** 56616; Life Regeneration 11916, **Hard to Kill** 50609; Armour and Evasion 24009 and 34433, **Defiance** 32354. By hand they give about 445 healing a second.
 - **Then:** Backup Plan (36170, 53853), Life Flask 63725, 64757 and 16358, Inspiring Leader (64471, 28175, 48026, 20842, 4661).
 - **They take nothing from sets 1 and 2 or the global tree.** Set 3 fills up free to the size of the other two, 17 today. The cost is refunding the 12 grenade passives.
 - At level 90 with 30 points: 770 a second against 214 with the same flask, and toughness +41% near death.
 - **The freed skill slot:** Time of Need is steady healing in every set, not a rescue: 226 life every 8.9 seconds at gem level 12, on a timer RF can't trigger. It takes 30 of the 39 spare Spirit, so it rules out Vitality I.
 - **What it can't fix:** a hit that kills from full life, attacks that can't be blocked, and being Heavy Stunned while blocking.
-- **Unverified:** whether the flask can be drunk with the shield up, whether set 3's flask passives count on a flask drunk there, and whether letting go returns to the last set by itself.
+- **Tested by RF (2026-12-21):** the life flask works with the shield up. Letting go of Raise Shield leaves RF in set 3, so any set 1 or 2 skill is the way out. RF: it isn't part of the regular rotation, so how it feels matters less.
+- **Unverified:** whether set 3's flask passives count on a flask drunk there.
 
-**Buying the shield** (RF asked for a very cheap rare, 2026-12-21; link sent, up to 1 exalted, nothing bought yet).
+**Buying the shield** (RF asked for a very cheap rare, 2026-12-21; bought for 1 Regal and worn in set 3).
 - **Only pure Strength tower shields.** They grant Raise Shield, and RF's Strength covers them (48 to 69 at these levels). Targes and bucklers grant Parry. Crests need Intelligence RF doesn't have.
 - **Now:** life first (110 is +11% toughness in set 3), then fire, cold and lightning resistance (23 to 28% is +7 to 9% each), then Strength.
 - **Later, once resistances are capped:** life still first, then "Armour also applies to Elemental Damage", block chance, physical damage reduction and maximum resistances. Resistance rolls stop counting.
 - **Stun Threshold** scores 0 in the sim but should slow the stun bar while blocking. Count it as a tiebreak.
-- **Recommended to RF, not confirmed bought:** Hate Bastion, a Stone Tower Shield for 1 Regal (30% block, 63 life, 18% cold resistance, 4% physical damage reduction). Set 3 is 38% tougher than set 2 with it (level 49, 2026-12-21).
+- **Worn:** Hate Bastion, a Stone Tower Shield with a Lesser Desert Rune (10% fire resistance, not in the score below) (30% block, 63 life, 18% cold resistance, 4% physical damage reduction). Set 3 is 38% tougher than set 2 with it (level 49, 2026-12-21).
 - With 70 life and two resistances near 20%, set 3 is 42% tougher than set 2 on the 14:48 save, before any set 3 passives. A plain one is +18%.
 - `trade.py` doesn't cover this slot. The search was built by hand with its `link`: shield, rare, Strength 45 to 94, level up to 48, weighted sum at least 16.
 
