@@ -81,7 +81,8 @@ Tier 9, dual swords only: "Whirl around you, Striking with both of your Swords. 
 
 ### 9. Herald of Blood (Spirit, **verified text**)
 Tier 4: "Bleeding deals increased damage and killing an enemy with Blood Loss will cause a bloody explosion". The explosion damage is based on the enemy's accumulated Blood Loss. With Pit Fighter, every physical hit adds Blood Loss, so set I packs chain-explode. Meta links: Magnified Area II and Life Leech III.
-- **Cost:** 30 Spirit, and you have 61. Bind it to set I only, in place of Arcane Parry. Attrition is the other candidate for that slot, per `gems.md`.
+- **Cost:** 30 Spirit, and you have 61. Bind it to **sets I and III**, in place of Arcane Parry. This is now the gems thread's level 10 Spirit pick. Attrition was dropped: it gives 1% more hit damage per 2 seconds, which is only about +5% over a 20-second fight, and you kill bosses fast.
+- **Pairs with item 2:** Pit Fighter turns 20% of physical hit damage into Blood Loss, and Herald of Blood's explosions scale with that Blood Loss. Taking both makes each one stronger.
 - **Spirit per set is unverified.** Herald of Ash is the meta's alternative (about half of top players).
 
 ### 10. Cheap passives the meta takes that fit your sets (**verified text and costs from your save**)
