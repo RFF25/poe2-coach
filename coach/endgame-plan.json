@@ -20,7 +20,7 @@
   },
   {
    "id": "M4",
-   "points": 54,
+   "points": 55,
    "label": "about level 90"
   }
  ],
@@ -134,6 +134,12 @@
    "note": "Taken."
   },
   {
+   "node": 14602,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
    "node": 15855,
    "set": 0,
    "milestone": null,
@@ -176,6 +182,18 @@
    "note": "Taken."
   },
   {
+   "node": 23373,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 23428,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
    "node": 23702,
    "set": 1,
    "milestone": null,
@@ -202,6 +220,12 @@
   {
    "node": 35739,
    "set": 2,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 36169,
+   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -244,6 +268,12 @@
   {
    "node": 38564,
    "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 38570,
+   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -326,8 +356,20 @@
    "note": "Taken."
   },
   {
+   "node": 47623,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
    "node": 47893,
    "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 48429,
+   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -404,6 +446,12 @@
    "note": "Taken."
   },
   {
+   "node": 54985,
+   "set": 3,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
    "node": 55802,
    "set": 1,
    "milestone": null,
@@ -430,6 +478,12 @@
   {
    "node": 58109,
    "set": 0,
+   "milestone": null,
+   "note": "Taken."
+  },
+  {
+   "node": 58714,
+   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -500,502 +554,442 @@
    "note": "Taken."
   },
   {
-   "node": 21721,
-   "set": 0,
-   "milestone": "M1",
-   "note": ""
-  },
-  {
-   "node": 55066,
-   "set": 0,
-   "milestone": "M1",
-   "note": ""
-  },
-  {
-   "node": 19796,
-   "set": 0,
-   "milestone": "M1",
-   "note": ""
-  },
-  {
    "node": 59281,
    "set": 0,
    "milestone": "M1",
-   "note": ""
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
   },
   {
-   "node": 14394,
+   "node": 1221,
    "set": 0,
    "milestone": "M1",
-   "note": ""
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
   },
   {
    "node": 35743,
    "set": 0,
    "milestone": "M1",
-   "note": "Saqawal's Hide: +5% to Lightning Resistance ; 25% increased Armour and Evasion Rating"
+   "note": "Saqawal's Hide: +5% to Lightning Resistance; 25% increased Armour and Evasion Rating. Taken early because defence is the weak side."
   },
   {
-   "node": 19223,
+   "node": 62237,
    "set": 0,
    "milestone": "M1",
-   "note": ""
+   "note": "Saqawal's Talon: +5% to Cold Resistance; 25% increased Armour and Evasion Rating. Taken early because defence is the weak side."
   },
   {
-   "node": 65424,
+   "node": 21721,
    "set": 0,
    "milestone": "M1",
-   "note": ""
+   "note": "Bleeding Damage: 12% increased Attack Damage against Bleeding Enemies."
+  },
+  {
+   "node": 55066,
+   "set": 0,
+   "milestone": "M1",
+   "note": "Attack Damage against Bleeding Enemies: 12% increased Attack Damage against Bleeding Enemies."
+  },
+  {
+   "node": 19796,
+   "set": 0,
+   "milestone": "M1",
+   "note": "Attack Damage against Bleeding Enemies: 12% increased Attack Damage against Bleeding Enemies."
   },
   {
    "node": 63267,
    "set": 0,
    "milestone": "M1",
-   "note": ""
+   "note": "Dual Wielding Damage: 10% increased Attack Damage while Dual Wielding."
+  },
+  {
+   "node": 19223,
+   "set": 0,
+   "milestone": "M1",
+   "note": "Attack Damage: 10% increased Attack Damage."
+  },
+  {
+   "node": 4046,
+   "set": 2,
+   "milestone": "M1",
+   "note": "Electrocute Buildup: 12% increased Lightning Damage."
+  },
+  {
+   "node": 29402,
+   "set": 2,
+   "milestone": "M1",
+   "note": "Electrocute Buildup: 12% increased Lightning Damage."
+  },
+  {
+   "node": 18308,
+   "set": 1,
+   "milestone": "M1",
+   "note": "Bleeding Out: Bleeding you inflict deals damage 10% faster; 15% increased Bleeding Duration."
+  },
+  {
+   "node": 51048,
+   "set": 1,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 33946,
+   "set": 1,
+   "milestone": "M1",
+   "note": "Critical Hit Damage: 15% increased Critical Damage Bonus."
+  },
+  {
+   "node": 57227,
+   "set": 1,
+   "milestone": "M1",
+   "note": "Critical Hit Damage against Bleeding Enemies: 15% increased Critical Damage Bonus against Bleeding Enemies."
+  },
+  {
+   "node": 15182,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 54818,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 2864,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 39564,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Readied Stance Damage and Critical Damage while Readied: Skills used while Readied have 10% increased Critical Damage Bonus; 10% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 62039,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 49618,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Deadly Flourish: Skills used while Readied have 50% increased Critical Damage Bonus. Boss and pack damage. On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it."
+  },
+  {
+   "node": 3516,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 23227,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Initiative: Skills used while Readied Gain 5% of Damage as Extra Physical Damage; Skills used while Readied have 10% increased Area of Effect. Boss and pack damage, and a wider Charged Slash. On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it."
+  },
+  {
+   "node": 65322,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Bleeding Damage: 10% increased Magnitude of Bleeding you inflict."
+  },
+  {
+   "node": 58718,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Bleeding Damage: 10% increased Magnitude of Bleeding you inflict."
+  },
+  {
+   "node": 35015,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Bleeding Damage: 10% increased Magnitude of Bleeding you inflict."
+  },
+  {
+   "node": 33216,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Slicing Stance: Skills used while Readied have 40% increased Bleeding Magnitude. The bleed Sword Slash leaves on bosses. On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it."
   },
   {
    "node": 56978,
    "set": 0,
    "milestone": "M2",
-   "note": ""
+   "note": "Attribute: +5 to any Attribute. Set 2 connects through this one. Pick the attribute your gems are short of."
+  },
+  {
+   "node": 33613,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Physical Damage: 12% increased Physical Damage."
+  },
+  {
+   "node": 23259,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Non-Damaging Ailment Effect with Critical Hits: 15% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits."
+  },
+  {
+   "node": 22864,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Tainted Strike: 30% increased Critical Damage Bonus against Bleeding Enemies; 30% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits."
+  },
+  {
+   "node": 21274,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 24963,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Deflection: Gain Deflection Rating equal to 8% of Evasion Rating."
+  },
+  {
+   "node": 32555,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Deflection: Gain Deflection Rating equal to 8% of Evasion Rating."
+  },
+  {
+   "node": 9535,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Brinerot Ferocity: 4% increased Attack Speed; +8% to Lightning Resistance; +30% of Armour also applies to Lightning Damage."
+  },
+  {
+   "node": 42169,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Deflection: Gain Deflection Rating equal to 8% of Evasion Rating."
+  },
+  {
+   "node": 61309,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Redblade Discipline: +8% to Fire Resistance; 20% increased Stun Threshold; +30% of Armour also applies to Fire Damage."
+  },
+  {
+   "node": 1019,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 45037,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 9736,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Insulated Treads: Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots; 25% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 17026,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills. Totem only. Stop here: Utility Ordnance (17303) next to it takes 80% off grenade damage."
+  },
+  {
+   "node": 354,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills."
+  },
+  {
+   "node": 21077,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills."
+  },
+  {
+   "node": 53895,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Grenade Fuse Duration: 15% reduced Grenade Detonation Time."
+  },
+  {
+   "node": 64471,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 7094,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 48811,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Bleeding Damage: 10% increased Magnitude of Bleeding you inflict."
+  },
+  {
+   "node": 23537,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Champion of Theopolis: Gain Champion of Theopolis for 8 seconds when you enter a Blood Stance."
+  },
+  {
+   "node": 38971,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Bleeding Damage: 10% increased Magnitude of Bleeding you inflict."
+  },
+  {
+   "node": 40318,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 55483,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Master of the Arena: When you have both Champion of Sarn and Champion of Theopolis become a Master of the Arena for 20 seconds instead. Only the way to the jewel socket. It does nothing without Sand Stance, which this build never enters."
+  },
+  {
+   "node": 20785,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Jewel Socket. Ruby: critical damage, bleeding magnitude, sword or attack damage."
+  },
+  {
+   "node": 4661,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Inspiring Leader: Banners also grant +25% to all Elemental Resistances for affected targets. Works while War Banner stands. The biggest toughness gain in the plan until gear caps your resistances."
+  },
+  {
+   "node": 16234,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 51422,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
   },
   {
    "node": 64665,
    "set": 0,
-   "milestone": "M2",
-   "note": ""
+   "milestone": "M4",
+   "note": "Attack Damage and Accuracy: 8% increased Attack Damage; 5% increased Accuracy Rating."
   },
   {
    "node": 51847,
    "set": 0,
-   "milestone": "M2",
-   "note": ""
+   "milestone": "M4",
+   "note": "Attack Damage and Accuracy: 8% increased Attack Damage; 5% increased Accuracy Rating."
   },
   {
    "node": 33974,
    "set": 0,
-   "milestone": "M2",
-   "note": ""
+   "milestone": "M4",
+   "note": "Attack Damage and Accuracy: 8% increased Attack Damage; 5% increased Accuracy Rating."
   },
   {
    "node": 31189,
    "set": 0,
-   "milestone": "M2",
-   "note": "Unexpected Finesse: 20% increased Attack Damage ; 30% increased Accuracy Rating while moving"
+   "milestone": "M4",
+   "note": "Unexpected Finesse: 20% increased Attack Damage; 30% increased Accuracy Rating while moving."
+  },
+  {
+   "node": 65424,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Dual Wielding Damage: 10% increased Attack Damage while Dual Wielding."
+  },
+  {
+   "node": 53996,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Melee Damage: 10% increased Melee Damage."
+  },
+  {
+   "node": 43370,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Champion of Sarn: Gain Champion of Sarn for 8 seconds when you enter a Sand Stance. Only a way through. It does nothing without Sand Stance."
+  },
+  {
+   "node": 21507,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
   },
   {
    "node": 97,
    "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 52442,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 12465,
-   "set": 1,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 4046,
-   "set": 2,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 30040,
-   "set": 1,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 29402,
-   "set": 2,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 21274,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 39298,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 38814,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 17118,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 62510,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 56818,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 51336,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 53965,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 12337,
-   "set": 0,
-   "milestone": "M2",
-   "note": "Flash Storm: 30% increased chance to Shock ; Damage Penetrates 15% Lightning Resistance"
-  },
-  {
-   "node": 5295,
-   "set": 0,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 56016,
-   "set": 1,
-   "milestone": "M2",
-   "note": "Passthrough Rounds: Projectiles Pierce enemies with Fully Broken Armour ; 20% increased Physical Damage"
-  },
-  {
-   "node": 5961,
-   "set": 2,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 63445,
-   "set": 1,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 11315,
-   "set": 2,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 51048,
-   "set": 1,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 48846,
-   "set": 2,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 43843,
-   "set": 1,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 44566,
-   "set": 2,
-   "milestone": "M3",
-   "note": "Lightning Rod: 30% chance for Lightning Damage with Hits to be Lucky"
+   "milestone": "M4",
+   "note": "Attack Speed: 3% increased Attack Speed."
   },
   {
    "node": 14254,
    "set": 0,
-   "milestone": "M3",
-   "note": ""
+   "milestone": "M4",
+   "note": "Attack Speed: 3% increased Attack Speed."
   },
   {
-   "node": 364,
-   "set": 0,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 6287,
-   "set": 0,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 14428,
-   "set": 0,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 32976,
-   "set": 0,
-   "milestone": "M3",
-   "note": "Gem Enthusiast: 5% increased Maximum Life if you have at least 10 Red Support Gems Socketed ; 5% increased Maximum Mana if you have at least 10 Blue Support Gems Socketed ; 5% increased Movement Speed if you have at least 10 Green Support Gems Socketed"
-  },
-  {
-   "node": 17417,
-   "set": 1,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 8697,
-   "set": 2,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 3652,
-   "set": 1,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 30905,
-   "set": 2,
-   "milestone": "M3",
-   "note": ""
-  },
-  {
-   "node": 19129,
+   "node": 52442,
    "set": 0,
    "milestone": "M4",
-   "note": ""
+   "note": "Attack Speed: 3% increased Attack Speed."
   },
   {
-   "node": 9290,
+   "node": 38663,
    "set": 0,
    "milestone": "M4",
-   "note": ""
+   "note": "Critical Damage while Readied: Skills used while Readied have 20% increased Critical Damage Bonus."
   },
   {
-   "node": 59740,
-   "set": 0,
-   "milestone": "M4",
-   "note": "Jewel Socket:"
-  },
-  {
-   "node": 56714,
-   "set": 1,
-   "milestone": "M4",
-   "note": "Swift Flight: 15% increased Projectile Speed ; 20% increased Physical Damage"
-  },
-  {
-   "node": 54675,
+   "node": 21438,
    "set": 2,
    "milestone": "M4",
-   "note": ""
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
   },
   {
-   "node": 49231,
-   "set": 1,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 34201,
+   "node": 10998,
    "set": 2,
    "milestone": "M4",
-   "note": ""
+   "note": "Strong Chin: Gain Stun Threshold equal to the lowest of Evasion and Armour on your Helmet; 25% increased Armour and Evasion Rating."
   },
   {
-   "node": 34202,
-   "set": 0,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 14340,
-   "set": 0,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 26786,
-   "set": 0,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 30820,
-   "set": 0,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 25170,
-   "set": 0,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 19442,
-   "set": 0,
-   "milestone": "M4",
-   "note": "Prolonged Assault: 16% increased Attack Damage ; 16% increased Skill Effect Duration ; Buffs on you expire 10% slower"
-  },
-  {
-   "node": 5049,
+   "node": 52746,
    "set": 1,
    "milestone": "M4",
-   "note": ""
+   "note": "Fire Damage: 12% increased Fire Damage."
   },
   {
-   "node": 20952,
-   "set": 2,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 11153,
+   "node": 54148,
    "set": 1,
    "milestone": "M4",
-   "note": ""
+   "note": "Smoke Inhalation: Ignites you inflict deal Damage 12% faster; 15% increased Duration of Damaging Ailments on Enemies. The longer bleed is what counts here."
   },
   {
-   "node": 28142,
+   "node": 51850,
    "set": 2,
    "milestone": "M4",
-   "note": ""
+   "note": "Path of the Renegade: +8% to Chaos Resistance; +20% of Armour also applies to Chaos Damage."
   },
   {
-   "node": 42177,
+   "node": 62194,
    "set": 1,
    "milestone": "M4",
-   "note": "Blurred Motion: 5% increased Attack Speed ; 10% increased Accuracy Rating ; 30% increased Evasion Rating while moving"
-  },
-  {
-   "node": 46961,
-   "set": 2,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 33946,
-   "set": 1,
-   "milestone": "M4",
-   "note": ""
-  },
-  {
-   "node": 5191,
-   "set": 2,
-   "milestone": "M4",
-   "note": "Bond of the Wolf: 6% increased Attack Speed ; Companions have 50% chance to gain Onslaught on Kill"
-  },
-  {
-   "node": 36169,
-   "set": 3,
-   "milestone": "M1",
-   "note": ""
-  },
-  {
-   "node": 48429,
-   "set": 3,
-   "milestone": "M1",
-   "note": ""
-  },
-  {
-   "node": 58714,
-   "set": 3,
-   "milestone": "M1",
-   "note": "Grenadier: Grenade Skills have +1 Cooldown Use"
-  },
-  {
-   "node": 18115,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 48856,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 17882,
-   "set": 3,
-   "milestone": "M2",
-   "note": "Volatile Grenades: 25% reduced Grenade Detonation Time"
-  },
-  {
-   "node": 23153,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 23996,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 57785,
-   "set": 3,
-   "milestone": "M2",
-   "note": "Trained Turrets: 20% increased Totem Duration ; 30% increased Ballista Critical Damage Bonus"
-  },
-  {
-   "node": 54985,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 14602,
-   "set": 3,
-   "milestone": "M2",
-   "note": "Specialised Shots: 15% increased Bolt Speed ; 20% increased Damage with Crossbows"
-  },
-  {
-   "node": 23373,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 23428,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 47623,
-   "set": 3,
-   "milestone": "M2",
-   "note": ""
-  },
-  {
-   "node": 38570,
-   "set": 3,
-   "milestone": "M2",
-   "note": "Demolitionist: Gain 4% of Damage as Extra Fire Damage for ; every different Grenade fired in the past 8 seconds"
+   "note": "Bleeding Duration: 5% increased Bleeding Duration."
   }
  ],
  "ascendancy_nodes": [
@@ -1022,18 +1016,18 @@
   {
    "node": 13437,
    "set": 1,
-   "note": "Taken. Set I mastery: Conviction (lucky physical hits, Final Strikes twice)."
+   "note": "Taken. Set 1 mastery: Conviction (lucky physical hits, Final Strikes twice)."
   },
   {
    "node": 32805,
    "set": 2,
-   "note": "Taken. Set II mastery: Ruin (Strikes splash, Glory on kill, warcries empower one more attack)."
+   "note": "Taken. Set 2 mastery: Ruin (Strikes splash, Glory on kill, warcries empower one more attack)."
   },
   {
    "node": 49122,
    "set": 3,
    "milestone": "M1",
-   "note": "Set III mastery, free: Pinpoint (20% cooldown recovery). Pick it now if set III has no mastery yet. Unverified: whether the totem keeps it after you swap back."
+   "note": "Set 3 mastery, free: Pinpoint (20% cooldown recovery). Pick it now if set 3 has no mastery yet. Unverified: whether the totem keeps it after you swap back."
   },
   {
    "node": 27144,
@@ -1066,7 +1060,7 @@
     "Metadata/Items/Gems/SupportGemChaosInfusion",
     "Metadata/Items/Gems/SupportGemOpenWound"
    ],
-   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II, added in that order as sockets open."
+   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II, added in that order as sockets open.\nNot solved: with these supports at level 90 it costs about 154 of 500 mana."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemParrySword",
@@ -1074,7 +1068,7 @@
     "Metadata/Items/Gem/SupportGemSteadfast",
     "Metadata/Items/Gems/SupportGemBrutality"
    ],
-   "note": "Set I. Never set III: Parry needs a sword, and set III holds the crossbow. Supports unchanged (not simmed)."
+   "note": "Set 1. Never set 3: Parry needs a sword, and set 3 holds the crossbow. Supports unchanged (not simmed)."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemIntimidate",
@@ -1082,7 +1076,7 @@
     "Metadata/Items/Gem/SupportGemRagingCry",
     "Metadata/Items/Gem/SupportGemTireless"
    ],
-   "note": "Set I. Right after the parry, so it empowers Bloodied Blade and Sword Slash. If Parried runs out first, use it before the parry. Then on cooldown."
+   "note": "Set 1. Right after the parry, so it empowers Bloodied Blade and Sword Slash. If Parried runs out first, use it before the parry. Then on cooldown."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemChargedSlash",
@@ -1093,7 +1087,7 @@
     "Metadata/Items/Gems/SupportGemElementalFocus",
     "Metadata/Items/Gem/SupportGemVolt"
    ],
-   "note": "Unbound, clear from set II. Supports in order: Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt. Swap Elemental Focus for Chain I if you want reach over damage (hit -34%). Focus stops this skill shocking, which the readied version never does anyway."
+   "note": "Unbound, clear from set 2. Supports in order: Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt. Swap Elemental Focus for Chain I if you want reach over damage (hit -34%). Focus stops this skill shocking, which the readied version never does anyway."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemBladeConduit",
@@ -1112,7 +1106,7 @@
     "Metadata/Items/Gems/SupportGemBrutalityTwo",
     "Metadata/Items/Gems/SupportGemIngenuity"
    ],
-   "note": "Unbound. Cull the Hordes is a set I passive, so cull from set I."
+   "note": "Unbound. Cull the Hordes is a set 1 passive, so cull from set 1."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",
@@ -1120,7 +1114,7 @@
     "Metadata/Items/Gems/SupportGemMagnifiedEffect",
     "Metadata/Items/Gems/SupportGemPersistence"
    ],
-   "note": "All three sets. Bound to set III alone it builds no Glory."
+   "note": "All three sets. Bound to set 3 alone it builds no Glory."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemHeraldOfThunder",
@@ -1148,8 +1142,8 @@
   {
    "id": "Metadata/Items/Gem/SkillGemExplosiveGrenade",
    "supports": [],
-   "note": "NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set III, needs the crossbow). Place the totem as you walk into a boss, swap back to swords."
+   "note": "NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set 3, needs the crossbow). Place the totem as you walk into a boss, swap back to swords."
   }
  ],
- "pob_notes": "Mithrilborne endgame plan (Exile's Advisor). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 per weapon set for sets I and II, 18 in set III.\nSet I: bosses (Sword Slash, Bloodied Blade, Parry). Set II: packs (Charged Slash, lightning). Set III: crossbow, Mortar Cannon with Explosive Grenade.\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set III mastery: Pinpoint (free).\nBrinerot (Conduit of the Stormy Seas) is out: it throws a sword until you recall it, which breaks dual wield.\n\nConfig: boss, enemy Bleeding on.\n"
+ "pob_notes": "Mithrilborne endgame plan: Balanced (Exile's Advisor, 2026-12-21). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 each for set 1 and set 2, 16 in set 3.\nSet 1: bosses (Sword Slash, Bloodied Blade, Parry). Set 2: packs (Charged Slash). Set 3: crossbow, Mortar Cannon with Explosive Grenade. RF decides set 3 later, so its last 14 points are open.\n\nBEFORE M2: check that Blood Stance counts as Ready Stance (test 13 in coach/open-tests.md). If it doesn't, take M3's global nodes first and ask the coach about the Initiative group. About half the plan's boss gain depends on it.\n\nNOT SOLVED: Bloodied Blade costs about 154 of 500 mana with its level 90 gems.\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set 3 mastery: Pinpoint (free).\n\nJEWEL SOCKET 20785: a Ruby with critical damage, bleeding magnitude, sword damage or attack damage.\n\nConfig: boss, enemy Bleeding on, and both \"Are you Readied?\" and \"Used a Skill from Ready Stance Recently?\" on.\n"
 }

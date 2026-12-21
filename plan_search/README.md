@@ -1,11 +1,16 @@
-# Endgame plan search (as run on 2026-12-21)
+# Endgame plan search
 
-These are the scripts that produced `coach/endgame-plan.json`, copied as they ran in the cloud session. They use hard-coded paths (`/home/user/pob` for PoB-PoE2 v0.26.0, `/home/user/full` for working files, `/home/user/sim/shim.lua`), so adjust those before re-running. They need Python with `lupa` (LuaJIT).
+Chooses, orders and writes the passives in `coach/endgame-plan.json`. It uses the PoB-PoE2 v0.26.0 engine in `.advisor/pob`; in a git worktree it finds the main checkout's copy. Needs `numpy`, nothing else.
 
-1. `graph.py`: passive tree graph from PoB's `tree.lua`. `gems.py` writes `gems.json` from `Data/Gems.lua`.
-2. `ev.py`: headless PoB. It loads a save once, then scores a tree (node → set) for Sword Slash and Bloodied Blade in set I and Charged Slash in set II, plus life and EHP.
-3. `greedy.py SAVE_TREE.json TRACK BUDGET OUT.json [MAXCOST]`: greedy value-per-point search. Track 0 is global (45% boss, 30% clear, 25% EHP), 1 is set I (boss), 2 is set II (clear) and 10 is global defence (EHP).
-4. `ggreedy.py GROUP SET METRIC N`: greedy support search for one skill group.
-5. `assemble.py`, `writeplan.py`: merge the picks into milestones and write `coach/endgame-plan.json`. `mscmp.py` and `cmp.py` score each milestone against the save.
+**Copy the live save first and point `ADVISOR_SAVE` at the copy.** The live save changes while RF plays, and one search must see one character.
 
-The base save was the level 47 live save with character level 90, a level 83 boss, −60% resistance penalty, enemy Bleeding on, resistances capped by a custom mod, and both swords copied into the set II slots.
+1. `search.py OUT_FOLDER --tough 0.4,0.75,1.0`: one tree per balance of damage and toughness. Three rounds take about 5 minutes. `--respec` also allows refunds.
+2. `compare.py NAME=FOUND.json ...`: today, the current plan and the found trees side by side.
+3. `assemble.py FOUND.json OUT.json --first M1:35743,62237`: orders a tree into milestones. Best value first leaves toughness and long chains until last, so pin what should come sooner. Score the result with `compare.py --stages OUT.json`.
+4. `writeplan.py ORDERED.json --third M2:17026`: checks every connection and the point budget, then replaces the passives in the plan. Update `coach/endgame-plan.md` to match.
+
+`engine.lua` and `engine.py` keep one engine session open and score trees. `profiles.py` turns the save into the characters a plan is judged on. `graph.py` is the passive tree.
+
+`balanced-order.json` is the order behind the current plan: `search.py --tough 0.4,1.0,1.5` and `--tough 0.6,0.75` on the 12:46 save of 2026-12-21, tree 0.75, then `assemble.py --first M1:35743,62237 M2:49618,23227,33216,56978 M3:4661` and `writeplan.py --third M2:17026,354,21077,53895`.
+
+What it can't see: mana, Intimidate's shockwaves, Spirit of Daresso, and the grenade totem. It assumes Blood Stance counts as Ready Stance.

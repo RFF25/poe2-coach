@@ -17,7 +17,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 10 | How many times do Charged Slash's bolts chain? | Compare the gem tooltip with and without Volt or Chain I | The full screen clear goal |
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
-| 13 | Does Blood Stance count as Ready Stance? | Parry, Bloodied Blade, Sword Slash, about 15 times, and watch for a repeated Sword Slash. Spirit of Daresso gives a 20% chance from Ready Stance only | About half of Balanced's boss gain (+142% or +67%), and whether Initiative or Flash Storm is the better buy |
+| 13 | Does Blood Stance count as Ready Stance? | Parry, Bloodied Blade, Sword Slash, about 15 times, and watch for a repeated Sword Slash. Spirit of Daresso gives a 20% chance from Ready Stance only | About half of Balanced's boss gain (+142% or +67%), and whether Initiative or Flash Storm is the better buy. **Run it before milestone M2 (about level 55)** |
 
 ## Numbers to look up in game
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
@@ -29,10 +29,9 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - Has the Spires of Deshar shrine been claimed?
 
 ## Next revision of the endgame plan
-- **Give survivability a bigger share.** The search weighed global nodes 45% boss, 30% clear, 25% toughness, and the result gains only 14% toughness by level 90. RF wants all three.
-- Fit Initiative in ahead of Prolonged Assault (see the plan's "Known gap"), then check the other Ready Stance nodes with those settings on.
-- Look at Wasting (51213): 8 more points after Prolonged Assault, about +12% boss damage, passing a jewel socket. Comes after Unexpected Finesse and Initiative.
-- Take Inspiring Leader (+25% elemental resistances near a banner) if gear can't cap resistances.
+- If test 13 fails, search again with Ready Stance off for Sword Slash. Flash Storm and Lightning Rod come back into play.
+- When RF decides set 3, fill or refund its points.
+- Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500).
 - Re-run with better weapons at each milestone.
 
 ## Fixes the app needs

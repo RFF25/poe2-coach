@@ -69,11 +69,11 @@ Rules:
 `now.py` lists the next milestone's missing nodes by set. The whole path is in `endgame-plan.md`.
 
 Warnings that hold at every stage:
-- Stop the bleeding-enemy line before Bleeding Out (18308, about +1.2%), and set 2's lightning line before Coursing Energy (50687).
+- Stop set 2's lightning line before Coursing Energy (50687).
 - No Utility Ordnance (17303): it takes 80% off grenade damage.
 - No Flash Grenade ever: Sand in the Eyes turns your own Blind on you.
 - Spirit of Daresso scores 0 in the sim because PoB doesn't read "Echoed". By hand it's about +9%.
-- Initiative (23227) beats Prolonged Assault. The plan's search missed that; see its "Known gap".
+- Initiative, Deadly Flourish and Slicing Stance need Blood Stance to count as Ready Stance. Run test 13 in `open-tests.md` before taking them.
 
 Skip:
 - Sword Range 10783 and 9762: +0.1 m and no damage; they lead nowhere.

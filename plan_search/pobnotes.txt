@@ -1,9 +1,0 @@
-Mithrilborne endgame plan (Exile's Advisor). Full write-up: coach/endgame-plan.md in the repo.
-
-TREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 per weapon set for sets I and II, 18 in set III.
-Set I: bosses (Sword Slash, Bloodied Blade, Parry). Set II: packs (Charged Slash, lightning). Set III: crossbow, Mortar Cannon with Explosive Grenade.
-
-ASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set III mastery: Pinpoint (free).
-Brinerot (Conduit of the Stormy Seas) is out: it throws a sword until you recall it, which breaks dual wield.
-
-Config: boss, enemy Bleeding on.

@@ -5,9 +5,11 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-21
-- **RF: the level 90 plan is Balanced**, over Damage first and Tougher. Simulated over the passives RF had at level 47, with fair level 90 gear: +142% boss damage, +88% clear, +40% toughness (current plan: +67%, +89%, +15%). The tree is on branch `claude/endgame-plan-revision-efc0e0`, not yet written into `endgame-plan.md`. No skills or planned supports change. It drops the planned lightning passives (Flash Storm, Lightning Rod) for Ready Stance, bleeding and defence; RF isn't tied to lightning and asked what it buys.
+- **RF: the level 90 plan is Balanced**, over Damage first and Tougher. Simulated over the passives RF had at level 47, with fair level 90 gear: +142% boss damage, +88% clear, +40% toughness (current plan: +67%, +89%, +15%). The tree is in `endgame-plan.md`. No skills or planned supports change. It drops the planned lightning passives (Flash Storm, Lightning Rod) for Ready Stance, bleeding and defence; RF isn't tied to lightning and asked what it buys.
   - Lightning back in at about the same points (Flash Storm for the Initiative and Deadly Flourish group, and the old set 2 for its defence): boss +104%, clear +103%, toughness +27%. So the swap away from lightning buys about 19% more boss damage and 10% more toughness, for about 7% less clear.
   - If Blood Stance doesn't count as Ready Stance, Balanced's boss gain falls to +67%, the same as the current plan, and lightning costs nothing on bosses. Clear and toughness don't change. So Balanced is never behind the current plan by more than a tie.
+- **Order of the Balanced plan.** Saqawal's Hide and Talon come in the next 13 points, as RF was told. The Initiative group comes at about level 65: that lifts boss damage there from +45% to +67% for the same clear and toughness. It waits for test 13. Inspiring Leader comes at about level 75, or sooner if resistances fall behind.
+- **Set 3 gets four more grenade passives and leaves 14 points open.** Volatile Grenades and Trained Turrets no longer connect, because 21274 moved to set 2. The rest would need refunding if RF changes set 3.
 - **RF: set 3 is decided separately, after sets 1 and 2.** Keep the totem and the 12 grenade passives until then.
 - **RF: assume Sulphite Grenade is not available.** Whether the crossbow still earns set 3 is a separate, open question.
 - **RF: gear check-ins every 3 to 5 levels, set by how weak each slot is**, replacing one trip every 5 to 10 levels. No background trade searches.
@@ -21,9 +23,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 - **RF: Claude may open and merge pull requests in this repo** without asking each time.
 - **RF: coaching moves to local Claude Code sessions in this repo.** The docs here replace the project's threads.
 - **RF: keep one complete endgame plan** and adjust the whole path as we learn, instead of giving out steps.
-- **First full endgame plan, to level 90** (`endgame-plan.md`): 84 global points, 30 in each sword set, 18 free ones in set 3. The bleeding-enemy nodes moved from set 1 to global, so packs get them too.
+- **First full endgame plan, to level 90** (replaced by Balanced the same day): 84 global points, 30 in each sword set, 18 free ones in set 3. The bleeding-enemy nodes moved from set 1 to global, so packs get them too.
 - **Last four ascendancy points: Karui Artefacts** (+200 life) by way of Attack Damage and Traditions of Combat, plus Attack Speed. It replaces the earlier Abundance idea. Vaal Artefacts is the fallback if attributes run short.
-- **Initiative should come before Prolonged Assault.** +10.1% for 7 points against +5.4% for 5 in the boss sim. The plan's search missed it because Ready Stance was off. Not in the tree yet.
+- **Initiative should come before Prolonged Assault.** +10.1% for 7 points against +5.4% for 5 in the boss sim. The plan's search missed it because Ready Stance was off. Now in the tree; Prolonged Assault is out.
 - **Set 3 has one job, the crossbow, in the current plan.** RF caught that the plan gave it two jobs. Parry needs dual swords, so a parry set can't also hold a crossbow. The "in the thick" parry and defence trial is dropped; it bought no damage.
 - **RF: name the set in every note** (SET 1, SET 2, SET 3, GLOBAL), no colours.
 - **In-game file numbering:** 0 is set 3, 1 is set 1, 2 is set 2 (RF tested).
