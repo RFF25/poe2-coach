@@ -156,7 +156,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
 
 **The 39 spare Spirit from Viper Idol (level 47, 2026-12-21).** RF has no open skill slot, so it goes into supports on the buffs already running, not a fourth buff. RF is leaning this way; nothing is socketed yet.
-1. **Vitality I** (tier 1, red, 20 Spirit) in Blood of the Arena's second socket: 1% of life per second, about 9 at 873 life, all the time. The save shows only Clarity I there; that the second socket is open is unverified. If it isn't, Vitality replaces Clarity.
+1. **Vitality I** (tier 1, red, 20 Spirit) in a herald's third socket: 1% of life per second, about 9 at 897 life, all the time. On Blood of the Arena the game lists it but greys it out (RF, 2026-12-21), probably because its one socket holds Clarity I. See `open-tests.md`.
 2. **Cannibalism I** (tier 3, red, 15 Spirit) in place of Clarity I, if mana holds up: 2% of life per kill, about 17. With both, 125 of 139 Spirit is used.
 - Keep both War Banner supports. The banner gives 25% more attack damage and 25% attack speed for 10 seconds, so Prolonged Duration I earns its place.
 - **Deadly Herald** (tier 3, green, 20 Spirit) on Herald of Blood is the damage option: +14% explosion damage in place of Lightning Attunement, +33% in place of Magnified Area II but with less reach (PoB, normal enemy). It doesn't fit beside Vitality. Better with a third socket.

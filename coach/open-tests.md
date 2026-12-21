@@ -28,7 +28,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - What should set 3 be? It is fully open, and RF wants to revisit it after the Balanced plan lands. Three ideas already measured are in `build.md`, "Set 3", as reference only.
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
-- Does Blood of the Arena show an empty second socket? If so, Vitality goes there and the third slot goes to Rending Dash.
+- **Why is Vitality I greyed out on Blood of the Arena?** RF saw it listed there but blocked (2026-12-21). The data allows it, and RF has the Spirit (39 free, needs 20) and Strength (104, needs 65), so the likely reason is that its one socket is full. What does the red text say, and are the other supports there grey too? If everything is grey, it's the socket, and Herald of Blood's third slot will take Vitality. If only Vitality is grey, find out why before spending an orb on it.
 - Does Sword Slash get its fourth socket by itself once another skill has four? It did at three. The Next unlock card assumes yes.
 - Concentrated Area on Sword Slash: does the tooltip damage go up about 30%, and is the shorter reach a problem?
 
