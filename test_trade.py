@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 from urllib.parse import unquote
 import now
 import trade
@@ -93,6 +94,19 @@ class Links(unittest.TestCase):
         for bad in (['boots', '--max', '0'], ['hat', '--max', '5']):
             with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
                 trade.main(bad)
+
+    @unittest.skipUnless(LIVE.exists(), 'needs the local save')
+    def test_shopping_ahead_uses_that_level_and_is_not_a_check(self):
+        seen = []
+        def score(raw, slot):
+            seen.append(trade.ET.fromstring(raw).find('Build').get('level'))
+            return {'slot': slot, 'error': 'x'}
+        with mock.patch.object(trade, 'score', score), mock.patch.object(trade, 'remember') as saved, contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO())):
+            trade.main(['boots', '--max', '1', '--level', '52'])
+            saved.assert_not_called()
+            trade.main(['boots', '--max', '1'])
+            saved.assert_called_once()
+        self.assertEqual(seen[0], '52')
 
 @unittest.skipUnless(LIVE.exists() and (whatif.ROOT / '.advisor/pob').exists(), 'needs the local engine and save')
 class Engine(unittest.TestCase):

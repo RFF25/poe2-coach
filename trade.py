@@ -5,6 +5,7 @@
   python trade.py boots --max 5      one slot
   python trade.py boots --max 1 --currency divine
   python trade.py boots --max 1 --speed 25  boots with at least this much movement speed
+  python trade.py boots --max 1 --speed 30 --level 52  shop ahead: what RF can wear at that level
   python trade.py boots --max 5 --aim 0.9   ask for more when a search finds hundreds
 
 Nothing here contacts the trade site. The whole search is packed into the link, the way Path of Building does it,
@@ -132,6 +133,7 @@ def main(args=None):
     ask.add_argument('--currency', help='exalted, divine, chaos... Leave out for exalted orbs or the same value.')
     ask.add_argument('--aim', type=float, default=.5, help='how much of a fair buy to demand. 0.5 is half. Raise it when a search finds hundreds.')
     ask.add_argument('--speed', type=int, default=0, help='least movement speed on boots. 30 needs level 52, 35 needs level 65.')
+    ask.add_argument('--level', type=int, help='shop ahead for this level. Leave out for the level in the save.')
     ask.add_argument('--rare', action='store_true', help='yellow items only. Leave it off unless RF asks, so uniques show up.')
     got = ask.parse_args(args)
     slot = find(' '.join(got.slot))
@@ -151,11 +153,16 @@ def main(args=None):
         print('The save does not name a league, so there can be no link. Run: python now.py --fresh')
         return 1
     print(f"{name}, level {root.find('Build').get('level')}, {league}. Save: {datetime.fromtimestamp(live.stat().st_mtime):%Y-%m-%d %H:%M}")
+    if got.level:
+        root.find('Build').set('level', str(got.level))
+        raw = ET.tostring(root, encoding='utf-8')
+        print(f'Shopping ahead for level {got.level}.')
     raw = whatif.configure(raw, None, 'boss')
     with ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(lambda s: score(raw, s), [slot] if slot else SLOTS))
     rows = [faster(row, got.speed) for row in rows]
-    remember(name, rows, now.worn(root), f'{datetime.now():%Y-%m-%d}')
+    if not got.level:  # a search ahead isn't a check at today's level
+        remember(name, rows, now.worn(root), f'{datetime.now():%Y-%m-%d}')
     rows.sort(key=lambda r: -r['fair']['score'] if 'fair' in r else 999)
     for n, row in enumerate(rows, 1):
         if 'error' in row:

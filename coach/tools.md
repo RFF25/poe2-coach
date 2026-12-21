@@ -42,6 +42,7 @@ It prints level, stats, attribute shortfalls, skills and supports, gear, passive
 python trade.py                  rank every slot by what a fair buy would add
 python trade.py boots --max 1    one link, up to 1 exalted or the same value in other currencies
 python trade.py boots --max 1 --speed 25 --rare   boots with at least 25% movement speed, yellow only
+python trade.py boots --max 1 --speed 30 --rare --level 52   shop ahead for a level RF hasn't reached; doesn't count as a gear check
 python trade.py --max 1          the ranking with a link for every slot
 ```
 Run `now.py --fresh` first if gear changed. All ten slots take about 20 seconds. Give RF one link, not ten, and only when the gain is worth stopping for. RF confirmed the links on 2026-12-21. The site shows Equipment Filters, Requirements and Trade Filters folded and unticked, but they do apply: a sword search gave 39 results, 40 with the groups ticked by hand, and about 5,700 with them off. Tell RF not to untick them.
