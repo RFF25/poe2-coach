@@ -146,6 +146,16 @@ The path makes 54099 shared, so set II's Authority branch then costs 4 points (3
 - Keep set III's pool flexible with weapon-agnostic debuff nodes until the weapon is picked: Exposure/Slow ×2 → **Alchemical Oil** (+40% exposure effect), 3 points from 54282.
 - Reach decides the parked weapon comparison. Crossbow nodes are 1 to 4 points from the trunk. Crossbow Damage (3717) sits next to 55802, and Bolt Speed → Specialised Shots sits next to 63526. The nearest bow notable is 12 points away. If set III goes crossbow, it would re-take 55802 in its own pool. That's free while set III is the smallest set.
 
+**Set III pick: crossbow with Voltaic Grenade (2026-12-21).** One skill. Its blast makes every Lightning hit on the enemies it catches build Electrocution for a while, and Electrocuted enemies are locked in place. Charged Slash is 75 to 100% lightning and the swords add lightning, so the grenade turns existing damage into a lock. On bosses that's a damage window that doesn't depend on Parry; on packs it's crowd control. It's fire-and-forget: the next sword skill swaps back before the fuse pops. Crossbow nodes are 1 to 4 points from the trunk. Mastery: Pinpoint, for its 20% cooldown recovery.
+
+Rejected:
+- **Bow (runner-up):** Electrocuting Arrow does the same job aimed at one target. But the nearest bow notable is 12 points away, and bows want Dex.
+- **Spear:** Disengage and Fangs of Frost consume Parried, which belongs to Bloodied Blade.
+- **Mace:** slow, and Armour Breaker only helps the physical half.
+- **2H sword:** the same sword skills as sets I and II, so no variety, and boss damage is set I's job.
+
+To check in play: whether bosses actually reach Electrocute. Their buildup is slower than packs'. If they rarely do, switch to the bow's Electrocuting Arrow.
+
 **~Level 65 target.** Global: the four 1-point nodes, the Daresso path, Unexpected Finesse, Saqawal's Hide and Prolonged Assault (~25 points). Set II: Adrenaline Rush, Movement Speed, Authority, Flash Storm, Spreading Shocks (~20 set slots). Set I: the Rare/Unique cluster, Cull the Hordes, Initiative and Grandstanding, filling the slots set II's growth pays for. This needs a set point cap of ~20, which the quest books should reach by then.
 
 ## While leveling (one pair of swords, locked to sets I and II)
