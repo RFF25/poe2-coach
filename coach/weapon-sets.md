@@ -153,7 +153,12 @@ The path makes 54099 shared, so set II's Authority branch then costs 4 points (3
 - **Exposure:** bosses take 50% less exposure effect.
 - **Sulphite Grenade** (crossbow) would be the real answer. Its blast gives you 30% of damage as extra lightning and +15% all resistances. But it is Tier 0 in the gem data, which probably means it can't be cut from an uncut gem.
 
-**Better use of the level 9 uncut skill gem:** Bloodied Blade, from level 6 to level 9. That's +20% per hit (159 → 190), on the skill that consumes Parried in set I and opens clears in set II. Charged Slash from 7 to 9 is +10% and Rending Dash from 7 to 9 is +13%.
+**Better use of the level 9 uncut skill gem** (level 34 save): Bloodied Blade is already level 9. Options:
+- Charged Slash, 8 to 9: +6% per hit (469 → 496).
+- Rending Dash, 7 to 9: +13%.
+- Intimidate, 6 to 9: a stronger buff, not measurable in PoB here.
+
+The gems thread prefers Charged Slash or Intimidate.
 
 **~Level 65 target.** Global: the four 1-point nodes, the Daresso path, Unexpected Finesse, Saqawal's Hide and Prolonged Assault (~25 points). Set II: Adrenaline Rush, Movement Speed, Authority, Flash Storm, Spreading Shocks (~20 set slots). Set I: the Rare/Unique cluster, Cull the Hordes, Initiative and Grandstanding, filling the slots set II's growth pays for. This needs a set point cap of ~20, which the quest books should reach by then.
 
