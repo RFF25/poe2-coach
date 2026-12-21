@@ -188,11 +188,12 @@ Bloodied Blade already has its third socket. Fight sim, level 34 save with the f
 | Order | Skill | Third support | Gain |
 |---|---|---|---|
 | Now, no orb needed | Sword Slash | Rapid Attacks I (owned) | **+5.1% boss.** RF confirmed in game (2026-12-20) that Sword Slash goes to 3 sockets on its own once any other skill has 3 |
-| 1 | Blade Conduit | Lightning Attunement (tier 1, green) | Hit 1160 → 1325, about +1% boss, more Shock and clear |
-| 2 | Charged Slash | Close Combat I (tier 3, green) | Hit +12%, mostly clear |
+| 1 | Charged Slash | Close Combat I (tier 3, green) | Hit +12%, mostly clear |
+| 2 | Blade Conduit | Lightning Attunement (tier 1, green) | Hit 1160 → 1325, about +1% boss, more Shock and clear |
 | 3 | Intimidate | Infernal Empowerment (owned) | Empowered kills combust. Not scored |
 | 4 | Rending Dash | A Brutality | Hit +19 to 25%, tiny on bosses |
 
+- Charged Slash moved ahead of Blade Conduit (2026-12-20) because RF uses it constantly. Per use, its third support adds about 55 damage and Blade Conduit's about 165 every 6 seconds, so Charged Slash wins past 3 uses per Blade Conduit. Blade Conduit is still about 1% better on bosses. With an orb but no level 3 uncut support, do Blade Conduit first.
 - Not on Blade Conduit: Cooldown Recovery I or Close Combat I. Both lower the fight score by about 3%, probably from the extra mana.
 - Skip Parry, Arcane Parry, War Banner and Herald of Thunder.
 - **First Greater Jeweller's Orb (4 sockets) → Bloodied Blade with Open Wound.** Sword Slash may follow to 4 the same way (unverified).
