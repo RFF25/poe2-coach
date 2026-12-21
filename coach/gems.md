@@ -68,7 +68,7 @@ Sword Slash comes from the weapon, not a gem, so the orb can't target it (Jewell
 - **Spirit is reserved per weapon set** (community guides, e.g. conquestcapped's Spirit guide: a persistent skill assigned to a set needs enough unreserved Spirit in that set; not official text, **unverified in game**). If that holds, binding Arcane Parry to set I alone frees 30 Spirit in sets II and III.
 - **Level 6 spirit gem → Herald of Thunder, bound to set II only.** It's tier 4, costs 30, and fits the elemental clear: kill a Shocked enemy (Blade Conduit is the pack Shock; Charged Slash only Shocks when it's not used from Ready Stance) and your next attack hits release lightning bolts around them.
 - Don't spend it on Arcane Parry 5 → 6. That only raises Arcane Wave from 158% to 170% damage, and the Spirit cost stays 30.
-- **Next spirit gem: Attrition for set I** (tier 4, 30), in place of Arcane Parry. It gives +1% more hit damage against Rares and Uniques per second you've fought them, up to +45% at level 6, and Culling Strike after 38 seconds. That's about +10% averaged over a 20-second fight and far more on long bosses. Hand estimate: the fight sim doesn't model it.
+- **Next spirit gem:** Herald of Blood, see the last section. (Attrition was the earlier pick, at double its real value.)
 - Set III keeps War Banner and 30 free Spirit for a debuff skill once the weapon is chosen.
 - Test in game: unbind Arcane Parry from sets II and III, cut Herald of Thunder, bind it to set II and check it activates.
 
@@ -163,7 +163,7 @@ Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem
 4. **Glorious Carnage** (tier 1) → War Banner, only if RF wants more banners while clearing. It would replace Magnified Area I.
 - Chaos Attunement on Sword Slash is the only real tier 3 upgrade (+2% boss damage over Close Combat I), but it's a third blue support and Int is 12. Revisit at about 17 Int.
 
-**Uncut spirit gem:** Attrition for set I, as above.
+**Uncut spirit gem:** Herald of Blood, see the last section.
 
 ## Pack rotation, set II (2026-12-20, from the skill text; the sim doesn't score clear)
 1. **Rending Dash** in. Each enemy it kills gives a Frenzy Charge.
@@ -216,10 +216,13 @@ RF's complaint is reach, not damage. A bolt only chains to an enemy within about
 - With the first four, 5 bolts chain 7 times instead of 3: up to 40 hits per slash instead of 20. Each chain needs another enemy within about 6 metres, and the bolts only come from Ready Stance.
 - To test later: Echoing Strikes (tier 9, 11.2 second cooldown, needs a Frenzy Charge). Charged Slash is tagged Strike, but whether the afterimages throw bolts is unconfirmed.
 
-## Level 10 uncut spirit gem → Attrition (2026-12-20)
-Cut a 4th spirit gem, don't upgrade. **Attrition 10** goes on set I (replacing Arcane Parry) and set III. Needs character level 36, 37 Str and 37 Dex.
-- Attrition 10: 1% more hit damage per second against a Rare or Unique, up to 49%, and Culling Strike at 36 seconds (PoB data). By hand, about +10% averaged over 20 seconds and +30% over 60. The sim doesn't model it.
+## Level 10 uncut spirit gem → Herald of Blood (2026-12-20)
+Cut a 4th spirit gem, don't upgrade. **Herald of Blood 10** goes on set I (replacing Arcane Parry) and set III. Needs character level 36, 37 Str and 37 Dex.
+- **Attrition is out.** RF kills bosses fast, and earlier notes here had it at double its real value. It's 1% more hit damage per **2** seconds (PoB stat text), so the average over a fight is about 1% at 5 seconds, 2.5% at 10, 5% at 20 and 15% at 60. The full 49% takes 98 seconds. Only worth it again if fights regularly run past 30 seconds.
+- Herald of Blood 10: 16% increased bleed magnitude, and enemies with Blood Loss explode on death (PoB hit about 190, plus 15% of their Blood Loss). Bleed is about 5,000 of the 30,115 damage in the 10 seconds after a parry, so up to about +2.5% on bosses by hand. It gains most from the two-handed bleed set and from Blood of the Arena (Pit Fighter), which makes every physical hit cause Blood Loss.
+- Herald of Ash is weak for now: it needs overkill of 20% of an enemy's life. A normal level 36 monster has about 920 life, and one Charged Slash hit is about 235.
 - Upgrades compared: War Banner 6 → 10 only gains area (radius 47 → 51). Arcane Parry 5 → 10: wave 158% → 217%, mana leech 6% → 7%. Herald of Thunder 6 → 10: bolts 47% → 62%, but it needs 65 Dex (RF has 57).
-- Spirit per set (30 each, 61 total): I = War Banner + Attrition; II = War Banner + Herald of Thunder; III = War Banner + Attrition, which also suits the proposed two-handed bleed set.
+- Spirit per set (30 each, 61 total): I = War Banner + Herald of Blood; II = War Banner + Herald of Thunder; III = War Banner + Herald of Blood.
 - Cost: Arcane Parry's 4 seconds of mana leech after a parry. Put it back in set I if mana runs dry on bosses.
-- Unverified: whether Attrition's bonus carries across weapon swaps, and whether it raises bleed size. RF hasn't confirmed Herald of Thunder is lit in set II, which would prove Spirit is counted per set.
+- **Fast kills:** War Banner (25% more attack damage, 25% attack speed, 10 seconds) is worth far more than this slot. Fill Glory on the last pack and place it as the boss starts. Unverified: whether Glory carries into the boss room.
+- RF hasn't confirmed Herald of Thunder is lit in set II, which would prove Spirit is counted per set.
