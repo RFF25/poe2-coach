@@ -153,7 +153,7 @@ The path makes 54099 shared, so set II's Authority branch then costs 4 points (3
 - Reach decides the parked weapon comparison. Crossbow nodes are 1 to 4 points from the trunk. Crossbow Damage (3717) sits next to 55802, and Bolt Speed → Specialised Shots sits next to 63526. The nearest bow notable is 12 points away. If set III goes crossbow, it would re-take 55802 in its own pool. That's free while set III is the smallest set.
 
 **Set III, decided (2026-12-21, level 42): the banner and warcry set.** RF keeps Manifold Master and wants set III to earn its place without becoming a 2H bleed set (the meta drift) or a damage set.
-- **Weapon:** the crossbow you own (Glyph Core). The skills don't need it, but its mastery **Pinpoint** gives 20% cooldown recovery to skills used from set III.
+- **Weapon:** see "Set III utility, in depth" below. Correction: the masteries are not tied to the weapon held (sets I and II already run the spear-themed Conviction and the mace-themed Ruin on swords), so the crossbow is not needed for Pinpoint.
 - **Skills, set III only:** **War Banner** (place it) and **Intimidate**. Both are already in all three sets. Binding them to set III makes each use swap in, apply its effect with set III's passives, and the next sword skill swaps back.
 - **Set III's 12 free slots** (free while set III stays the smallest set):
   - Warcry Duration ×2 → **Grandstanding** (3, from 58109): +20% Intimidate effect, +20% warcry duration and area.
@@ -240,7 +240,7 @@ Scored with the app's boss fight sim (20 seconds, opens with a parry) on the 02:
 ## Set III, final (2026-12-21): the utility set, not a split of set I
 RF asked to settle set III for good. The options were: a crossbow damage set, a buff/warcry/debuff set, or splitting set I's boss role into a parry set and a bleed-max set (2H or the same two swords).
 
-**Decision: set III is the utility set.** It holds the crossbow for Pinpoint (20% cooldown recovery), and binds War Banner and Intimidate, plus any future buff or debuff skill. Its passives are Grandstanding and the banner line. Pack clear stays set II and bosses stay set I.
+**Decision: set III is the utility set.** It binds War Banner and Intimidate, plus any future buff or debuff skill. (Weapon and mastery: see the next section.) Its passives are Grandstanding and the banner line. Pack clear stays set II and bosses stay set I.
 
 **Why not split set I (bleed-max set III with the two swords)?** Measured in the boss sim on the level 44 save:
 - Sword Slash is 72% of boss damage and Bloodied Blade 20%. Bleed is only about 10%: +10% bleed magnitude is worth about +0.7%.
@@ -253,3 +253,28 @@ RF asked to settle set III for good. The options were: a crossbow damage set, a 
 **What set III doesn't have to do:** Manifold Master already pays for itself through its +6 weapon set points, which sets I and II use. Set III is a bonus. If the banner test fails, keep War Banner and Intimidate unbound and leave set III parked. That is a fine outcome, not a reason to refund.
 
 Note: Pit Fighter (Blood of the Arena) causes Blood Loss, not Bleeding. Bosses bleed from Bloodied Blade.
+
+## Set III utility, in depth (2026-12-21)
+**What "utility" means here.** Set III casts the skills that buff you or debuff the boss, and does no damage of its own. Today that's two skills:
+- **Intimidate:** the enemy takes 10% increased damage (PoB config text). With Grandstanding (+20% effect) that becomes 12%, about +1.8% more damage while it's up. It also Empowers your next melee attacks to trigger a shockwave.
+- **War Banner:** an aura of attack damage, attack speed and accuracy. Reinforced Rallying adds 15% aura magnitude. Bannerman makes the buff linger 2 seconds after you leave it.
+- Set III's passives: Grandstanding (3), banner line (6), Inspiring Leader later. That's 9+ nodes, all in free slots.
+- Honest size: about +2 to 4% boss damage, plus banner uptime in clear. Small, but free.
+
+**Why a separate set beats leaving them unbound in sets I and II.**
+- Set III's slots cost no points while it stays the smallest set. The same 9 nodes in set I or II, or global, would cost 9 real points, which are worth about 20 to 30% in 1-point damage nodes and Unexpected Finesse.
+- Cost: two swaps per cast (in, then back). Intimidate is about every 8 seconds and the banner when Glory is full.
+- **It only works if the effect stays after you swap back.** Intimidate's debuff and the Empowered attack count are set when the warcry is used, so they likely stay. A banner aura may recalculate from whatever you're holding. Cooldown Recovery is a live rate, so Pinpoint probably stops helping once you swap back, which is most of the cooldown.
+- If the test fails, leave both skills unbound and park set III.
+
+**Which weapon.** Masteries are chosen per set and not tied to the weapon. Utility skills need no weapon type. So the weapon barely matters, and these are the deciding factors:
+1. **The same two swords, locked to set III as well** (best, if the game allows a weapon in three sets; it allows two). No extra item. Global sword and dual-wield nodes still apply. An unbound sword skill like Rending Dash still works if you press it mid-swap.
+2. **The crossbow you own.** Fine as a placeholder. It adds nothing unless you use crossbow skills. Pressing an unbound sword skill while holding it forces another swap.
+3. **A 2H.** Adds nothing to a utility role, and it's an item to gear.
+
+**Which mastery for set III.** Ruin ("Warcries Empower an additional Attack") is the best fit if a mastery can be taken in two sets: Intimidate from set III would Empower 2 attacks, and that count is fixed at the cast. Pinpoint is the fallback, but its cooldown recovery likely only works while set III is held.
+
+**Tests, in order:**
+1. Lock a sword to set III. Does the game allow a third lock?
+2. Can set III take Ruin while set II has it?
+3. Place War Banner from set III, swap to set I, and compare Sword Slash's tooltip inside and outside the banner.
