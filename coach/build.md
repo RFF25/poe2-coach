@@ -144,7 +144,6 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - RF hasn't said yes or no yet.
 3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
 4. Third sockets are worth little damage, because the four main attacks already have three. In order (level 49, `unlock.py`):
-   - **Vitality I on Herald of Blood** (tier 1, red, 20 of the 39 spare Spirit): +9 life a second. Vitality II would give 18, but needs 40 Spirit.
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
    - **Deadly Herald on Herald of Thunder** (tier 3, green, 20 Spirit): +1% pack damage.
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
@@ -156,8 +155,10 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
 
 **The 39 spare Spirit from Viper Idol (level 47, 2026-12-21).** RF has no open skill slot, so it goes into supports on the buffs already running, not a fourth buff. RF is leaning this way; nothing is socketed yet.
-1. **Vitality I** (tier 1, red, 20 Spirit) in a herald's third socket: 1% of life per second, about 9 at 897 life, all the time. On Blood of the Arena the game lists it but greys it out (RF, 2026-12-21), probably because its one socket holds Clarity I. See `open-tests.md`.
-2. **Cannibalism I** (tier 3, red, 15 Spirit) in place of Clarity I, if mana holds up: 2% of life per kill, about 17. With both, 125 of 139 Spirit is used.
+1. **Vitality I** (tier 1, red, 20 Spirit) on Herald of Blood, in place of Lightning Attunement: 1% of life per second, about 9 at 897 life, all the time. The swap costs 0.5% pack damage (level 49) and no orb.
+2. **Cannibalism I** (tier 3, red, 15 Spirit) on Herald of Thunder, in place of Lightning Attunement: 2% of life per kill, about 18, for 0.6% pack damage. With both, and Clarity I kept, 135 of 139 Spirit is used.
+- **One Spirit support per skill** is the working rule, from RF's game (see `open-tests.md`). Blood of the Arena holds Clarity I, and every other support that fits it costs Spirit except Physical Mastery, so its open sockets have little use.
+- **Each Spirit support works once per rank** across the whole character (GGG developer post, 2025-08-31).
 - Keep both War Banner supports. The banner gives 25% more attack damage and 25% attack speed for 10 seconds, so Prolonged Duration I earns its place.
 - **Deadly Herald** (tier 3, green, 20 Spirit) on Herald of Blood is the damage option: +14% explosion damage in place of Lightning Attunement, +33% in place of Magnified Area II but with less reach (PoB, normal enemy). It doesn't fit beside Vitality. Better with a third socket.
 - **Time of Need** (30 Spirit, tier 8 uncut Spirit gem) heals more on bosses: 194 life every 9 seconds at gem level 11, and it clears curses and ailments. It needs a skill slot. Look again if set 3's totem goes.

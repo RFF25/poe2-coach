@@ -7,7 +7,7 @@ def option(name, tier=1, boss=0, pack=0, regen=0, need=(0, 0, 0), spirit=0, **mo
     return dict(name=name, tier=tier, boss=boss, pack=pack, regen=regen, need=list(need), spirit=spirit, text='', mana=0, manaWas=0, **more)
 
 def report(*rows):
-    return dict(level=50, life=1000, have=[50, 50, 50], unscored=['Parry'],
+    return dict(level=50, life=1000, spirit=30, have=[50, 50, 50], unscored=['Parry'],
                 rows=[dict(name=n, supports=['x'] * held, add=add, swap=swap) for n, held, add, swap in rows])
 
 class RankTests(unittest.TestCase):
@@ -27,6 +27,14 @@ class RankTests(unittest.TestCase):
         a = unlock.shape(report(('Blood', 2, add, []), ('Thunder', 2, add, [])))['third']['picks']
         self.assertEqual([(v['skill'], v['name']) for v in a], [('Blood', 'Vitality'), ('Thunder', 'Deadly')])
         self.assertIsNone(a[1]['cheaper'])
+
+    def test_healing_that_fits_an_old_socket_never_takes_the_new_one(self):
+        add = [option('Vitality', regen=9, spirit=10), option('Deadly', pack=.01, spirit=10), option('Swing', pack=.03, spirit=30)]
+        swap = [option('Vitality', regen=9, pack=-.005, spirit=10, out='Attunement')]
+        a = unlock.shape(report(('Blood', 2, add, swap)))
+        self.assertEqual([v['name'] for v in a['swap']['picks']], ['Vitality'])
+        # Deadly needs 20 Spirit and Vitality leaves 10.
+        self.assertEqual([v['name'] for v in a['third']['picks']], ['Swing'])
 
     def test_out_of_reach_supports_are_named_but_not_picked(self):
         add = [option('Big', pack=.3, need=(50, 50, 55)), option('Aura', regen=40, spirit=-1), option('Small', pack=.02)]

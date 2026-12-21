@@ -41,7 +41,8 @@ def best(rows, kind, report, count, least=LEAST):
     """The best pick for each skill, best skill first. Healing auras don't stack, so each support is suggested once."""
     options = [dict(v, skill=r['name'], free=bool(r.get('weapon')), slot=len(r['supports']) + 1, shorter=v['name'] in SHORTER, lacks=lacks(v, report),
                     worth=worth(v, report['life'])) for r in rows for v in r[kind]]
-    options = [v for v in options if v['worth'] > least]
+    # Healing isn't a simulated gap, so the margin of error doesn't apply to it.
+    options = [v for v in options if v['worth'] > (LEAST if v['regen'] else least)]
     options.sort(key=lambda v: (-v['worth'], v['skill'], v['name']))
     picked, blocked = [], None
     for v in options:
@@ -65,10 +66,15 @@ def shape(report):
     slots = {}
     for row in report['rows']:
         slots.setdefault(len(row['supports']) + 1, []).append(row)
-    return dict(level=report['level'], unscored=report['unscored'],
-                third=best(slots.get(3, []), 'add', report, 3),
-                fourth=best(slots.get(4, []), 'add', report, 3),
-                swap=best(report['rows'], 'swap', report, 2, TIE))
+    swap = best(report['rows'], 'swap', report, 2, TIE)
+    # Healing that fits in a socket RF already has shouldn't cost an orb, and it uses up Spirit.
+    healing = [v for v in swap['picks'] if v['regen']]
+    used = sum(report['spirit'] - v['spirit'] for v in healing)
+    def opened(slot):
+        rows = [dict(r, add=[dict(v, spirit=v['spirit'] - (used if v['spirit'] < report['spirit'] else 0)) for v in r['add'] if not (healing and v['regen'])])
+                for r in slots.get(slot, [])]
+        return best(rows, 'add', report, 3)
+    return dict(level=report['level'], unscored=report['unscored'], third=opened(3), fourth=opened(4), swap=swap)
 
 def measure(raw):
     level = int(whatif.checked(raw).find('Build').get('level'))
