@@ -27,7 +27,7 @@ import whatif
 ROOT = Path(__file__).resolve().parent
 SLOTS = ('Weapon 1', 'Weapon 2', 'Helmet', 'Body Armour', 'Gloves', 'Boots', 'Amulet', 'Ring 1', 'Ring 2', 'Belt')  # as in trade.lua
 MOST = 25     # The site refuses searches that are too complex. Path of Building budgets for about 30 stats.
-SMALL = 5     # A gain under this many points is a tie, the same line the coach draws for the sim.
+SMALL = 10    # RF's rule in coach/goals.md: only suggest a buy when damage and survivability together gain this many percent.
 
 def find(text):
     """'boots' -> 'Boots'. A bare 'ring' or 'weapon' means the first one."""
@@ -82,7 +82,7 @@ def reason(row):
             f"{fair['safe']:+.0f}% survivability ({', '.join(fair['lines'])}).")
     if row['must']:
         text += ' Must have ' + ' and '.join(m['text'].replace('#', str(m['min'])).replace(' to ', ' ') for m in row['must']) + '.'
-    return text + (' Not worth a trip.' if fair['score'] < SMALL else '')
+    return text + (' Not worth a trip.' if fair['damage'] + fair['safe'] < SMALL else '')
 
 def main(args=None):
     sys.stdout.reconfigure(encoding='utf-8')

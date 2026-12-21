@@ -54,7 +54,8 @@ class Links(unittest.TestCase):
         self.assertIn('+19% survivability', text)
         self.assertIn('Must have 20% increased movement speed.', text)
         self.assertNotIn('Not worth', text)
-        self.assertIn('Not worth a trip', trade.reason(dict(ROW, fair=dict(ROW['fair'], score=4))))
+        self.assertIn('Not worth a trip', trade.reason(dict(ROW, fair=dict(ROW['fair'], damage=-5, safe=14))))
+        self.assertNotIn('Not worth', trade.reason(dict(ROW, fair=dict(ROW['fair'], damage=3, safe=7))))
 
     def test_bad_price_is_refused(self):
         for bad in (['boots', '--max', '0'], ['hat', '--max', '5']):
