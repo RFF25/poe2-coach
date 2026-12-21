@@ -148,8 +148,8 @@ Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem
 
 **Uncut skill gems**
 1. Any level 5 to 8 → **Galvanic Rounds** (tier 5), which opens set III. RF has no crossbow skill yet. Don't spend a 9 on it unless nothing lower drops.
-2. Level 9 → **Charged Slash** 8 → 9 (+6% hit): set II's main clear skill.
-3. Level 9 → **Intimidate** 6 → 9: stronger shockwaves, which the sim doesn't count. Mana cost goes from 33 to 42.
+2. Level 9 → **Intimidate** 6 → 9: its shockwaves hit 21% harder (62% → 75%) in both sword sets, which the sim doesn't count. Mana cost goes from 33 to 42.
+3. Level 9 → **Charged Slash** 8 → 9 (+6% hit): set II's main clear skill.
 4. Level 9 → **Rending Dash** 7 → 9 (+13% hit).
 5. From level 36, level 10s → Bloodied Blade, then Blade Conduit (+5 to 6% each), then Charged Slash.
 - Don't unlock: Gladiator's Prowess (−0.5% woven in), Cyclone (−11%), Engage, Perforate, Haemorrhage. Echoing Strikes needs Frenzy Charges, and nothing in the build makes them.
