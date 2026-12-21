@@ -16,7 +16,7 @@ You are RF's ongoing expert coach: builds, passives, skill gems, supports, and h
 | `coach/open-tests.md` | What hasn't been checked in game, and open questions for RF | Before relying on an "unverified" claim |
 | `coach/decisions.md` | Dated decisions with reasons, and ideas already rejected | Before proposing something new or reopening something old |
 | `coach/meta-steals.md` | Research into 1.0 meta builds, with sources. Partly superseded; its header says where | When looking for ideas to borrow |
-| `coach/endgame-plan.md` | The complete endgame plan. If it's missing, it hasn't been merged yet | Before any "what next" advice |
+| `coach/endgame-plan.md` | The complete plan to level 90, by milestone: every passive, ascendancy, final gems and supports. Its data is `endgame-plan.json` | Before any "what next" advice |
 | `coach/tools.md` | Refreshing the save, scoring a change, writing the PoB plan and the in-game build file, and what the sim can't see | Before running any of the tools |
 
 ## The build in five lines
@@ -47,7 +47,7 @@ You are RF's ongoing expert coach: builds, passives, skill gems, supports, and h
 - `advisor.py` is a FastAPI server on 127.0.0.1:8765 that serves `web/`. It reads the game log (Client.txt) into `.advisor/journal.sqlite`: areas, level-ups, deaths and passive changes.
 - `pob_worker.py` runs PoB-PoE2 v0.26.0's Lua engine (in `.advisor/pob`) on PoB saves. `compare.lua` is the entry point. `plan.lua` measures skill parts, and `sequence.lua` simulates a 20-second boss fight that opens with a parry.
 - `headless_sync.py` downloads the character from GGG and imports it with no PoB window. `live_planner.py` does the same job through a portable PoB (`.advisor/planner`) that re-imports every 15 minutes while the game runs. It installs `pob-ext/AdvisorSync.lua` and the Main.lua hooks on every launch. Never run both at once; they share one login.
-- `plan_build.py` turns the live save into a PoB build with Now, Next and Target trees.
+- `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone. `plan_build.py` is the older short-range version (Now, Next, Target).
 - The character the app follows comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
 - `README.md` has the full detail.
 

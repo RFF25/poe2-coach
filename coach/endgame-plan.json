@@ -928,19 +928,19 @@
   {
    "node": 18115,
    "set": 3,
-   "milestone": "M1",
+   "milestone": "M2",
    "note": ""
   },
   {
    "node": 48856,
    "set": 3,
-   "milestone": "M1",
+   "milestone": "M2",
    "note": ""
   },
   {
    "node": 17882,
    "set": 3,
-   "milestone": "M1",
+   "milestone": "M2",
    "note": "Volatile Grenades: 25% reduced Grenade Detonation Time"
   },
   {
@@ -1066,7 +1066,7 @@
     "Metadata/Items/Gems/SupportGemChaosInfusion",
     "Metadata/Items/Gems/SupportGemOpenWound"
    ],
-   "note": "Unbound. Boss: Charged Slash until Shocked, Intimidate, Parry, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II, added in that order as sockets open."
+   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II, added in that order as sockets open."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemParrySword",
@@ -1082,7 +1082,7 @@
     "Metadata/Items/Gem/SupportGemRagingCry",
     "Metadata/Items/Gem/SupportGemTireless"
    ],
-   "note": "Set I. Before the parry, then on cooldown."
+   "note": "Set I. Right after the parry, so it empowers Bloodied Blade and Sword Slash. If Parried runs out first, use it before the parry. Then on cooldown."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemChargedSlash",
@@ -1128,7 +1128,7 @@
     "Metadata/Items/Gems/SupportGemPrimalArmament",
     "Metadata/Items/Gems/SupportGemLightningInfusion"
    ],
-   "note": "Set II."
+   "note": "All three sets."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
@@ -1136,7 +1136,7 @@
     "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
     "Metadata/Items/Gems/SupportGemLightningInfusion"
    ],
-   "note": "Sets I and III."
+   "note": "All three sets."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",

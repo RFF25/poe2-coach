@@ -19,7 +19,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
 
 ## Numbers to look up in game
-- The weapon set point maximum. The level 90 plan assumes 30 for each set.
+- The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
 - What the passive tooltip leaves out: it doesn't list every skill a node affects. Compare gem tooltip damage between sets instead.
 
 ## Questions for RF
@@ -27,7 +27,11 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - Solo self-found or trade?
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
-- Were the bleeding-enemy nodes (21721, 55066, 19796) skipped on purpose? The plan counts on them, and the 11:08 save doesn't have them.
+
+## Next revision of the endgame plan
+- Fit Initiative in ahead of Prolonged Assault (see the plan's "Known gap"), then check the other Ready Stance nodes with those settings on.
+- Take Inspiring Leader (+25% elemental resistances near a banner) if gear can't cap resistances.
+- Re-run with better weapons at each milestone.
 
 ## Fixes the app needs
 - `sequence.lua` keeps Parried until a consuming skill lands. If test 2 says any hit removes it, fix that.

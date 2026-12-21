@@ -41,7 +41,7 @@ Node ids are PoB/tree ids. Notables are bold. "via" lists the path nodes before 
   - Bleeding Damage (21721), Attack Damage against Bleeding Enemies (55066 and 19796). These are the three bleeding-enemy nodes, now global. They were never taken in set I.
   - **Saqawal's Hide** (35743) via 59281 → 14394.
   - Attack Damage (19223); Dual Wielding Damage (65424 and 63267).
-- **Set III (crossbow)** (6 nodes, free): **Grenadier** (58714) via 36169 → 48429; **Volatile Grenades** (17882) via 18115 → 48856.
+- **Set III (crossbow)** (3 nodes, free): **Grenadier** (58714) via 36169 → 48429.
 
 ### M2: about level 65
 - **Global** (17 nodes):
@@ -51,7 +51,7 @@ Node ids are PoB/tree ids. Notables are bold. "via" lists the path nodes before 
   - Lightning Penetration (5295).
 - **Set I (bosses)** (3 nodes): **Passthrough Rounds** (56016) via 12465 → 30040. It's the +20% physical that matters here; the pierce never comes up.
 - **Set II (packs)** (3 nodes): Electrocute Buildup (4046 and 29402); 5961, the first node toward Lightning Rod.
-- **Set III (crossbow)** (9 nodes, free): **Trained Turrets** (57785) via 23153 → 23996; **Specialised Shots** (14602) via 54985; **Demolitionist** (38570) via 23373 → 23428 → 47623.
+- **Set III (crossbow)** (12 nodes, free): **Volatile Grenades** (17882) via 18115 → 48856, once the global node 21274 connects it; **Trained Turrets** (57785) via 23153 → 23996; **Specialised Shots** (14602) via 54985; **Demolitionist** (38570) via 23373 → 23428 → 47623.
 
 ### M3: about level 75
 - **Global** (5 nodes): Attack Speed (14254); **Gem Enthusiast** (32976) via 364 → 6287 → 14428. Its 5% life needs at least 10 red supports socketed, which the gem plan below has.
@@ -108,8 +108,8 @@ PoB, level 47 gear, skill gems at 20/20%. Gains are against your current support
 | Intimidate | Set I | Raging Cry, Tireless (unchanged) | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I (unchanged) | |
 | War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
-| Herald of Thunder | Set II | Elemental Armament I, Lightning Attunement | |
-| Herald of Blood | Sets I and III | Magnified Area II, Lightning Attunement | |
+| Herald of Thunder | All sets | Elemental Armament I, Lightning Attunement | |
+| Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
 | Mortar Cannon + Explosive Grenade | Set III | Explosive Grenade goes inside Mortar Cannon. Sulphite Grenade replaces it when found | |
 
 - **Sword Slash:**
@@ -128,9 +128,20 @@ PoB, level 47 gear, skill gems at 20/20%. Gains are against your current support
 - **Sockets:** 2491 is already taken, and 59740 comes at M4 via Coagulation.
 - **Mods to look for:** attack damage, dual wield or sword damage, attack speed, and physical or lightning damage. Take resistances or attributes if gear leaves a gap. **Unverified:** which jewel bases and mods exist in 1.0. Check the trade site before buying.
 
-## Rotation (unchanged)
-- **Boss (set I):** Charged Slash until Shocked → Intimidate → Parry → Bloodied Blade → Sword Slash, then loop Bloodied Blade into Sword Slash. Place Mortar Cannon from set III while walking in, before the fight.
+## Rotation
+Full detail and rules: `coach/weapon-sets.md`.
+- **Boss (set I):** Blade Conduit → Parry → Intimidate → Bloodied Blade → Sword Slash, then loop Bloodied Blade into Sword Slash. Place Mortar Cannon from set III while walking in, before the fight.
 - **Packs (set II):** Rending Dash → Blade Conduit → Bloodied Blade (Ready Stance) → Charged Slash.
+
+## Known gap: Initiative was scored without Ready Stance
+The search didn't switch on PoB's "Are you Readied?" or "Used a Skill from Ready Stance Recently?" settings, so **Initiative** (23227) and the three nodes before it looked worthless. Both sword sets fight from Ready Stance. The app's boss sim does count it. On the M4 tree without Prolonged Assault (level 47 gear, 2026-12-21):
+
+| Added to that tree | Points | Boss damage | Per point |
+|---|---|---|---|
+| Prolonged Assault | 5 | +5.4% | 1.1% |
+| **Initiative** (15182 → 54818 → 2864 → 39564 → 62039 → 3516 → 23227) | 7 | **+10.1%** | 1.4% |
+
+So the next revision should put Initiative ahead of Prolonged Assault and find 2 more points for it. The tree above hasn't been changed yet.
 
 ## Not verified
 - The milestone levels depend on when the quest points arrive.

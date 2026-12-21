@@ -7,6 +7,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 ## 2026-12-21
 - **RF: coaching moves to local Claude Code sessions in this repo.** The docs here replace the project's threads.
 - **RF: keep one complete endgame plan** and adjust the whole path as we learn, instead of giving out steps.
+- **First full endgame plan, to level 90** (`endgame-plan.md`): 84 global points, 30 in each sword set, 18 free ones in set 3. The bleeding-enemy nodes moved from set 1 to global, so packs get them too.
+- **Last four ascendancy points: Karui Artefacts** (+200 life) by way of Attack Damage and Traditions of Combat, plus Attack Speed. It replaces the earlier Abundance idea. Vaal Artefacts is the fallback if attributes run short.
+- **Initiative should come before Prolonged Assault.** +10.1% for 7 points against +5.4% for 5 in the boss sim. The plan's search missed it because Ready Stance was off. Not in the tree yet.
 - **Set 3 is the crossbow, and nothing else.** RF caught that the plan gave it two jobs. Parry needs dual swords, so a parry set can't also hold a crossbow. The "in the thick" parry and defence trial is dropped; it bought no damage.
 - **RF: name the set in every note** (SET 1, SET 2, SET 3, GLOBAL), no colours.
 - **In-game file numbering:** 0 is set 3, 1 is set 1, 2 is set 2 (RF tested).
@@ -53,6 +56,6 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 | Armour break, exposure or curses on bosses | Little boss armour at these levels; bosses halve exposure and curses | Boss armour gets large in endgame |
 | Other totems (ballistas, Ancestral Warrior Totem) | Need passives the build doesn't have | |
 | Spear sets | RF finds spears too slow | |
-| Conduit of the Stormy Seas (Lessons in War) | Pit Fighter came first, and it feels clunky at low attack speed according to a guide | A respec is wanted for more lightning |
+| Conduit of the Stormy Seas (Lessons in War) | It throws one of your swords until you recall it, which breaks dual wield mid-fight | A respec is wanted for more lightning |
 | Greentusk in the main hand | Would keep Parried up for several hits, roughly +30% before losing Blood Beak's stats. Expensive and never simmed | One drops, or the price falls |
 | Rage cluster | About 1.4% per point, only at full Rage | An item adds maximum Rage |

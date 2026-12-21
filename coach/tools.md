@@ -36,6 +36,17 @@ python plan_build.py .advisor/planner/Builds/Live/Mithrilborne.xml .advisor/plan
 ```
 It makes a build with three trees (Now, Next, Target), a note on each planned node, and a Notes tab. The planned nodes are the `NEXT` and `TARGET` lists inside the script, so change those when the plan changes. Keep the output out of `Builds/Live`, which the sync overwrites.
 
+That plan only looks a few points ahead. For the whole path to level 90, use the endgame plan below.
+
+## The endgame plan
+`coach/endgame-plan.json` holds every planned node, its set and its milestone. To change the plan, edit that file, update `coach/endgame-plan.md` to match, then write both outputs:
+```
+python build_file.py coach/endgame-plan.json "<BuildPlanner folder>/Mithrilborne - Exiles Advisor.build" --pob .advisor/planner/Builds/Live/Mithrilborne.xml .advisor/planner/Builds/Mithrilborne-endgame.xml
+```
+- The first output is the in-game file. The second is a Path of Building build with one tree per milestone.
+- Check that every node still connects at each milestone, not just at the end.
+- `plan_search/` has the search scripts that chose the nodes. They have paths from another machine in them, so they need adjusting before a re-run. Switch on the two Ready Stance settings next time.
+
 ## The in-game build file
 The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - Exiles Advisor.build` when it starts, so RF has to restart the game to see a change. On this PC, Documents is inside OneDrive.
 - It's JSON in GGG's experimental "Build" format, with `passives` and `skills` lists.
@@ -45,4 +56,3 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 - Leave out Sword Slash (a weapon attack) and Mortar Cannon (a meta gem). The grenade carries a note instead.
 - Don't add a `description` field.
 - The other two `.build` files there are RF's downloads. Don't touch them.
-- **The script that writes this file isn't in the repo.** `plan_build.py` only writes the Path of Building version.

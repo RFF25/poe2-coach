@@ -1,6 +1,6 @@
 # The build: weapon sets, sequences and passives
 
-Current as of 2026-12-21, from the level 47 save (11:08 AM) and RF's own in-game checks. Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** are listed in `open-tests.md`. The complete endgame path belongs in `endgame-plan.md`; where the two differ, that file wins on what to take next.
+Current as of 2026-12-21, from the level 47 save (11:08 AM) and RF's own in-game checks. Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** are listed in `open-tests.md`. What to take next, all the way to level 90, is in `endgame-plan.md`.
 
 ## The three sets
 | Set | Weapons | Job | Mastery |
@@ -71,33 +71,23 @@ Global tree, plus 16 nodes in set 1, 16 in set 2 and 3 in set 3, not counting ma
 - **Set 3:** Grenade Damage, Grenade Area, Cluster Bombs. It has 13 free slots.
 - **Ascendancy:** Manifold Master, then Pit Fighter (reached through Formative Years; grants Blood of the Arena). Four points left.
 
-**Not in the save, although the 12-21 plan counted on it:** the bleeding-enemy line for set 1 (21721 → 55066 → 19796). Full Counter and Parry Debuff Duration are refunded.
-
 ## Passives next
-### Set points (one buy for each set)
-- **Set 1:** 21721 → 55066 → 19796, +12% attack damage each against bleeding enemies. About **+9.3%** boss damage for 3 slots (level 44 sim with the boss bleeding). Stop before Bleeding Out (18308, about +1.2%).
-- **Set 2:** 4046 → 29402, +12% lightning each. Stop before Coursing Energy (50687). Then either the projectile line 49406 → 51944 toward Shrapnel (55060), or Flash Storm.
-- **Set 3:** bank the slots. If the Cluster Bombs test passes: 36169 → 48429 → Grenadier (58714), +1 grenade cooldown use.
-  - No Utility Ordnance (17303) until Sulphite Grenade: it takes 80% off grenade damage.
-  - No Flash Grenade ever: Sand in the Eyes turns your own Blind on you.
+The whole path is in `endgame-plan.md`, milestone by milestone. The first one, 13 points to about level 55:
+- **Global:** the three bleeding-enemy nodes (21721 → 55066 → 19796), Saqawal's Hide (35743), Attack Damage 19223, Dual Wielding Damage 65424 and 63267.
+- **Set 3, free:** Grenadier (58714). It only pays if the totem keeps set 3's passives, but it costs nothing.
+- **Set 3 mastery, free:** Pinpoint.
 
-### Global points
-1. Attack Damage 19223, Melee Damage 53996, Dual Wielding Damage 65424 and 63267. One point each, about +3 to 4% each.
-2. **Unexpected Finesse** (31189, 5 points), about +11%.
-3. **Initiative** (23227, 7 points), about +11%. Both sword sets live in Ready Stance.
-4. **Prolonged Assault** (19442, 5 points).
-5. **Saqawal's Hide** (3 points, lightning resistance). Take it earlier if resistances are hurting.
-6. **Wasting** (51213) after Prolonged Assault, about +12% for 8 more points, passing a jewel socket.
-
-Spirit of Daresso scores 0 in the sim because PoB doesn't read "Echoed". By hand it's about +9%.
-
-### Ascendancy, last 4 points
-Advice so far: **Abundance** (leech can overflow maximum life), then **Vaal Artefacts** (hits can aggravate bleeding) or **Karui Artefacts** (+200 life, the safe pick). The endgame plan makes the final call.
+Warnings that hold at every stage:
+- Stop the bleeding-enemy line before Bleeding Out (18308, about +1.2%), and set 2's lightning line before Coursing Energy (50687).
+- No Utility Ordnance (17303) until Sulphite Grenade: it takes 80% off grenade damage.
+- No Flash Grenade ever: Sand in the Eyes turns your own Blind on you.
+- Spirit of Daresso scores 0 in the sim because PoB doesn't read "Echoed". By hand it's about +9%.
+- Initiative (23227) beats Prolonged Assault. The plan's search missed that; see its "Known gap".
 
 ### Skip
 - Sword Range 10783 and 9762: +0.1 m and no damage; they lead nowhere.
 - The Rage cluster and Battle Trance: about 1.4% per point, only at full Rage.
-- Combatant (11037), Coagulation (9290), and Parried magnitude or duration nodes: Parried is used up by one hit.
+- Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
 
 ## Set 3's long-term goal: the Sulphite station
 **Mortar Cannon firing Sulphite Grenade.** Standing in its blast gives you 30% of damage as extra lightning and +15% to all resistances. Estimate: **+25 to 30% boss damage**. The swords still do the damage, and it pushes the build toward lightning.

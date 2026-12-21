@@ -23,10 +23,11 @@ Current as of 2026-12-21, from the level 47 save (11:08 AM). Which set each skil
 **Check first:** Herald of Thunder 10 needs 65 Dexterity and the save shows 64, so it is probably switched off. One point of Dexterity fixes it.
 
 ## What to cut next
-In order. Boss gains are from the fight sim; clear gains are PoB hit values.
+This is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
 1. **Heavy Swing** (tier 4, red) on Sword Slash, replacing Rapid Attacks I: **+17 to 20% boss damage** (level 47).
 2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF has 68.
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
+   - At five sockets, Heavy Swing gives way to Close Combat II, Chaos Attunement and Culling Strike II. Heft stays, so if only one of the two gets cut, cut Heft.
    - RF hasn't said yes or no yet.
 3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
 4. Third sockets, in order: **Herald of Blood + Chaos Attunement** (tier 3, blue), **Intimidate + Infernal Empowerment** (owned), **Rending Dash + Close Combat I** (tier 3, green).
