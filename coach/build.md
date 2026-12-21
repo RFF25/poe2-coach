@@ -242,6 +242,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
 - **Helmet:** Wings of Caelyn gives Rage on melee hit.
 - **Rings (2026-12-21, level 47): Apocalypse Grip and Wrath Eye.** All three pairs with Rune Nail are within about 1% boss damage, a tie. Apocalypse Grip carries 16 Intelligence: without it RF has 12 and the gems need 24. Wrath Eye carries 25% fire resistance and the leech. Rune Nail is the spare. Before replacing Apocalypse Grip, find 12 Intelligence elsewhere.
+- **Belt and amulet both hold up Strength** (level 53, 2026-12-21). RF has 125 and needs 85. Invasion Snare gives 21 and Viper Idol 32, so either can go but not both, unless the new pair brings at least 13. `trade.py` checks one slot at a time and can't see this.
 
 ### Runes
 - **In place now:** Storm in Blood Beak, Greater Storm in Viper Needle (RF's only greater rune so far, 2026-12-21). Both are fine until a Tempered or Greater Tempered turns up.
