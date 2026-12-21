@@ -12,7 +12,7 @@ How to play it is in `build.md`. The goals are in `goals.md`. Swords do the core
 - **About half the boss gain rests on one unchecked thing: does Blood Stance count as Ready Stance?** An online database says yes. If it doesn't, the boss gain at level 90 is **+67% instead of +142%**. Clear and toughness don't change. The in-game test is number 13 in `open-tests.md`. **Run it before M2.**
 - **Bloodied Blade's mana cost has no fix yet**: about 154 of 500 mana at level 90.
 - **The biggest physical hit RF survives barely moves**: +4% in set 1 at M4. Passives here add armour, evasion and resistances. Life has to come from gear.
-- **Set 3 is not decided.** The totem and its 12 passives stay for now. RF will choose later, from a blank page; what has been measured so far is in `build.md`.
+- **Set 3 is fully open.** The totem and its 12 passives are a placeholder until RF revisits it. See "Set 3" in `build.md`.
 
 ## What the tree is worth
 Against the passives RF has now. Level 90, a level 83 boss, fair level 90 gear and the planned supports (all assumed). Boss is the fight sim, clear is set 2 on packs, toughness is the average of the four biggest hits and the hit pool, half with resistances short of the cap and half with better gear.
@@ -49,7 +49,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 - **GLOBAL** (9): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Attribute 56978.
 - **SET 1** (7): Bleeding Damage 65322, 58718 and 35015, **Slicing Stance** 33216, Physical Damage 33613, Non-Damaging Ailment Effect 23259, **Tainted Strike** 22864.
 - **SET 2** (9): Attribute 21274, Deflection 24963 and 32555, **Brinerot Ferocity** 9535, Deflection 42169, **Redblade Discipline** 61309, Armour and Evasion 1019 and 45037, **Insulated Treads** 9736.
-- **SET 3** (4, free): Grenade Cooldown 17026, 354 and 21077, Grenade Fuse Duration 53895. Skip these if RF has dropped the totem by then.
+- **SET 3** (4, free): Grenade Cooldown 17026, 354 and 21077, Grenade Fuse Duration 53895. Skip these if set 3 has changed by then.
 
 ### M3: about level 75
 - **GLOBAL** (10): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, **Master of the Arena** 55483, **Jewel Socket** 20785, **Inspiring Leader** 4661, Readied Stance Damage 16234.

@@ -80,15 +80,20 @@ Skip:
 - The Rage cluster and Battle Trance: about 1.4% per point, only at full Rage.
 - Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
 
-## Set 3: what it is worth today
-- **Now:** Mortar Cannon with Explosive Grenade, placed once before the fight. About **+1 to 4% boss damage** over 24 seconds today, about +1 to 2% with level 90 swords (level 47 save, 2026-12-21, PoB hits, timing by hand). The range is one grenade landing against all three.
-  - The older +7% was too high. PoB's data gives the totem's grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02.
-- **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21). It was the main reason to invest in the crossbow, at an estimated +25 to 30%.
-- **Open, starting from a blank page** (`decisions.md`). Ideas measured so far, not a shortlist. A defensive sword set that Parry fires from, on the Balanced level 90 plan, against set 1:
-  - 18 free points, no refunds: about +31% toughness while in set 3. With the 12 grenade nodes refunded too (30 points): about +58%.
-  - It fits RF's opener: Parry (set 3), then Intimidate (bound to set 1) brings set 1 back before Bloodied Blade. Unverified in game.
-  - It frees the skill slots Mortar Cannon and its grenade use.
-  - Firing Blade Conduit from a third sword set instead: only about +1 to 2% boss damage.
+## Set 3: fully open
+**Nothing is chosen, and nothing here is a recommendation.** Any weapon and any job can go here, within `goals.md`. RF wants to revisit it with fresh, creative ideas after the Balanced plan lands (2026-12-21). Until then the plan keeps today's totem setup as a placeholder.
+
+Three ideas have been measured. They are reference data, not a shortlist (level 47 save, 2026-12-21; level 90 numbers use the Balanced plan):
+
+| Idea | Boss damage | Toughness | Skill slots | Unverified |
+|---|---|---|---|---|
+| Mortar Cannon with Explosive Grenade, placed once before the fight (**in place today**) | +1 to 4% over 24 seconds today, +1 to 2% at level 90 | none | Uses Mortar Cannon's and its grenade's | Whether it keeps firing, and keeps set 3's passives, after a swap |
+| Dual swords with defensive passives; Parry fires from set 3, and Intimidate brings back set 1 | not scored | +31% over set 1 with 18 points, +58% with 30, only while in set 3 | Frees those | Whether the opener survives the swap |
+| Dual swords; Blade Conduit fires from set 3 | +1 to 2% | none | Frees those | Swapping back to set 1 costs a press |
+
+- **Points:** set 3 can hold up to 30 at level 90, free alongside sets 1 and 2. The 12 grenade passives taken now would need refunding to use all 30 on something else.
+- **The totem's older +7% was too high.** PoB's data gives its grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02. The range above is one grenade landing against all three. PoB hits, timing by hand.
+- **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21).
 
 ## Node names for a Duelist
 Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortless Grace, 14572 and 57039 are Block and Parry Debuff Magnitude, 38779 is Stun Threshold.
