@@ -374,3 +374,8 @@ Checked against PoB-PoE2 v0.26.0 skill and gem data. "Tier" is the uncut gem lev
 **Do now:** nothing in the tree. If RF has any grenade gem, socket it in Mortar Cannon and test #1 (place it from set III, swap to set I, and watch whether it keeps firing).
 
 Ranking of set III plays: 1. Sulphite station (long-term, gated by the gem). 2. "In the thick" Parry and defence (available now, small). 3. Parked.
+
+## Set II next (2026-12-21)
+- **Lightning line off 54282 (global Strength):** 38270 → 4046 → 29402, +12% lightning damage each. Lightning scales both halves of Charged Slash: the Ready Stance spin (75% lightning) and the projectiles (100%). RF reports most kills now come straight from Charged Slash or its projectiles. These three nodes are named "Lightning Damage" and "Electrocute Buildup", but all three give lightning damage.
+- Skip Coursing Energy (50687) at the end. It needs Shocked Ground.
+- After that, the choice is the projectile line, 49406 → 51944 (+10% projectile damage each) → pierce nodes → Shrapnel. Or Flash Storm, which is 6 points from set II.
