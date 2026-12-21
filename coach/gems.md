@@ -66,7 +66,7 @@ Sword Slash comes from the weapon, not a gem, so the orb can't target it (Jewell
 ## Spirit (61, War Banner + Arcane Parry = 60, both on all three sets)
 - **Arcane Parry only works with Parry, and Parry is set I only.** In sets II and III it reserves 30 Spirit for nothing.
 - **Spirit is reserved per weapon set** (community guides, e.g. conquestcapped's Spirit guide: a persistent skill assigned to a set needs enough unreserved Spirit in that set; not official text, **unverified in game**). If that holds, binding Arcane Parry to set I alone frees 30 Spirit in sets II and III.
-- **Level 6 spirit gem → Herald of Thunder, bound to set II only.** It's tier 4, costs 30, and fits the elemental clear: kill a Shocked enemy (Charged Slash and Blade Conduit Shock easily) and your next attack hits release lightning bolts around them.
+- **Level 6 spirit gem → Herald of Thunder, bound to set II only.** It's tier 4, costs 30, and fits the elemental clear: kill a Shocked enemy (Blade Conduit is the pack Shock; Charged Slash only Shocks when it's not used from Ready Stance) and your next attack hits release lightning bolts around them.
 - Don't spend it on Arcane Parry 5 → 6. That only raises Arcane Wave from 158% to 170% damage, and the Spirit cost stays 30.
 - **Next spirit gem: Attrition for set I** (tier 4, 30), in place of Arcane Parry. It gives +1% more hit damage against Rares and Uniques per second you've fought them, up to +45% at level 6, and Culling Strike after 38 seconds. That's about +10% averaged over a 20-second fight and far more on long bosses. Hand estimate: the fight sim doesn't model it.
 - Set III keeps War Banner and 30 free Spirit for a debuff skill once the weapon is chosen.
@@ -152,7 +152,7 @@ Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem
 3. Level 9 → **Charged Slash** 8 → 9 (+6% hit): set II's main clear skill.
 4. Level 9 → **Rending Dash** 7 → 9 (+13% hit).
 5. From level 36, level 10s → Bloodied Blade, then Blade Conduit (+5 to 6% each), then Charged Slash.
-- Don't unlock: Gladiator's Prowess (−0.5% woven in), Cyclone (−11%), Engage, Perforate, Haemorrhage. Echoing Strikes needs Frenzy Charges, and nothing in the build makes them.
+- Don't unlock: Gladiator's Prowess (−0.5% woven in), Cyclone (−11%), Engage, Perforate, Haemorrhage. Echoing Strikes needs Frenzy Charges. Rending Dash makes them on kills, but Bloodied Blade spends them too, so it's a possible later clear pick and not a priority.
 
 **Uncut support gems, level 3** (each also cuts any lower tier; use level 2s where the tier allows)
 1. **Elemental Armament II** (tier 2) → Blade Conduit (hit 1160 → 1209), which frees Elemental Armament I for Herald of Thunder.
@@ -162,3 +162,15 @@ Sword Slash, Bloodied Blade and Blade Conduit carry the boss fight, and both gem
 - Chaos Attunement on Sword Slash is the only real tier 3 upgrade (+2% boss damage over Close Combat I), but it's a third blue support and Int is 12. Revisit at about 17 Int.
 
 **Uncut spirit gem:** Attrition for set I, as above.
+
+## Pack rotation, set II (2026-12-20, from the skill text; the sim doesn't score clear)
+1. **Rending Dash** in. Each enemy it kills gives a Frenzy Charge.
+2. **Blade Conduit** in the middle of the pack: Shock, plus Shocked Ground for 4 seconds.
+3. **Bloodied Blade**, held, for Ready Stance.
+4. **Charged Slash** from Ready Stance: the spin plus 5 lightning projectiles that chain 3 times.
+5. Repeat 3 and 4 until Blade Conduit is back (6 seconds). Small packs only need 3 and 4.
+
+- **Blade Conduit goes first because the readied Charged Slash can't Shock** (both its spin and its projectiles are flagged `never_shock`). Herald of Thunder needs a Shocked kill, so Blade Conduit has to supply it.
+- Don't put Blade Conduit between Bloodied Blade and Charged Slash. It isn't flagged to keep Ready Stance, so it probably drops it (unverified). Rending Dash is flagged to keep it.
+- With a Frenzy Charge, Bloodied Blade explodes every enemy it hits and enters Blood Stance, not Ready Stance. **Unverified:** whether Charged Slash still spins from Blood Stance. If not, follow with Sword Slash.
+- Bloodied Blade, Charged Slash and Blade Conduit are unbound, so they stay in whichever set is active. Binding Rending Dash to set II makes the dash swap to set II at the start of each pack.
