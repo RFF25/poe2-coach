@@ -96,8 +96,94 @@ Tier 4: "Bleeding deals increased damage and killing an enemy with Blood Loss wi
 
 Already in your plan and confirmed by the meta: Spirit of Daresso, Ripping Blade, Heavy Blade and Initiative (all on top Charged Slash trees). Reverberating Parry, Reprisal and Knight of Chitus (Parried magnitude) only pay off with Greentusk (item 6).
 
-## Set III: one two-hander that earns its place
-RF is open to a two-hander in set III if it brings one specific skill that complements the parry and bleed window. Two-hand-sword-only skills in PoB's data: Fangs of Agnar, Worldcutter and Blade Plunge. Maces add Supercharged Slam and the armour-break slams.
+## Using all three sets: set III as a two-handed "snapshot" set (RF's ask, 2026-12-21)
+The idea: set III holds a two-handed sword and runs **the same sword skills**, but its passive pool, mastery, weapon and default-attack supports specialise it for one job that sets I and II can't do as well. Sets I and II stay dual wield.
+
+### What a two-hander actually changes (from PoB data)
+- **Bigger hits, same sustained damage.** Bases at your level (`Data/Bases/sword.lua`):
+
+  | Hand | Base | Physical damage | Average | Attacks per second |
+  |---|---|---|---|---|
+  | One-handed | Slaughter Blade (Blood Beak's base) | 29–43 | 36 | 1.35 |
+  | Two-handed | Flourished Longsword | 45–60 | 52.5 | 1.2 |
+
+  - Dual-wield Sword Slash "alternat[es] between" the swords and has +30% attack speed. The two-handed version strikes with the one sword and has no bonus.
+  - Sustained damage comes out about equal: 36 × 1.35 × 1.3 ≈ 63 against 52.5 × 1.2 = 63. **Each two-hander hit is about 46% bigger.**
+- **Flourished Longsword grants Parry**, so a two-hander set can parry. ConquestCapped's parry table puts the longsword riposte at 50–145%, against 40–116% for a one-handed sword.
+- **Every weapon brings its own default attack with its own supports.** Your save already has a separate default attack for set III (Crossbow Shot in "Weapon 1 Set 3"). A two-handed sword there gets its own Sword Slash, which can carry different supports from set I's.
+- **Two-hander-only tree lines** that sets I and II can't use: Two Handed Damage ×5 (10% each) → **Overwhelm** (+25% two-handed damage), 7 points for +75% damage with two-handed weapons. Later, **Singular Purpose** (+40%, 13 points).
+- **Things that reward hit size over hit count:**
+  - Bleed. In 1.0 it's 30% of the hit's physical damage and lasts 8 seconds on monsters. Only your strongest bleed counts (the fight sim models it this way).
+  - Parried's +50%, which goes to one hit.
+  - Shock chance.
+  - The single blood wave you get from each Blood Stance.
+
+### Concept A: "Headsman", the bleed snapshot set (recommended)
+- **Job:** set the biggest bleed of the fight from set III, then fight on in set I while it ticks.
+  - A bleed is sized when it's applied. **Unverified, but that's how ailments work:** it keeps its size after you swap back.
+  - Set I's own smaller bleeds won't replace it, because only the strongest counts.
+- **Weapon:** a rare Flourished Longsword (level 33, grants Parry). Until then, a Rippled Longsword (level 16: "Hits have (10–15)% chance to refresh Bleeding Duration").
+- **Skills:**
+  - Bind the two-hander's **Parry** to set III.
+  - **Bloodied Blade** stays unbound, so it fires from whichever set you're in.
+  - Set III's own **Sword Slash** gets **Heavy Swing** (35% more melee physical damage, 10% less attack speed) + **Brutality II**. Set I's Sword Slash keeps its loop supports. Heavy Swing's speed cost barely matters on one payoff swing per parry.
+- **Rotation:**
+  1. Charged Slash for Shock, then Intimidate, while waiting for the swing.
+  2. **[set III]** Parry → Bloodied Blade, which consumes Parried and enters Blood Stance → Sword Slash. Its blood wave sets the big bleed.
+  3. **[set I]** Blade Conduit, then the Bloodied Blade / Sword Slash loop.
+  4. Back to set III for the next boss swing.
+  - Everything that depends on Blood Stance happens inside set III, so the open question of whether stances survive a swap doesn't matter here.
+- **Set III passive pool, in order.** Point costs are from your global tree, not counting set I and II nodes:
+  1. A copy of the **Giantslayer branch**: 6 points, +30% damage with hits against rares and uniques, and +30% ailment chance against them. The bleed is sized in set III, so set III needs it too.
+  2. **Full Counter**: 2 points, because Parry moves to set III.
+  3. **Staggering Wounds**: 6 points, +15% bleed magnitude, with a "+12% attack damage against bleeding enemies" node on the way.
+  4. **Overwhelm**: 7 points, +75% two-handed damage in total.
+  5. Later: **Slicing Stance** (5 points, "Skills used while Readied have 40% increased Bleeding Magnitude". **Unverified** whether Blood Stance counts as Readied), and Reverberating Parry (8 points). Parried magnitude is worth more here, because the hit that consumes it is bigger.
+- **Mastery:** Determination (Parried lasts +1s, so the consumer lands in time), or Conviction if two sets may share a mastery (**unverified**).
+- **Size of the gain** (hand estimate): set III's blood wave is about 1.46 (base) × 1.35 (Heavy Swing) × about 1.3 (two-handed nodes beyond set I's pool) ≈ **2.5× set I's**. Bleed is most of your boss damage, so this is the biggest lever on the page.
+- **Cost in set points:** set III's nodes are free while it's no bigger than set I or II. Each set has about 9 paid nodes today, so set III gets about 9 free now. Steps 1 and 2 (8 nodes) are free today. Steps 3 and 4 (13 more) stay free as sets I and II grow along their existing plans. The real costs are a two-handed sword and set III's current crossbow.
+- **Risks:**
+  - The swap time into and out of set III per parry cycle.
+  - Set I's bleed nodes lose value, so move set I toward hit damage (Initiative, Spirit of Daresso).
+  - Combat lab can model it once a two-hander save exists. Its sim already has one active bleed and per-skill supports.
+
+### Concept B: "Stormbreaker", the Shock snapshot set
+- **Job:** apply the strongest Shock before the parry.
+  - Shock raises all damage taken, bleed included.
+  - A bigger hit gives a better Shock chance, and Shock magnitude is also sized when it's applied (**unverified**).
+- **Setup:**
+  - Charged Slash (unbound) fired from set III with a two-hander.
+  - A Soul Core of Xopec in the two-hander ("25% increased Magnitude of Shock").
+  - Set III pool: the lightning line → **Flash Storm** (6 points: +30% Shock chance, 15% lightning penetration).
+- **Swap timing:** you start the boss in set III anyway, so it merges into Concept A's opener: shock, parry, bleed, all in set III.
+- **Cost:** the shock nodes compete with A's bleed nodes for set III's free slots. A needs about 21 nodes, and A plus B about 30, so B pushes set III past the other sets and starts costing real points.
+- **Weak spot:** Charged Slash may hit with both swords when dual wielding (PoB marks it to show hits with both weapons). If so, a two-hander doesn't raise its Shock chance much. Compare the tooltip hit in set I and set III before buying anything.
+
+### Concept C: "Executioner", a big-hit set for free damage windows
+- **Job:** dump damage while a boss is stunned, mid-phase, or otherwise standing still.
+- **Now:** **Agnar** with Fangs of Agnar, a cold burst (details below).
+- **At level 41:** **Worldcutter** (tier 11). You channel it, then one 2.67-second cleave lands. From Blood Stance it leaves Blood Ground.
+  - Set III pool: Overwhelm, Colossal Weapon (6 points), Crushing Fear (8 points, "Empowered Attacks deal 35% increased Damage"). Intimidate under Ruin empowers an extra attack.
+- **Weak spot:** it doesn't touch the parry/bleed window (see the Agnar pressure test below). It's the most fun burst of the three and the least multiplicative.
+
+### Recommendation
+**Concept A.** It's the only one that turns a two-hander's real advantage, bigger hits, into the thing your boss damage is built on: one strong bleed. It also gives each set a clean job:
+- Set III sets up and snapshots.
+- Set I sustains.
+- Set II clears.
+
+Its first 8 nodes are free today.
+
+**Tests in order:**
+1. **Snapshot check.** In game, does a bleed set in set III keep its damage after you swap to set I? Watch the boss's bleed number, or the damage log.
+2. **Strongest-only check.** Does set I's smaller bleed replace it? It shouldn't.
+3. **Swap cost.** Time from Parry in set III to the first set I hit.
+4. **Combat lab.** A save with a two-hander in set III, scored with Concept A's opener against today's.
+
+Fold Concept B in later if the Charged Slash tooltip shows a real gain in set III.
+
+## Concept C detail: Agnar and other two-hander ideas
+Earlier pass (a niche skill on a two-hander). The structural concepts above supersede it. Two-hand-sword-only skills in PoB's data: Fangs of Agnar, Worldcutter and Blade Plunge. Maces add Supercharged Slam and the armour-break slams.
 
 ### Best found: Agnar, for Fangs of Agnar (**downgraded: it can't take Parried's +50% on the slam**)
 - **The item** (poe2way): Vampiric Longsword, level 9, 14 Str and 11 Dex.
