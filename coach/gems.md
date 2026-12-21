@@ -215,3 +215,11 @@ RF's complaint is reach, not damage. A bolt only chains to an enemy within about
 - Order: Volt, prisms, Chain I with the next Jeweller's Orb, level 9 uncut, then Multishot II (tier 2: +2 bolts, -25% damage, -20% attack speed) if it ever gets a fourth socket.
 - With the first four, 5 bolts chain 7 times instead of 3: up to 40 hits per slash instead of 20. Each chain needs another enemy within about 6 metres, and the bolts only come from Ready Stance.
 - To test later: Echoing Strikes (tier 9, 11.2 second cooldown, needs a Frenzy Charge). Charged Slash is tagged Strike, but whether the afterimages throw bolts is unconfirmed.
+
+## Level 10 uncut spirit gem → Attrition (2026-12-20)
+Cut a 4th spirit gem, don't upgrade. **Attrition 10** goes on set I (replacing Arcane Parry) and set III. Needs character level 36, 37 Str and 37 Dex.
+- Attrition 10: 1% more hit damage per second against a Rare or Unique, up to 49%, and Culling Strike at 36 seconds (PoB data). By hand, about +10% averaged over 20 seconds and +30% over 60. The sim doesn't model it.
+- Upgrades compared: War Banner 6 → 10 only gains area (radius 47 → 51). Arcane Parry 5 → 10: wave 158% → 217%, mana leech 6% → 7%. Herald of Thunder 6 → 10: bolts 47% → 62%, but it needs 65 Dex (RF has 57).
+- Spirit per set (30 each, 61 total): I = War Banner + Attrition; II = War Banner + Herald of Thunder; III = War Banner + Attrition, which also suits the proposed two-handed bleed set.
+- Cost: Arcane Parry's 4 seconds of mana leech after a parry. Put it back in set I if mana runs dry on bosses.
+- Unverified: whether Attrition's bonus carries across weapon swaps, and whether it raises bleed size. RF hasn't confirmed Herald of Thunder is lit in set II, which would prove Spirit is counted per set.
