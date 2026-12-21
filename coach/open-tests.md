@@ -16,6 +16,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
 | 13 | Does Blood Stance count as Ready Stance? | Parry, Bloodied Blade, Sword Slash, about 15 times, and watch for a repeated Sword Slash. Spirit of Daresso gives a 20% chance from Ready Stance only | About half of Balanced's boss gain (+142% or +67%), and whether Initiative or Flash Storm is the better buy. **Run it before milestone M2 (about level 55)** |
+| 16 | Intimidate bound to set 2 only, cast before the parry | Set 2's Ruin mastery should empower one more attack, and Parry swaps back to set 1 before anything else. Check that the empowers last until the boss swings, and whether Parry uses one up | Whether Intimidate moves to set 2 only. Cast after the parry from set 2, it would swap sets between Bloodied Blade and Sword Slash, so don't |
 | 15 | Does Echoing Strikes copy Charged Slash's spin and bolts? | Cut it from a spare level 11 uncut skill gem into Mortar Cannon's slot. Blade Conduit, hold Bloodied Blade, Rending Dash, Echoing Strikes, Charged Slash. Watch for extra spins and bolts, then try a lone rare | Whether Frenzy gets a real use in packs |
 
 ## Numbers to look up in game
