@@ -256,3 +256,12 @@ RF is cutting Herald of Blood 10 now, in place of Arcane Parry. **Supports: Magn
 - The supports don't change the 16% bleed bonus, so they only help clear.
 - **Attributes at level 40:** Str 68, Dex 64, Int 27. There were 14 red supports, which need 70 Str, so one may be disabled. After this swap it's 13 reds (65). Room for about 6 more greens and 3 more blues, counting Magnified Area I.
 - Level 40 layout in the save: Sword Slash 10 [Close Combat I, Brutality II, Rapid Attacks I], Bloodied Blade 10 [Rapid Attacks I, Rage I, Brutality II], Charged Slash 10 [Lightning Attunement, Elemental Armament II, Volt], Blade Conduit 9 [Elemental Armament II, Elemental Penetration], Rending Dash 10 [Brutality II, Cooldown Recovery I], Intimidate 9 [Raging Cry, Tireless], War Banner 9 [Magnified Area I, Prolonged Duration I], Herald of Thunder 6 [Elemental Armament I], Parry 10 [Steadfast I, Brutality I].
+
+## 102 Spirit layout (level 42 save, 2026-12-21 00:17)
+**All sets: War Banner + Herald of Blood + Herald of Thunder** (90 of 102). RF owns all three. Both Heralds matter most in set II, where packs die. This replaces the earlier per-set lists.
+- Herald of Blood 10 has no supports in this save: add Brutality I (from Arcane Parry; 13 reds need 65 Str, RF has 68) and Magnified Area I. Herald of Thunder has room for Lightning Attunement next to Elemental Armament I.
+- Arcane Parry stays out, and Clarity isn't needed. In the sim, endless mana adds 0% to the boss loop and at most about 2% over 10 to 40 seconds with Blade Conduit and Intimidate woven in (274 mana, 20.8 a second).
+- On fast bosses the third slot adds almost nothing.
+- At 110 Spirit: Deadly Herald on Herald of Blood (+20 Spirit, +33% explosion hit).
+- Next uncut spirit gem: Combat Frenzy for set I, only for bosses over 20 seconds, with Pin on Rending Dash. RF has 64 Dex: level 9 needs 57, level 10 needs 65.
+- Without Blood Hide (42 Spirit), about 60 is left: War Banner + Herald of Blood. That makes Titanrot workable for physical bosses.
