@@ -147,6 +147,40 @@ The idea: set III holds a two-handed sword and runs **the same sword skills**, b
   - Set I's bleed nodes lose value, so move set I toward hit damage (Initiative, Spirit of Daresso).
   - Combat lab can model it once a two-hander save exists. Its sim already has one active bleed and per-skill supports.
 
+### Perforate in set III: a second job, not a replacement (RF's question, 2026-12-21)
+**What changes with a two-hander** (PoB `act_str.lua`, **verified**):
+- Every part of Perforate has "20% less damage while dual wielding", and a two-hander removes that.
+- With a two-handed weapon, the drill's area is doubled.
+- The drill hits every 0.15s for 29% (gem level 9), with a 100% chance to Bleed and **400% more Bleeding magnitude**. So each drill hit bleeds like a 145% hit.
+- Used from Ready Stance, it skips straight to the drill.
+- In Blood Stance, the drill's first hit also releases a Blood Nova: 155% per wave, which inflicts Bleeding.
+
+**Bleed size**, as % of a one-hander's hit. Only the strongest bleed counts. Set III multipliers are about 1.46 (two-handed base) × 1.35 (Heavy Swing) × about 1.3 (two-handed nodes), roughly 2.56 in total:
+
+| Bleed source | Needs | Bleed size |
+|---|---|---|
+| Set III Sword Slash blood wave | A Blood Stance, which means a parry (or Blood Rage) | 237% × 2.56 ≈ **607%** |
+| Set III Perforate drill | Nothing: any time, any phase | 145% × 2.56 ≈ **371%** |
+| Set I Sword Slash blood wave (today's main bleed) | A Blood Stance | 237% |
+| Set I Perforate drill (dual wield) | Nothing | 145% × 0.8 ≈ 116% |
+
+**Verdict:**
+- **It doesn't beat Sword Slash for the snapshot.** The blood wave from a parry still sets a bleed about 1.6× bigger, so keep Sword Slash as Concept A's payoff.
+- **It does earn a distinct job: the no-parry bleed.** When a boss isn't swinging in melee (ranged phases, bosses you can't parry, or the gap after an 8-second bleed runs out), set III Perforate sets a bleed about 1.6× bigger than today's main one, with no parry and no Blood Stance.
+- That's the job it never had in the dual-wield sim. There it was a filler competing with Sword Slash, and it carried the 20% penalty.
+
+**Setup:**
+- Bind Perforate to set III only. It's one gem, so its supports apply in whichever set it fires from.
+- Supports: Heavy Swing and Brutality II. **Ancestral Crescendo** (tier 5, blue) boosts the drill, which is its Final Strike. Meta Perforate builds run it, but it costs 5 Int you'd have to find.
+- **Retaliate I** isn't the stun angle you'd want. It gives more damage while *you* have Heavy Stun buildup, so it only pays off when you're taking hits. Drop it.
+- The Heavy Stun angle is weak: stun builds from total damage, and the drill's many small hits don't beat Sword Slash's. Overwhelm's +15% stun buildup is a side bonus.
+
+**Cost:** it's a gem you own (level 6, cap 9 now). It competes with nothing in set III's passive pool, because it uses the same bleed and two-handed nodes as Concept A.
+
+**Tests:**
+1. Swing-free bleed: put Perforate on a boss from set III, then check that the bleed number beats set I's blood wave.
+2. Does a bleed from a set III drill survive the swap to set I? This is the same snapshot check as Concept A.
+
 ### Concept B: "Stormbreaker", the Shock snapshot set
 - **Job:** apply the strongest Shock before the parry.
   - Shock raises all damage taken, bleed included.
