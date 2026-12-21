@@ -266,6 +266,12 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - Essence of Ice (18 to 29 cold): +6.5% / +7%, or +3.4% / +4% at level 90. Brutality II halves elemental damage on Sword Slash and Bloodied Blade.
 - Essence of Haste (18% attack speed): +4% / +6%.
 - **Cutlass** (level 45) has 27% more base damage per second than Slaughter Blade, so a Magic Cutlass is the one to look for. The rare Torment Song (27% physical, 2026-12-21) was 7 to 8% behind both worn swords as it is, 2 to 3% behind with a Greater Storm Rune, and about 11% ahead only if an Exalted Orb lands flat physical.
+- **Maelström Sever, a Runic Shortsword, is the one to craft on** (RF pasted it, 2026-12-21; sim, level 52 save, in place of Viper Needle, boss / clear). Its base allows 2 sockets where the others get 1; it has none yet. It has 1 prefix and 3 suffixes, so two Exalted Orbs can only add prefixes. Both worn swords are finished: Viper Needle is full and Blood Beak is corrupted.
+  - As it is: -8% / -11%. Two Storm runes: -2% / +1%, a tie. Two Greater Storm: +2% / +6%. Two Greater Tempered: +5% / 0%.
+  - Two Storm runes and one middling prefix: % physical +26% / +19%, flat physical +8% / +7%, lightning +6% / +13%, cold +3% / +6%, accuracy -2% / +1%.
+  - All 21 pairs of prefixes with two Storm runes: 16 are over +10% with middling rolls, 6 with low rolls, none behind. Real odds aren't known.
+  - **Order:** Exalted Orbs first, sockets (Artificer's Orbs) and runes only if it lands well. It would cost Viper Needle's 27 life per kill for 19 mana per kill.
+- **Kopis** (level 51) is the strongest plain base RF can use now: 60 base damage per second and 8% crit, against Slaughter Blade's 49 and 5% (PoB data).
 - The big one is % physical: 97% adds +31% / +22%. So use Abrasion on a Magic sword that already has 85% or more. That pair alone beats Viper Needle by +26% / +15% on the same base with the same rune.
 
 ### Jewel
