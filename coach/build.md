@@ -164,8 +164,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Rings (2026-12-21, level 47): Apocalypse Grip and Wrath Eye.** All three pairs with Rune Nail are within about 1% boss damage, a tie. Apocalypse Grip carries 16 Intelligence: without it RF has 12 and the gems need 24. Wrath Eye carries 25% fire resistance and the leech. Rune Nail is the spare. Before replacing Apocalypse Grip, find 12 Intelligence elsewhere.
 
 ### Runes
-- The Storm Rune in Blood Beak is right: about +1.1% in the boss sim and +2.8% on Charged Slash over Lesser Iron.
-- Keep physical in Viper Needle. Storm there lowers Sword Slash and Bloodied Blade.
+- **In place now:** Storm in Blood Beak, Greater Storm in Viper Needle (RF's only greater rune so far, 2026-12-21). Both are fine until a Tempered or Greater Tempered turns up.
 - **Greater runes: Greater Tempered first, in both swords** (adds 9 to 12 physical damage). Sim, live save of 2026-12-21, against Storm in Blood Beak and Lesser Iron in Viper Needle. The Balanced tree gives the same order.
 
   | Rune | In Blood Beak: boss / clear | In Viper Needle: boss / clear |
@@ -187,7 +186,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 
 ## Defences: the build's weak side
 - At level 47: 851 life, low armour and evasion, resistances about 10 to 15% each. `now.py` shows resistances about 30 lower, because PoB always applies the endgame penalty.
-- The tree has almost no defence. The level 71 dual-sword build RF compared against has six defensive passives.
-- In order: resistances on the rings, boots and belt, which cost no passives; then Saqawal's Hide (3 points, first milestone of the plan). RF wants survivability as much as damage (`goals.md`), so the plan needs more than this.
+- The tree has almost no defence today. The level 71 dual-sword build RF compared against has six defensive passives.
+- In order: resistances on the rings, boots and belt, which cost no passives; then Saqawal's Hide and Talon, the first 4 points of the Balanced plan. The plan adds more later, but life has to come from gear (`endgame-plan.md`).
 - **Unclaimed on 2026-12-20:** the shrine in the Spires of Deshar (Act 2), +10% lightning resistance for good. Check that RF has taken it.
 - Sustain comes from Pit Fighter's leech, Conviction's leech on kill, and life per hit and per kill on the swords.
