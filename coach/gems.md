@@ -99,3 +99,17 @@ Fight sim, each version scored against the save as it is:
 Supporting Blade Conduit (Elemental Armament I + Rapid Attacks I) raises its hit from 677 to 812. Perforate now scores +6% when woven alone, the lowest of every weave (Bloodied Blade +21%, Blade Conduit +15%, Intimidate +14%, Charged Slash +12%, Rending Dash +8%), so it stays out.
 
 Remaining stash if Elemental Armament II and Lightning Attunement weren't cut yet: support 3 → Close Combat I; support 2 → Brutality II (Sword Slash); support 2 → Elemental Penetration on Blade Conduit in place of Rapid Attacks I (+1.5% in the earlier check, and the Int now allows it).
+
+## Final cuts (RF's last uncut supports: 3, 2, 2)
+RF didn't cut Elemental Armament II or Lightning Attunement. Spare supports owned: Brutality I ×2, Charge Profusion ×2, Infernal Empowerment, Life Leech I, Sharpened Blades, Vampirism (plus Retaliate I and Rapid Attacks I from Perforate).
+
+| Version (level 34 save, Perforate dropped) | Boss damage | Hits |
+|---|---|---|
+| Sword Slash Brutality I (owned) + Close Combat I | +18.0% | Sword Slash 694 |
+| Sword Slash Brutality II + Close Combat I | **+22.6%** | Sword Slash 729 |
+| + Blade Conduit Elemental Penetration in place of Rapid Attacks I | +21.9% (opener reshuffle), Blade Conduit woven +18% instead of +15% | Blade Conduit 812 → 1160 |
+| + Blade Conduit Elemental Armament II instead of I | +0.2% more | not worth it |
+
+- Support 3 → **Close Combat I** (Sword Slash).
+- Support 2 → **Brutality II** (Sword Slash). It's worth ~4% over the spare Brutality I.
+- Support 2 → **Elemental Penetration** (Blade Conduit, replacing Rapid Attacks I). Boss-neutral in the sim's opener, +43% on every Blade Conduit hit, which matters most for set II clear.
