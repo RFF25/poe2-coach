@@ -9,6 +9,7 @@ python now.py --fresh  download the character from GGG first
 python now.py --gear   add every mod on the worn gear
 ```
 It prints level, stats, attribute shortfalls, skills and supports, gear, passives by set, and what is missing from the plan's next milestone.
+- **NEXT POINT** comes first: the plan's next passive, the same as the app's top card. The log doesn't say which weapon set a point went to, so until the next save it assumes the planned one.
 - **Passives, level-ups, deaths and areas** come from the game log and are live to the second.
 - **Gear and gems** come from the save, so use `--fresh` when RF has just changed some. If a change is missing, it may need an area change in game first (unverified).
 - **Skill bindings** are in neither. PoB's save has set flags on each skill, but they are PoB's own defaults, not the game's. Ask RF.

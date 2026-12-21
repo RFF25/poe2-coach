@@ -18,6 +18,7 @@ PLAN = engine.REPO / 'coach/endgame-plan.json'
 POINTS = {'M1': 13, 'M2': 29, 'M3': 39, 'M4': 55}
 BUDGET = {0: 84, 1: 30, 2: 30, 3: 30}
 TEST = 'On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it.'
+BEFORE = {'M2': "Check in game whether Blood Stance counts as Ready Stance (test 13). About half this plan's boss gain rests on it, so ask the coach before spending here."}  # shown when a milestone's first point comes up
 WHY = {
     35743: 'Taken early because defence is the weak side.',
     62237: 'Taken early because defence is the weak side.',
@@ -67,7 +68,7 @@ def main():
             text += '. Pick what your gems are short of'
         return f"{info[n]['name']}{': ' + text if text else ''}{'. ' + WHY[n] if n in WHY else '.'}"
     plan = json.loads(PLAN.read_text(encoding='utf-8'))
-    plan['milestones'] = [dict(id=m, points=POINTS[m], label=label) for m, label, _ in assemble.STAGES]
+    plan['milestones'] = [dict(id=m, points=POINTS[m], label=label, **({'before': BEFORE[m]} if m in BEFORE else {})) for m, label, _ in assemble.STAGES]
     plan['passives'] = ([dict(node=n, set=s, milestone=None, note='Taken.') for n, s in sorted(taken.items()) if n in near]
                         + [dict(node=n, set=s, milestone=m, note=note(n)) for m, n, s in steps])
     PLAN.write_text(json.dumps(plan, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')

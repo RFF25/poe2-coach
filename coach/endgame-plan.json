@@ -11,7 +11,8 @@
   {
    "id": "M2",
    "points": 29,
-   "label": "about level 65"
+   "label": "about level 65",
+   "before": "Check in game whether Blood Stance counts as Ready Stance (test 13). About half this plan's boss gain rests on it, so ask the coach before spending here."
   },
   {
    "id": "M3",

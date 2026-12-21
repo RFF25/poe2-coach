@@ -1,0 +1,68 @@
+"""The next point must always be the plan's own next step."""
+import collections
+from datetime import datetime
+import json
+import unittest
+from xml.etree import ElementTree as ET
+import now
+import passive
+
+LIVE = passive.headless_sync.PLANNER / 'Builds/Live/Mithrilborne.xml'
+SAVED = datetime(2026, 12, 21, 12)
+PLAN = dict(milestones=[dict(id='M1', label='soon'), dict(id='M2', label='later', before='Run the test.')],
+            passives=[dict(node=1, set=0, milestone=None)] + [dict(node=n, set=s, milestone=m) for n, s, m in
+                      ((2, 0, 'M1'), (3, 0, 'M1'), (4, 2, 'M1'), (5, 1, 'M1'), (6, 0, 'M2'))])
+NEAR = collections.defaultdict(set)
+for a, b in ((passive.graph.START, 1), (1, 2), (2, 3), (1, 4), (3, 5), (3, 6)):
+    NEAR[a].add(b)
+    NEAR[b].add(a)
+INFO = {n: dict(name=f'Node {n}', kind='N' if n == 3 else 's', stats=[]) for n in range(1, 7)}
+
+def event(hour, kind, detail=''):
+    return datetime(2026, 12, 21, hour), kind, detail, 48
+
+class PassiveTests(unittest.TestCase):
+    def ask(self, taken, spare=0):
+        return passive.answer(PLAN, taken, NEAR, INFO, spare)
+
+    def test_follows_the_plan_and_names_the_destination(self):
+        a = self.ask({1: 0}, 2)
+        self.assertEqual((a['next']['node'], a['next']['set'], a['next']['toward'], a['spare']), (2, 'GLOBAL', 'Node 3', 2))
+        self.assertEqual([p['node'] for p in a['then']], [3, 4, 5, 6])
+        # Node 5 is planned for set 1 but doesn't connect until node 3 is taken.
+        self.assertEqual([p['node'] for p in a['sets']], [4])
+
+    def test_warns_when_a_milestone_starts(self):
+        self.assertEqual(self.ask({1: 0, 2: 0, 3: 0})['before'], '')
+        self.assertEqual(self.ask({1: 0, 2: 0, 3: 0, 4: 2, 5: 1})['before'], 'Run the test.')
+
+    def test_says_when_finished_or_cut_off(self):
+        done = self.ask({n: 0 for n in range(1, 7)})
+        self.assertEqual((done['next'], done['left']), (None, 0))
+        self.assertIn('complete', passive.lines(done)[1])
+        cut = self.ask({})  # node 1 was refunded, and everything else leans on it
+        self.assertEqual((cut['next'], cut['left']), (None, 5))
+        self.assertIn('refunded', passive.lines(cut)[1])
+
+    def test_the_log_moves_it_on_before_the_next_save(self):
+        known = {'a': 2, 'b': 1, 'c': 4}
+        log = [event(11, 'passive', 'c|Old'), event(13, 'passive', 'a|New'), event(13, 'passive', 'zz|Unknown'), event(14, 'refund', 'b|Gone')]
+        self.assertEqual(passive.caught_up({1: 0}, log, SAVED, {2: 0, 4: 2}, known), {2: 0})
+
+    def test_counts_levels_since_the_last_point(self):
+        self.assertEqual(passive.waiting([event(9, 'level'), event(10, 'passive'), event(11, 'level'), event(12, 'death'), event(13, 'level')]), 2)
+
+    @unittest.skipUnless(LIVE.exists() and now.TREE.exists(), 'needs the local tree and save')
+    def test_walking_the_real_plan_never_leaves_it(self):
+        plan = json.loads(now.PLAN.read_text(encoding='utf-8'))
+        near, info, _ = passive.tree()
+        taken = now.passives(ET.parse(LIVE).getroot())
+        wanted = [p for p in plan['passives'] if p['node'] not in taken]
+        for p in wanted:
+            a = passive.answer(plan, taken, near, info)
+            self.assertEqual((a['next']['node'], a['next']['set']), (p['node'], now.SETS[p['set']]))
+            taken[p['node']] = p['set']
+        self.assertIsNone(passive.answer(plan, taken, near, info)['next'])
+
+if __name__ == '__main__':
+    unittest.main()

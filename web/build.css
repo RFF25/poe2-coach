@@ -30,6 +30,16 @@
 #build th{color:var(--muted);font-weight:500}
 #build td:first-child,#build th:first-child{text-align:left}
 #older{color:var(--muted);border:1px solid var(--line);padding:.5em 1em}
+#nextPoint{margin-bottom:1.15em}
+#build #nextPoint h2{font-size:1.9em;margin:.3em 0 .1em}
+#build #nextPoint .nextNotes{color:var(--gold)}
+#build #nextPoint .spare{color:var(--mint);font-weight:600}
+#build #nextPoint .limits{margin:1em 0 0;color:var(--muted)}
+.setTag{font:600 12px/1.4 'Segoe UI',sans-serif;letter-spacing:.06em;color:var(--gold);border:1px solid #786141;border-radius:4px;padding:.15em .5em;margin-right:.6em;vertical-align:middle;white-space:nowrap}
+.points{list-style:none;padding:0;margin:0}
+.points li{padding:.4em 0;border-bottom:1px solid var(--line)}
+.points b{font-weight:600;color:#e6eded}
+.points small{display:block;font-size:.85em;color:var(--muted);margin-top:.15em}
 #nextUnlock{margin-bottom:1.15em}
 #nextUnlock h2{font-size:2.3em;margin:.3em 0 .1em}
 #build #nextUnlock .nextGain{font-size:1.5em;font-weight:600;color:var(--mint);margin:0}

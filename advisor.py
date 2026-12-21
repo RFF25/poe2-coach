@@ -13,6 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from trials import Trial
 from gamelog import LOG, location, parse
 import live_planner
+import passive
 import settings
 import whatif
 
@@ -312,6 +313,16 @@ def upcoming(request: Request, player: str):
         raise HTTPException(400)
     return whatif.upcoming(DOCS,player)
 
+@app.get('/api/passive')
+def next_point(request: Request, player: str):
+    if request.headers.get('x-advisor')!='compare' or not settings.NAME.fullmatch(player):
+        raise HTTPException(400)
+    # The plan belongs to one character.
+    found=passive.current(player) if player.lower()==live_planner.chosen().lower() else None
+    if not found:
+        raise HTTPException(404,'No plan for this character.')
+    return found
+
 @app.get('/health')
 def health():
     global last_request
@@ -322,7 +333,7 @@ def health():
 @app.get('/')
 @app.get('/{asset}')
 def files(asset: str='index.html'):
-    if asset not in ('index.html','app.js','style.css','dusk.svg','model.js','lab.js','lab.css','learning.js','insights.js','insights.css','play.js','play.css','whatif.js','whatif.css','survival.js','build.js','build.css','next.js'):
+    if asset not in ('index.html','app.js','style.css','dusk.svg','model.js','lab.js','lab.css','learning.js','insights.js','insights.css','play.js','play.css','whatif.js','whatif.css','survival.js','build.js','build.css','next.js','passive.js'):
         raise HTTPException(status_code=404)
     return FileResponse(ROOT/'web'/asset, headers={'Cache-Control':'no-cache',
         'Content-Security-Policy':"default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"})

@@ -221,6 +221,8 @@ def main(args=sys.argv[1:]):
         return 1
     root = ET.parse(live).getroot()
     print(name + (f'\n{problem}' if problem else ''))
+    import passive  # it needs this module first
+    print('\n'.join(passive.lines(passive.current(name))) + '\n')
     print(report(root, datetime.fromtimestamp(live.stat().st_mtime), events(name),
                  json.loads(PLAN.read_text(encoding='utf-8')), node_names(root.find('Build').get('className')),
                  '--gear' in args, checked=checks(name)))

@@ -76,7 +76,7 @@ const BuildPlan=(()=>{
     const now=data?.player&&key(ask());
     const head='<div class="labTitle"><h2>Build</h2><span class="mode">Calculated from your save</span><div class="grow"></div></div>';
     const wait='<section class="card"><h2>'+icon('clock')+'Working out your build…</h2><p>Testing skills, supports and passives together. This takes about a minute after each new save, and runs at low priority so it will not slow the game.</p></section>';
-    box.innerHTML=head+NextUnlock.card(data)+(!wanted?'<button id="older">Older analysis: rotation, passives and new skills</button>':shown===now&&report?draw(report):failed===now?html:wait);
+    box.innerHTML=head+NextPoint.card(data)+NextUnlock.card(data)+(!wanted?'<button id="older">Older analysis: rotation, passives and new skills</button>':shown===now&&report?draw(report):failed===now?html:wait);
     if(!wanted)$('older').onclick=()=>{wanted=true;show()};
     for(const b of box.querySelectorAll('[data-goal]'))b.onclick=()=>{tab=b.dataset.goal;paint()};
   }
@@ -103,9 +103,11 @@ const BuildPlan=(()=>{
       if(data?.player&&k!==key(ask()))load();
     }
   }
-  function show(){paint();load();NextUnlock.load(data?.player,paint)}
+  // The next point reads only the log and the save, so it can follow every logged change.
+  const point=()=>NextPoint.load(data?.player,paint);
+  function show(){paint();load();point();NextUnlock.load(data?.player,paint)}
   // Keep it ready in the background. The server answers from memory until the save or the enemy changes.
-  if(typeof window!=='undefined'){setInterval(()=>{load();NextUnlock.load(data?.player,paint)},30000);window.addEventListener('journal-ready',()=>setTimeout(()=>{load();NextUnlock.load(data?.player,paint)},4000),{once:true})}
+  if(typeof window!=='undefined'){setInterval(()=>{load();point();NextUnlock.load(data?.player,paint)},30000);window.addEventListener('journal-ready',()=>setTimeout(()=>{load();NextUnlock.load(data?.player,paint)},4000),{once:true});window.addEventListener('journal-ready',point)}
   return {show,verdict,merge,hint,pct};
 })();
 if(typeof module!=='undefined')module.exports=BuildPlan;

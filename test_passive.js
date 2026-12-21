@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict');
+const P=require('./web/passive.js');
+const p=(name,set='GLOBAL',toward='')=>({name,set,toward,note:'12% increased <Armour>'});
+const a={next:p('Armour','GLOBAL','Saqawal'),then:[p('Hide')],sets:[p('Stun','SET 2')],left:3,spare:2,stage:'M1, soon',before:''};
+assert.match(P.html(a),/<h2>Armour .*GLOBAL/);
+assert.match(P.html(a),/12% increased &lt;Armour&gt;.*On the way to Saqawal.*2 levels gained/);
+assert.match(P.html(a),/weapon set point.*SET 2/);
+assert.doesNotMatch(P.html({...a,next:p('Out','SET 1')}),/If you have a weapon set point/);
+assert.match(P.html({...a,before:'Run the test.'}),/First: Run the test\./);
+assert.match(P.html({...a,next:null}),/Ask the coach/);
+assert.match(P.html({...a,next:null,left:0}),/plan is complete/);
+assert.equal(P.card({player:'Someone'}),'');
+console.log('Next passive card passed.');

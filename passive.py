@@ -1,0 +1,114 @@
+"""The next passive point, read straight from coach/endgame-plan.json. Never a suggestion of its own.
+
+The save says what is taken. The game log adds what was taken or refunded since, so the answer moves on as soon as RF
+spends a point. now.py prints it and the app's Build tab shows it.
+"""
+from datetime import datetime
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+import sys
+from xml.etree import ElementTree as ET
+import headless_sync
+import now
+import settings
+
+sys.path.append(str(Path(__file__).resolve().parent / 'plan_search'))
+import graph
+
+THEN = 4  # points to show after the next one
+
+@lru_cache(maxsize=1)
+def tree():
+    """(neighbours, info, log id -> node). The log uses ids such as armour_and_evasion30_."""
+    near, info = graph.load()
+    text = now.TREE.read_text(encoding='utf-8').replace('\r\n', '\n')
+    known = {}
+    for nid, body in re.findall(r'\n\t\t\[(\d+)\]=\{\n(.*?)\n\t\t\}', text, re.S):
+        own = re.search(r'(?:^|\n)\t\t\tstringId="([^"]+)"', body)
+        if own:
+            known[own[1]] = int(nid)
+    return near, info, known
+
+def caught_up(taken, log, saved, planned, known):
+    """The save's passives plus the log's changes since. The log doesn't name the weapon set, so assume the planned one."""
+    taken = dict(taken)
+    for when, kind, detail, _ in log:
+        node = known.get(detail.partition('|')[0]) if when > saved and kind in ('passive', 'refund') else None
+        if node and kind == 'passive':
+            taken.setdefault(node, planned.get(node, 0))
+        elif node:
+            taken.pop(node, None)
+    return taken
+
+def waiting(log):
+    """Levels gained since the last point was spent."""
+    count = 0
+    for _, kind, _, _ in log:
+        count = 0 if kind == 'passive' else count + (kind == 'level')
+    return count
+
+def reachable(p, taken, near):
+    """A set's passive may lean on global ones and its own set, never on another set."""
+    return bool(near[p['node']] & ({n for n, s in taken.items() if s in (0, p['set'])} | {graph.START}))
+
+def goal(p, info, left, near):
+    """The next notable, keystone or jewel socket this passive leads to, following only planned nodes in the same set and milestone."""
+    path = [q['node'] for q in left[left.index(p):] if (q['set'], q['milestone']) == (p['set'], p['milestone'])]
+    reached = {path[0]}
+    for n in path[1:]:
+        if near[n] & reached:
+            reached.add(n)
+            if info[n]['kind'] in 'NKJ':
+                return info[n]['name']
+    return ''
+
+def about(p, info, left, near):
+    node = info[p['node']]
+    note = p.get('note', '').removeprefix(node['name']).lstrip('.: ')
+    return dict(node=p['node'], name=node['name'], set=now.SETS[p['set']], note=note,
+                toward='' if node['kind'] in 'NKJ' else goal(p, info, left, near))
+
+def answer(plan, taken, near, info, spare=0):
+    # Without a milestone it was already taken when the plan was written. Refunding one was RF's choice, so don't ask for it back.
+    left = [p for p in plan['passives'] if p['milestone'] and p['node'] not in taken]
+    ready = [p for p in left if reachable(p, taken, near)]
+    if not ready:
+        return dict(next=None, then=[], sets=[], left=len(left), spare=spare, stage='', before='')
+    first = ready[0]
+    stage = next(m for m in plan['milestones'] if m['id'] == first['milestone'])
+    after = [about(p, info, left, near) for p in left if p is not first][:THEN]  # writeplan.py checked that each connects in its turn
+    here = [p for p in ready if p['milestone'] == stage['id'] and p['set']]
+    sets = [about(next(p for p in here if p['set'] == s), info, left, near) for s in (1, 2, 3) if any(p['set'] == s for p in here)]
+    return dict(next=about(first, info, left, near), then=after, sets=sets, left=len(left), spare=spare,
+                stage=f"{stage['id']}, {stage['label']}", before=stage.get('before', ''))
+
+def current(name=None):
+    """The answer for the live character, or None without a save."""
+    name = name or settings.character() or headless_sync.live_planner.chosen()
+    live = headless_sync.PLANNER / 'Builds/Live' / f'{name}.xml'
+    if not live.exists():
+        return None
+    plan = json.loads(now.PLAN.read_text(encoding='utf-8'))
+    near, info, known = tree()
+    log, saved = now.events(name), datetime.fromtimestamp(live.stat().st_mtime)
+    planned = {p['node']: p['set'] for p in plan['passives']}
+    taken = caught_up(now.passives(ET.parse(live).getroot()), log, saved, planned, known)
+    return answer(plan, taken, near, info, waiting(log))
+
+def lines(a):
+    say = lambda p: f"{p['set']}: {p['name']} {p['node']}" + (f" (toward {p['toward']})" if p['toward'] else '')
+    if not a['next']:
+        return ['NEXT POINT', '  The plan is complete.' if not a['left'] else '  Nothing left in the plan connects. A planned passive was refunded.']
+    out = ['NEXT POINT' + (f" ({a['spare']} levels gained since the last one was spent)" if a['spare'] else ''), '  ' + say(a['next'])]
+    if a['before']:
+        out.append('  First: ' + a['before'])
+    if a['sets'] and a['next']['set'] == 'GLOBAL':
+        out.append('  With a weapon set point: ' + '; '.join(map(say, a['sets'])))
+    return out + ['  Then: ' + '; '.join(map(say, a['then']))]
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    found = current()
+    print('\n'.join(lines(found)) if found else 'No save. Run: python now.py --fresh')

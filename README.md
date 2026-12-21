@@ -5,7 +5,7 @@ A coach that knows the live character. Open a Claude Code session in this folder
 1. Before playing, double-click **Start Headless Sync.cmd**. It refreshes the character every 15 minutes while the game runs.
 2. `python now.py` prints the character right now: stats, gems, gear, passives by weapon set, and what is missing from the plan. `--fresh` downloads the character first, `--gear` adds item mods.
 
-Everything below is reference for the older dashboard and the engine setup. From the dashboard, RF uses the **Next unlock** card on the Build tab, which is where it opens.
+Everything below is reference for the older dashboard and the engine setup. From the dashboard, RF uses the **Next passive point** and **Next unlock** cards on the Build tab, which is where it opens.
 
 # Exile’s Advisor (the dashboard)
 
@@ -21,7 +21,9 @@ No automatic screen, keyboard, recording or clipboard monitoring occurs. Skill c
 
 ## Build
 
-**Next unlock** sits on top: the best support for the next third slot, for a swap today, and for the next fourth slot, with the gain on bosses, on packs or in life a second. `unlock.py` works it out about 30 seconds after each new save, keeps the answer in `.advisor/next-unlock.json`, and prints the same thing in a terminal. It leaves out anything RF lacks the attributes or Spirit for, and names the best of those separately.
+**Next passive point** sits on top. It repeats the next step in `coach/endgame-plan.json` and nothing else, including what a weapon set point would buy in each set. The save says what is taken and the game log adds points spent since, so it moves on within seconds. It doesn't ask for passives RF has refunded.
+
+**Next unlock** follows: the best support for the next third slot, for a swap today, and for the next fourth slot, with the gain on bosses, on packs or in life a second. `unlock.py` works it out about 30 seconds after each new save, keeps the answer in `.advisor/next-unlock.json`, and prints the same thing in a terminal. It leaves out anything RF lacks the attributes or Spirit for, and names the best of those separately.
 
 The rest of this tab opens with the **Older analysis** button, because it keeps one processor core busy for a minute or two after every area change.
 
