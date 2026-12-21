@@ -146,15 +146,14 @@ The path makes 54099 shared, so set II's Authority branch then costs 4 points (3
 - Keep set III's pool flexible with weapon-agnostic debuff nodes until the weapon is picked: Exposure/Slow ×2 → **Alchemical Oil** (+40% exposure effect), 3 points from 54282.
 - Reach decides the parked weapon comparison. Crossbow nodes are 1 to 4 points from the trunk. Crossbow Damage (3717) sits next to 55802, and Bolt Speed → Specialised Shots sits next to 63526. The nearest bow notable is 12 points away. If set III goes crossbow, it would re-take 55802 in its own pool. That's free while set III is the smallest set.
 
-**Set III pick: crossbow with Voltaic Grenade (2026-12-21).** One skill. Its blast makes every Lightning hit on the enemies it catches build Electrocution for a while, and Electrocuted enemies are locked in place. Charged Slash is 75 to 100% lightning and the swords add lightning, so the grenade turns existing damage into a lock. On bosses that's a damage window that doesn't depend on Parry; on packs it's crowd control. It's fire-and-forget: the next sword skill swaps back before the fuse pops. Crossbow nodes are 1 to 4 points from the trunk. Mastery: Pinpoint, for its 20% cooldown recovery.
+**Set III, revised (2026-12-21): no strong boss setup skill yet. Park it.** Measured in PoB against a level 35 boss:
+- **Electrocute (Voltaic Grenade, Electrocuting Arrow):** a boss's poise is base × 6 (unique), and × 3.13 more for map bosses. A Charged Slash hit carries about 150 lightning and builds about 0.8 to 2.4% Electrocute, so it takes 40 to 130 such hits. It won't proc on bosses, though it's fine on rares.
+- **Heavy Stun:** 0.7% per Sword Slash hit.
+- **Armour break (Armour Breaker, mace):** boss armour at level 35 is only 295, so breaking it adds about 5 to 10% to physical hits. That grows with monster armour later.
+- **Exposure:** bosses take 50% less exposure effect.
+- **Sulphite Grenade** (crossbow) would be the real answer. Its blast gives you 30% of damage as extra lightning and +15% all resistances. But it is Tier 0 in the gem data, which probably means it can't be cut from an uncut gem.
 
-Rejected:
-- **Bow (runner-up):** Electrocuting Arrow does the same job aimed at one target. But the nearest bow notable is 12 points away, and bows want Dex.
-- **Spear:** Disengage and Fangs of Frost consume Parried, which belongs to Bloodied Blade.
-- **Mace:** slow, and Armour Breaker only helps the physical half.
-- **2H sword:** the same sword skills as sets I and II, so no variety, and boss damage is set I's job.
-
-To check in play: whether bosses actually reach Electrocute. Their buildup is slower than packs'. If they rarely do, switch to the bow's Electrocuting Arrow.
+**Better use of the level 9 uncut skill gem:** Bloodied Blade, from level 6 to level 9. That's +20% per hit (159 → 190), on the skill that consumes Parried in set I and opens clears in set II. Charged Slash from 7 to 9 is +10% and Rending Dash from 7 to 9 is +13%.
 
 **~Level 65 target.** Global: the four 1-point nodes, the Daresso path, Unexpected Finesse, Saqawal's Hide and Prolonged Assault (~25 points). Set II: Adrenaline Rush, Movement Speed, Authority, Flash Storm, Spreading Shocks (~20 set slots). Set I: the Rare/Unique cluster, Cull the Hordes, Initiative and Grandstanding, filling the slots set II's growth pays for. This needs a set point cap of ~20, which the quest books should reach by then.
 
