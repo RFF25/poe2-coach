@@ -127,6 +127,12 @@ When the set point counter is full, skip the set lines and carry on with the glo
 
 PoB 0.26 leaves these skills' area flag blank, so the app's sim can't value area damage for them yet. That's a known gap.
 
+**Level 42 plan (2026-12-21, headless save at 00:17).** The Rare/Unique cluster, Cull the Hordes, the set II area route and the three lightning nodes are done. Sets I and II are level at 12 set points each. The Daresso path is taken up to Sword Damage 37963. Set III has 0 nodes, so 12 free slots are waiting on its weapon.
+1. **Global: finish Spirit of Daresso** (Jewel Socket 2491, then Daresso: 2 points), and socket a jewel. Charged Slash's spin is also a sword skill used from Ready Stance, so the echo helps clear too.
+2. **Global 1-pointers:** Sword Damage 38564 (next to the socket), Attack Damage 19223 and Melee Damage 53996. About +4% each.
+3. **Set points for clear:** set II takes **Ripping Blade** (59263, off 37963; up to +20% sword attack speed from kills), then **Heavy Blade** (27290, after 38564; up to +30% sword area from kills). These ramp with kills, which suits clearing. Set I's paired picks are weak, because its cluster is finished. Take the +5% Parried magnitude node (14572), then 57039 → Volatile Catalyst.
+4. **Global big nodes:** Unexpected Finesse (5 points, +16% in the level 30 sim), then the Ready Stance line from 56608 to **Initiative**. That's 7 points: +15% damage ×2 if you used a Ready Stance skill recently, +10% while Readied, and 5% of damage as extra physical. Both sets live in Ready Stance, and the level 30 sim scored it +14.7%. Prolonged Assault comes after.
+
 **Set I (boss), in order:** 52354 (Attack Damage vs Rare/Unique), then 6596 (Attack Speed vs Rare/Unique), then 35118 → **Cull the Hordes** (36341). After that, **Initiative** (7 points from 56608) or **Grandstanding** (3 points from 58109; Intimidate is in both sets, so weigh taking it globally).
 
 **Why not keep the whole trunk global and go Flash Storm first?** That works and costs the same once both branches are in. Through level ~65, with both branches, both layouts cost about 14 points. But the global trunk makes set II pay for Authority with 3 more points before set I needs them. Moving the two nodes now gets set II to Authority sooner, for the same points in the long run.
