@@ -32,7 +32,7 @@ The character import doesn't show bindings. Ask RF; don't infer them from the sa
 - Manifold Master turns 6 passive points into weapon set points. Sets 1 and 2 use them, so it pays for itself even if set 3 does nothing.
 
 ## Boss sequence
-**Before the fight (set 3):** place Mortar Cannon while walking in, then swap to set 1. Don't recast it mid-fight; that is break-even at best.
+**Before the fight (set 3):** place Mortar Cannon while walking in, then swap to set 1. Don't recast it mid-fight; that loses damage.
 
 **Opener:** Blade Conduit → **Parry** → Intimidate → **Bloodied Blade** → **Sword Slash**
 1. **Blade Conduit** leaves Shocked Ground under the boss while you wait for its swing.
@@ -81,9 +81,14 @@ Skip:
 - Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
 
 ## Set 3: what it is worth today
-- **Now:** Mortar Cannon with Explosive Grenade, placed once before the fight. About +7% boss damage (hand estimate).
+- **Now:** Mortar Cannon with Explosive Grenade, placed once before the fight. About **+1 to 4% boss damage** over 24 seconds today, about +1 to 2% with level 90 swords (level 47 save, 2026-12-21, PoB hits, timing by hand). The range is one grenade landing against all three.
+  - The older +7% was too high. PoB's data gives the totem's grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02.
 - **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21). It was the main reason to invest in the crossbow, at an estimated +25 to 30%.
-- **Open:** whether the crossbow still earns the slot. The plan revision compares it with other uses. The 12 grenade nodes already taken cost nothing extra while set 3 is the smallest set.
+- **Open, RF to choose:** keep the totem, or make set 3 a defensive sword set that Parry fires from. Measured on the balanced level 90 plan, against set 1:
+  - 18 free points, no refunds: about +31% toughness while in set 3. With the 12 grenade nodes refunded too (30 points): about +58%.
+  - It fits RF's opener: Parry (set 3), then Intimidate (bound to set 1) brings set 1 back before Bloodied Blade. Unverified in game.
+  - It frees the skill slots Mortar Cannon and its grenade use.
+  - Firing Blade Conduit from a third sword set instead: only about +1 to 2% boss damage.
 
 ## Node names for a Duelist
 Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortless Grace, 14572 and 57039 are Block and Parry Debuff Magnitude, 38779 is Stun Threshold.

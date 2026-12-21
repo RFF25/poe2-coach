@@ -112,7 +112,7 @@ PoB, level 47 gear, skill gems at 20/20%. Gains are against your current support
 | War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
 | Herald of Thunder | All sets | Elemental Armament I, Lightning Attunement | |
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
-| Mortar Cannon + Explosive Grenade | Set III | Explosive Grenade goes inside Mortar Cannon. Sulphite Grenade replaces it when found | |
+| Mortar Cannon + Explosive Grenade | Set III | Explosive Grenade goes inside Mortar Cannon. | |
 
 - **Sword Slash:**
   - Heavy Swing (the Ditzualist borrow) wins at 3 supports, but with 5 sockets Culling Strike II and Chaos Attunement beat it, even per use.

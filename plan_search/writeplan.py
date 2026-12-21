@@ -38,7 +38,7 @@ skills=[
  dict(id='Metadata/Items/Gems/SkillGemHeraldOfThunder',supports=[gid('Elemental Armament I'),gid('Lightning Attunement')],note='Set II.'),
  dict(id='Metadata/Items/Gem/SkillGemHeraldOfBlood',supports=[gid('Magnified Area II'),gid('Lightning Attunement')],note='Sets I and III.'),
  dict(id='Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena',supports=[gid('Clarity I')],note='All sets. Granted by Pit Fighter.'),
- dict(id='Metadata/Items/Gem/SkillGemExplosiveGrenade',supports=[],note='NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set III, needs the crossbow). Place the totem as you walk into a boss, swap back to swords. Swap in Sulphite Grenade if you find one.'),
+ dict(id='Metadata/Items/Gem/SkillGemExplosiveGrenade',supports=[],note='NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set III, needs the crossbow). Place the totem as you walk into a boss, swap back to swords.'),
 ]
 plan=dict(name='Mithrilborne - Exiles Advisor',author='Exiles Advisor',ascendancy='Duelist1',
   milestones=A['milestones'],passives=taken+passives,ascendancy_nodes=asc,skills=skills,

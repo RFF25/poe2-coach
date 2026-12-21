@@ -23,7 +23,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - What the passive tooltip leaves out: it doesn't list every skill a node affects. Compare gem tooltip damage between sets instead.
 
 ## Questions for RF
-- Does the crossbow stay in set 3 without Sulphite Grenade? Wait for the plan revision's comparison.
+- Does set 3 stay a crossbow totem, or become a defensive sword set for the parry? The comparison is in `build.md`, "Set 3".
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
 
