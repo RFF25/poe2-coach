@@ -111,18 +111,21 @@ Skip:
 2. Set point: I Attack Speed vs Rare/Unique (41171) | II Lightning Damage (54200, +12%)
 3. Set point: I Attack Speed vs Rare/Unique (6596) | II Lightning Damage (62323, +12%)
 4. to 7. Global 1-point nodes: Attack Damage (19223), Melee Damage (53996), Dual Wielding Damage (65424, then 63267). +3.7% each, both sword sets.
-8. Set point: I Cull the Hordes (36341, from 41171) | II Area Damage (59480, +10%), if the damage check below confirms Charged Slash takes area damage
+8. Set point: I Cull the Hordes (36341, from 41171) | II Area Damage (59480, +10%)
 9. to 15. Global: the Daresso path (8493 → … → Spirit of Daresso, 7 points).
 16. Set point: II Ripping Blade (59263, now next to 37963). Revisit set I's pick then: Initiative or Grandstanding.
 Then Unexpected Finesse, then Prolonged Assault.
 
 When the set point counter is full, skip the set lines and carry on with the global ones.
 
-**Open question: does "Attack Area Damage" reach Charged Slash? (2026-12-21)** PoB's data and poe2db both flag Charged Slash's slash and Ready Stance spin as area damage. The projectiles aren't. In game, the passive alt tooltip lists Sword Slash and Bloodied Blade for Area Damage, but not Charged Slash, even with Charged Slash bound to set II. That tooltip also lists no skills at all for the Attack Area nodes, so it seems to list only skills whose displayed damage changes. That makes it weak evidence either way.
+**Settled: "Attack Area Damage" does reach Charged Slash (2026-12-21).** RF's in-game check: Charged Slash's tooltip damage is 256 bound to set I and 290 bound to set II (+13%). The only unconditional damage set II adds is the +41% attack area damage. Set I's Conviction (Lucky physical) applies only to the quarter of the damage still physical, so the gain fits area damage applying. The passive alt tooltip just doesn't list it, and it lists no skills at all for area size nodes.
 
-The decisive check is to read Charged Slash's damage on its gem tooltip bound to set I, then bound to set II. Do the same for Bloodied Blade as a control, since it's known to take the +41% area damage. If Charged Slash gains about as much as Bloodied Blade in set II, area damage applies to it.
+**Charged Slash's damage split.** Measured in PoB on the level 33 save, per hit on one target: Ready Stance spin 200 (75% lightning), each projectile 97 (100% lightning; 5 projectiles that chain 3 times), plain slash 175. Bloodied Blade hits for 61 and 69 per part, so Charged Slash carries set II's clear.
+- **Tight pack, everything inside the spin:** the spin does about two thirds of the damage.
+- **Spread pack:** the projectiles reach further and do about 60%.
+- So it's roughly 50/50. Area damage and area size scale the spin (and Bloodied Blade). Lightning scales both halves, which is why the lightning line is set II's next buy. Keep the area route as taken.
 
-Until then, the lightning line goes first in set II, because it certainly hits Charged Slash. Area *size* (Attack Area, Authority) applies either way, since Charged Slash has the AoE tag.
+PoB 0.26 leaves these skills' area flag blank, so the app's sim can't value area damage for them yet. That's a known gap.
 
 **Set I (boss), in order:** 52354 (Attack Damage vs Rare/Unique), then 6596 (Attack Speed vs Rare/Unique), then 35118 → **Cull the Hordes** (36341). After that, **Initiative** (7 points from 56608) or **Grandstanding** (3 points from 58109; Intimidate is in both sets, so weigh taking it globally).
 
