@@ -408,3 +408,11 @@ Set III now holds a Bombard Crossbow ("Rage Core") with "Grenade Skills Fire an 
 **3. If the test passes:** 23373 → 23428 Grenade Damage; 55802 → 3717 → 35653 → Repeating Explosives (15% chance a grenade goes off twice); Grenadier (+1 cooldown use); Trained Turrets (+20% totem duration, 6 points).
 - **Don't take Utility Ordnance yet.** Its 80% reduced grenade damage kills Explosive Grenade. It's for when Sulphite arrives, since a buff grenade needs no damage.
 - Totem-presence notables (Fortified Location, Ramako's Solstice, Tawhoa's Cultivation) buff *you* while a totem is out. In set III that's only while you hold the crossbow, so they're near-worthless there.
+
+**Node names for a Duelist (2026-12-21).** Some nodes are "switchable" and have a different name and stats per class. This doc used the default (Mercenary) names in places. The stats quoted were already the Duelist ones. In game:
+- Volatile Catalyst (11037) is **Combatant**.
+- Feel no Pain (44836) is **Effortless Grace**.
+- 14572 and 57039 ("Cooldown Recovery Rate") are **Block and Parry Debuff Magnitude**.
+- 38779 ("Armour and Evasion") is **Stun Threshold**.
+
+`plan_build.py` now uses the class's names.

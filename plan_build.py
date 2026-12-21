@@ -28,6 +28,18 @@ for n in IMG:
     for v in list(G.get(n,())): G[v].discard(n)
     G.pop(n,None)
 src=sys.argv[1]; out=sys.argv[2]
+
+def use_class_names(cls):
+    """Switchable nodes carry per-class names and stats; the top-level name is the Mercenary one."""
+    for m in re.finditer(r'\n\t\t\[(\d+)\]=\{\n(.*?)\n\t\t\},', T, re.S):
+        b=m.group(2)
+        if 'isSwitchable=true' not in b: continue
+        o=re.search(r'\n\t\t\t\t'+cls+r'=\{(.*?)\n\t\t\t\t\}', b, re.S)
+        n=int(m.group(1))
+        if o and n in N:
+            nm_=re.search(r'\bname="([^"]*)"', o.group(1))
+            if nm_: N[n]['name']=nm_.group(1)
+            N[n]['stats']=[x.replace('\\n',' ; ') for x in re.findall(r'\[\d+\]="((?:[^"\\]|\\.)*)"', o.group(1).split('stats=')[1])] if 'stats=' in o.group(1) else N[n]['stats']
 tree=ET.parse(src); root=tree.getroot()
 spec=root.find('.//Spec')
 def ids(s): return {int(x) for x in s.split(',') if x}
@@ -38,6 +50,7 @@ for k in (1,2,3):
     if e is not None:
         for n in ids(e.get('nodes')): mode[n]=k
 level=int(root.find('Build').get('level'))
+use_class_names(root.find('Build').get('className') or 'Duelist')
 
 def route(mode,target,m):
     """Shortest path from the allocated tree to target, through nodes set m may use."""
@@ -78,9 +91,9 @@ NEXT=[  # (set, node, note)
  (2,29402,'Set II. Three "Electrocute Buildup"/Lightning nodes that all give +12% lightning damage. Scales both the Charged Slash spin (75% lightning) and its projectiles (100%).'),
  (3,29514,'Set III TEST. Cluster Bombs: +1 grenade per volley. Place Mortar Cannon from set III, count grenades, swap to set I, count again. Same count = set III passives stick to the totem.'),
  (3,20827,'Set III (defence trial). Parry and Intimidate bound to set III. Parried is consumed by the first Bloodied Blade hit, so these were worth 0% in set I (sim).'),
- (3,11037,'Set III (defence trial). Parried magnitude and block, live while you parry from set III.'),
+ (3,11037,'Set III (defence trial). Combatant: +15% Parried magnitude and duration (its 20% damage needs a shield). With Block and Parry Debuff Magnitude (57039), live while you parry from set III.'),
  (3,14865,'Set III (defence trial). Grandstanding: Intimidate 12% instead of 10% (about +1.8% while up), bigger warcry area.'),
- (3,44836,'Set III (defence trial). Feel no Pain: 20% stun threshold while you wait to parry.'),
+ (3,44836,'Set III (defence trial). Effortless Grace: 20% stun threshold while you wait to parry.'),
 ]
 TARGET=[
  (1,25619,'Set I. Sand in the Eyes: +9% attack speed. Its drawback only matters if you Blind (never use Flash Grenade with it).'),
