@@ -10,5 +10,6 @@ assert.doesNotMatch(P.html({...a,next:p('Out','SET 1')}),/If you have a weapon s
 assert.match(P.html({...a,before:'Run the test.'}),/First: Run the test\./);
 assert.match(P.html({...a,next:null}),/Ask the coach/);
 assert.match(P.html({...a,next:null,left:0}),/plan is complete/);
+assert.match(P.html({...a,free:[p('Desperate Times','SET 3')],old:['Grenade','Grenade']}),/Free now: 1 for set 3.*Desperate Times.*refund its 2 old passives: Grenade\./);
 assert.equal(P.card({player:'Someone'}),'');
 console.log('Next passive card passed.');

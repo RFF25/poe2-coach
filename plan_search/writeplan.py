@@ -1,8 +1,8 @@
 """Put an ordered tree into coach/endgame-plan.json. Ascendancy, skills and the Path of Building notes stay as they are there.
 
-  python plan_search/writeplan.py ORDERED.json [--third M2:354,21077]
+  python plan_search/writeplan.py ORDERED.json
 
-ORDERED.json comes from assemble.py. --third adds set 3 passives, which the search doesn't choose: they only help the totem.
+ORDERED.json comes from assemble.py. The search doesn't choose set 3, so its passives stay as they are in the plan.
 Every passive gets its game text as its note, plus the reason for the ones in WHY. Stops if anything doesn't connect.
 """
 import json
@@ -31,17 +31,17 @@ WHY = {
     20785: 'Ruby: critical damage, bleeding magnitude, sword or attack damage.',
     56978: 'Set 2 connects through this one. Pick the attribute your gems are short of.',
     54148: 'The longer bleed is what counts here.',
-    17026: 'Totem only. Stop here: Utility Ordnance (17303) next to it takes 80% off grenade damage.',
 }
 
 def main():
     near, info = graph.load()
-    taken = profiles.build('now')[1]
+    plan = json.loads(PLAN.read_text(encoding='utf-8'))
+    third = [p for p in plan['passives'] if p['set'] == 3]
+    # Set 3 passives the plan has dropped may still be on the character.
+    taken = {n: s for n, s in profiles.build('now')[1].items() if s != 3 or n in {p['node'] for p in third}}
     ordered = json.loads(Path(sys.argv[1]).read_text())
     steps = [(m, n, s) for m, n, s in ordered['steps']]
-    for a in sys.argv[3:]:
-        m, _, nodes = a.partition(':')
-        steps += [(m, int(n), 3) for n in nodes.split(',')]
+    steps += [(p['milestone'], p['node'], 3) for p in third if p['node'] not in taken]
     names = [s[0] for s in assemble.STAGES]
     steps.sort(key=lambda s: names.index(s[0]))
     again = [n for _, n, _ in steps if n in taken]
@@ -67,10 +67,10 @@ def main():
         if info[n]['kind'] == 'A' and n not in WHY:
             text += '. Pick what your gems are short of'
         return f"{info[n]['name']}{': ' + text if text else ''}{'. ' + WHY[n] if n in WHY else '.'}"
-    plan = json.loads(PLAN.read_text(encoding='utf-8'))
+    kept = {p['node']: p['note'] for p in third}
     plan['milestones'] = [dict(id=m, points=POINTS[m], label=label, **({'before': BEFORE[m]} if m in BEFORE else {})) for m, label, _ in assemble.STAGES]
     plan['passives'] = ([dict(node=n, set=s, milestone=None, note='Taken.') for n, s in sorted(taken.items()) if n in near]
-                        + [dict(node=n, set=s, milestone=m, note=note(n)) for m, n, s in steps])
+                        + [dict(node=n, set=s, milestone=m, note=kept.get(n) or note(n)) for m, n, s in steps])
     PLAN.write_text(json.dumps(plan, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 if __name__ == '__main__':

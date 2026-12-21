@@ -9,7 +9,8 @@ python now.py --fresh  download the character from GGG first
 python now.py --gear   add every mod on the worn gear
 ```
 It prints level, stats, attribute shortfalls, skills and supports, gear, passives by set, and what is missing from the plan's next milestone.
-- **NEXT POINT** comes first: the plan's next passive, the same as the app's top card. The log doesn't say which weapon set a point went to, so until the next save it assumes the planned one.
+- **NEXT POINT** comes first: the plan's next passive, the same as the app's top card. The log doesn't say which weapon set a point went to, so until the next save it assumes the planned one. **A fresh download can still be out of date inside** (2026-12-21: a 15:56 save missed a passive taken at 15:53), so it replays the last 3 hours of the log and the log wins. The rest of `now.py` trusts the save.
+- **FREE NOW** counts how far set 3 is behind the bigger sword set. Those passives cost nothing.
 - **Passives, level-ups, deaths and areas** come from the game log and are live to the second.
 - **Gear and gems** come from the save, so use `--fresh` when RF has just changed some. If a change is missing, it may need an area change in game first (unverified).
 - **Skill bindings** are in neither. PoB's save has set flags on each skill, but they are PoB's own defaults, not the game's. Ask RF.
@@ -80,7 +81,7 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 - **`weapon_set` numbering, from RF's in-game test:** 0 is set 3 (blue), 1 is set 1 (red), 2 is set 2 (green). Leave it out for a global node.
 - Start every passive note with SET 1, SET 2, SET 3 or GLOBAL. RF wants the set named, without colour words.
 - Write supports as `{"id": "..."}` objects.
-- Leave out Sword Slash (a weapon attack) and Mortar Cannon (a meta gem). The grenade carries a note instead.
+- Leave out Sword Slash (a weapon attack) and meta gems such as Mortar Cannon.
 - Don't add a `description` field.
 - The other two `.build` files there are RF's downloads. Don't touch them.
 

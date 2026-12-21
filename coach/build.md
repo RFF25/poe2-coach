@@ -9,16 +9,17 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 |---|---|---|---|
 | **1** | Dual swords | Bosses, rares and the parry | Conviction: Physical Damage with Hits is Lucky, Final Strikes can be performed twice, 20% of Blood Loss leeched on killing blow |
 | **2** | The same two swords | Packs | Ruin: Strikes deal Splash Damage, 1 Glory per kill, warcries Empower one more attack |
-| **3** | Bombard Crossbow "Rage Core" (grenade skills fire one more projectile) | Support: a grenade totem placed before the fight | Pinpoint is free to take (level 47) |
+| **3** | One sword and a tower shield, "Hate Bastion" | Emergency: block and heal when nearly dead | Consideration is free to take: +15% block chance, 10% increased Spirit |
 
 ### Which set each skill fires from
 | Skill | Bound to | Why |
 |---|---|---|
-| Parry | **Set 1 only** | It needs dual swords, so it can never share a set with the crossbow |
+| Parry | **Set 1 only** | It needs dual swords, and a tower shield grants Raise Shield instead |
 | Intimidate | Set 1 | Part of the boss sequence |
 | Bloodied Blade, Sword Slash, Charged Slash, Blade Conduit | Unbound | They fire from whichever sword set is in hand |
 | Rending Dash | Unbound | It culls, and Cull the Hordes is a set 1 passive, so on bosses it should fire from set 1 |
-| Mortar Cannon (Explosive Grenade socketed inside) | Set 3 only | |
+| Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
+| Mortar Cannon (Explosive Grenade socketed inside) | Nothing | It needs a crossbow, so it does nothing today. Its slot is free for something else |
 | War Banner, Herald of Blood, Herald of Thunder, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
 
 The character import doesn't show bindings. Ask RF; don't infer them from the save.
@@ -32,7 +33,7 @@ The character import doesn't show bindings. Ask RF; don't infer them from the sa
 - Manifold Master turns 6 passive points into weapon set points. Sets 1 and 2 use them, so it pays for itself even if set 3 does nothing.
 
 ## Boss sequence
-**Before the fight (set 3):** place Mortar Cannon while walking in, then swap to set 1. Don't recast it mid-fight; that loses damage.
+**Nearly dead (set 3):** hold Raise Shield, drink the life flask behind it, then use any set 1 or 2 skill to get back. Letting go of the shield doesn't leave set 3 by itself (RF).
 
 **Opener:** Blade Conduit → **Parry** → Intimidate → **Bloodied Blade** → **Sword Slash**
 1. **Blade Conduit** leaves Shocked Ground under the boss while you wait for its swing.
@@ -80,18 +81,38 @@ Skip:
 - The Rage cluster and Battle Trance: about 1.4% per point, only at full Rage.
 - Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
 
-## Set 3: fully open
-**Nothing is chosen, and nothing here is a recommendation.** Any weapon and any job can go here, within `goals.md`. RF wants to revisit it with fresh, creative ideas after the Balanced plan lands (2026-12-21). Until then the plan keeps today's totem setup as a placeholder.
+## Set 3: the shield, for now
+**RF made the shield the current set 3 on 2026-12-21, still open to other ideas.** Any weapon and any job can go here, within `goals.md`. The crossbow totem it replaced is kept whole under `parked_set3` in `endgame-plan.json`: its passives, mastery and skill.
+
+**In the plan:** 30 SET 3 passives, 20 in M1, 7 in M2, 3 in M4. All free alongside sets 1 and 2, none shared with them. Near death, with Hate Bastion and today's flask, against set 2 (15:56 save, sim plus hand sums for healing):
+
+| SET 3 points | Healing with the flask | Toughness |
+|---|---|---|
+| Set 2 as it is | 214 a second | |
+| 0 | 214 | +44% |
+| 5, to **Desperate Times** | 318 | +44% |
+| 10, with **Hard to Kill** and **Defiance** | 445 | +58% |
+| 20 (M1), with **Hale Heart** and **Heavy Drinker** | 650 | +58% |
+| 27 (M2), with **Knight of Tarcus** | 650 | +66% |
+| 30 (M4) | 650 | +68% |
+
+- **4 are free today with no refund:** sets 1 and 2 have 16 each, set 3 has 12. The free mastery isn't a point, so don't count it. More needs the 12 grenade passives refunded, which do nothing without the crossbow.
+- **The tougher version** of the last 20 gives +91% and 448 a second at M4. RF's use is healing up when nearly dead, so healing went first.
+- **What it can't fix:** a hit that kills from full life, attacks that can't be blocked, and being Heavy Stunned while blocking.
+- **Tested by RF (2026-12-21):** the life flask works with the shield up. It isn't part of the regular rotation, so how it feels matters less.
+- **Unverified:** whether set 3's flask passives count on a flask drunk there.
+
+### Other ideas measured
 
 Three ideas have been measured. They are reference data, not a shortlist (level 47 save, 2026-12-21; level 90 numbers use the Balanced plan):
 
 | Idea | Boss damage | Toughness | Skill slots | Unverified |
 |---|---|---|---|---|
-| Mortar Cannon with Explosive Grenade, placed once before the fight (**in place today**) | +1 to 4% over 24 seconds today, +1 to 2% at level 90 | none | Uses one: the grenade sits inside Mortar Cannon | Whether it keeps firing, and keeps set 3's passives, after a swap |
+| Mortar Cannon with Explosive Grenade, placed once before the fight (in place until 2026-12-21) | +1 to 4% over 24 seconds today, +1 to 2% at level 90 | none | Uses one: the grenade sits inside Mortar Cannon | Whether it keeps firing, and keeps set 3's passives, after a swap |
 | Dual swords with defensive passives; Parry fires from set 3, and Intimidate brings back set 1 | not scored | +31% over set 1 with 18 points, +58% with 30, only while in set 3 | Frees it | Whether the opener survives the swap |
 | Dual swords; Blade Conduit fires from set 3 | +1 to 2% | none | Frees it | Swapping back to set 1 costs a press |
 
-**Second round, from a blank page** (level 48 save, 2026-12-21). RF hasn't chosen. The coach recommends the shield.
+**Second round, from a blank page** (level 48 save, 2026-12-21).
 
 | Idea | What it adds | Costs | Unverified |
 |---|---|---|---|
@@ -103,23 +124,7 @@ Three ideas have been measured. They are reference data, not a shortlist (level 
 
 The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% fire and cold resistance. A crest or tower shield grants Raise Shield; a targe or buckler grants Parry instead.
 
-**The emergency version** (RF, 2026-12-21: intrigued by the shield as a rarely used button for when they're almost dead). Hold the shield, drink the flask, go back. 20 set 3 passives on Balanced M1, sim plus hand sums for healing:
-
-| In set 3, near death | Healing with the flask | 2% to 50% life | Toughness against set 2 |
-|---|---|---|---|
-| Set 2 as it is | 214 a second | 2.1 seconds | |
-| Shield, all toughness passives | 214 a second | 2.7 seconds | +120% |
-| **Shield, healing and toughness** | 525 a second | about 1 second | +96% |
-
-- **The first 5 need no refund:** set 3 has 12 of 17 points spent (15:56 save). They end at Desperate Times, which gives 60% more flask recovery with the small node before it, when drunk on low life, plus 1.5% of life per second.
-- **First 10 points, all SET 3 and all connected today:** Attribute 28370 and 7628, Life Regeneration on Low Life 23650 and 13562, **Desperate Times** 56616; Life Regeneration 11916, **Hard to Kill** 50609; Armour and Evasion 24009 and 34433, **Defiance** 32354. By hand they give about 445 healing a second.
-- **Then:** Backup Plan (36170, 53853), Life Flask 63725, 64757 and 16358, Inspiring Leader (64471, 28175, 48026, 20842, 4661).
-- **They take nothing from sets 1 and 2 or the global tree.** Set 3 fills up free to the size of the other two, 17 today. The cost is refunding the 12 grenade passives.
-- At level 90 with 30 points: 770 a second against 214 with the same flask, and toughness +41% near death.
-- **The freed skill slot:** Time of Need is steady healing in every set, not a rescue: 226 life every 8.9 seconds at gem level 12, on a timer RF can't trigger. It takes 30 of the 39 spare Spirit, so it rules out Vitality I.
-- **What it can't fix:** a hit that kills from full life, attacks that can't be blocked, and being Heavy Stunned while blocking.
-- **Tested by RF (2026-12-21):** the life flask works with the shield up. Letting go of Raise Shield leaves RF in set 3, so any set 1 or 2 skill is the way out. RF: it isn't part of the regular rotation, so how it feels matters less.
-- **Unverified:** whether set 3's flask passives count on a flask drunk there.
+**The freed skill slot:** Mortar Cannon's. Time of Need heals 226 life every 8.9 seconds at gem level 12 in every set, but takes 30 Spirit and RF has 4 free. Look again after Act 5's 40 Spirit.
 
 **Buying the shield** (RF asked for a very cheap rare, 2026-12-21; bought for 1 Regal and worn in set 3).
 - **Only pure Strength tower shields.** They grant Raise Shield, and RF's Strength covers them (48 to 69 at these levels). Targes and bucklers grant Parry. Crests need Intelligence RF doesn't have.
@@ -130,7 +135,6 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 - With 70 life and two resistances near 20%, set 3 is 42% tougher than set 2 on the 14:48 save, before any set 3 passives. A plain one is +18%.
 - `trade.py` doesn't cover this slot. The search was built by hand with its `link`: shield, rare, Strength 45 to 94, level up to 48, weighted sum at least 16.
 
-- **Points:** set 3 can hold up to 30 at level 90, free alongside sets 1 and 2. The 12 grenade passives taken now would need refunding to use all 30 on something else.
 - **The totem's older +7% was too high.** PoB's data gives its grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02. The range above is one grenade landing against all three. PoB hits, timing by hand.
 - **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21).
 

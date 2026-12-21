@@ -7,10 +7,10 @@ Chooses, orders and writes the passives in `coach/endgame-plan.json`. It uses th
 1. `search.py OUT_FOLDER --tough 0.4,0.75,1.0`: one tree per balance of damage and toughness. Three rounds take about 5 minutes. `--respec` also allows refunds.
 2. `compare.py NAME=FOUND.json ...`: today, the current plan and the found trees side by side.
 3. `assemble.py FOUND.json OUT.json --first M1:35743,62237`: orders a tree into milestones. Best value first leaves toughness and long chains until last, so pin what should come sooner. Score the result with `compare.py --stages OUT.json`.
-4. `writeplan.py ORDERED.json --third M2:17026`: checks every connection and the point budget, then replaces the passives in the plan. Update `coach/endgame-plan.md` to match.
+4. `writeplan.py ORDERED.json`: checks every connection and the point budget, then replaces the passives in the plan. Update `coach/endgame-plan.md` to match.
 
 `engine.lua` and `engine.py` keep one engine session open and score trees. `profiles.py` turns the save into the characters a plan is judged on. `graph.py` is the passive tree.
 
-`balanced-order.json` is the order behind the current plan: `search.py --tough 0.4,1.0,1.5` and `--tough 0.6,0.75` on the 12:46 save of 2026-12-21, tree 0.75, then `assemble.py --first M1:35743,62237 M2:49618,23227,33216,56978 M3:4661` and `writeplan.py --third M2:17026,354,21077,53895`.
+`balanced-order.json` is the order behind the current plan: `search.py --tough 0.4,1.0,1.5` and `--tough 0.6,0.75` on the 12:46 save of 2026-12-21, tree 0.75, then `assemble.py --first M1:35743,62237 M2:49618,23227,33216,56978 M3:4661` and `writeplan.py`. Set 3 was chosen by hand and by a separate healing search, and `writeplan.py` leaves it alone.
 
 What it can't see: mana, Intimidate's shockwaves, Spirit of Daresso, and the grenade totem. It assumes Blood Stance counts as Ready Stance.

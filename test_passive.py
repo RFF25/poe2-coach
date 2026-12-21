@@ -44,10 +44,30 @@ class PassiveTests(unittest.TestCase):
         self.assertEqual((cut['next'], cut['left']), (None, 5))
         self.assertIn('refunded', passive.lines(cut)[1])
 
+    def test_set_3_catches_up_for_free(self):
+        plan = dict(PLAN, passives=PLAN['passives'] + [dict(node=7, set=3, milestone='M1'), dict(node=8, set=3, milestone='M1')])
+        near = collections.defaultdict(set, {n: set(v) for n, v in NEAR.items()})
+        for a, b in ((1, 7), (7, 8), (1, 9)):
+            near[a].add(b)
+            near[b].add(a)
+        info = INFO | {n: dict(name=f'Node {n}', kind='s', stats=[]) for n in (7, 8, 9)}
+        a = passive.answer(plan, {1: 0, 4: 2}, near, info)
+        self.assertEqual(([p['node'] for p in a['free']], a['old'], a['next']['node']), ([7], [], 2))
+        # Node 9 is an old set 3 passive the plan has dropped. It fills the room until RF refunds it.
+        a = passive.answer(plan, {1: 0, 4: 2, 9: 3}, near, info)
+        self.assertEqual((a['free'], a['old'], [p['node'] for p in a['sets']]), ([], ['Node 9'], [7]))
+        self.assertIn('refund the 1 old', '\n'.join(passive.lines(a)))
+
+    def test_a_free_set_3_passive_does_not_use_up_a_level(self):
+        self.assertEqual(passive.waiting([event(9, 'level'), event(10, 'passive', 'third|Free')], {'third'}), 1)
+
     def test_the_log_moves_it_on_before_the_next_save(self):
         known = {'a': 2, 'b': 1, 'c': 4}
-        log = [event(11, 'passive', 'c|Old'), event(13, 'passive', 'a|New'), event(13, 'passive', 'zz|Unknown'), event(14, 'refund', 'b|Gone')]
+        log = [event(8, 'passive', 'c|Old'), event(13, 'passive', 'a|New'), event(13, 'passive', 'zz|Unknown'), event(14, 'refund', 'b|Gone')]
         self.assertEqual(passive.caught_up({1: 0}, log, SAVED, {2: 0, 4: 2}, known), {2: 0})
+
+    def test_the_log_beats_a_save_that_was_already_old_when_downloaded(self):
+        self.assertEqual(passive.caught_up({1: 0}, [event(11, 'passive', 'a|New')], SAVED, {2: 0}, {'a': 2}), {1: 0, 2: 0})
 
     def test_counts_levels_since_the_last_point(self):
         self.assertEqual(passive.waiting([event(9, 'level'), event(10, 'passive'), event(11, 'level'), event(12, 'death'), event(13, 'level')]), 2)

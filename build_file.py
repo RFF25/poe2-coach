@@ -94,7 +94,8 @@ def write_pob(plan, save, out):
         pass  # ascendancy choices are listed in the Notes tab; PoB needs the variant picked by hand
     level = root.find('Build').get('level')
     specs = []
-    cur = dict(mode)
+    planned = {p['node'] for p in plan['passives']}
+    cur = {n: s for n, s in mode.items() if s != 3 or n in planned}  # set 3 passives the plan has dropped
     notes = {}
     for m in plan['milestones']:
         for p in plan['passives']:

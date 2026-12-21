@@ -12,7 +12,7 @@ How to play it is in `build.md`. The goals are in `goals.md`. Swords do the core
 - **About half the boss gain rests on one unchecked thing: does Blood Stance count as Ready Stance?** An online database says yes. If it doesn't, the boss gain at level 90 is **+67% instead of +142%**. Clear and toughness don't change. The in-game test is number 13 in `open-tests.md`. **Run it before M2.**
 - **Bloodied Blade's mana cost has no fix yet**: about 154 of 500 mana at level 90.
 - **The biggest physical hit RF survives barely moves**: +4% in set 1 at M4. Passives here add armour, evasion and resistances. Life has to come from gear.
-- **Set 3 is fully open.** The totem and its 12 passives are a placeholder until RF revisits it. See "Set 3" in `build.md`.
+- **Set 3 is the shield for now** (RF, 2026-12-21), and still open to better ideas. See "Set 3" in `build.md`.
 
 ## What the tree is worth
 Against the passives RF has now. Level 90, a level 83 boss, fair level 90 gear and the planned supports (all assumed). Boss is the fight sim, clear is set 2 on packs, toughness is the average of the four biggest hits and the hit pool, half with resistances short of the cap and half with better gear.
@@ -32,7 +32,7 @@ At M4, in set 1: biggest physical hit 2,089 to 2,178, fire 3,661 to 5,078, light
 ## Points
 - **Level 90 gives 114 points:** 89 from levels, 24 from quests, 1 from the ascendancy. The plan uses all of them: 84 GLOBAL plus 30 set points.
 - **Each set caps at 30:** 24 from quests plus Manifold Master's 6. One set point buys a node in every set, so only the biggest set costs anything.
-- **Taken at level 48:** GLOBAL 43, SET 1 16, SET 2 16, SET 3 12. No refunds in this plan. Letting the search refund anything gained under 1%.
+- **Taken at level 48:** GLOBAL 43, SET 1 16, SET 2 16, SET 3 12. The only refund in this plan is set 3's 12 old grenade passives. Letting the search refund anything gained under 1%.
 
 ## The tree, by milestone
 Take them in this order; each one connects when its turn comes. Notables are bold.
@@ -41,6 +41,7 @@ Take them in this order; each one connects when its turn comes. Notables are bol
 - **GLOBAL** (9): Armour and Evasion 59281, Armour and Evasion 1221, **Saqawal's Hide** 35743, **Saqawal's Talon** 62237, Bleeding Damage 21721, Attack Damage against Bleeding Enemies 55066 and 19796, Dual Wielding Damage 63267, Attack Damage 19223.
 - **SET 1** (4): **Bleeding Out** 18308 (needs the bleeding nodes above), Attribute 51048, Critical Hit Damage 33946, Critical Hit Damage against Bleeding Enemies 57227.
 - **SET 2** (2, free alongside set 1's): Electrocute Buildup 4046 and 29402. Both are lightning damage for a Duelist.
+- **SET 3** (20, free alongside): Attribute 28370 and 7628, Life Regeneration on Low Life 23650 and 13562, **Desperate Times** 56616; Life Regeneration 11916, **Hard to Kill** 50609; Armour and Evasion 24009 and 34433, **Defiance** 32354; Attribute 41646 and 48670, Life Regeneration 11329 and 48035, **Hale Heart** 15374; Attribute 51299, Flask Duration 7922, Life Flask Recovery 45962 and 48589, **Heavy Drinker** 15617. The first 4 need no refund.
 
 Saqawal's pair comes first because defence is the weak side. By damage per point it would come last.
 
@@ -49,7 +50,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 - **GLOBAL** (9): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Attribute 56978.
 - **SET 1** (7): Bleeding Damage 65322, 58718 and 35015, **Slicing Stance** 33216, Physical Damage 33613, Non-Damaging Ailment Effect 23259, **Tainted Strike** 22864.
 - **SET 2** (9): Attribute 21274, Deflection 24963 and 32555, **Brinerot Ferocity** 9535, Deflection 42169, **Redblade Discipline** 61309, Armour and Evasion 1019 and 45037, **Insulated Treads** 9736.
-- **SET 3** (4, free): Grenade Cooldown 17026, 354 and 21077, Grenade Fuse Duration 53895. Skip these if set 3 has changed by then.
+- **SET 3** (7, free): Armour applies to Elemental Damage 61657, 17750 and 658, **Knight of Tarcus** 1861; Armour and Evasion 36170, **Backup Plan** 53853, Armour and Evasion 14394.
 
 ### M3: about level 75
 - **GLOBAL** (10): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, **Master of the Arena** 55483, **Jewel Socket** 20785, **Inspiring Leader** 4661, Readied Stance Damage 16234.
@@ -60,16 +61,12 @@ Inspiring Leader gives +25% to all elemental resistances while War Banner stands
 - **GLOBAL** (13): Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, Dual Wielding Damage 65424, Melee Damage 53996, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442, Critical Damage while Readied 38663.
 - **SET 1** (3): Fire Damage 52746, **Smoke Inhalation** 54148 (for the longer bleed), Bleeding Duration 62194.
 - **SET 2** (3): Armour and Evasion 21438, **Strong Chin** 10998, **Path of the Renegade** 51850.
+- **SET 3** (3, free): Armour applies to Elemental Damage 65324, **Knight of Izaro** 9863, Armour and Evasion 49280.
 
 ### Links to keep
 - SET 2's whole defence line hangs on GLOBAL 56978 and SET 2 21274. Don't refund either.
 - SET 1's Bleeding Out hangs on the GLOBAL bleeding-enemy nodes.
 - The whole Initiative group, and 38663, hangs on GLOBAL 2864.
-
-### Set 3's open points
-Set 3 could hold 30 for free and uses 16. The last 14 are open on purpose:
-- **Volatile Grenades** (17882) and **Trained Turrets** (57785) from the old plan no longer connect. They relied on 21274 being GLOBAL, and it is now in SET 2.
-- What is left for the totem is far away and small. Anything spent there would need refunding if RF turns set 3 into something else.
 
 ## Attributes
 The seven attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 80 Strength, 80 Dexterity and 40 Intelligence. On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
@@ -79,7 +76,7 @@ Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points,
 
 | When | Node | Why |
 |---|---|---|
-| Now, free | **SET 3 mastery: Pinpoint** (49122) | +20% cooldown recovery for the totem. Unverified: whether the totem keeps it after a swap |
+| Now, free | **SET 3 mastery: Consideration** (18262) | +15% block chance and 10% increased Spirit. The Spirit only counts in set 3, so don't spend it |
 | 3rd trial | Attack Damage (27144), Traditions of Combat (34566): choose **Karui** | +15% attack damage, then the culture choice |
 | 4th trial | **Karui Artefacts** (49874), Attack Speed (42459) | +200 life: about +20% toughness now, +10% at level 90. Attacks also gain physical damage from their life cost, and mana flasks grant Guard. +4% attack speed |
 
@@ -105,7 +102,6 @@ Unchanged from the first plan, and RF has no open skill slot, so nothing here ad
 | War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
 | Herald of Thunder | All sets | Elemental Armament I, Lightning Attunement | |
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
-| Mortar Cannon + Explosive Grenade | Set 3 | Explosive Grenade goes inside Mortar Cannon. | |
 
 - **Sword Slash:**
   - Heavy Swing (the Ditzualist borrow) wins at 3 supports, but with 5 sockets Culling Strike II and Chaos Attunement beat it, even per use.
@@ -146,8 +142,8 @@ Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds
 | Flash Storm, Lightning Rod | About 7% more clear, for 19% less boss damage and 10% less toughness (`decisions.md`). If test 13 fails they come back into play |
 
 ## Not verified
-- Tests 13, 5 and 6 in `open-tests.md`: Ready Stance, and whether the totem keeps firing and keeps set 3's passives.
+- Test 13 in `open-tests.md`: Ready Stance. And whether set 3's flask passives count behind the shield.
 - Milestone levels depend on when quest points arrive.
 - **The cap of 30 per set.** PoB warns that SET 1 and SET 2 are one over, because it adds the free mastery to that count, though its point total treats the mastery as free. If the game does stop at 29, leave out Bleeding Duration 62194 (SET 1) and Path of the Renegade 51850 (SET 2), and spend the point on GLOBAL.
 - The level 90 gear is an assumption: +560 life, about 800 armour and evasion, better swords. Re-run the search when real gear changes a lot.
-- Pinpoint and the Karui choice aren't in PoB's tree export. Pick them by hand in the planner.
+- Consideration and the Karui choice aren't in PoB's tree export. Pick them by hand in the planner.

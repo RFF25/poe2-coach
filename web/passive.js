@@ -14,6 +14,8 @@ const NextPoint=(()=>{
       '<p>'+safe(n.note)+'</p>'+(toward(n)?'<p class="nextNotes">'+safe(toward(n)[0].toUpperCase()+toward(n).slice(1))+'</p>':'')+
       (a.spare?'<p class="spare">'+a.spare+(a.spare>1?' levels':' level')+' gained since you last spent a point.</p>':'')+
       (a.before?'<p class="stale">First: '+safe(a.before)+'</p>':'')+
+      (a.free?.length?'<h3>Free now: '+a.free.length+' for set 3</h3><ul class="points">'+a.free.map(row).join('')+'</ul>':'')+
+      (a.old?.length?'<p class="nextNotes">To take more in set 3, refund its '+a.old.length+' old passives: '+safe([...new Set(a.old)].join(', '))+'.</p>':'')+
       (sets.length?'<h3>If you have a weapon set point</h3><ul class="points">'+sets.map(row).join('')+'</ul>':'')+
       '</div><div><h3>Then</h3><ul class="points">'+a.then.map(row).join('')+'</ul></div></div>'+
       '<p class="limits">From the Balanced plan: '+safe(a.stage)+'. '+a.left+' passives left.</p></section>';

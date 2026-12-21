@@ -57,12 +57,6 @@
    "note": "Taken."
   },
   {
-   "node": 3109,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
    "node": 3131,
    "set": 0,
    "milestone": null,
@@ -135,12 +129,6 @@
    "note": "Taken."
   },
   {
-   "node": 14602,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
    "node": 15855,
    "set": 0,
    "milestone": null,
@@ -183,18 +171,6 @@
    "note": "Taken."
   },
   {
-   "node": 23373,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
-   "node": 23428,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
    "node": 23702,
    "set": 1,
    "milestone": null,
@@ -213,20 +189,8 @@
    "note": "Taken."
   },
   {
-   "node": 29514,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
    "node": 35739,
    "set": 2,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
-   "node": 36169,
-   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -269,12 +233,6 @@
   {
    "node": 38564,
    "set": 0,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
-   "node": 38570,
-   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -357,20 +315,8 @@
    "note": "Taken."
   },
   {
-   "node": 47623,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
    "node": 47893,
    "set": 0,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
-   "node": 48429,
-   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -411,12 +357,6 @@
    "note": "Taken."
   },
   {
-   "node": 52274,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
    "node": 52354,
    "set": 1,
    "milestone": null,
@@ -447,12 +387,6 @@
    "note": "Taken."
   },
   {
-   "node": 54985,
-   "set": 3,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
    "node": 55802,
    "set": 1,
    "milestone": null,
@@ -479,12 +413,6 @@
   {
    "node": 58109,
    "set": 0,
-   "milestone": null,
-   "note": "Taken."
-  },
-  {
-   "node": 58714,
-   "set": 3,
    "milestone": null,
    "note": "Taken."
   },
@@ -645,6 +573,126 @@
    "note": "Critical Hit Damage against Bleeding Enemies: 15% increased Critical Damage Bonus against Bleeding Enemies."
   },
   {
+   "node": 28370,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 7628,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 23650,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Life Regeneration on Low Life: 15% increased Life Regeneration Rate while on Low Life."
+  },
+  {
+   "node": 13562,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Life Regeneration on Low Life: 20% increased Life Recovery from Flasks used when on Low Life."
+  },
+  {
+   "node": 56616,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Desperate Times: Regenerate 1.5% of maximum Life per second while on Low Life; 40% increased Life Recovery from Flasks used when on Low Life. The biggest single gain when you are nearly dead. Drink the flask from set 3."
+  },
+  {
+   "node": 11916,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Life Regeneration: Regenerate 0.2% of maximum Life per second."
+  },
+  {
+   "node": 50609,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Hard to Kill: 40% increased Flask Life Recovery rate; Regenerate 0.75% of maximum Life per second. Works whenever set 3 is in hand."
+  },
+  {
+   "node": 24009,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 34433,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 32354,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Defiance: 20% increased Armour and Evasion Rating; 80% increased Armour and Evasion Rating when on Low Life. Only counts in full on low life."
+  },
+  {
+   "node": 41646,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 48670,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 11329,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Life Regeneration: 10% increased Life Regeneration rate."
+  },
+  {
+   "node": 48035,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Life Regeneration: 10% increased Life Regeneration rate."
+  },
+  {
+   "node": 15374,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Hale Heart: 15% increased Life Recovery rate."
+  },
+  {
+   "node": 51299,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 7922,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Flask Duration: 10% increased Flask Effect Duration."
+  },
+  {
+   "node": 45962,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Life Flask Recovery: 20% increased Life Recovery from Flasks."
+  },
+  {
+   "node": 48589,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Life Flask Recovery: 20% increased Life Recovery from Flasks."
+  },
+  {
+   "node": 15617,
+   "set": 3,
+   "milestone": "M1",
+   "note": "Heavy Drinker: 30% increased Life Recovery from Flasks; Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery they apply."
+  },
+  {
    "node": 15182,
    "set": 0,
    "milestone": "M2",
@@ -795,28 +843,46 @@
    "note": "Insulated Treads: Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots; 25% increased Armour and Evasion Rating."
   },
   {
-   "node": 17026,
+   "node": 61657,
    "set": 3,
    "milestone": "M2",
-   "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills. Totem only. Stop here: Utility Ordnance (17303) next to it takes 80% off grenade damage."
+   "note": "Armour applies to Elemental Damage and Deflection: +5% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 5% of Evasion Rating."
   },
   {
-   "node": 354,
+   "node": 17750,
    "set": 3,
    "milestone": "M2",
-   "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills."
+   "note": "Armour applies to Elemental Damage and Deflection: +6% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 4% of Evasion Rating."
   },
   {
-   "node": 21077,
+   "node": 658,
    "set": 3,
    "milestone": "M2",
-   "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills."
+   "note": "Armour applies to Elemental Damage and Deflection: +6% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 4% of Evasion Rating."
   },
   {
-   "node": 53895,
+   "node": 1861,
    "set": 3,
    "milestone": "M2",
-   "note": "Grenade Fuse Duration: 15% reduced Grenade Detonation Time."
+   "note": "Knight of Tarcus: +20% of Armour also applies to Elemental Damage; 30% increased Presence Area of Effect; 15% increased Glory generation."
+  },
+  {
+   "node": 36170,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 53853,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Backup Plan: 20% increased Armour and Evasion Rating; 40% increased Evasion Rating if you have been Hit Recently; 40% increased Armour if you haven't been Hit Recently."
+  },
+  {
+   "node": 14394,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Armour and Evasion: +2% to Lightning Resistance; 8% increased Armour and Evasion Rating."
   },
   {
    "node": 64471,
@@ -991,6 +1057,24 @@
    "set": 1,
    "milestone": "M4",
    "note": "Bleeding Duration: 5% increased Bleeding Duration."
+  },
+  {
+   "node": 65324,
+   "set": 3,
+   "milestone": "M4",
+   "note": "Armour applies to Elemental Damage and Deflection: +5% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 5% of Evasion Rating."
+  },
+  {
+   "node": 9863,
+   "set": 3,
+   "milestone": "M4",
+   "note": "Knight of Izaro: +12% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 10% of Evasion Rating; 25% reduced Armour Break taken; Banner Skills have 15% increased Aura Magnitudes."
+  },
+  {
+   "node": 49280,
+   "set": 3,
+   "milestone": "M4",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
   }
  ],
  "ascendancy_nodes": [
@@ -1025,10 +1109,10 @@
    "note": "Taken. Set 2 mastery: Ruin (Strikes splash, Glory on kill, warcries empower one more attack)."
   },
   {
-   "node": 49122,
+   "node": 18262,
    "set": 3,
    "milestone": "M1",
-   "note": "Set 3 mastery, free: Pinpoint (20% cooldown recovery). Pick it now if set 3 has no mastery yet. Unverified: whether the totem keeps it after you swap back."
+   "note": "Set 3 mastery, free: Consideration (+15% block chance, 10% increased Spirit). Pick it now if set 3 has no mastery yet."
   },
   {
    "node": 27144,
@@ -1069,7 +1153,7 @@
     "Metadata/Items/Gem/SupportGemSteadfast",
     "Metadata/Items/Gems/SupportGemBrutality"
    ],
-   "note": "Set 1. Never set 3: Parry needs a sword, and set 3 holds the crossbow. Supports unchanged (not simmed)."
+   "note": "Set 1. Never set 3: it holds the shield, which grants Raise Shield instead. When nearly dead: hold Raise Shield, drink the life flask, then use any set 1 or 2 skill to get back. Parry's supports unchanged (not simmed)."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemIntimidate",
@@ -1139,12 +1223,124 @@
     "Metadata/Items/Gems/SupportGemClarity"
    ],
    "note": "All sets. Granted by Pit Fighter."
-  },
-  {
-   "id": "Metadata/Items/Gem/SkillGemExplosiveGrenade",
-   "supports": [],
-   "note": "NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set 3, needs the crossbow). Place the totem as you walk into a boss, swap back to swords."
   }
  ],
- "pob_notes": "Mithrilborne endgame plan: Balanced (Exile's Advisor, 2026-12-21). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 each for set 1 and set 2, 16 in set 3.\nSet 1: bosses (Sword Slash, Bloodied Blade, Parry). Set 2: packs (Charged Slash). Set 3: crossbow, Mortar Cannon with Explosive Grenade. RF decides set 3 later, so its last 14 points are open.\n\nBEFORE M2: check that Blood Stance counts as Ready Stance (test 13 in coach/open-tests.md). If it doesn't, take M3's global nodes first and ask the coach about the Initiative group. About half the plan's boss gain depends on it.\n\nNOT SOLVED: Bloodied Blade costs about 154 of 500 mana with its level 90 gems.\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set 3 mastery: Pinpoint (free).\n\nJEWEL SOCKET 20785: a Ruby with critical damage, bleeding magnitude, sword damage or attack damage.\n\nConfig: boss, enemy Bleeding on, and both \"Are you Readied?\" and \"Used a Skill from Ready Stance Recently?\" on.\n"
+ "pob_notes": "Mithrilborne endgame plan: Balanced (Exile's Advisor, 2026-12-21). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 in each weapon set.\nSet 1: bosses (Sword Slash, Bloodied Blade, Parry). Set 2: packs (Charged Slash). Set 3, for now: one sword and a tower shield, an emergency button. Hold Raise Shield, drink the life flask, go back to the swords.\n\nBEFORE M2: check that Blood Stance counts as Ready Stance (test 13 in coach/open-tests.md). If it doesn't, take M3's global nodes first and ask the coach about the Initiative group. About half the plan's boss gain depends on it.\n\nNOT SOLVED: Bloodied Blade costs about 154 of 500 mana with its level 90 gems.\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set 3 mastery: Consideration (free).\n\nJEWEL SOCKET 20785: a Ruby with critical damage, bleeding magnitude, sword damage or attack damage.\n\nConfig: boss, enemy Bleeding on, and both \"Are you Readied?\" and \"Used a Skill from Ready Stance Recently?\" on.\n",
+ "parked_set3": [
+  {
+   "name": "Crossbow grenade totem",
+   "why": "Set 3 until 2026-12-21. To bring it back, swap these in for the SET 3 passives, the mastery and the skill.",
+   "passives": [
+    {
+     "node": 3109,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 14602,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 23373,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 23428,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 29514,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 36169,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 38570,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 47623,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 48429,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 52274,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 54985,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 58714,
+     "set": 3,
+     "milestone": null,
+     "note": "Taken."
+    },
+    {
+     "node": 17026,
+     "set": 3,
+     "milestone": "M2",
+     "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills. Totem only. Stop here: Utility Ordnance (17303) next to it takes 80% off grenade damage."
+    },
+    {
+     "node": 354,
+     "set": 3,
+     "milestone": "M2",
+     "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills."
+    },
+    {
+     "node": 21077,
+     "set": 3,
+     "milestone": "M2",
+     "note": "Grenade Cooldown Recovery Rate: 15% increased Cooldown Recovery Rate for Grenade Skills."
+    },
+    {
+     "node": 53895,
+     "set": 3,
+     "milestone": "M2",
+     "note": "Grenade Fuse Duration: 15% reduced Grenade Detonation Time."
+    }
+   ],
+   "mastery": {
+    "node": 49122,
+    "set": 3,
+    "milestone": "M1",
+    "note": "Set 3 mastery, free: Pinpoint (20% cooldown recovery). Pick it now if set 3 has no mastery yet. Unverified: whether the totem keeps it after you swap back."
+   },
+   "skills": [
+    {
+     "id": "Metadata/Items/Gem/SkillGemExplosiveGrenade",
+     "supports": [],
+     "note": "NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set 3, needs the crossbow). Place the totem as you walk into a boss, swap back to swords."
+    }
+   ]
+  }
+ ]
 }
