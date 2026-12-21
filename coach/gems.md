@@ -42,11 +42,34 @@ Elemental Armament II with Lightning Attunement is a real pair: Attunement adds 
 
 Boss order to try: Blade Conduit (Shock + Shocked Ground) → Intimidate → Parry → Bloodied Blade → Sword Slash from Blood Stance, then the Bloodied Blade / Sword Slash loop with Intimidate and Blade Conduit on cooldown. Keep Charged Slash as the opener if Shocked Ground doesn't hold the Shock.
 
-## What to cut, in order
-1. Uncut skill gem 9 → **Blade Conduit**.
-2. Uncut support gem 2 → **Elemental Armament II** (for Sword Slash).
-3. Uncut support gem 1 or 2 → **Lightning Attunement** (a second copy, for Sword Slash).
-4. Uncut skill gems 7 to 9 → raise **Bloodied Blade** (6), then Intimidate (6), Charged Slash (7), Rending Dash (7).
-5. Leave War Banner and Arcane Parry for last. Their Spirit cost doesn't change, and the sim doesn't score them.
+## What to cut from RF's stash (2026-12-21)
+Stash: uncut skill gems 9, 9, 8, 6; uncut support gems 3, 3, 2, 2, 2; one Lesser Jeweller's Orb (sets a skill gem to 3 support sockets).
 
-Still to fill in from RF: which skills are bound to set II in game, and the uncut gems in the stash (type and level).
+**Rule found along the way:** each socketed support costs about 5 of its colour's attribute (the save's requirements match: 8 red supports = 40 Str, 6 green = 30 Dex). With 7 Int, Magnified Area I on War Banner is the only blue support you can run. Blue picks like Elemental Penetration need that slot.
+
+**Jeweller's Orb → Bloodied Blade, third support Brutality II.** Fight sim, against today's save:
+| Option | Boss damage |
+|---|---|
+| Recommended layout, no orb | +15.5% |
+| + orb on Bloodied Blade, Brutality II (hit 385 → 471) | **+20.9%** |
+| + orb on Blade Conduit, Elemental Penetration (War Banner gives up Magnified Area) | +17.0% |
+| Elemental Penetration replacing Rapid Attacks I on Blade Conduit, no orb | +17.0% (same, so this one doesn't need the orb) |
+| + orb on Blade Conduit, Cooldown Recovery I | +15.5% |
+Sword Slash comes from the weapon, not a gem, so the orb can't target it (Jeweller's Orbs work on skill gems; unverified for weapon skills). Bloodied Blade is core in both sets for the rest of the game.
+
+**Uncut skill gems**
+1. 9 → Blade Conduit (new).
+2. 9 → Bloodied Blade 6 → 9.
+3. 8 → Charged Slash 7 → 8. For bosses, Intimidate 8 and Charged Slash 8 are both worth about 1%, so the tie goes to set II's main clear skill, which the sim can't score.
+4. 6 → Galvanic Rounds (tier 5) for the set III crossbow: Shock from range. Nothing you own is below 6. Hold it instead if set III goes bow.
+
+**Uncut support gems**
+- 2 → Elemental Armament II (Sword Slash).
+- 2 → Lightning Attunement (Sword Slash).
+- 2 → Brutality II (Bloodied Blade's third socket).
+- 3 → Cooldown Recovery I on Rending Dash, replacing Sharpened Blades (+59% Rending Dash damage per PoB with Brutality; not checked in the fight sim).
+- 3 → hold, or Close Combat I if Sword Slash goes physical (below).
+
+**The elemental cost on Sword Slash.** At tier 3, the fight sim's best Sword Slash pair is Brutality II + Close Combat I, **+7% boss damage** over Elemental Armament II + Lightning Attunement. The recommendation stays elemental because of goal 3. To go physical instead: lvl 2 → Brutality II (a second copy), lvl 3 → Close Combat I, and skip Elemental Armament II and Lightning Attunement.
+
+**Not modelled yet:** Blood Beak (RF's new main hand: +1 to melee skills, high physical damage) isn't in a save. Re-check the Sword Slash choice once the sync picks it up, since more physical damage favours Brutality.
