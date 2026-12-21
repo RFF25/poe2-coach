@@ -1,77 +1,96 @@
-import json,collections
-exec(open('/home/user/full/graph.py').read())
-d=json.load(open('/home/user/full/target.json')); T={int(k):v for k,v in d['tree'].items()}; order=d['order']
-s0={int(k):v for k,v in json.load(open('/home/user/full/s0.json')).items()}
-DEFW=1.0
-glob=[];q1=[];q2=[];q3=[]
-for tag,m,r in order:
-    cost=len(r['path']) or 1
-    g=r.get('gain')
-    if tag=='dmg': ratio=g/cost
-    elif tag=='def': ratio=g*DEFW/cost
-    elif tag=='jewel': ratio=1.3
-    if m==0: glob.append(dict(tag=tag,rec=r,ratio=ratio,cost=cost))
-    else:
-        for p in r['path']:
-            item=dict(node=p,pick=r['pick'],ratio=(g or 0)/cost)
-            {1:q1,2:q2,3:q3}[m].append(item)
-# reorder global picks: best ratio among those connected to the tree so far
-cur={n for n,v in s0.items() if v==0}|{50986}
-pending=glob[:]; glob=[]
-while pending:
-    ok=[g for g in pending if any(nb in cur for nb in G[g['rec']['path'][0]])]
-    best=max(ok,key=lambda g:g['ratio'])
-    glob.append(best); pending.remove(best); cur|=set(best['rec']['path'])
-# merge, connectivity-aware for both global picks and set queues
-seq=[]; pts=0
-curG={n for n,v in s0.items() if v==0}|{50986}
-curS={1:{n for n,v in s0.items() if v==1},2:{n for n,v in s0.items() if v==2}}
-Q={1:q1[:],2:q2[:]}
-def conn(n,extra): return any(nb in curG or nb in extra for nb in G[n])
-def head(s):
-    for it in Q[s]:
-        if conn(it['node'],curS[s]): return it
-    return None
-while glob or Q[1] or Q[2]:
-    gok=[g for g in glob if any(nb in curG for nb in G[g['rec']['path'][0]])]
-    gbest=max(gok,key=lambda g:g['ratio']) if gok else None
-    h1,h2=head(1),head(2)
-    sr=(0.45*(h1['ratio'] if h1 else 0)+0.30*(h2['ratio'] if h2 else 0)) if (h1 or h2) else -1
-    gr=gbest['ratio'] if gbest else -1
-    if gbest and gr>=sr:
-        pts+=gbest['cost']; seq.append(('g',gbest,pts)); glob.remove(gbest); curG|=set(gbest['rec']['path'])
-    elif h1 or h2:
-        pts+=1; seq.append(('s',(h1,h2),pts))
-        for s_,h in ((1,h1),(2,h2)):
-            if h: Q[s_].remove(h); curS[s_].add(h['node'])
-    else:
-        raise SystemExit('stuck: '+str([g['rec']['name'] for g in glob])+str([i['node'] for i in Q[1]+Q[2]]))
-MS=[(13,'M1','next 13 points, about level 55'),(29,'M2','about level 65'),(39,'M3','about level 75'),(54,'M4','about level 90')]
-def ms(p):
-    for lim,i_,lab in MS:
-        if p<=lim: return i_
-    return 'M4'
-passives=[]
-def note_for(n,extra=''):
-    v=N[n]
-    if v['kind'] in 'NKJ': return (v['name']+': '+' ; '.join(v['stats'])).strip()[:300]+extra
-    return ''
-for kind,x,p in seq:
-    if kind=='g':
-        r=x['rec']
-        for n in r['path']:
-            passives.append(dict(node=n,set=0,milestone=ms(p),note=note_for(n) if n==r['pick'] else '',pick=r['pick']))
-    else:
-        for it,s in ((x[0],1),(x[1],2)):
-            if it:
-                n=it['node']; passives.append(dict(node=n,set=s,milestone=ms(p),note=note_for(n) if n==it['pick'] else '',pick=it['pick']))
-# set III: free; first 3 picks M1, rest M2
-for j,it in enumerate(q3):
-    passives.append(dict(node=it['node'],set=3,milestone='M1' if j<6 else 'M2',note=note_for(it['node']) if it['node']==it['pick'] else '',pick=it['pick']))
-# sanity
-assert len({p['node'] for p in passives})==len(passives)
-print(pts, collections.Counter((p['set'],p['milestone']) for p in passives))
-json.dump(dict(passives=passives,milestones=[dict(id=i_,points=lim,label=lab) for lim,i_,lab in MS],now=s0),open('/home/user/full/assembled.json','w'))
-for kind,x,p in seq:
-    if kind=='g': print(p, ms(p),'G',x['rec']['name'],x['cost'],round(x['ratio'],2))
-    else: print(p, ms(p),'S',N[x[0]['node']]['name'] if x[0] else '-','|',N[x[1]['node']]['name'] if x[1] else '-')
+"""Order one found tree into milestones, best value first, with every node connected at every milestone.
+
+  python plan_search/assemble.py FOUND.json OUT.json [--first M1:35743,62237 ...]
+
+Value is measured on the character as it is about now (the "now" profile), because that is who takes the first points.
+--first takes the listed passives, and the way to them, at the start of that milestone. Best value first puts nearly all
+the toughness last, because damage pays more per point on a weak character.
+Global points come from levels and set points from quests, so each milestone has room for so many of each.
+"""
+import json
+import sys
+from multiprocessing import Pool
+from pathlib import Path
+
+import engine
+import graph
+import profiles
+import search
+
+# id, label, total points spent from here, how many of those are global by then
+STAGES = [('M1', 'next 13 points, about level 55', 9), ('M2', 'about level 65', 18), ('M3', 'about level 75', 28), ('M4', 'about level 90', 99)]
+SET_ROOM = (4, 11, 11, 99)
+
+def order(tree, taken, worth, near, weights, first=None):
+    """[(milestone, node, set)] for sets 0, 1 and 2."""
+    boss, clear, tough = weights
+    def value(n, s):
+        b, c, t1, t2 = worth[n]
+        return ((boss * b + clear * c + tough * (t1 + t2) / 2), boss * b + tough * t1 / 2, clear * c + tough * t2 / 2)[s]
+    have = {n: m for n, m in taken.items()} | {graph.START: 0}
+    left = {n: m for n, m in tree.items() if n not in have}
+    count, out = {0: 0, 1: 0, 2: 0}, []
+    for (name, _, wide), narrow in zip(STAGES, SET_ROOM):
+        room = {0: wide, 1: narrow, 2: narrow}
+        wanted = list((first or {}).get(name, ()))
+        while True:
+            wanted = [n for n in wanted if n in left]
+            best = None
+            for s in (0, 1, 2):
+                spare = room[s] - count[s]
+                # Paths inside the target tree, from what is allocated to every node still missing in this set.
+                back, queue = {}, [n for n in have if have[n] in (0, s) and n in near]
+                depth = dict.fromkeys(queue, 0)
+                while queue:
+                    u = queue.pop(0)
+                    for v in near[u]:
+                        if v in left and left[v] == s and v not in depth:
+                            depth[v], back[v] = depth[u] + 1, u
+                            queue.append(v)
+                for v in depth:
+                    if 0 < depth[v] <= spare:
+                        path, n = [], v
+                        while n in left:
+                            path.append(n)
+                            n = back[n]
+                        rate = sum(value(n, s) for n in path) / len(path)
+                        if wanted:
+                            if path[0] != wanted[0]:
+                                continue
+                            rate -= 1e3 * len(path)  # the shortest way
+                        if best is None or rate > best[0]:
+                            best = (rate, s, path[::-1])
+            if best is None:
+                if wanted:
+                    raise SystemExit(f'{wanted[0]} does not fit in {name}')
+                break
+            _, s, path = best
+            for n in path:
+                have[n] = s
+                del left[n]
+                out.append((name, n, s))
+            count[s] += len(path)
+    if left:
+        raise SystemExit(f'Never connected: {left}')
+    return out
+
+def main():
+    found = json.loads(Path(sys.argv[1]).read_text())
+    out = Path(sys.argv[2]).resolve()
+    first = {m: [int(n) for n in nodes.split(',')] for m, nodes in (a.split(':') for a in sys.argv[4:])}
+    near, info = graph.load()
+    taken = profiles.build('now')[1]
+    tree = {int(n): m for n, m in found['tree'].items()}
+    fresh = [n for n in tree if n not in taken]
+    tries = [fresh[i::search.WORKERS] for i in range(search.WORKERS)]
+    with Pool(search.WORKERS, engine.polite) as pool:
+        import math
+        got = pool.map(search._values, [('now', taken, [[]] + [[n] for n in part], {}) for part in tries])
+    worth = {n: [math.log(r[k] / rows[0][k]) for k in search.KEYS] for part, rows in zip(tries, got) for n, r in zip(part, rows[1:])}
+    steps = order({n: m for n, m in tree.items() if m != 3}, taken, worth, near, found['weights'], first)
+    out.write_text(json.dumps(dict(steps=steps, taken=taken, weights=found['weights'])))
+    for name, *_ in STAGES:
+        print(name, *(f"\n  SET {s}: " + ', '.join(f"{info[n]['name']} {n}" for m, n, x in steps if m == name and x == s) for s in (0, 1, 2)))
+
+if __name__ == '__main__':
+    main()

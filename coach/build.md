@@ -32,7 +32,7 @@ The character import doesn't show bindings. Ask RF; don't infer them from the sa
 - Manifold Master turns 6 passive points into weapon set points. Sets 1 and 2 use them, so it pays for itself even if set 3 does nothing.
 
 ## Boss sequence
-**Before the fight (set 3):** place Mortar Cannon while walking in, then swap to set 1. Don't recast it mid-fight; that is break-even at best.
+**Before the fight (set 3):** place Mortar Cannon while walking in, then swap to set 1. Don't recast it mid-fight; that loses damage.
 
 **Opener:** Blade Conduit → **Parry** → Intimidate → **Bloodied Blade** → **Sword Slash**
 1. **Blade Conduit** leaves Shocked Ground under the boss while you wait for its swing.
@@ -69,21 +69,31 @@ Rules:
 `now.py` lists the next milestone's missing nodes by set. The whole path is in `endgame-plan.md`.
 
 Warnings that hold at every stage:
-- Stop the bleeding-enemy line before Bleeding Out (18308, about +1.2%), and set 2's lightning line before Coursing Energy (50687).
+- Stop set 2's lightning line before Coursing Energy (50687).
 - No Utility Ordnance (17303): it takes 80% off grenade damage.
 - No Flash Grenade ever: Sand in the Eyes turns your own Blind on you.
 - Spirit of Daresso scores 0 in the sim because PoB doesn't read "Echoed". By hand it's about +9%.
-- Initiative (23227) beats Prolonged Assault. The plan's search missed that; see its "Known gap".
+- Initiative, Deadly Flourish and Slicing Stance need Blood Stance to count as Ready Stance. Run test 13 in `open-tests.md` before taking them.
 
 Skip:
 - Sword Range 10783 and 9762: +0.1 m and no damage; they lead nowhere.
 - The Rage cluster and Battle Trance: about 1.4% per point, only at full Rage.
 - Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
 
-## Set 3: what it is worth today
-- **Now:** Mortar Cannon with Explosive Grenade, placed once before the fight. About +7% boss damage (hand estimate).
-- **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21). It was the main reason to invest in the crossbow, at an estimated +25 to 30%.
-- **Open:** whether the crossbow still earns the slot. The plan revision compares it with other uses. The 12 grenade nodes already taken cost nothing extra while set 3 is the smallest set.
+## Set 3: fully open
+**Nothing is chosen, and nothing here is a recommendation.** Any weapon and any job can go here, within `goals.md`. RF wants to revisit it with fresh, creative ideas after the Balanced plan lands (2026-12-21). Until then the plan keeps today's totem setup as a placeholder.
+
+Three ideas have been measured. They are reference data, not a shortlist (level 47 save, 2026-12-21; level 90 numbers use the Balanced plan):
+
+| Idea | Boss damage | Toughness | Skill slots | Unverified |
+|---|---|---|---|---|
+| Mortar Cannon with Explosive Grenade, placed once before the fight (**in place today**) | +1 to 4% over 24 seconds today, +1 to 2% at level 90 | none | Uses Mortar Cannon's and its grenade's | Whether it keeps firing, and keeps set 3's passives, after a swap |
+| Dual swords with defensive passives; Parry fires from set 3, and Intimidate brings back set 1 | not scored | +31% over set 1 with 18 points, +58% with 30, only while in set 3 | Frees those | Whether the opener survives the swap |
+| Dual swords; Blade Conduit fires from set 3 | +1 to 2% | none | Frees those | Swapping back to set 1 costs a press |
+
+- **Points:** set 3 can hold up to 30 at level 90, free alongside sets 1 and 2. The 12 grenade passives taken now would need refunding to use all 30 on something else.
+- **The totem's older +7% was too high.** PoB's data gives its grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02. The range above is one grenade landing against all three. PoB hits, timing by hand.
+- **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21).
 
 ## Node names for a Duelist
 Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortless Grace, 14572 and 57039 are Block and Parry Debuff Magnitude, 38779 is Stun Threshold.

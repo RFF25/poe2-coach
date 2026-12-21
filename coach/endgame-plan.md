@@ -1,122 +1,115 @@
-# Mithrilborne endgame plan (level 90 target)
+# Mithrilborne endgame plan: Balanced (level 90 target)
 
-Built 2026-12-21 from the level 47 save (11:08 AM headless refresh). This is a working plan, not a fixed one: re-run the search when the gear, the patch or the goals change, and adjust the path as results come in.
+RF chose Balanced over Damage first and Tougher on 2026-12-21. Built from the level 47 save of 12:46 and re-measured on the level 48 save of 13:14, which has the same passives. Adjust the path as results come in.
 
-- **Data:** `coach/endgame-plan.json`. Every planned node with its set, milestone and note, plus the ascendancy and the gems.
-- **In-game build file:** `python build_file.py coach/endgame-plan.json "<BuildPlanner>/Mithrilborne - Exiles Advisor.build"`.
-- **PoB plan:** add `--pob .advisor/planner/Builds/Live/Mithrilborne.xml .advisor/planner/Builds/Mithrilborne-endgame.xml`. That gives one tree per milestone, after the save's own tree.
+- **Data:** `coach/endgame-plan.json`. Every node with its set, milestone and note, plus the ascendancy, gems and Path of Building (PoB) notes.
+- **To write the in-game file and the PoB plan:** see `tools.md`.
+- **Progress:** `python now.py` lists what is missing from the next milestone.
 
-**Progress:** `python now.py` compares the live character with this plan and lists what is missing from the next milestone. The "at level 47" figures below are where the plan started.
+How to play it is in `build.md`. The goals are in `goals.md`. Swords do the core damage, all three sets are used, and the elemental part is the lightning on Charged Slash, Blade Conduit and the Heralds. The tree itself no longer invests much in lightning; what that costs is in `decisions.md`.
 
-How to play it is in `coach/build.md`. The goals still hold (see `coach/goals.md`): dual-wield swords for the core damage, all three sets used, and some elemental damage. This plan meets them with lightning clear in set II and a crossbow in set III. Both are choices a revision may change.
+## Know these first
+- **About half the boss gain rests on one unchecked thing: does Blood Stance count as Ready Stance?** An online database says yes. If it doesn't, the boss gain at level 90 is **+67% instead of +142%**. Clear and toughness don't change. The in-game test is number 13 in `open-tests.md`. **Run it before M2.**
+- **Bloodied Blade's mana cost has no fix yet**: about 154 of 500 mana at level 90.
+- **The biggest physical hit RF survives barely moves**: +4% in set 1 at M4. Passives here add armour, evasion and resistances. Life has to come from gear.
+- **Set 3 is fully open.** The totem and its 12 passives are a placeholder until RF revisits it. See "Set 3" in `build.md`.
 
-## Point budget
-- **Level 90 gives 114 passive points:** 89 from levels, 24 from quests, and 1 from the ascendancy's Passive Points node.
-- **Each weapon set caps at 30 nodes:** 24 weapon set points from quests, plus Manifold Master's 6. A set point buys one node in every set, so you only pay for the biggest set. PoB counts it the same way (`Modules/Build.lua`, `maxWeaponSets` and `weaponSetPointsShared`).
-- **Target:** 84 global, set I 30, set II 30, set III 18. Set III is smaller than the other two, so all of its nodes are free.
-- **At level 47:** global 44, set I 16, set II 16, set III 3, for 60 points used. That leaves 54 points to spend, plus 15 free set III slots.
+## What the tree is worth
+Against the passives RF has now. Level 90, a level 83 boss, fair level 90 gear and the planned supports (all assumed). Boss is the fight sim, clear is set 2 on packs, toughness is the average of the four biggest hits and the hit pool, half with resistances short of the cap and half with better gear.
 
-Milestone levels assume the 11 remaining quest points arrive by about level 65. Each milestone adds to the one before.
+| Milestone | Points from now | About level | Boss | Clear | Toughness |
+|---|---|---|---|---|---|
+| M1 | 13 | 55 | +19% | +18% | +9% |
+| M2 | 29 | 65 | +67% | +41% | +17% |
+| M3 | 39 | 75 | +88% | +52% | +32% |
+| **M4** | 55 | 90 | **+142%** | **+88%** | **+36%** |
+| Old plan at M4 | 54 | 90 | +67% | +89% | +13% |
 
-| Milestone | Points from now | About level |
-|---|---|---|
-| M1 | 13 | 55 |
-| M2 | 29 | 65 |
-| M3 | 39 | 75 |
-| M4 | 54 | 90 |
+On the 12:46 save, before a gear change added lightning resistance, M4 toughness read +40% and the old plan's +15%.
 
-## How the tree was chosen
-- **Engine:** PoB-PoE2 v0.26.0, headless, on the level 47 save with the gear as it is.
-- **Settings:** character level 90, a level 83 boss, the −60% endgame resistance penalty, and enemy Bleeding on. A custom mod caps your elemental resistances, as endgame gear will.
-- **Search:** greedy value per point. Each step added the notable (or 1-point node) with the best gain per point, including the path to it. All three main skills were measured in their own sets: Sword Slash and Bloodied Blade in set I, Charged Slash in set II.
-- **Scores:**
-  - Global nodes: 45% boss damage (Sword Slash 80%, Bloodied Blade 20%), 30% clear (Charged Slash hit) and 25% EHP.
-  - Set I: boss damage. Set II: clear.
-  - Defence: a separate EHP-only search, trimmed to the picks that hold up without conditions.
-- **Ordering:** the milestones put the best value per point first, under the rule that every node connects to what is already taken.
+At M4, in set 1: biggest physical hit 2,089 to 2,178, fire 3,661 to 5,078, lightning 4,489 to 7,901, hit pool 3,831 to 5,547. In set 2 the hit pool is 7,517.
+
+## Points
+- **Level 90 gives 114 points:** 89 from levels, 24 from quests, 1 from the ascendancy. The plan uses all of them: 84 GLOBAL plus 30 set points.
+- **Each set caps at 30:** 24 from quests plus Manifold Master's 6. One set point buys a node in every set, so only the biggest set costs anything.
+- **Taken at level 48:** GLOBAL 43, SET 1 16, SET 2 16, SET 3 12. No refunds in this plan. Letting the search refund anything gained under 1%.
 
 ## The tree, by milestone
-Node ids are PoB/tree ids. Notables are bold. "via" lists the path nodes before the notable.
+Take them in this order; each one connects when its turn comes. Notables are bold.
 
-### M1: next 13 points, about level 55
-- **Global** (9 nodes):
-  - Bleeding Damage (21721), Attack Damage against Bleeding Enemies (55066 and 19796). These are the three bleeding-enemy nodes, now global. They were never taken in set I.
-  - **Saqawal's Hide** (35743) via 59281 → 14394.
-  - Attack Damage (19223); Dual Wielding Damage (65424 and 63267).
-- **Set III (crossbow)** (3 nodes, free): **Grenadier** (58714) via 36169 → 48429.
+### M1: the next 13 points, about level 55
+- **GLOBAL** (9): Armour and Evasion 59281, Armour and Evasion 1221, **Saqawal's Hide** 35743, **Saqawal's Talon** 62237, Bleeding Damage 21721, Attack Damage against Bleeding Enemies 55066 and 19796, Dual Wielding Damage 63267, Attack Damage 19223.
+- **SET 1** (4): **Bleeding Out** 18308 (needs the bleeding nodes above), Attribute 51048, Critical Hit Damage 33946, Critical Hit Damage against Bleeding Enemies 57227.
+- **SET 2** (2, free alongside set 1's): Electrocute Buildup 4046 and 29402. Both are lightning damage for a Duelist.
+
+Saqawal's pair comes first because defence is the weak side. By damage per point it would come last.
 
 ### M2: about level 65
-- **Global** (17 nodes):
-  - **Unexpected Finesse** (31189) via 56978 → 64665 → 51847 → 33974.
-  - Attack Speed (97 and 52442).
-  - **Flash Storm** (12337) via 21274 → 39298 → 38814 → 17118 → 62510 → 56818 → 51336 → 53965.
-  - Lightning Penetration (5295).
-- **Set I (bosses)** (3 nodes): **Passthrough Rounds** (56016) via 12465 → 30040. It's the +20% physical that matters here; the pierce never comes up.
-- **Set II (packs)** (3 nodes): Electrocute Buildup (4046 and 29402); 5961, the first node toward Lightning Rod.
-- **Set III (crossbow)** (12 nodes, free): **Volatile Grenades** (17882) via 18115 → 48856, once the global node 21274 connects it; **Trained Turrets** (57785) via 23153 → 23996; **Specialised Shots** (14602) via 54985; **Demolitionist** (38570) via 23373 → 23428 → 47623.
+**Run test 13 first.** If Blood Stance doesn't count, take 56978 and M3's GLOBAL nodes now, and SET 1's Tainted Strike and M4 nodes in place of Slicing Stance. Then revisit the Initiative group with the coach.
+- **GLOBAL** (9): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Attribute 56978.
+- **SET 1** (7): Bleeding Damage 65322, 58718 and 35015, **Slicing Stance** 33216, Physical Damage 33613, Non-Damaging Ailment Effect 23259, **Tainted Strike** 22864.
+- **SET 2** (9): Attribute 21274, Deflection 24963 and 32555, **Brinerot Ferocity** 9535, Deflection 42169, **Redblade Discipline** 61309, Armour and Evasion 1019 and 45037, **Insulated Treads** 9736.
+- **SET 3** (4, free): Grenade Cooldown 17026, 354 and 21077, Grenade Fuse Duration 53895. Skip these if set 3 has changed by then.
 
 ### M3: about level 75
-- **Global** (5 nodes): Attack Speed (14254); **Gem Enthusiast** (32976) via 364 → 6287 → 14428. Its 5% life needs at least 10 red supports socketed, which the gem plan below has.
-- **Set I (bosses)** (5 nodes): Attack Speed (63445); toward **Swift Flight**: 51048 → 43843 → 17417 → 3652.
-- **Set II (packs)** (5 nodes): **Lightning Rod** (44566) via 11315 → 48846; Elemental Attack Damage (8697 and 30905).
+- **GLOBAL** (10): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, **Master of the Arena** 55483, **Jewel Socket** 20785, **Inspiring Leader** 4661, Readied Stance Damage 16234.
+
+Inspiring Leader gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a fight. If resistances fall behind on gear, take this group before M2. Master of the Arena is only the way to the jewel socket: it needs Sand Stance, which the build never enters.
 
 ### M4: about level 90
-- **Global** (9 nodes): **Jewel Socket** (59740) via 19129 → 9290; Strength (34202); **Prolonged Assault** (19442) via 14340 → 26786 → 30820 → 25170.
-- **Set I (bosses)** (6 nodes): **Swift Flight** (56714); Attack Speed (49231); **Blurred Motion** (42177) via 5049 → 11153; Critical Hit Damage (33946).
-- **Set II (packs)** (6 nodes): Lightning Damage (54675); **Bond of the Wolf** (5191) via 34201 → 20952 → 28142 → 46961. It's the attack speed that matters; you have no companions.
+- **GLOBAL** (13): Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, Dual Wielding Damage 65424, Melee Damage 53996, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442, Critical Damage while Readied 38663.
+- **SET 1** (3): Fire Damage 52746, **Smoke Inhalation** 54148 (for the longer bleed), Bleeding Duration 62194.
+- **SET 2** (3): Armour and Evasion 21438, **Strong Chin** 10998, **Path of the Renegade** 51850.
 
-**Dependency to keep:** set II's Lightning Rod line (5961, 54675) connects through the global Lightning Penetration node (5295). Don't refund 5295 while set II uses that line.
+### Links to keep
+- SET 2's whole defence line hangs on GLOBAL 56978 and SET 2 21274. Don't refund either.
+- SET 1's Bleeding Out hangs on the GLOBAL bleeding-enemy nodes.
+- The whole Initiative group, and 38663, hangs on GLOBAL 2864.
 
-## What the tree is worth (PoB, level 47 gear, tree changes only)
-| Milestone | Sword Slash | Bloodied Blade | Charged Slash hit (set II) | EHP | Life |
-|---|---|---|---|---|---|
-| M1 | +20% | +23% | +20% | +7% | 1,367 |
-| M2 | +52% | +63% | +120% | +7% | 1,367 |
-| M3 | +65% | +77% | +157% | +13% | 1,442 |
-| M4 | +94% | +112% | +198% | +14% | 1,458 |
+### Set 3's open points
+Set 3 could hold 30 for free and uses 16. The last 14 are open on purpose:
+- **Volatile Grenades** (17882) and **Trained Turrets** (57785) from the old plan no longer connect. They relied on 21274 being GLOBAL, and it is now in SET 2.
+- What is left for the totem is far away and small. Anything spent there would need refunding if RF turns set 3 into something else.
 
-- **Defence is thin on the tree.** The PoE2 tree has little % life, so most survival has to come from gear: life, resistances, armour and evasion. The tree's defence is Saqawal's Hide, Gem Enthusiast, Karui Artefacts (+200 life) and the jewel socket.
-- **Inspiring Leader isn't in the plan.** It gives +25% to all elemental resistances while a banner is up, 6 points away via 4661, toward jewel socket 20785. The search capped resistances, so it couldn't see that value. If gear can't cap your resistances, take it before Prolonged Assault.
-- **Rejected:**
-  - Lightning Rod as a global node. It's worth more in set II, where it went.
-  - Perfectly Placed Knife: about 0.9% per point.
-  - Careful Consideration: its evasion only counts if you haven't been hit recently.
-  - Ramako's Solstice: 7 points for 8% attack speed while a totem is up. The Onslaught it grants is probably for allies only.
-  - The Rage cluster: earlier verdict, about +11% for 8 points.
+## Attributes
+The seven attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 80 Strength, 80 Dexterity and 40 Intelligence. On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
 
 ## Ascendancy: the last 4 points
-Taken (level 47): start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points, Manifold Master. The free masteries are Conviction in set I and Ruin in set II.
+Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points, Manifold Master, with Conviction in set 1 and Ruin in set 2.
 
 | When | Node | Why |
 |---|---|---|
-| Now, free | **Set III mastery: Pinpoint** (49122) | +20% cooldown recovery. Mortar Cannon and the grenade both run on cooldowns. Unverified: whether the totem keeps it after you swap back. |
+| Now, free | **SET 3 mastery: Pinpoint** (49122) | +20% cooldown recovery for the totem. Unverified: whether the totem keeps it after a swap |
 | 3rd trial | Attack Damage (27144), Traditions of Combat (34566): choose **Karui** | +15% attack damage, then the culture choice |
-| 4th trial | **Karui Artefacts** (49874), Attack Speed (42459) | +200 life, attacks gain physical damage from their life cost, mana flasks grant Guard; +4% attack speed |
+| 4th trial | **Karui Artefacts** (49874), Attack Speed (42459) | +200 life: about +20% toughness now, +10% at level 90. Attacks also gain physical damage from their life cost, and mana flasks grant Guard. +4% attack speed |
 
-- **Brinerot is out.** Its Conduit of the Stormy Seas, with Lightning Strikes and The Storm Lord, is the most lightning-themed option, but the skill throws your weapon, and you can't attack with it until you recall it (gamerfuzion's Master at Arms guide; PoB's skill text says "Reusing this Skill recalls your weapon"). That breaks dual wield in the middle of a fight.
-- **Defensive Styles** (Restraint, from Rage) costs 30% of Rage's effect, and Rage is part of your damage, so it's not in the plan.
-- **Vaal Artefacts** (−30% attribute requirements, a chance to aggravate bleeding) is the alternative culture if attributes get tight.
+- **Get these early.** On today's life total, Karui Artefacts is worth more toughness than any passive in the plan.
+- **Not chosen: Defensive Styles** (57008), 2 points. Its Bait and Switch option softens one hit by 40% and grants a Frenzy Charge for Bloodied Blade. The sim can't score it.
+- **Brinerot is out.** Its lightning skill throws your weapon until you recall it, which breaks dual wield mid-fight.
+- **Vaal Artefacts** (30% lower attribute requirements) is the fallback if attributes get tight.
 
 ## Gems and supports (5 supports each at the end)
-PoB, level 47 gear, skill gems at 20/20%. Gains are against your current supports.
+Unchanged from the first plan, and RF has no open skill slot, so nothing here adds a skill. PoB, level 47 gear, skill gems at 20/20%. Gains are against the level 47 supports.
+
+**Not solved: mana.** With these supports and a level 19 gem, Bloodied Blade costs about 154 of 500 mana. The damage numbers in this plan ignore that. It has to come from gear, flasks or cheaper supports.
 
 | Skill | Bound to | Supports, in the order to add them | Gain |
 |---|---|---|---|
-| Sword Slash (weapon skill) | Weapon (set I use) | Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II | DPS +51%, per use +66% |
+| Sword Slash (weapon skill) | Weapon (set 1 use) | Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II | DPS +51%, per use +66% |
 | Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound | +69% |
-| Charged Slash | Unbound (clear from set II) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
+| Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
 | Blade Conduit | Unbound | Elemental Penetration, Cooldown Recovery II, Elemental Armament II, Lightning Attunement, Close Combat II | hit +57% |
-| Parry | Set I | Steadfast I, Brutality I (unchanged, not simmed) | |
-| Intimidate | Set I | Raging Cry, Tireless (unchanged) | |
+| Parry | Set 1 | Steadfast I, Brutality I (unchanged, not simmed) | |
+| Intimidate | Set 1 | Raging Cry, Tireless (unchanged) | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I (unchanged) | |
 | War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
 | Herald of Thunder | All sets | Elemental Armament I, Lightning Attunement | |
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
-| Mortar Cannon + Explosive Grenade | Set III | Explosive Grenade goes inside Mortar Cannon. Sulphite Grenade replaces it when found | |
+| Mortar Cannon + Explosive Grenade | Set 3 | Explosive Grenade goes inside Mortar Cannon. | |
 
 - **Sword Slash:**
   - Heavy Swing (the Ditzualist borrow) wins at 3 supports, but with 5 sockets Culling Strike II and Chaos Attunement beat it, even per use.
-  - Heft and Heavy Swing need about 70 Strength. The M4 tree gives 79 on today's gear.
+  - All the supports together need about 80 Strength, 80 Dexterity and 40 Intelligence (PoB). See "Attributes" below.
   - Heft and Close Combat II are tier 5, so they need level 5 or higher uncut supports.
 - **Charged Slash:** Elemental Focus adds the most damage, but it stops the skill from inflicting elemental ailments. The readied version never shocks anyway, and Blade Conduit stays the Shock source. If reach matters more than damage, swap it for Chain I (hit −34%). Gem quality still adds +0.1 chains per 1%.
 - **Blade Conduit:** no Elemental Focus, because it's the Shock source for Herald of Thunder.
@@ -127,22 +120,34 @@ PoB, level 47 gear, skill gems at 20/20%. Gains are against your current support
 - **Open Wound** is in Bloodied Blade's fifth socket because it debuffs bleeding enemies (an earlier hand estimate was +5% over the 10 seconds after a parry). PoB doesn't model it.
 
 ## Jewels
-- **Sockets:** 2491 is already taken, and 59740 comes at M4 via Coagulation.
-- **Mods to look for:** attack damage, dual wield or sword damage, attack speed, and physical or lightning damage. Take resistances or attributes if gear leaves a gap. **Unverified:** which jewel bases and mods exist in 1.0. Check the trade site before buying.
+Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds, from PoB's data, measured on the M4 tree with a middling roll:
 
-## Known gap: Initiative was scored without Ready Stance
-The search didn't switch on PoB's "Are you Readied?" or "Used a Skill from Ready Stance Recently?" settings, so **Initiative** (23227) and the three nodes before it looked worthless. Both sword sets fight from Ready Stance. The app's boss sim does count it. On the M4 tree without Prolonged Assault (level 47 gear, 2026-12-21):
-
-| Added to that tree | Points | Boss damage | Per point |
+| Mod | Base | Boss | Clear |
 |---|---|---|---|
-| Prolonged Assault | 5 | +5.4% | 1.1% |
-| **Initiative** (15182 → 54818 → 2864 → 39564 → 62039 → 3516 → 23227) | 7 | **+10.1%** | 1.4% |
+| 15% critical damage bonus | Ruby or Emerald | +2.1% | +0.9% |
+| 10% bleeding magnitude | Ruby | +1.9% | 0 |
+| 10% sword damage, or 10% attack damage | Ruby | +1.4% | +1.5% |
+| 7% bleeding duration | Ruby | +1.3% | 0 |
+| 3% attack speed | Emerald | +0.8% | +1.9% |
+| 10% lightning damage | Emerald | +0.1% | +1.3% |
 
-So the next revision should put Initiative ahead of Prolonged Assault and find 2 more points for it. The tree above hasn't been changed yet.
+- **Look for a Ruby** with sword or attack damage, bleeding magnitude, critical damage and bleeding duration: about +7% boss damage.
+- Jewels don't roll life, attributes or plain resistances, and 15% armour or evasion adds under 1% toughness. Defence comes from gear.
+
+## How it was chosen
+- **Search:** `plan_search/` (see its README). It measures every passive in reach on the current tree, finds the best connected tree inside the budget, and repeats. Two random starts agreed within about 1%.
+- **Weights:** boss 55, clear 45, and 1% toughness counted as 0.75% damage. Damage first and Tougher are the same search with other weights.
+- **Order:** best value per point, with four things pinned by hand: Saqawal's pair in M1, the Initiative group and 56978 in M2, Inspiring Leader in M3. Pinning the Initiative group lifts boss damage at M2 from +45% to +67% for the same clear and toughness.
+
+| Left out | Why |
+|---|---|
+| Wasting (51213) | +7.4% boss and +4.5% clear, but 10 points away |
+| Prolonged Assault (19442) | +2.3% boss for 5 points |
+| Flash Storm, Lightning Rod | About 7% more clear, for 19% less boss damage and 10% less toughness (`decisions.md`). If test 13 fails they come back into play |
 
 ## Not verified
-- The milestone levels depend on when the quest points arrive.
-- The value of set III nodes depends on whether the totem keeps them after a swap: the Cluster Bombs count test. If it doesn't, set III's free nodes are worth nothing, but they still cost nothing.
-- The search ran on level 47 gear. Better weapons scale flat damage and percentages differently, so re-run the search at each milestone. The scripts are in `plan_search/` (see its README).
-- Gem Enthusiast's 5% life needs 10 red supports socketed. Count them in game.
-- Pinpoint on set III and the Karui culture choice aren't in PoB's tree export, so pick them by hand in the planner.
+- Tests 13, 5 and 6 in `open-tests.md`: Ready Stance, and whether the totem keeps firing and keeps set 3's passives.
+- Milestone levels depend on when quest points arrive.
+- **The cap of 30 per set.** PoB warns that SET 1 and SET 2 are one over, because it adds the free mastery to that count, though its point total treats the mastery as free. If the game does stop at 29, leave out Bleeding Duration 62194 (SET 1) and Path of the Renegade 51850 (SET 2), and spend the point on GLOBAL.
+- The level 90 gear is an assumption: +560 life, about 800 armour and evasion, better swords. Re-run the search when real gear changes a lot.
+- Pinpoint and the Karui choice aren't in PoB's tree export. Pick them by hand in the planner.
