@@ -379,3 +379,19 @@ Ranking of set III plays: 1. Sulphite station (long-term, gated by the gem). 2. 
 - **Lightning line off 54282 (global Strength):** 38270 → 4046 → 29402, +12% lightning damage each. Lightning scales both halves of Charged Slash: the Ready Stance spin (75% lightning) and the projectiles (100%). RF reports most kills now come straight from Charged Slash or its projectiles. These three nodes are named "Lightning Damage" and "Electrocute Buildup", but all three give lightning damage.
 - Skip Coursing Energy (50687) at the end. It needs Shocked Ground.
 - After that, the choice is the projectile line, 49406 → 51944 (+10% projectile damage each) → pierce nodes → Shrapnel. Or Flash Storm, which is 6 points from set II.
+
+## Stopgap grenade in Mortar Cannon (2026-12-21, PoB on the level 44 save)
+Set III now holds a Bombard Crossbow ("Rage Core") with "Grenade Skills Fire an additional Projectile". Grenades at gem level 9, fired by hand from set III. PoB can't compute Mortar Cannon's damage (it shows 0) but gives its cooldown, 1.02 seconds. So the totem fires about 5 times as often as you could.
+
+| Grenade | Tier | Hand-fired DPS (cooldown) | What it adds |
+|---|---|---|---|
+| **Explosive** | 1 | 78 (5s), ~390 per blast | Fire damage. Most damage of the cuttable ones |
+| Voltaic | 7 | 35 (4s) | Lightning hits build Electrocute, which boss poise makes slow |
+| Oil | 9 | 32 (4s) | Oil for fire builds |
+| Flash | 3 | 25 (5s) | Blinds and stuns. **Clashes with Sand in the Eyes** (your Blind would also hit you) |
+| Gas | 5 | 17 (3s) | Poison |
+
+- Mortar Cannon with Explosive Grenade: about 390 per second **if** the totem's grenades hit like yours. That's about +7% next to the swords' ~5,600 per second in the boss sim.
+- Placing it costs a swap, a cast and a swap back, about 1 second every 12 seconds. That's about 8% of sword time. **Recast mid-fight, it's break-even.**
+- **Verdict: yes, with Explosive Grenade (tier 1, cheap), placed before the fight starts only.** That makes the first 12 seconds free, for about +7%. Don't recast it mid-fight.
+- The real payoff: it runs test #1 of the Sulphite plan now (does the totem keep firing after you swap back to set I?).
