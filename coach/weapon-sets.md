@@ -416,3 +416,12 @@ Set III now holds a Bombard Crossbow ("Rage Core") with "Grenade Skills Fire an 
 - 38779 ("Armour and Evasion") is **Stun Threshold**.
 
 `plan_build.py` now uses the class's names.
+
+## In-game build planner files (.build), checked 2026-12-21
+- Format: GGG's developer docs ("Build" object, version 1, experimental). A passive's `weapon_set` is "an index between 0 and 2". The docs don't map the index to a set. RF's in-game test showed:
+  - **0 is set III** (blue ring)
+  - **1 is set I** (red)
+  - **2 is set II** (green)
+  - no `weapon_set` means global
+- Meta gems (Mortar Cannon) aren't supported, so the socketed grenade carries a note instead.
+- RF's file: `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - Exiles Advisor.build`. The game reads that folder on start.
