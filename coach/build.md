@@ -193,6 +193,12 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - "Bonded" lines on runes do nothing for a Duelist.
 - Current rune values are in `.advisor/planner/Data/ModRunes.lua`. The copy under `.advisor/pob` is older.
 
+**Essences on swords** (sim, level 48 save, 2026-12-21). An ordinary essence turns a Magic item into a Rare one, so it can't improve either worn sword. Each figure is that roll added to Viper Needle, boss / clear:
+- **Essence of Abrasion** (12 to 22 physical): +14% / +9%. The one to use.
+- Essence of Ice (18 to 29 cold): +6.5% / +7%, or +3.4% / +4% at level 90. Brutality II halves elemental damage on Sword Slash and Bloodied Blade.
+- Essence of Haste (18% attack speed): +4% / +6%.
+- The big one is % physical: 97% adds +31% / +22%. So use Abrasion on a Magic sword that already has 85% or more. That pair alone beats Viper Needle by +26% / +15% on the same base with the same rune.
+
 ### Jewel
 - The Ruby on the way to Spirit of Daresso: Empowered Attacks deal 18% increased damage. That beats the Emerald with 3% attack speed as long as Intimidate's empowered hits land on Bloodied Blade and Sword Slash, which is test 4 in `open-tests.md`.
 
