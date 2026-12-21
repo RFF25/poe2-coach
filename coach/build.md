@@ -119,6 +119,14 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 - **What it can't fix:** a hit that kills from full life, attacks that can't be blocked, and being Heavy Stunned while blocking.
 - **Unverified:** whether the flask can be drunk with the shield up, whether set 3's flask passives count on a flask drunk there, and whether letting go returns to the last set by itself.
 
+**Buying the shield** (RF asked for a very cheap rare, 2026-12-21; link sent, up to 1 exalted, nothing bought yet).
+- **Only pure Strength tower shields.** They grant Raise Shield, and RF's Strength covers them (48 to 69 at these levels). Targes and bucklers grant Parry. Crests need Intelligence RF doesn't have.
+- **Now:** life first (110 is +11% toughness in set 3), then fire, cold and lightning resistance (23 to 28% is +7 to 9% each), then Strength.
+- **Later, once resistances are capped:** life still first, then "Armour also applies to Elemental Damage", block chance, physical damage reduction and maximum resistances. Resistance rolls stop counting.
+- **Stun Threshold** scores 0 in the sim but should slow the stun bar while blocking. Count it as a tiebreak.
+- With 70 life and two resistances near 20%, set 3 is 42% tougher than set 2 on the 14:48 save, before any set 3 passives. A plain one is +18%.
+- `trade.py` doesn't cover this slot. The search was built by hand with its `link`: shield, rare, Strength 45 to 94, level up to 48, weighted sum at least 16.
+
 - **Points:** set 3 can hold up to 30 at level 90, free alongside sets 1 and 2. The 12 grenade passives taken now would need refunding to use all 30 on something else.
 - **The totem's older +7% was too high.** PoB's data gives its grenades 50% less damage, and adds the grenade's own cooldown to the totem's: a volley about every 1.9 seconds, not every 1.02. The range above is one grenade landing against all three. PoB hits, timing by hand.
 - **Sulphite Grenade is out.** Plan as if it will never be available (RF, 2026-12-21).
