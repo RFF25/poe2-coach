@@ -99,7 +99,7 @@ Already in your plan and confirmed by the meta: Spirit of Daresso, Ripping Blade
 ## Set III: one two-hander that earns its place
 RF is open to a two-hander in set III if it brings one specific skill that complements the parry and bleed window. Two-hand-sword-only skills in PoB's data: Fangs of Agnar, Worldcutter and Blade Plunge. Maces add Supercharged Slam and the armour-break slams.
 
-### Pick: Agnar, for Fangs of Agnar (**hand estimate, needs a test**)
+### Best found: Agnar, for Fangs of Agnar (**downgraded: it can't take Parried's +50% on the slam**)
 - **The item** (poe2way): Vampiric Longsword, level 9, 14 Str and 11 Dex.
   - "Grants Skill: Level (1–20) Fangs of Agnar". **The roll matters, so buy a high one.**
   - "Hits with this Weapon have (2–4) to (5–7) Added Cold Damage per Player Level". At level 34 that's about 68–136 to 170–238 cold, and it keeps growing with you.
@@ -109,15 +109,24 @@ RF is open to a two-hander in set III if it brings one specific skill that compl
   - Slam: 290% attack damage at skill level 9 and 612% at level 20, converting 70% of physical to cold.
   - Each crystal explodes for 25–102% as cold. Each swing deals 75–234%.
   - It costs no mana and has no cooldown in the data.
-- **Why it earns the slot:**
-  1. **It's the biggest single hit you'd own.** If a hit removes Parried (item 1), the debuff's +50% belongs on your biggest hit, and today that's Bloodied Blade (about 470 per hit). Rough math: Agnar's added cold averages about 150 at level 34, plus about 20 base physical, × 290 to 612% gives about 500 to 1,050 for the slam alone, before any passives or supports.
-  2. **The sequence to test:** Charged Slash for Shock → Blood Rage → Parry → **Fangs of Agnar** (the slam takes Parried's +50%) → Bloodied Blade, which enters Blood Stance by spending the Frenzy Charge from Blood Rage (item 3) → Sword Slash.
-     - That gives you both the +50% burst and the Blood Stance bleed from one parry. Today you have to choose between them.
-     - **Unverified:** the Parried window is 2s × 1.3 (Full Counter) ≈ 2.6s, and the weapon swap and swing time have to fit inside it.
-  3. **It's elemental and a different weapon.** Cold on top of set II's lightning serves goal 3, and goal 4 asks for exactly this kind of complement. The added cold scales with your level, not your gear.
-  4. **It's cheap and reachable.** The item is level 9, and Manifold Master cuts its attribute requirements. While set III is the smallest set, its passives are free: Two Handed Damage → **Overwhelm** (7 points, +25% two-handed damage) or **Colossal Weapon** (6 points).
+- **Pressure test: the slam can't take Parried's +50%.** Fangs of Agnar is one skill with three parts in a fixed order: Swing, Swing, then Slam.
+  - PoB's data gives each swing its own damage (75–234% attack damage, 50% converted to cold) in a 2.5 m area around you.
+  - There's no slam-only or Ready Stance version, and nothing triggers the slam on its own.
+  - After a parry you're in melee range, so **the first swing is the first hit**. It takes the +50% (on a small hit) and removes Parried before the slam lands.
+  - Standing 2.5 to 5 m away might let the swings miss while the 5 m slam connects. That's **unverified**, and it fights the parry, which needs you close.
+  - So "Parry → Fangs of Agnar" does **not** combine the burst with the bleed. Keep Parry → Bloodied Blade → Sword Slash.
+- **What's left of the case:**
+  1. **A big cold burst outside the parry window.** Two swings, a slam worth about 500 to 1,050 at level 34, and crystal explosions (25–102% each). Rough math: Agnar's added cold averages about 150 at level 34, plus about 20 base physical, × the slam's 290–612%.
+     - It would replace Charged Slash or Intimidate in the gap while you wait for the boss to swing. It brings no Shock, so test it against Charged Slash, not on top of it.
+  2. **It's elemental and a different weapon.** Cold on top of set II's lightning serves goal 3. The added cold scales with your level, not your gear.
+  3. **It's cheap.** The item is level 9, and Manifold Master cuts its attribute requirements. While set III is the smallest set, its passives are free: Two Handed Damage → **Overwhelm** (7 points, +25% two-handed damage) or **Colossal Weapon** (6 points).
+- **Honest verdict:** it's a decent pre-parry burst and a fun elemental piece, not a multiplier on the parry window. None of the two-hand-only skills can put the +50% on a big hit:
+  - Fangs of Agnar swings first.
+  - Worldcutter's 2.67s attack time is longer than the 2.6s window.
+  - Blade Plunge's first hit is the plunge.
+  - Only Greentusk (item 6) keeps Parried up for a later big hit, and it has to be in your main hand when you hit.
 - **Costs and risks:**
-  - The swing timing above is the main risk. Rough timing: two swings, then a slam, at 1.25 attacks per second.
+  - It's three parts at 1.25 attacks per second, so it's slow. It has to beat Charged Slash's Shock in the same pre-parry gap.
   - Whether Blood Stance or Ready Stance survives a swap is still untested (`weapon-sets.md`).
   - PoB 0.26 has no 1.0 sword uniques, so the app can't import Agnar yet. A crafted rare stand-in with the same added cold would let Combat lab score it.
   - Freezing a boss is hard, so treat the 50% cold penetration as a bonus.
@@ -125,7 +134,7 @@ RF is open to a two-hander in set III if it brings one specific skill that compl
 ### Runners-up
 | Option | What it does | For | Against |
 |---|---|---|---|
-| **Worldcutter** on a rare two-hander | Tier 11. You channel, and it fires one huge cleave with its own 2.67s attack time. From Blood Stance it leaves Blood Ground. | The biggest hit available, and it matches the bleed theme | Needs an uncut level 11 gem (character level 41). Its attack time is longer than the Parried window, so it can't take the +50% without Greentusk. |
+| **Worldcutter** on a rare two-hander | Tier 11. You channel, and it fires one huge cleave with its own 2.67s attack time. From Blood Stance it leaves Blood Ground. | The biggest hit available, and it matches the bleed theme | Needs an uncut level 11 gem (character level 41). Its 2.67s attack time is longer than the 2.6s Parried window, so it can't take the +50%. |
 | **Hiltless** (bleed two-hander, level 27) | Always Blood-Soaked. Attacks pay 8% life, which becomes Blood Loss that adds physical damage. | Feeds Pit Fighter and bleed | A weapon property, not a skill, so it needs a skill to carry it |
 | Two-handed mace, armour break | Breaks boss armour for the swords | Grows with monster armour later | Measured earlier at only 5 to 10% at level 35 |
 | **Spear + Blackguard Training** (Imortilize) | Thunderous Leap triggers Blades of the Blackguard, which feeds Blade Capacitor (+35% lightning) | Lightning | Takes Formative Years instead of Pit Fighter. You find spear animations slow. |
