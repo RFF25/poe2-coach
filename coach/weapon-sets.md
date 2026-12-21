@@ -220,3 +220,11 @@ Why: sets I and II keep dual wield as the core (goal 1). Set II and the crossbow
 1. Determination versus Conviction on set I: the same boss with a 10s window, 3 runs each.
 2. Whether Ready Stance survives a swap from set I to set II.
 3. How long it takes from the crossbow opener to the first sword hit, compared with opening with Parry.
+
+## Rage cluster: not now (decided 2026-12-21, level 42 tree)
+- PoB 0.26: each Rage is 1% more attack damage, and base maximum Rage is 30.
+- Battle Trance is 8 points from 64471: four +5 Str nodes (64471, 28175, 21762, 28304), three +2 max Rage (52556, 16347, 52373), then Battle Trance (+8). That is +14 max Rage, so 30 to 44.
+- At full Rage that is 1.44 / 1.30 = about +11% damage, about 1.4% per point. It pays only while Rage sits at the cap, and boss fights start from low Rage.
+- Ignore Pain is 9 points down the same line. It is mostly stun threshold, which Parry and Ready Stance already cover.
+- Planned steps pay more per point: the Sword, Attack and Melee 1-pointers (about 4%), Unexpected Finesse (about 3%), Initiative (about 2%).
+- Revisit when the planned list is done, or when an item or jewel adds max Rage, or when Rage holds at the cap through a whole boss fight.
