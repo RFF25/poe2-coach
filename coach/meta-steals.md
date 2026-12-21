@@ -34,11 +34,12 @@ League launched around 11 Dec 2026 (patch 1.0.0). Master at Arms is the most pla
   - 1.0 doubled bleed's base, to 30% of the hit, lasting 8s on monsters (poe-vault). **Patch.**
 - **Karui Artefacts** is the safe pick: +200 maximum life.
 
-### 3. Blood Rage: more Blood Stances per fight (**verified text, test the gain**)
-- **What:** tier 7. It "consume[s] all your current Rage to gain Frenzy Charges", with a 5% surpassing chance per Rage consumed. That's 1 charge at 20 Rage and up to 2 at 30. It has a 9.9s cooldown and costs 5 life (PoB `act_str.lua`).
-- **Why:** Bloodied Blade enters Blood Stance only after consuming Parried **or expending a Frenzy Charge**. A Frenzy Charge also makes its gore explosion fire "from every target Hit". Today you get one Blood Stance per parry. Blood Rage adds one or two more every 10 seconds without a boss swing.
-- **How it fits:** Rage I on Bloodied Blade already builds Rage. Bind it to set I only. P4wnyhof's Perforate build runs it with Charge Profusion I and Cooldown Recovery II.
-- **Cost:** one gem slot and one uncut skill gem of level 7 or higher. The fight sim already models Frenzy and Rage, so Combat lab can score it.
+### 3. Frenzy Charges for extra Blood Stances: from a Rending Dash kill, not Blood Rage (**sim-checked in the gems thread**)
+- **The mechanic** (PoB `act_str.lua`, verified): Bloodied Blade enters Blood Stance only after consuming Parried **or expending a Frenzy Charge**. A Frenzy Charge also makes its gore explosion fire "from every target Hit". So any Frenzy Charge is a Blood Stance that doesn't need a boss swing.
+- **Blood Rage loses.** It turns all your Rage into Frenzy Charges (tier 7, 9.9s cooldown). The gems thread's fight sim scored it **about 14% worse over 10 seconds**, because the Rage it eats is worth more as damage through Rage I on Bloodied Blade. Don't cut it.
+- **What wins: bring a Frenzy Charge into the fight.** Get one from a Rending Dash kill on the way in. Then open with Bloodied Blade, which spends it and enters Blood Stance, then Sword Slash. Save the parry for when that bleed ends.
+  - The gems thread's sim puts this at **+19% over the first 10 seconds**. The parry is no longer spent on the opener, and it renews the bleed at the 8-second mark.
+- **How it fits Concept A (below):** the charge opener runs in set I. Parry → Bloodied Blade → Sword Slash in set III then becomes the refresh that sets the big two-handed bleed once the first one runs out.
 
 ### 4. Fill Blood Beak's empty rune socket (cheap, **verified that the socket is empty in the save**)
 The save shows "Rune: None" on Blood Beak. Weapon options (PoB `ModRunes.lua`):
@@ -160,7 +161,7 @@ The idea: set III holds a two-handed sword and runs **the same sword skills**, b
 
 | Bleed source | Needs | Bleed size |
 |---|---|---|
-| Set III Sword Slash blood wave | A Blood Stance, which means a parry (or Blood Rage) | 237% × 2.56 ≈ **607%** |
+| Set III Sword Slash blood wave | A Blood Stance, from a parry or a Frenzy Charge | 237% × 2.56 ≈ **607%** |
 | Set III Perforate drill | Nothing: any time, any phase | 145% × 2.56 ≈ **371%** |
 | Set I Sword Slash blood wave (today's main bleed) | A Blood Stance | 237% |
 | Set I Perforate drill (dual wield) | Nothing | 145% × 0.8 ≈ 116% |
