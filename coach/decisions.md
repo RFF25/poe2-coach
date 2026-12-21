@@ -55,6 +55,10 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 - **RF: set layout.** Set 1 bosses and parry, set 2 packs, the same swords in both, set 3 a niche support set. Parry fires from set 1 only.
 - **RF: goals 1 to 4** in `goals.md`.
 - **Conviction on set 1, Ruin on set 2.** Lucky physical hits for bosses, splash for packs.
+  - **Reviewed 2026-12-21 at RF's request.** Manifold Master offers all seven masteries, one per set.
+  - **Set 1 keeps Conviction.** Without it the boss fight drops from 140,631 to 130,596 (level 50 save, sim): it's worth +7.7%. Its Final Strike line does nothing, because none of RF's skills has a Final Strike. The only challenger is Determination: Parried lasts 1 second longer, which makes Intimidate after the parry safe, and one Strike every 6 seconds is Vampirically Boosted (30% more physical damage, 30% of it leeched as life; PoB's Misc data). That's about +3% damage by hand, plus a heal.
+  - **Set 2: Determination may beat Ruin; test 17.** Determination Intimidates every enemy in your Presence on a kill. Intimidated enemies take 10% increased damage (PoB's config text), so after the first kill the rest of the pack takes more from everything, bolts included, and the Vampiric Boost heals in packs, the weak side. Ruin's splash on an area spin, its Glory per kill and its extra warcry empower aren't scored by anything and probably add less. Bombardment's +50% chain chance helps only the bolts. Its other two lines need bows, spears or poison.
+  - **Out:** Malice (Impale on empowered attacks, Darkness) and Pinpoint (Ignite, 20% cooldown recovery, less slow while moving).
 - **RF: Spirit of Daresso as the global path.** About 3 to 3.5% per point by hand, in both sword sets.
 - **Nothing between Parry and Bloodied Blade.** Greentusk's "Hits do not remove the Parried Debuff" only makes sense if hits normally do.
 - **Sword Slash went physical** (Brutality II + Close Combat I) once Blood Beak arrived: about 9% better than the lightning pair. Blade Conduit, Charged Slash and Herald of Thunder carry the lightning theme.
