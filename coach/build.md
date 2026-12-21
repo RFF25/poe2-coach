@@ -91,7 +91,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 ## Gems: what to cut next
 This is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
 1. **Heavy Swing** (tier 4, red) on Sword Slash, replacing Rapid Attacks I: **+17 to 20% boss damage** (level 47).
-2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF had 68.
+2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF has 104 since Viper Idol and Apocalypse Grip.
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
    - At five sockets, Heavy Swing gives way to Close Combat II, Chaos Attunement and Culling Strike II. Heft stays, so if only one of the two gets cut, cut Heft.
    - RF hasn't said yes or no yet.
@@ -104,7 +104,14 @@ This is for the sockets you have now. The final five supports for each skill are
 
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
 
-**At 110 Spirit:** Deadly Herald (+20 Spirit) on Herald of Blood, only with a third socket. Or Vitality I on Blood of the Arena instead of Clarity I.
+**The 39 spare Spirit from Viper Idol (level 47, 2026-12-21).** RF has no open skill slot, so it goes into supports on the buffs already running, not a fourth buff. RF is leaning this way; nothing is socketed yet.
+1. **Vitality I** (tier 1, red, 20 Spirit) in Blood of the Arena's second socket: 1% of life per second, about 9 at 873 life, all the time. The save shows only Clarity I there; that the second socket is open is unverified. If it isn't, Vitality replaces Clarity.
+2. **Cannibalism I** (tier 3, red, 15 Spirit) in place of Clarity I, if mana holds up: 2% of life per kill, about 17. With both, 125 of 139 Spirit is used.
+- Keep both War Banner supports. The banner gives 25% more attack damage and 25% attack speed for 10 seconds, so Prolonged Duration I earns its place.
+- **Deadly Herald** (tier 3, green, 20 Spirit) on Herald of Blood is the damage option: +14% explosion damage in place of Lightning Attunement, +33% in place of Magnified Area II but with less reach (PoB, normal enemy). It doesn't fit beside Vitality. Better with a third socket.
+- **Time of Need** (30 Spirit, tier 8 uncut Spirit gem) heals more on bosses: 194 life every 9 seconds at gem level 11, and it clears curses and ailments. It needs a skill slot. Look again if set 3's totem goes.
+- Healing numbers are from gem data and by hand. The sim can't score them.
+- If the amulet or Blood Hide goes, so does the Spirit for this.
 
 **Untested idea for clear:** Eviscerate (tier 11). RF has spare level 11 uncut skill gems, so trying it is cheap.
 
@@ -130,6 +137,9 @@ This is for the sockets you have now. The final five supports for each skill are
 | Blood Rage | Spends all Rage, which is worth more as damage (about 14% worse over 10 seconds) |
 | Combat Frenzy | Needs Freeze, Electrocute or Pin, and only pays in fights over 20 seconds |
 | Cyclone | 11% worse in the boss loop, and replaces the core skills |
+| Herald of Ash | Overkill has to pass 20% of the enemy's life, and Charged Slash (about 1,100 to 2,400) doesn't one-shot a level 53 enemy (about 3,100). Its blast reaches 1.2 m. Look again if packs start dying in one hit |
+| Seething Metal | Fires swords from Ready Stance, but needs Buried Blades and none of RF's skills make them. Fits the theme if one ever does |
+| Defiance Banner, Wind Dancer | 30% more of a very small armour and evasion. Wind Dancer also needs about 74 Dexterity |
 | Gladiator's Prowess | Swapped in for Bloodied Blade it is about a tie (+1.6%) |
 
 ## Gear
