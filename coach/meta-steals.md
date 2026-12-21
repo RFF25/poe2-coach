@@ -1,11 +1,11 @@
-# What to steal from the 1.0 meta (researched 2026-12-21)
+# What to borrow from 1.0 builds (researched 2026-12-21)
 
-Pieces from current Master at Arms and Duelist builds that fit Mithrilborne without changing the core (dual swords; set I Parry → Bloodied Blade → Sword Slash with Blood Stance bleed; set II Charged Slash, Blade Conduit and lightning). Checked against the level 34 save (`.advisor/planner/Builds/Live/Mithrilborne.xml`) and PoB-PoE2 v0.26.0 data. Read with `goals.md` and `weapon-sets.md`.
+This isn't a push toward the meta. RF plays dual wield by choice (`goals.md`), and only takes a two-hander as a niche tool for one specific skill. Below are the pieces of current Master at Arms and Duelist builds that fit Mithrilborne's own core (dual swords; set I Parry → Bloodied Blade → Sword Slash with Blood Stance bleed; set II Charged Slash, Blade Conduit and lightning). Checked against the level 34 save (`.advisor/planner/Builds/Live/Mithrilborne.xml`) and PoB-PoE2 v0.26.0 data. Read with `goals.md` and `weapon-sets.md`.
 
 Labels: **verified** = exact text from PoB data or a quoted item; **unverified** = sources disagree or it needs an in-game or Combat lab check; **patch** = likely to move with balance patches.
 
-## The meta in one paragraph
-League launched around 11 Dec 2026 (patch 1.0.0). Master at Arms is the most played ascendancy on the softcore trade ladder: 22% of ~124,000 characters on 18 Dec, about 24% on 20 Dec (poe.ninja readings via kami-labs and mgn.gg). Its builds are Eviscerate with Engage on a Greentusk set (about 6 in 10 by 16 Dec), Charged Slash (about 1 in 3 early, falling as Eviscerate rose), Cyclone, and Perforate bleed. Charged Slash is the most-viewed build family on poebuilds.cc. **90% of Charged Slash players use one rare two-handed sword**, and the endgame step is Giant's Blood with a two-hander in each hand. Two one-handed swords is off-meta. That's goal 1 costing real power. It doesn't make the build bad, but the meta numbers come from two-handers.
+## Where the pieces come from
+League launched around 11 Dec 2026 (patch 1.0.0). Master at Arms is the most played ascendancy: about 22 to 24% of the softcore trade ladder (poe.ninja readings via kami-labs and mgn.gg). Its builds are Eviscerate with Engage on Greentusk, Charged Slash, Cyclone, and Perforate bleed. Most of them use two-handers. Only the pieces that transfer to two one-handed swords are listed.
 
 ## Ranked list
 
@@ -71,7 +71,7 @@ Sources: ConquestCapped's Charged Slash page (16 Dec) and Metaroad's Charged Sla
   - Rough ceiling: parrying every 6 to 8 seconds gives about 60% uptime × 50% ≈ **+30% boss damage**, before what Greentusk loses against Blood Beak in the main hand: 40% physical, added physical and fire, and **+1 to melee skills**.
   - The net is unknown. It needs the sim fix from item 1 and a Greentusk save.
 - **Cost:** listings rose from about 22 to 113 Exalted Orbs between 12 and 14 Dec, as the meta found it (poe2note). Set I loses Blood Beak's +1 to melee skills, so sets I and II no longer share both swords. **Patch:** a unique this central is a nerf candidate.
-- **Not the meta version:** a pair of Greentusks plus Engage applies Parried with no parry at all. That's the Eviscerate engine, and it replaces your Parry identity, so it's listed under "Don't steal".
+- **Not the meta version:** a pair of Greentusks plus Engage applies Parried with no parry at all. That's the Eviscerate engine, and it replaces your Parry identity, so it's listed under "Skipped".
 
 ### 7. Haemorrhage as the Ready Stance payoff in set I (**test**)
 Tier 3, sword. "Bleeding targets Hit have their Bleeding Ruptured, causing the Bleeding damage to be dealt more quickly." Its Final Strike "is performed immediately if you use this Skill from Ready Stance", and hitting a bleeding target makes a gore explosion. Your boss damage leans on Blood Stance bleed, and Haemorrhage cashes that bleed in faster. P4wnyhof's Perforate bleed build ran it to T15 and Kulemak before moving to Haemocrystals. Test it in Combat lab against Sword Slash in the "Bloodied Blade → Ready Stance → payoff" slot. The sim may not model Rupture.
@@ -96,27 +96,50 @@ Tier 4: "Bleeding deals increased damage and killing an enemy with Blood Loss wi
 
 Already in your plan and confirmed by the meta: Spirit of Daresso, Ripping Blade, Heavy Blade and Initiative (all on top Charged Slash trees). Reverberating Parry, Reprisal and Knight of Chitus (Parried magnitude) only pay off with Greentusk (item 6).
 
-## Set III ideas from the meta (still parked)
-No meta build runs a ranged buff or debuff set, and your own tests found no strong ranged boss setup. Here is what the meta actually puts in set III:
+## Set III: one two-hander that earns its place
+RF is open to a two-hander in set III if it brings one specific skill that complements the parry and bleed window. Two-hand-sword-only skills in PoB's data: Fangs of Agnar, Worldcutter and Blade Plunge. Maces add Supercharged Slam and the armour-break slams.
 
-| Idea | What it does | For | Against |
+### Pick: Agnar, for Fangs of Agnar (**hand estimate, needs a test**)
+- **The item** (poe2way): Vampiric Longsword, level 9, 14 Str and 11 Dex.
+  - "Grants Skill: Level (1–20) Fangs of Agnar". **The roll matters, so buy a high one.**
+  - "Hits with this Weapon have (2–4) to (5–7) Added Cold Damage per Player Level". At level 34 that's about 68–136 to 170–238 cold, and it keeps growing with you.
+  - "Leeches (8–12)% of Physical Damage as Life" and "Life Leech recovers based on your Cold damage as well as Physical damage".
+  - +(5–8)% critical hit chance, "Penetrate 50% Cold Resistance against Frozen Enemies", (50–100)% increased Immobilisation Buildup.
+- **The skill** (PoB `act_str.lua` and poe2db): two side swings leave walls of ice crystals, then a slam destroys them.
+  - Slam: 290% attack damage at skill level 9 and 612% at level 20, converting 70% of physical to cold.
+  - Each crystal explodes for 25–102% as cold. Each swing deals 75–234%.
+  - It costs no mana and has no cooldown in the data.
+- **Why it earns the slot:**
+  1. **It's the biggest single hit you'd own.** If a hit removes Parried (item 1), the debuff's +50% belongs on your biggest hit, and today that's Bloodied Blade (about 470 per hit). Rough math: Agnar's added cold averages about 150 at level 34, plus about 20 base physical, × 290 to 612% gives about 500 to 1,050 for the slam alone, before any passives or supports.
+  2. **The sequence to test:** Charged Slash for Shock → Blood Rage → Parry → **Fangs of Agnar** (the slam takes Parried's +50%) → Bloodied Blade, which enters Blood Stance by spending the Frenzy Charge from Blood Rage (item 3) → Sword Slash.
+     - That gives you both the +50% burst and the Blood Stance bleed from one parry. Today you have to choose between them.
+     - **Unverified:** the Parried window is 2s × 1.3 (Full Counter) ≈ 2.6s, and the weapon swap and swing time have to fit inside it.
+  3. **It's elemental and a different weapon.** Cold on top of set II's lightning serves goal 3, and goal 4 asks for exactly this kind of complement. The added cold scales with your level, not your gear.
+  4. **It's cheap and reachable.** The item is level 9, and Manifold Master cuts its attribute requirements. While set III is the smallest set, its passives are free: Two Handed Damage → **Overwhelm** (7 points, +25% two-handed damage) or **Colossal Weapon** (6 points).
+- **Costs and risks:**
+  - The swing timing above is the main risk. Rough timing: two swings, then a slam, at 1.25 attacks per second.
+  - Whether Blood Stance or Ready Stance survives a swap is still untested (`weapon-sets.md`).
+  - PoB 0.26 has no 1.0 sword uniques, so the app can't import Agnar yet. A crafted rare stand-in with the same added cold would let Combat lab score it.
+  - Freezing a boss is hard, so treat the 50% cold penetration as a bonus.
+
+### Runners-up
+| Option | What it does | For | Against |
 |---|---|---|---|
-| **Greentusk set** (the meta's answer) | A set whose job is applying and keeping Parried, which is a debuff. Swap in, apply, swap to damage. | It's a real debuff set, proven at the top. | Melee and dual wield, not ranged, so it misses goal 4. Overlaps with your Parry. |
-| **Pinpoint cooldown set** (P4wnyhof, Eviscerate) | Rending Dash and Sandblast (and Blade Conduit) bound to set III with Pinpoint's 20% cooldown recovery and cooldown and duration set nodes. Set III points are free while it's the smallest set. | Free power, using a set you don't use. | Needs swords in set III, because those skills need them. A crossbow can't cast them. |
-| **Spear + Blackguard Training** (Imortilize) | Thunderous Leap (spear, tier 9, lightning slam) triggers Blades of the Blackguard, which buries blades that Blade Capacitor (+35% lightning, 4 points) and Blade Transistor (5 points) feed on. | Lightning, not dual wield, and a real complement to the core: goals 3 and 4. | Takes Formative Years instead of Pit Fighter. You find spear animations slow. |
-| Sword and shield or talisman | Defence swap, or Pounce and Ferocious Roar | Simple | Weak on goal 4, as `weapon-sets.md` already says |
+| **Worldcutter** on a rare two-hander | Tier 11. You channel, and it fires one huge cleave with its own 2.67s attack time. From Blood Stance it leaves Blood Ground. | The biggest hit available, and it matches the bleed theme | Needs an uncut level 11 gem (character level 41). Its attack time is longer than the Parried window, so it can't take the +50% without Greentusk. |
+| **Hiltless** (bleed two-hander, level 27) | Always Blood-Soaked. Attacks pay 8% life, which becomes Blood Loss that adds physical damage. | Feeds Pit Fighter and bleed | A weapon property, not a skill, so it needs a skill to carry it |
+| Two-handed mace, armour break | Breaks boss armour for the swords | Grows with monster armour later | Measured earlier at only 5 to 10% at level 35 |
+| **Spear + Blackguard Training** (Imortilize) | Thunderous Leap triggers Blades of the Blackguard, which feeds Blade Capacitor (+35% lightning) | Lightning | Takes Formative Years instead of Pit Fighter. You find spear animations slow. |
+| **Greentusk set** | A set that applies and keeps Parried | Proven | Dual wield again, and it overlaps with your Parry |
 
-The spear and Blackguard route is the only one that serves both goal 3 and goal 4. It's worth one honest look before committing Formative Years to Pit Fighter.
-
-## Don't steal (would replace the core)
-- **Giant's Blood with two two-handers.** It's literally dual wield and the meta's endgame. But it triples attribute requirements, halves life from Strength, is 8 points away, and doubles your weapon budget. **Decide this before buying expensive one-handers.** If you'd ever switch, one-handed weapon spending is what you'd tear down.
+## Skipped (would replace the core)
+- **Giant's Blood with two two-handers.** It isn't the dual wield you enjoy, and it triples attribute requirements and halves life from Strength.
 - **Engage + Eviscerate on double Greentusk:** replaces Parry → Bloodied Blade.
-- **Cyclone or Worldcutter:** replaces Charged Slash and Sword Slash.
+- **Cyclone, or Worldcutter as a main skill:** replaces Charged Slash and Sword Slash. Worldcutter as a set III niche skill is listed above.
 - **Blood Price (Blood Magic):** a mana fix that the meta builds need more than you do.
 
 ## Sources (read 2026-12-20 to 21)
 - ConquestCapped: [ascendancy](https://conquestcapped.com/guides/path-of-exile-2/master-at-arms-ascendancy/), [Charged Slash](https://conquestcapped.com/guides/path-of-exile-2/charged-slash-master-at-arms-build/), [Perforate](https://conquestcapped.com/guides/path-of-exile-2/perforate-bleed-master-at-arms-build/), [Eviscerate](https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/), [Parry](https://conquestcapped.com/guides/path-of-exile-2/parry/)
 - [Metaroad Charged Slash endgame](https://metaroad.gg/poe2/build-guides/charged-slash-master-at-arms-endgame-guide-poe2-10), [mobalytics P4wnyhof Explosive Bleed](https://mobalytics.gg/poe-2/builds/p4wnyhofs-explosive-bleed-master-at-arms-duelist), [mobalytics Imortilize Storm Lord](https://mobalytics.gg/poe-2/builds/imortilize-storm-lord-duelist-endgame)
 - [kami-labs tier list vs play rates](https://kami-labs.fr/en/path-of-exile-2/tier-list-de-poe2-1-0-croisee/), [mgn.gg Duelist builds](https://mgn.gg/poe2/duelist-builds-for-1-0), [ninthskygames Charged Slash](https://ninthskygames.com/en/poe2/guides/charged-slash-cyclone-master-at-arms), [poebuilds.cc Charged Slash](https://www.poebuilds.cc/poe2?skill=Charged+Slash)
-- Items: [Greentusk](https://gamingwithdaopa.ellatha.com/poe2/uniques/greentusk/), [Greentusk price](https://note.com/poe2note/n/n810674899974?hl=en), [Parried](https://poe2db.tw/us/Parried), [Defensive Styles](https://exiledb.com/passives/defensive-styles), [ascendancy options](https://poecaddy.com/classes/duelist/master-at-arms)
+- Items: [Agnar](https://www.poe2way.com/db/unique/agnar/en), [Fangs of Agnar](https://poe2db.tw/us/Fangs_of_Agnar), [1.0 sword uniques](https://conquestcapped.com/guides/path-of-exile-2/new-uniques-1-0/), [Greentusk](https://gamingwithdaopa.ellatha.com/poe2/uniques/greentusk/), [Greentusk price](https://note.com/poe2note/n/n810674899974?hl=en), [Parried](https://poe2db.tw/us/Parried), [Defensive Styles](https://exiledb.com/passives/defensive-styles), [ascendancy options](https://poecaddy.com/classes/duelist/master-at-arms)
 - poe.ninja's build pages load by script and couldn't be read directly. Every share above is a guide's own poe.ninja reading.

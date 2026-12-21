@@ -5,7 +5,7 @@ This repo is RF's personal Path of Exile 2 coach: a local second-screen dashboar
 ## The character
 - **Mithrilborne**, a Duelist who ascended as a **Master at Arms**. Manifold Master (the third weapon set) is the first ascendancy node taken.
 - Current weapon-set plan: `coach/weapon-sets.md`.
-- What to borrow from the 1.0 meta, ranked: `coach/meta-steals.md`.
+- What to borrow from 1.0 builds, ranked: `coach/meta-steals.md`.
 
 ## How the app works (short)
 - `advisor.py` is a FastAPI server on 127.0.0.1:8765 that serves `web/`. It reads the game log (Client.txt) into `.advisor/journal.sqlite`: areas, level-ups, deaths and passive changes.
