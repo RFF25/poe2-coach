@@ -4,6 +4,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
+## 2026-12-22
+- **The Kopis pairs with Blood Beak, not Viper Needle.** The coach first said to drop Blood Beak because it's corrupted and can't take quality. RF pointed out its better in-game tooltip and its 4 life per hit. The two tie on damage, and the quality argument needed about 20 whetstones that belong on the Kopis first. Numbers are in `build.md`. Lesson: when two items tie, decide on what they do today, healing included, not on later investment.
+
 ## 2026-12-21
 - **RF asked for one glanceable card in the app: which support to add next.** It is the Next unlock card on the Build tab, and `unlock.py`. RF turned down an always-on-top window and a text file. The app now opens on that tab, and its older support list is gone because it ranked by a different fight and contradicted the card.
 - **RF: the app should always show the next passive point, matching the plan exactly.** `passive.py` reads it from `endgame-plan.json` and never ranks anything itself. Before M2 it shows the warning to run test 13 first.

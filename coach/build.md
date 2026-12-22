@@ -234,7 +234,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 
 ## Gear
 RF compares drops better than the tool. Use this for what the build needs from each slot.
-- **Main hand:** high physical damage, and +levels to melee skills. Blood Beak has 59% increased physical and +1.
+- **Main hand:** high physical damage, and +levels to melee skills. The Kopis (Oblivion Thirst) is there now. Blood Beak's 59% increased physical and +1 work the same from the off-hand.
 - **Off hand:** makes the strongest bleed, so it wants physical damage too.
 - **Set 3 crossbow:** a Bombard base, for the extra grenade. The grenade scales with the crossbow's average hit, all damage types together, so that matters after the base; attack speed, crit, leech and life on hit don't.
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
@@ -245,7 +245,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Belt and amulet both hold up Strength** (level 53, 2026-12-21). RF has 125 and needs 85. Invasion Snare gives 21 and Viper Idol 32, so either can go but not both, unless the new pair brings at least 13. `trade.py` checks one slot at a time and can't see this.
 
 ### Runes
-- **In place now:** Storm in Blood Beak, Greater Storm in Viper Needle (RF's only greater rune so far, 2026-12-21). Both are fine until a Tempered or Greater Tempered turns up.
+- **In place now:** Lesser Iron in the Kopis, Storm in Blood Beak. RF's only greater rune so far, a Greater Storm, is in Viper Needle and can't be taken out. All are fine until a Tempered or Greater Tempered turns up.
 - **Greater runes: Greater Tempered first, in both swords** (adds 9 to 12 physical damage). Sim, live save of 2026-12-21, against Storm in Blood Beak and Lesser Iron in Viper Needle. The Balanced tree gives the same order.
 
   | Rune | In Blood Beak: boss / clear | In Viper Needle: boss / clear |
@@ -273,12 +273,13 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - All 21 pairs of prefixes with two Storm runes: 16 are over +10% with middling rolls, 6 with low rolls, none behind. Real odds aren't known.
   - **Order:** Exalted Orbs first, sockets (Artificer's Orbs) and runes only if it lands well. It would cost Viper Needle's 27 life per kill for 19 mana per kill.
 - **Kopis** (level 51) is the strongest plain base RF can use now: 60 base damage per second and 8% crit, against Slaughter Blade's 49 and 5% (PoB data).
-- **Oblivion Thirst, a Kopis, replaces Blood Beak** (advice of 2026-12-22, RF hasn't confirmed; sim, level 53 save, boss / clear against both worn swords). 35% physical, 79 accuracy, 33% crit, 8% attack speed, small fire and lightning. All six modifiers are filled, so Exalted Orbs can't touch it: it takes only quality, one socket and a rune.
-  - For Blood Beak: empty +4% / +3%, Storm +8% / +8%, Storm and 20% quality +16% / +14%. For Viper Needle: +5% / 0%, +9% / +6%, +18% / +12%. About a tie, so Blood Beak goes: it's corrupted, and Viper Needle can still take quality.
-  - Finished Kopis and Viper Needle with 20% quality: +22% / +19%. With Greater Tempered in the Kopis: +30% / +22%.
-  - Finished Kopis and Maelström Sever, two Storm runes: +16% / +15%, a tie with keeping Viper Needle. One middling prefix on it: % physical +37% / +33%, flat physical +23% / +21%, lightning +22% / +27%. So Sever replaces Viper Needle only if it lands % physical, or two good damage prefixes.
-  - Sever with no runes yet, beside the finished Kopis, one middling prefix: % physical +30% / +22%, flat physical +17% / +10%, lightning +16% / +16%, against +16% / +14% for keeping Viper Needle. So % physical is worth wearing before it has sockets; the others aren't.
-  - **Order:** whetstones and the socket on the Kopis. Two Exalted Orbs on Sever. Whetstones on Viper Needle only once Sever has failed.
+- **Oblivion Thirst, a Kopis, is worn in Weapon 1** with a Lesser Iron Rune, no quality yet (save of 2026-12-22 00:49). 35% physical, 79 accuracy, 33% crit, 8% attack speed, small fire and lightning. All six modifiers and its one socket are filled, so only whetstones and a better rune can improve it. 20% quality: +9% / +6%. Storm instead of Lesser Iron is a tie.
+- **Off-hand: Blood Beak, not Viper Needle** (RF argued for it on 2026-12-22 from the in-game tooltip and the healing, and the sim agrees it costs nothing; the swap isn't confirmed yet). Level 53 save, beside the Kopis, boss / clear against Viper Needle:
+  - Blood Beak as it is: +1% / -2%. With a Greater Storm Rune, which Viper Needle has: +2% / 0%. Which hand holds which sword makes no difference.
+  - Healing: Blood Beak gives 4 life per enemy hit, by its own hits only (PoB treats it so; not checked in game). That's about 5 to 10 life a second on a boss (hand estimate), where Viper Needle gives nothing. Viper Needle's 27 per kill heals more in packs, unless an enemy takes about 7 Blood Beak hits to die.
+  - Viper Needle can take quality and Blood Beak can't. At 20% it would be ahead by about 4% / 7% with the Kopis finished, for about 20 whetstones. The Kopis comes first.
+- **When Sever replaces Blood Beak** (Kopis at 20% quality, boss / clear against Blood Beak there): as pasted -7% / -7%, two Storm runes -2% / +3%. One middling prefix, no runes, then with two Storm runes: % physical +9% / +9%, then +16% / +19%; flat physical -1% / -1%, then +4% / +9%; lightning -2% / +4%, then +4% / +14%. Flat physical and lightning together: +4% / +10%, then +10% / +20%. So only % physical, or two good damage prefixes.
+- **Order:** whetstones on the Kopis. Two Exalted Orbs on Sever. Sockets and runes on Sever only if it lands well.
 - The big one is % physical: 97% adds +31% / +22%. So use Abrasion on a Magic sword that already has 85% or more. That pair alone beats Viper Needle by +26% / +15% on the same base with the same rune.
 
 ### Jewel
