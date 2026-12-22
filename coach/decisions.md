@@ -6,9 +6,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 ## 2026-12-22
 - **Empyrean Fang is finished:** the Exalted Orbs added 4 to 11 physical, +10% crit damage and +13 Strength. Spend nothing more on it except a cheap Greater Tempered Rune.
-- **RF made the blue Kopis rare with an Essence of Electricity: Empyrean Fang.** Abrasion was far too expensive, and RF didn't want to hold a blue for 15 levels. The off-hand is a tie, so Blood Beak stays for its healing.
+- **RF made the blue Kopis rare with an Essence of Electricity: Empyrean Fang.** Abrasion was far too expensive, and RF didn't want to hold a blue for 15 levels. RF then put Oblivion Thirst in the off-hand.
 - **The blue Kopis with 111% physical and +2 melee levels is the main craft**, ahead of whetstones on Oblivion Thirst and Exalted Orbs on Maelström Sever. Essence of Abrasion makes it rare. Order and numbers: `build.md`.
-- **Set 2 borrows Inspiring Leader until M3, and GLOBAL 56978 moves to the start of M2.** RF ran out of set 2 passives before M2: the plan's order had a gap, though its final tree is complete (30 of 30) and hasn't changed. Tainted Strike moves up so set 1 has passives to pair with. Boss, clear and toughness at M2 tie with the old order. Why and how much: `endgame-plan.md`, M1.
+- **RF: set 2 is for packs, so its passives go to area, attack and lightning damage.** RF called the Inspiring Leader branch underwhelming: War Banner isn't up much while clearing, isn't always on set 2, and the branch waits on a GLOBAL attribute. The loan made earlier the same day is dropped, and the pack line also replaces set 2's old defence line. Numbers, the cost and when to go back: `endgame-plan.md`, M1.
 - **The Kopis pairs with Blood Beak, not Viper Needle.** The coach first said to drop Blood Beak because it's corrupted and can't take quality. RF pointed out its better in-game tooltip and its 4 life per hit. The two tie on damage, and the quality argument needed about 20 whetstones that belong on the Kopis first. Numbers are in `build.md`. Lesson: when two items tie, decide on what they do today, healing included, not on later investment.
 
 ## 2026-12-21

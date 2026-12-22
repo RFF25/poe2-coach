@@ -9,7 +9,7 @@ RF chose Balanced over Damage first and Tougher on 2026-12-21. Built from the le
 How to play it is in `build.md`. The goals are in `goals.md`. Swords do the core damage, all three sets are used, and the elemental part is the lightning on Charged Slash, Blade Conduit and the Heralds. The tree itself no longer invests much in lightning; what that costs is in `decisions.md`.
 
 ## Know these first
-- **About half the boss gain rests on one unchecked thing: does Blood Stance count as Ready Stance?** An online database says yes. If it doesn't, the boss gain at level 90 is **+67% instead of +142%**. Clear and toughness don't change. The in-game test is number 13 in `open-tests.md`. **Run it before M2.**
+- **About half the boss gain rests on one unchecked thing: does Blood Stance count as Ready Stance?** An online database says yes. If it doesn't, the boss gain at level 90 is **+67% instead of +142%** (measured with the old swords). Clear and toughness don't change. The in-game test is number 13 in `open-tests.md`. **Run it before M2.**
 - **Bloodied Blade's mana cost has no fix yet**: about 154 of 500 mana at level 90.
 - **The biggest physical hit RF survives barely moves**: +4% in set 1 at M4. Passives here add armour, evasion and resistances. Life has to come from gear.
 - **Set 3 is the shield for now** (RF, 2026-12-21), and still open to better ideas. See "Set 3" in `build.md`.
@@ -19,13 +19,13 @@ Against the passives RF has now. Level 90, a level 83 boss, fair level 90 gear a
 
 | Milestone | Points from now | About level | Boss | Clear | Toughness |
 |---|---|---|---|---|---|
-| M1 | 16 | 60 | +25% | +18% | +13% |
-| M2 | 30 | 65 | +73% | +43% | +14% |
-| M3 | 39 | 75 | +88% | +52% | +32% |
-| **M4** | 55 | 90 | **+142%** | **+88%** | **+36%** |
+| M1 | 16 | 60 | +30% | +24% | +11% |
+| M2 | 30 | 65 | +86% | +63% | +11% |
+| M3 | 39 | 75 | +105% | +71% | +15% |
+| **M4** | 55 | 90 | **+158%** | **+119%** | **+15%** |
 | Old plan at M4 | 54 | 90 | +67% | +89% | +13% |
 
-M1 and M2 were re-measured on 2026-12-22 (level 55 save) after the reorder below. The order before it scored +20% / +18% / +11% and +73% / +43% / +16% the same way. On today's gear, set 2's toughness is +30% at M1 (was +10%) and +37% at M2 (was +28%).
+Measured on 2026-12-22 (level 55 save, the new swords). The plan before that day's set 2 change scored +158% / +95% / +25% at M4 the same way. **So set 2's new line buys about 12% more pack damage and costs about 8% toughness by level 90**, all of it in set 2. The last row is older and used other gear, so compare it with nothing here.
 
 On the 12:46 save, before a gear change added lightning resistance, M4 toughness read +40% and the old plan's +15%.
 
@@ -34,51 +34,53 @@ At M4, in set 1: biggest physical hit 2,089 to 2,178, fire 3,661 to 5,078, light
 ## Points
 - **Level 90 gives 114 points:** 89 from levels, 24 from quests, 1 from the ascendancy. The plan uses all of them: 84 GLOBAL plus 30 set points.
 - **Each set caps at 30:** 24 from quests plus Manifold Master's 6. One set point buys a node in every set, so only the biggest set costs anything.
-- **Taken at level 48:** GLOBAL 43, SET 1 16, SET 2 16, SET 3 12. The refunds in this plan are set 3's 12 old grenade passives and the four on loan to set 2 (see M1). Letting the search refund anything gained under 1%.
+- **Taken at level 48:** GLOBAL 43, SET 1 16, SET 2 16, SET 3 12. The only refunds in this plan are set 3's 12 old grenade passives. Letting the search refund anything gained under 1%.
 
 ## The tree, by milestone
 Take them in this order; each one connects when its turn comes. Notables are bold.
 
 ### M1: about level 60
-- **GLOBAL** (10): Armour and Evasion 59281, Armour and Evasion 1221, **Saqawal's Hide** 35743, **Saqawal's Talon** 62237, Bleeding Damage 21721, Attack Damage against Bleeding Enemies 55066 and 19796, Attribute 64471, Dual Wielding Damage 63267, Attack Damage 19223.
+- **GLOBAL** (10): Armour and Evasion 59281, Armour and Evasion 1221, **Saqawal's Hide** 35743, **Saqawal's Talon** 62237, Bleeding Damage 21721, Attack Damage against Bleeding Enemies 55066 and 19796, Dual Wielding Damage 63267, Attack Damage 19223, Dual Wielding Damage 65424.
 - **SET 1** (6): **Bleeding Out** 18308 (needs the bleeding nodes above), Attribute 51048, Critical Hit Damage 33946, Critical Hit Damage against Bleeding Enemies 57227, Non-Damaging Ailment Effect 23259, **Tainted Strike** 22864.
 - **SET 2** (2, free alongside set 1's): Electrocute Buildup 4046 and 29402. Both are lightning damage for a Duelist.
-- **SET 2, on loan until M3** (4, free alongside set 1's): Attribute 28175, Banner Glory Gained 48026, Banner Area 20842, **Inspiring Leader** 4661. They hang on GLOBAL 64471.
+- **SET 2, the pack line** (4, free alongside set 1's): Attack Area 9737 and 24813, Attribute 14340 and 26786. It needs no GLOBAL point.
 - **SET 3** (18, free alongside): Attribute 28370 and 7628, Life Regeneration on Low Life 23650 and 13562, **Desperate Times** 56616; Life Regeneration 11916, **Hard to Kill** 50609; Armour and Evasion 24009 and 34433, **Defiance** 32354; Attribute 41646 and 48670, Life Regeneration 11329 and 48035, **Hale Heart** 15374; Attribute 51299, Flask Duration 7922, Life Flask Recovery 45962. The first 4 need no refund.
 
 Saqawal's pair comes first because defence is the weak side. By damage per point it would come last.
 
-**Why set 2 borrows Inspiring Leader** (2026-12-22). RF ran out of set 2 passives at level 55: the rest of set 2's plan hung on GLOBAL 56978, which came near the end of M2. Every set 2 route within five points was scored on that save. This one gives **+22% toughness in set 2**, with War Banner up 60% of the time, against +5% toughness and +2% clear for the first five points of the planned line. It fades as gear caps resistances, so check them at M3. Blade Capacitor 21816 does nothing here: it needs five Buried Blades, and none of RF's skills make them.
+**Why set 2 takes the pack line** (RF, 2026-12-22). RF finds a banner branch underwhelming for set 2: War Banner is mostly down while clearing. That removes the case for Inspiring Leader there, which only works while it stands. Set 2 now goes for area, attack damage and lightning damage: all 12 points together are +19% clear and +8% area on today's gear (sim), with nothing to refund later.
+- It starts slowly: the first four points are +3% clear and +8% area, because two are attributes.
+- **It replaced the defence line** (Brinerot Ferocity, Redblade Discipline, Insulated Treads, Strong Chin, Path of the Renegade): +19% toughness in set 2 and +2% clear at level 90. By this plan's own weights the two are a tie, so RF's preference decided it. **If RF still dies in packs at about level 60, spend M2's and M4's SET 2 points on that line instead:** 56978 (as SET 2, from 40341), 21274, 24963, 32555, 9535, then 1019, 45037, 9736.
+- **No passive in reach adds bounces.** The ones that do (Branching Bolts 37806 and two before it, one more bounce in all) are 25 or more points away. Bounces come from Charged Slash's quality, Volt and Chain I.
+- Blade Capacitor 21816 does nothing here: it needs five Buried Blades, and none of RF's skills make them.
 
 ### M2: about level 65
-**Run test 13 first.** If Blood Stance doesn't count, take 56978 and M3's GLOBAL nodes now, and SET 1's M4 nodes in place of Slicing Stance. Then revisit the Initiative group with the coach.
-- **GLOBAL** (9): Attribute 15182, then 56978 (it opens set 2's line), 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227.
+**Run test 13 first.** If Blood Stance doesn't count, take 54818, 2864, 39564, 62039, 49618, 3516 and 23227 as **SET 2** instead of GLOBAL. Charged Slash always follows Ready Stance, so they work on packs either way: +21% clear and +6% area for the seven (sim). They then come before Prolonged Assault. Take M3's GLOBAL nodes now, and SET 1's M4 nodes in place of Slicing Stance.
+- **GLOBAL** (9): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Melee Damage 53996.
 - **SET 1** (5): Bleeding Damage 65322, 58718 and 35015, **Slicing Stance** 33216, Physical Damage 33613.
-- **SET 2** (5): Attribute 21274, Deflection 24963 and 32555, **Brinerot Ferocity** 9535, Deflection 42169.
+- **SET 2** (5): Attack Damage and Skill Duration 30820 and 25170, **Prolonged Assault** 19442, Lightning Damage 64352 and 44345.
 - **SET 3** (8, free): Life Flask Recovery 48589, **Heavy Drinker** 15617; Armour applies to Elemental Damage 61657, 17750 and 658; Armour and Evasion 36170, **Backup Plan** 53853, Armour and Evasion 14394.
 
 ### M3: about level 75
-- **First, end the loan:** refund 28175, 48026, 20842 and 4661 from SET 2. Inspiring Leader comes back below as GLOBAL. If gear has capped elemental resistances, skip it.
-- **SET 2** (4, paid for by that refund): **Redblade Discipline** 61309, Armour and Evasion 1019 and 45037, **Insulated Treads** 9736.
-- **GLOBAL** (9): Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, **Master of the Arena** 55483, **Jewel Socket** 20785, **Inspiring Leader** 4661, Readied Stance Damage 16234.
+- **GLOBAL** (9): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, **Master of the Arena** 55483, **Jewel Socket** 20785, **Inspiring Leader** 4661.
 
-Inspiring Leader gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a fight. Master of the Arena is only the way to the jewel socket: it needs Sand Stance, which the build never enters.
+Inspiring Leader gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances. Master of the Arena is only the way to the jewel socket: it needs Sand Stance, which the build never enters.
 
 ### M4: about level 90
-- **GLOBAL** (13): Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, Dual Wielding Damage 65424, Melee Damage 53996, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442, Critical Damage while Readied 38663.
+- **GLOBAL** (13): Readied Stance Damage 16234, Attribute 56978, Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442, Critical Damage while Readied 38663.
 - **SET 1** (3): Fire Damage 52746, **Smoke Inhalation** 54148 (for the longer bleed), Bleeding Duration 62194.
-- **SET 2** (3): Armour and Evasion 21438, **Strong Chin** 10998, **Path of the Renegade** 51850.
+- **SET 2** (3): Lightning Damage 48833, Critical Damage 26319, Critical Hit Damage 30990.
 - **SET 3** (4, free): **Knight of Tarcus** 1861, Armour applies to Elemental Damage 65324, **Knight of Izaro** 9863, Armour and Evasion 49280.
 
-**Why Smoke Inhalation** (RF asked, 2026-12-21). Nothing here ignites. It's taken for its second line, 15% longer damaging ailments, and bleeding is one: the big bleed goes from 8.3 to 9.3 seconds. The Fire Damage node before it is worth nothing and is the only way in. Together the two are +3% boss damage, and all three SET 1 points here are +4% (level 51 save, sim, 20-second fight). Every other 1 to 3 point route within reach was scored. The only equal one is **the crit route**, Attribute 14340, Critical Damage 26319, Critical Hit Damage 30990: also +4%, and better in the opening burst (+4% against +2%). That's a tie, so choose between them with the gear RF has when these points come up.
+**Why Smoke Inhalation** (RF asked, 2026-12-21). Nothing here ignites. It's taken for its second line, 15% longer damaging ailments, and bleeding is one: the big bleed goes from 8.3 to 9.3 seconds. The Fire Damage node before it is worth nothing and is the only way in. Together the two are +3% boss damage, and all three SET 1 points here are +4% (level 51 save, sim, 20-second fight). Every other 1 to 3 point route within reach was scored. The only equal one is **the crit route**, Attribute 14340, Critical Damage 26319, Critical Hit Damage 30990: also +4%, and better in the opening burst (+4% against +2%). That's a tie, so choose between them with the gear RF has when these points come up. Since 2026-12-22 set 2 uses 14340, 26319 and 30990, so check in game that set 1 can take them too.
 
 ### Links to keep
-- SET 2's whole defence line hangs on GLOBAL 56978 and SET 2 21274. Don't refund either.
+- SET 2's pack line hangs on SET 2 14340 and 26786. Don't refund either.
 - SET 1's Bleeding Out hangs on the GLOBAL bleeding-enemy nodes.
 - The whole Initiative group, and 38663, hangs on GLOBAL 2864.
 
 ## Attributes
-The seven attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 80 Strength, 80 Dexterity and 40 Intelligence. On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
+The eight attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 80 Strength, 80 Dexterity and 40 Intelligence. On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
 
 ## Ascendancy: the last 4 points
 Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points, Manifold Master, with Conviction in set 1 and Ruin in set 2.
@@ -142,7 +144,7 @@ Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds
 ## How it was chosen
 - **Search:** `plan_search/` (see its README). It measures every passive in reach on the current tree, finds the best connected tree inside the budget, and repeats. Two random starts agreed within about 1%.
 - **Weights:** boss 55, clear 45, and 1% toughness counted as 0.75% damage. Damage first and Tougher are the same search with other weights.
-- **Order:** best value per point, with four things pinned by hand: Saqawal's pair in M1, the Initiative group and 56978 in M2, Inspiring Leader in M3. Pinning the Initiative group lifts boss damage at M2 from +45% to +67% for the same clear and toughness.
+- **Order:** best value per point, with four things pinned by hand: Saqawal's pair in M1, the Initiative group in M2, Inspiring Leader in M3. Pinning the Initiative group lifts boss damage at M2 from +45% to +67% for the same clear and toughness.
 
 | Left out | Why |
 |---|---|
@@ -153,6 +155,6 @@ Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds
 ## Not verified
 - Test 13 in `open-tests.md`: Ready Stance. And whether set 3's flask passives count behind the shield.
 - Milestone levels depend on when quest points arrive.
-- **The cap of 30 per set.** PoB warns that SET 1 and SET 2 are one over, because it adds the free mastery to that count, though its point total treats the mastery as free. If the game does stop at 29, leave out Bleeding Duration 62194 (SET 1) and Path of the Renegade 51850 (SET 2), and spend the point on GLOBAL.
+- **The cap of 30 per set.** PoB warns that SET 1 and SET 2 are one over, because it adds the free mastery to that count, though its point total treats the mastery as free. If the game does stop at 29, leave out Bleeding Duration 62194 (SET 1) and Critical Hit Damage 30990 (SET 2), and spend the point on GLOBAL.
 - The level 90 gear is an assumption: +560 life, about 800 armour and evasion, better swords. Re-run the search when real gear changes a lot.
 - Consideration and the Karui choice aren't in PoB's tree export. Pick them by hand in the planner.
