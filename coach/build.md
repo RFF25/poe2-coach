@@ -273,6 +273,11 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - All 21 pairs of prefixes with two Storm runes: 16 are over +10% with middling rolls, 6 with low rolls, none behind. Real odds aren't known.
   - **Order:** Exalted Orbs first, sockets (Artificer's Orbs) and runes only if it lands well. It would cost Viper Needle's 27 life per kill for 19 mana per kill.
 - **Kopis** (level 51) is the strongest plain base RF can use now: 60 base damage per second and 8% crit, against Slaughter Blade's 49 and 5% (PoB data).
+- **Oblivion Thirst, a Kopis, replaces Blood Beak** (advice of 2026-12-22, RF hasn't confirmed; sim, level 53 save, boss / clear against both worn swords). 35% physical, 79 accuracy, 33% crit, 8% attack speed, small fire and lightning. All six modifiers are filled, so Exalted Orbs can't touch it: it takes only quality, one socket and a rune.
+  - For Blood Beak: empty +4% / +3%, Storm +8% / +8%, Storm and 20% quality +16% / +14%. For Viper Needle: +5% / 0%, +9% / +6%, +18% / +12%. About a tie, so Blood Beak goes: it's corrupted, and Viper Needle can still take quality.
+  - Finished Kopis and Viper Needle with 20% quality: +22% / +19%. With Greater Tempered in the Kopis: +30% / +22%.
+  - Finished Kopis and Maelström Sever, two Storm runes: +16% / +15%, a tie with keeping Viper Needle. One middling prefix on it: % physical +37% / +33%, flat physical +23% / +21%, lightning +22% / +27%. So Sever replaces Viper Needle only if it lands % physical, or two good damage prefixes.
+  - **Order:** whetstones and the socket on the Kopis. Two Exalted Orbs on Sever. Whetstones on Viper Needle only once Sever has failed.
 - The big one is % physical: 97% adds +31% / +22%. So use Abrasion on a Magic sword that already has 85% or more. That pair alone beats Viper Needle by +26% / +15% on the same base with the same rune.
 
 ### Jewel
