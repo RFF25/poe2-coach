@@ -74,6 +74,7 @@ python build_file.py coach/endgame-plan.json "<BuildPlanner folder>/Mithrilborne
 ```
 - The first output is the in-game file. The second is a Path of Building build with one tree per milestone.
 - Check that every node still connects at each milestone, not just at the end.
+- **A passive on loan** has `"until": "M3"`: it's refunded when that stage starts, and may be listed again later for its final place. `plan_search/writeplan.py` rewrites the passives and drops loans, so add them back after it.
 - `plan_search/` has the scripts that chose, ordered and wrote the nodes. They use the app's own engine and need only `numpy`. Its README has the commands. It runs below normal priority with 4 workers, about 1.3 GB each; set `SEARCH_WORKERS=2` while RF plays if memory is short.
 
 ## The in-game build file

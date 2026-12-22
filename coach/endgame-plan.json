@@ -5,19 +5,20 @@
  "milestones": [
   {
    "id": "M1",
-   "points": 13,
-   "label": "next 13 points, about level 55"
+   "points": 16,
+   "label": "about level 60"
   },
   {
    "id": "M2",
-   "points": 29,
+   "points": 30,
    "label": "about level 65",
    "before": "Check in game whether Blood Stance counts as Ready Stance (test 13). About half this plan's boss gain rests on it, so ask the coach before spending here."
   },
   {
    "id": "M3",
    "points": 39,
-   "label": "about level 75"
+   "label": "about level 75",
+   "before": "Ask the coach first. Inspiring Leader moves from SET 2 to GLOBAL here: refund 28175, 48026, 20842 and 4661 from SET 2, and spend those four points on this stage's SET 2 passives. If gear has capped your elemental resistances by then, skip Inspiring Leader."
   },
   {
    "id": "M4",
@@ -525,18 +526,6 @@
    "note": "Attack Damage against Bleeding Enemies: 12% increased Attack Damage against Bleeding Enemies."
   },
   {
-   "node": 63267,
-   "set": 0,
-   "milestone": "M1",
-   "note": "Dual Wielding Damage: 10% increased Attack Damage while Dual Wielding."
-  },
-  {
-   "node": 19223,
-   "set": 0,
-   "milestone": "M1",
-   "note": "Attack Damage: 10% increased Attack Damage."
-  },
-  {
    "node": 4046,
    "set": 2,
    "milestone": "M1",
@@ -567,10 +556,68 @@
    "note": "Critical Hit Damage: 15% increased Critical Damage Bonus."
   },
   {
+   "node": 64471,
+   "set": 0,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 28175,
+   "set": 2,
+   "milestone": "M1",
+   "note": "Attribute: +5 to any Attribute. On loan to SET 2 until M3: when that stage starts, refund it. Pick the attribute your gems are short of.",
+   "until": "M3"
+  },
+  {
    "node": 57227,
    "set": 1,
    "milestone": "M1",
    "note": "Critical Hit Damage against Bleeding Enemies: 15% increased Critical Damage Bonus against Bleeding Enemies."
+  },
+  {
+   "node": 48026,
+   "set": 2,
+   "milestone": "M1",
+   "note": "Banner Glory Gained: 20% increased Glory generation for Banner Skills. On loan to SET 2 until M3: when that stage starts, refund it. On the way to Inspiring Leader.",
+   "until": "M3"
+  },
+  {
+   "node": 23259,
+   "set": 1,
+   "milestone": "M1",
+   "note": "Non-Damaging Ailment Effect with Critical Hits: 15% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits."
+  },
+  {
+   "node": 20842,
+   "set": 2,
+   "milestone": "M1",
+   "note": "Banner Area: Banner Skills have 12% increased Area of Effect. On loan to SET 2 until M3: when that stage starts, refund it. On the way to Inspiring Leader.",
+   "until": "M3"
+  },
+  {
+   "node": 22864,
+   "set": 1,
+   "milestone": "M1",
+   "note": "Tainted Strike: 30% increased Critical Damage Bonus against Bleeding Enemies; 30% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits."
+  },
+  {
+   "node": 4661,
+   "set": 2,
+   "milestone": "M1",
+   "note": "Inspiring Leader: Banners also grant +25% to all Elemental Resistances for affected targets. On loan to SET 2 until M3: when that stage starts, refund it. Then take it as GLOBAL from the Jewel Socket. Works while War Banner stands. The biggest toughness gain in the plan until gear caps your resistances.",
+   "until": "M3"
+  },
+  {
+   "node": 63267,
+   "set": 0,
+   "milestone": "M1",
+   "note": "Dual Wielding Damage: 10% increased Attack Damage while Dual Wielding."
+  },
+  {
+   "node": 19223,
+   "set": 0,
+   "milestone": "M1",
+   "note": "Attack Damage: 10% increased Attack Damage."
   },
   {
    "node": 28370,
@@ -681,22 +728,16 @@
    "note": "Life Flask Recovery: 20% increased Life Recovery from Flasks."
   },
   {
-   "node": 48589,
-   "set": 3,
-   "milestone": "M1",
-   "note": "Life Flask Recovery: 20% increased Life Recovery from Flasks."
-  },
-  {
-   "node": 15617,
-   "set": 3,
-   "milestone": "M1",
-   "note": "Heavy Drinker: 30% increased Life Recovery from Flasks; Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery they apply."
-  },
-  {
    "node": 15182,
    "set": 0,
    "milestone": "M2",
    "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
+  },
+  {
+   "node": 56978,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Attribute: +5 to any Attribute. Set 2 connects through this one. Pick the attribute your gems are short of."
   },
   {
    "node": 54818,
@@ -765,28 +806,10 @@
    "note": "Slicing Stance: Skills used while Readied have 40% increased Bleeding Magnitude. The bleed Sword Slash leaves on bosses. On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it."
   },
   {
-   "node": 56978,
-   "set": 0,
-   "milestone": "M2",
-   "note": "Attribute: +5 to any Attribute. Set 2 connects through this one. Pick the attribute your gems are short of."
-  },
-  {
    "node": 33613,
    "set": 1,
    "milestone": "M2",
    "note": "Physical Damage: 12% increased Physical Damage."
-  },
-  {
-   "node": 23259,
-   "set": 1,
-   "milestone": "M2",
-   "note": "Non-Damaging Ailment Effect with Critical Hits: 15% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits."
-  },
-  {
-   "node": 22864,
-   "set": 1,
-   "milestone": "M2",
-   "note": "Tainted Strike: 30% increased Critical Damage Bonus against Bleeding Enemies; 30% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits."
   },
   {
    "node": 21274,
@@ -819,28 +842,16 @@
    "note": "Deflection: Gain Deflection Rating equal to 8% of Evasion Rating."
   },
   {
-   "node": 61309,
-   "set": 2,
+   "node": 48589,
+   "set": 3,
    "milestone": "M2",
-   "note": "Redblade Discipline: +8% to Fire Resistance; 20% increased Stun Threshold; +30% of Armour also applies to Fire Damage."
+   "note": "Life Flask Recovery: 20% increased Life Recovery from Flasks."
   },
   {
-   "node": 1019,
-   "set": 2,
+   "node": 15617,
+   "set": 3,
    "milestone": "M2",
-   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
-  },
-  {
-   "node": 45037,
-   "set": 2,
-   "milestone": "M2",
-   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
-  },
-  {
-   "node": 9736,
-   "set": 2,
-   "milestone": "M2",
-   "note": "Insulated Treads: Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots; 25% increased Armour and Evasion Rating."
+   "note": "Heavy Drinker: 30% increased Life Recovery from Flasks; Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery they apply."
   },
   {
    "node": 61657,
@@ -861,12 +872,6 @@
    "note": "Armour applies to Elemental Damage and Deflection: +6% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 4% of Evasion Rating."
   },
   {
-   "node": 1861,
-   "set": 3,
-   "milestone": "M2",
-   "note": "Knight of Tarcus: +20% of Armour also applies to Elemental Damage; 30% increased Presence Area of Effect; 15% increased Glory generation."
-  },
-  {
    "node": 36170,
    "set": 3,
    "milestone": "M2",
@@ -883,12 +888,6 @@
    "set": 3,
    "milestone": "M2",
    "note": "Armour and Evasion: +2% to Lightning Resistance; 8% increased Armour and Evasion Rating."
-  },
-  {
-   "node": 64471,
-   "set": 0,
-   "milestone": "M3",
-   "note": "Attribute: +5 to any Attribute. Pick what your gems are short of."
   },
   {
    "node": 7094,
@@ -943,6 +942,30 @@
    "set": 0,
    "milestone": "M3",
    "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 61309,
+   "set": 2,
+   "milestone": "M3",
+   "note": "Redblade Discipline: +8% to Fire Resistance; 20% increased Stun Threshold; +30% of Armour also applies to Fire Damage."
+  },
+  {
+   "node": 1019,
+   "set": 2,
+   "milestone": "M3",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 45037,
+   "set": 2,
+   "milestone": "M3",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 9736,
+   "set": 2,
+   "milestone": "M3",
+   "note": "Insulated Treads: Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots; 25% increased Armour and Evasion Rating."
   },
   {
    "node": 51422,
@@ -1023,18 +1046,6 @@
    "note": "Critical Damage while Readied: Skills used while Readied have 20% increased Critical Damage Bonus."
   },
   {
-   "node": 21438,
-   "set": 2,
-   "milestone": "M4",
-   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
-  },
-  {
-   "node": 10998,
-   "set": 2,
-   "milestone": "M4",
-   "note": "Strong Chin: Gain Stun Threshold equal to the lowest of Evasion and Armour on your Helmet; 25% increased Armour and Evasion Rating."
-  },
-  {
    "node": 52746,
    "set": 1,
    "milestone": "M4",
@@ -1047,16 +1058,40 @@
    "note": "Smoke Inhalation: Ignites you inflict deal Damage 12% faster; 15% increased Duration of Damaging Ailments on Enemies. The longer bleed is what counts here."
   },
   {
+   "node": 62194,
+   "set": 1,
+   "milestone": "M4",
+   "note": "Bleeding Duration: 5% increased Bleeding Duration."
+  },
+  {
+   "node": 21438,
+   "set": 2,
+   "milestone": "M4",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 10998,
+   "set": 2,
+   "milestone": "M4",
+   "note": "Strong Chin: Gain Stun Threshold equal to the lowest of Evasion and Armour on your Helmet; 25% increased Armour and Evasion Rating."
+  },
+  {
    "node": 51850,
    "set": 2,
    "milestone": "M4",
    "note": "Path of the Renegade: +8% to Chaos Resistance; +20% of Armour also applies to Chaos Damage."
   },
   {
-   "node": 62194,
-   "set": 1,
+   "node": 49280,
+   "set": 3,
    "milestone": "M4",
-   "note": "Bleeding Duration: 5% increased Bleeding Duration."
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 1861,
+   "set": 3,
+   "milestone": "M4",
+   "note": "Knight of Tarcus: +20% of Armour also applies to Elemental Damage; 30% increased Presence Area of Effect; 15% increased Glory generation."
   },
   {
    "node": 65324,
@@ -1069,12 +1104,6 @@
    "set": 3,
    "milestone": "M4",
    "note": "Knight of Izaro: +12% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 10% of Evasion Rating; 25% reduced Armour Break taken; Banner Skills have 15% increased Aura Magnitudes."
-  },
-  {
-   "node": 49280,
-   "set": 3,
-   "milestone": "M4",
-   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
   }
  ],
  "ascendancy_nodes": [

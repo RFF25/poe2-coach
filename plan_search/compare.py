@@ -19,7 +19,7 @@ def main():
     near, info = graph.load()
     taken = profiles.build('short')[1]
     plan = json.loads((engine.REPO / 'coach/endgame-plan.json').read_text(encoding='utf-8'))
-    rows = {'today': taken, 'plan file': taken | {p['node']: p['set'] for p in plan['passives']}}
+    rows = {'today': taken, 'plan file': taken | {p['node']: p['set'] for p in plan['passives'] if not p.get('until')}}
     args = sys.argv[1:]
     if '--stages' in args:
         i = args.index('--stages')

@@ -190,8 +190,9 @@ def report(root, saved, log, plan, names, full=False, now=None, checked=None):
     count = lambda s: sum(v == s for v in taken.values())
     out += ['', 'PASSIVES (global count includes ascendancy nodes)',
             '  ' + '  '.join(f'{SETS[s]} {count(s)}' for s in SETS)]
-    planned = {p['node']: p['set'] for p in plan['passives']}
-    planned.update({a['node']: a.get('set', 0) for a in plan.get('ascendancy_nodes', [])})
+    planned = {}  # a passive on loan to one set is listed again for its final place
+    for p in plan['passives'] + plan.get('ascendancy_nodes', []):
+        planned.setdefault(p['node'], set()).add(p.get('set', 0))
     for m in plan['milestones']:
         left = [p for p in plan['passives'] if p.get('milestone') == m['id'] and p['node'] not in taken]
         if left:
@@ -202,7 +203,7 @@ def report(root, saved, log, plan, names, full=False, now=None, checked=None):
             if trials:
                 out.append(f'  Ascendancy still to take: {named(trials)}')
             break
-    wrong = [n for n, s in taken.items() if n in planned and planned[n] != s]
+    wrong = [n for n, s in taken.items() if n in planned and s not in planned[n]]
     extra = [n for n in taken if n not in planned]
     dropped = [p['node'] for p in plan['passives'] if not p.get('milestone') and p['node'] not in taken]
     for label, nodes in (('Taken but not in the plan', extra), ('In a different set than planned', wrong),

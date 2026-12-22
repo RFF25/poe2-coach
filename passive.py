@@ -56,6 +56,14 @@ def reachable(p, taken, near):
     """A set's passive may lean on global ones and its own set, never on another set."""
     return bool(near[p['node']] & ({n for n, s in taken.items() if s in (0, p['set'])} | {graph.START}))
 
+def open_now(plan, taken):
+    """The planned passives still to take. One marked "until" a stage is only on loan, so it drops out when that stage begins."""
+    stages = [m['id'] for m in plan['milestones']]
+    # Without a milestone it was already taken when the plan was written. Refunding one was RF's choice, so don't ask for it back.
+    left = [p for p in plan['passives'] if p['milestone'] and p['node'] not in taken]
+    begun = min((stages.index(p['milestone']) for p in left if not p.get('until')), default=len(stages))
+    return [p for p in left if not p.get('until') or begun < stages.index(p['until'])]
+
 def goal(p, info, left, near):
     """The next notable, keystone or jewel socket this passive leads to, following only planned nodes in the same set and milestone."""
     path = [q['node'] for q in left[left.index(p):] if (q['set'], q['milestone']) == (p['set'], p['milestone'])]
@@ -74,8 +82,7 @@ def about(p, info, left, near):
                 toward='' if node['kind'] in 'NKJ' else goal(p, info, left, near))
 
 def answer(plan, taken, near, info, spare=0):
-    # Without a milestone it was already taken when the plan was written. Refunding one was RF's choice, so don't ask for it back.
-    left = [p for p in plan['passives'] if p['milestone'] and p['node'] not in taken]
+    left = open_now(plan, taken)
     ready = [p for p in left if reachable(p, taken, near)]
     # A weapon set point buys one passive in every set, so set 3 can catch up with the bigger sword set for free.
     used = {s: sum(v == s for n, v in taken.items() if n in near) for s in (1, 2, 3)}
@@ -107,7 +114,7 @@ def current(name=None):
     plan = json.loads(now.PLAN.read_text(encoding='utf-8'))
     near, info, known = tree()
     log, saved = now.events(name), datetime.fromtimestamp(live.stat().st_mtime)
-    planned = {p['node']: p['set'] for p in plan['passives']}
+    planned = {p['node']: p['set'] for p in reversed(plan['passives'])}  # one on loan is listed twice; its loan comes first
     taken = caught_up(now.passives(ET.parse(live).getroot()), log, saved, planned, known)
     return answer(plan, taken, near, info, waiting(log, {k for k, n in known.items() if planned.get(n) == 3}))
 

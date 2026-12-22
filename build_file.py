@@ -6,7 +6,8 @@ Usage:
 The plan JSON (see coach/endgame-plan.json) holds:
   name, author, ascendancy (e.g. "Duelist1")
   milestones: [{id, label, points}]           in order
-  passives:   [{node, set, milestone, note}]  set 0 = global, 1/2/3 = weapon sets
+  passives:   [{node, set, milestone, note, until?}]  set 0 = global, 1/2/3 = weapon sets
+              until: a milestone. The passive is on loan and is refunded when that one starts; it may be listed again after that.
   ascendancy_nodes: [{node, note, set?, milestone?}]
   skills:     [{id, supports: [gem ids], note}]   gem ids are the game's metadata paths
 
@@ -54,7 +55,11 @@ def write_build(plan, tree, out):
             entry['weapon_set'] = GAME_SET[s]
         entry['additional_text'] = note_text(LABEL[s] if s else 'ASCENDANCY', a.get('milestone'), a.get('note', ''), ms_label)
         passives.append(entry)
+    listed = set()
     for p in plan['passives']:
+        if p['node'] in listed:
+            continue  # the game gets one entry per passive: the loan, whose note says what comes after
+        listed.add(p['node'])
         sid = tree[p['node']][0]
         if not sid:
             raise SystemExit(f"node {p['node']} has no stringId")
@@ -98,6 +103,9 @@ def write_pob(plan, save, out):
     cur = {n: s for n, s in mode.items() if s != 3 or n in planned}  # set 3 passives the plan has dropped
     notes = {}
     for m in plan['milestones']:
+        for p in plan['passives']:
+            if p.get('until') == m['id']:
+                cur.pop(p['node'], None)
         for p in plan['passives']:
             if p.get('milestone') == m['id']:
                 cur[p['node']] = p['set']

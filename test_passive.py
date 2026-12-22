@@ -36,6 +36,15 @@ class PassiveTests(unittest.TestCase):
         self.assertEqual(self.ask({1: 0, 2: 0, 3: 0})['before'], '')
         self.assertEqual(self.ask({1: 0, 2: 0, 3: 0, 4: 2, 5: 1})['before'], 'Run the test.')
 
+    def test_a_loan_ends_when_its_stage_begins(self):
+        plan = dict(PLAN, passives=[dict(node=1, set=0, milestone=None), dict(node=4, set=2, milestone='M1', until='M2'),
+                                    dict(node=2, set=0, milestone='M1'), dict(node=3, set=0, milestone='M2'), dict(node=4, set=0, milestone='M2')])
+        nodes = lambda taken: [p['node'] for p in passive.open_now(plan, taken)]
+        self.assertEqual(nodes({1: 0}), [4, 2, 3, 4])
+        self.assertEqual(nodes({1: 0, 4: 2, 2: 0}), [3])
+        self.assertEqual(nodes({1: 0, 2: 0, 3: 0}), [4])  # refunded from set 2: only the final place is left
+        self.assertEqual(passive.answer(plan, {1: 0, 2: 0, 3: 0}, NEAR, INFO)['next']['set'], 'GLOBAL')
+
     def test_says_when_finished_or_cut_off(self):
         done = self.ask({n: 0 for n in range(1, 7)})
         self.assertEqual((done['next'], done['left']), (None, 0))
@@ -79,6 +88,9 @@ class PassiveTests(unittest.TestCase):
         taken = now.passives(ET.parse(LIVE).getroot())
         wanted = [p for p in plan['passives'] if p['node'] not in taken]
         for p in wanted:
+            for q in plan['passives']:  # refund what was only on loan until this stage
+                if q.get('until') == p['milestone'] and taken.get(q['node']) == q['set']:
+                    del taken[q['node']]
             a = passive.answer(plan, taken, near, info)
             self.assertEqual((a['next']['node'], a['next']['set']), (p['node'], now.SETS[p['set']]))
             taken[p['node']] = p['set']
