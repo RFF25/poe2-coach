@@ -277,6 +277,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - For Blood Beak: empty +4% / +3%, Storm +8% / +8%, Storm and 20% quality +16% / +14%. For Viper Needle: +5% / 0%, +9% / +6%, +18% / +12%. About a tie, so Blood Beak goes: it's corrupted, and Viper Needle can still take quality.
   - Finished Kopis and Viper Needle with 20% quality: +22% / +19%. With Greater Tempered in the Kopis: +30% / +22%.
   - Finished Kopis and Maelström Sever, two Storm runes: +16% / +15%, a tie with keeping Viper Needle. One middling prefix on it: % physical +37% / +33%, flat physical +23% / +21%, lightning +22% / +27%. So Sever replaces Viper Needle only if it lands % physical, or two good damage prefixes.
+  - Sever with no runes yet, beside the finished Kopis, one middling prefix: % physical +30% / +22%, flat physical +17% / +10%, lightning +16% / +16%, against +16% / +14% for keeping Viper Needle. So % physical is worth wearing before it has sockets; the others aren't.
   - **Order:** whetstones and the socket on the Kopis. Two Exalted Orbs on Sever. Whetstones on Viper Needle only once Sever has failed.
 - The big one is % physical: 97% adds +31% / +22%. So use Abrasion on a Magic sword that already has 85% or more. That pair alone beats Viper Needle by +26% / +15% on the same base with the same rune.
 
