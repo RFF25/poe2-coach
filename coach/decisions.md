@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-22
+- **The blue Kopis with 111% physical and +2 melee levels is the main craft**, ahead of whetstones on Oblivion Thirst and Exalted Orbs on Maelström Sever. Essence of Abrasion makes it rare. Order and numbers: `build.md`.
 - **Set 2 borrows Inspiring Leader until M3, and GLOBAL 56978 moves to the start of M2.** RF ran out of set 2 passives before M2: the plan's order had a gap, though its final tree is complete (30 of 30) and hasn't changed. Tainted Strike moves up so set 1 has passives to pair with. Boss, clear and toughness at M2 tie with the old order. Why and how much: `endgame-plan.md`, M1.
 - **The Kopis pairs with Blood Beak, not Viper Needle.** The coach first said to drop Blood Beak because it's corrupted and can't take quality. RF pointed out its better in-game tooltip and its 4 life per hit. The two tie on damage, and the quality argument needed about 20 whetstones that belong on the Kopis first. Numbers are in `build.md`. Lesson: when two items tie, decide on what they do today, healing included, not on later investment.
 

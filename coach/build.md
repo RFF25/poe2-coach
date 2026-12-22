@@ -262,6 +262,15 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - "Bonded" lines on runes do nothing for a Duelist.
 - Current rune values are in `.advisor/planner/Data/ModRunes.lua`. The copy under `.advisor/pob` is older.
 
+**The sword to craft: Bloodthirsty Kopis of Conflict** (blue, item level 52, pasted 2026-12-22). 111% physical, +2 to all melee skills. It goes in Weapon 1 with Oblivion Thirst in the off-hand. Level 55 save, sim, boss / clear against Oblivion Thirst and Viper Needle:
+- **As it is:** +26% / +15% beside Oblivion Thirst, +22% / +9% beside Blood Beak, +20% / +12% beside Viper Needle. Which hand holds which makes no difference.
+- **Order:** whetstones to 20% while it's blue, then Essence of Abrasion, one socket and a rune, and Exalted Orbs last. The essence is the step that makes it rare, so it works once: a Regal Orb first would waste it.
+- With 20% quality: +40% / +24%. Quality and Lesser Iron, then **Essence of Abrasion** (12 to 22): **+79% / +51%**; Greater (20 to 35): **+100% / +66%**; Lesser (5 to 9): +60% / +37%. Next best essence, Greater Electricity: +63% / +54%.
+- Rune, on the Abrasion version: Greater Tempered +90% / +59%, Tempered +85% / +56%, Lesser to Greater Iron +79 to 81% / +51 to 52%, Storm +75% / +51%.
+- **Exalted Orbs** can add one more prefix and two suffixes, and can't make it worse. On the Abrasion version: % physical with accuracy +96% / +62%, 14% attack speed +87% / +59%, lightning +88% / +63%, crit chance or damage about +84% / +53%. Most other suffixes add no damage. The Exalted Orbs meant for Sever go here: every good roll counts at once, where Sever must first beat Oblivion Thirst.
+- **Never:** Chaos Orb, Orb of Annulment or a Perfect Essence (each removes a modifier at random), or a Vaal Orb.
+- Bloodied Blade costs 45 mana instead of 38 with the two extra levels.
+
 **Essences on swords** (sim, level 48 save, 2026-12-21). An ordinary essence turns a Magic item into a Rare one, so it can't improve either worn sword. Each figure is that roll added to Viper Needle, boss / clear:
 - **Essence of Abrasion** (12 to 22 physical): +14% / +9%. The one to use.
 - Essence of Ice (18 to 29 cold): +6.5% / +7%, or +3.4% / +4% at level 90. Brutality II halves elemental damage on Sword Slash and Bloodied Blade.
@@ -279,7 +288,6 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - Healing: Blood Beak gives 4 life per enemy hit, by its own hits only (PoB treats it so; not checked in game). That's about 5 to 10 life a second on a boss (hand estimate), where Viper Needle gives nothing. Viper Needle's 27 per kill heals more in packs, unless an enemy takes about 7 Blood Beak hits to die.
   - Viper Needle can take quality and Blood Beak can't. At 20% it would be ahead by about 4% / 7% with the Kopis finished, for about 20 whetstones. The Kopis comes first.
 - **When Sever replaces Blood Beak** (Kopis at 20% quality, boss / clear against Blood Beak there): as pasted -7% / -7%, two Storm runes -2% / +3%. One middling prefix, no runes, then with two Storm runes: % physical +9% / +9%, then +16% / +19%; flat physical -1% / -1%, then +4% / +9%; lightning -2% / +4%, then +4% / +14%. Flat physical and lightning together: +4% / +10%, then +10% / +20%. So only % physical, or two good damage prefixes.
-- **Order:** whetstones on the Kopis. Two Exalted Orbs on Sever. Sockets and runes on Sever only if it lands well.
 - The big one is % physical: 97% adds +31% / +22%. So use Abrasion on a Magic sword that already has 85% or more. That pair alone beats Viper Needle by +26% / +15% on the same base with the same rune.
 
 ### Jewel

@@ -25,6 +25,8 @@ Things the build leans on that nobody has checked in game, in order of how much 
 ## Numbers to look up in game
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
+- Can a Greater Essence go on an item level 52 sword? One forum report says a greater essence worked on an act 2 item; one guide says item level caps it (2026-12-22).
+- Does one whetstone add more to a blue sword than a yellow one? Older guides say 2% against 1%; a newer one says rarity no longer matters. Use one on the blue Kopis and read the quality.
 - How much quality one Blacksmith's Whetstone adds to a rare sword. One web source says 1%, so about 20 for the full 20%; the wiki blocked the check (2026-12-22). Use one on the Kopis and read the quality.
 - What the passive tooltip leaves out: it doesn't list every skill a node affects. Compare gem tooltip damage between sets instead.
 
