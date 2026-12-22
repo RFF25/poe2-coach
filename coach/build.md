@@ -248,6 +248,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
 - **Helmet:** Wings of Caelyn gives Rage on melee hit.
 - **Rings (2026-12-21, level 47): Apocalypse Grip and Wrath Eye.** All three pairs with Rune Nail are within about 1% boss damage, a tie. Apocalypse Grip carries 16 Intelligence: without it RF has 12 and the gems need 24. Wrath Eye carries 25% fire resistance and the leech. Rune Nail is the spare. Before replacing Apocalypse Grip, find 12 Intelligence elsewhere.
+- **Belt search** (level 55, 2026-12-22): `trade.py belt --max 1` came back empty for RF. The looser link asks for life, resistances and Strength worth 20 points, up to 3 exalted. About 23 points is +10% survivability and 30 is +16%, by the script's own weights. Not yet opened by RF.
 - **Belt and amulet both hold up Strength** (level 53, 2026-12-21). RF has 125 and needs 85. Invasion Snare gives 21 and Viper Idol 32, so either can go but not both, unless the new pair brings at least 13. `trade.py` checks one slot at a time and can't see this.
 
 ### Runes
@@ -269,7 +270,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - Current rune values are in `.advisor/planner/Data/ModRunes.lua`. The copy under `.advisor/pob` is older.
 
 **The main sword: Empyrean Fang, a Kopis. Finished 2026-12-22**, all six modifiers full. RF made it from a blue Kopis with an Essence of Electricity, then three Exalted Orbs. 111% physical, 4 to 11 physical, 2 to 56 lightning, +2 to all melee skills, +13 Strength, +10% crit damage, 20% quality, Lesser Iron Rune. It takes Oblivion Thirst's place in Weapon 1. Level 55 save, sim, boss / clear against Oblivion Thirst and Blood Beak:
-- **As it is: +69% / +53%** beside Blood Beak, +73% / +58% beside Oblivion Thirst. That's a tie, so keep Blood Beak for its 4 life per hit. Oblivion Thirst at 20% quality would be +80% / +65%, for up to 20 whetstones.
+- **Off-hand: Oblivion Thirst** (worn in the save of 2026-12-22 02:38; Parry is still listed). +73% / +58% with it, +69% / +53% with Blood Beak, which heals 4 life per hit instead. Sword Slash tooltips read out on a call: Oblivion Thirst 6,159, Blood Beak 5,842, Viper Needle 5,677. Whetstones to 20% on Oblivion Thirst would make it +80% / +65%.
 - **The rune is the only thing left to improve** (beside Blood Beak): Greater Tempered +82% / +63%, Tempered +76% / +59%, Greater Iron +71% / +54%, Greater Storm +68% / +58%. Only Greater Tempered beats the Lesser Iron by more than a tie (about 7% boss).
 - **Never:** Chaos Orb, Orb of Annulment or a Perfect Essence (each removes a modifier at random), or a Vaal Orb.
 - Bloodied Blade costs 50 mana with it and Blood Beak, 45 with Oblivion Thirst.
