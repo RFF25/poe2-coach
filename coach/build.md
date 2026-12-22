@@ -268,13 +268,12 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - "Bonded" lines on runes do nothing for a Duelist.
 - Current rune values are in `.advisor/planner/Data/ModRunes.lua`. The copy under `.advisor/pob` is older.
 
-**The main sword: Empyrean Fang, a Kopis** (RF made it on 2026-12-22 from the blue Bloodthirsty Kopis with an Essence of Electricity). 111% physical, 2 to 56 lightning, +2 to all melee skills, 20% quality, one empty socket. One prefix and two suffixes are open. It takes Oblivion Thirst's place in Weapon 1. Level 55 save, sim, boss / clear against Oblivion Thirst and Blood Beak:
-- **Off-hand is a tie:** with an Iron Rune in it, +51% / +42% beside Blood Beak and +55% / +48% beside Oblivion Thirst. Keep Blood Beak for its 4 life per hit. Oblivion Thirst at 20% quality would be +62% / +55%, for up to 20 whetstones.
-- **Rune** (beside Oblivion Thirst): empty +49% / +43%, Iron +55% / +48%, Storm +53% / +49%, Greater Storm +54% / +52%, Tempered +62% / +53%, **Greater Tempered +67% / +57%**.
-- **Exalted Orbs:** three fit, and they can't make it worse. With an Iron Rune: flat physical +82% / +67%, % physical with accuracy +67% / +56%, elemental damage with attacks +58% / +64%, attack speed +62% / +56%, fire or cold +60% / +53%, crit chance or damage +59% / +50%. Accuracy and most suffixes add no damage.
+**The main sword: Empyrean Fang, a Kopis. Finished 2026-12-22**, all six modifiers full. RF made it from a blue Kopis with an Essence of Electricity, then three Exalted Orbs. 111% physical, 4 to 11 physical, 2 to 56 lightning, +2 to all melee skills, +13 Strength, +10% crit damage, 20% quality, Lesser Iron Rune. It takes Oblivion Thirst's place in Weapon 1. Level 55 save, sim, boss / clear against Oblivion Thirst and Blood Beak:
+- **As it is: +69% / +53%** beside Blood Beak, +73% / +58% beside Oblivion Thirst. That's a tie, so keep Blood Beak for its 4 life per hit. Oblivion Thirst at 20% quality would be +80% / +65%, for up to 20 whetstones.
+- **The rune is the only thing left to improve** (beside Blood Beak): Greater Tempered +82% / +63%, Tempered +76% / +59%, Greater Iron +71% / +54%, Greater Storm +68% / +58%. Only Greater Tempered beats the Lesser Iron by more than a tie (about 7% boss).
 - **Never:** Chaos Orb, Orb of Annulment or a Perfect Essence (each removes a modifier at random), or a Vaal Orb.
 - Bloodied Blade costs 50 mana with it and Blood Beak, 45 with Oblivion Thirst.
-- **For the next blue sword:** quality first, then one essence, which makes it rare. A full Essence of Abrasion on this one would have been +79% / +51% before any Exalted Orb, but it cost far too much.
+- **For the next blue sword:** quality first, then one essence, which makes it rare, then Exalted Orbs. An Essence of Abrasion cost far too much this time.
 
 **Essences on swords** (sim, level 48 save, 2026-12-21). An ordinary essence turns a Magic item into a Rare one, so it can't improve either worn sword. Each figure is that roll added to Viper Needle, boss / clear:
 - **Essence of Abrasion** (12 to 22 physical): +14% / +9%. The one to use.

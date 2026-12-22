@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-22
+- **Empyrean Fang is finished:** the Exalted Orbs added 4 to 11 physical, +10% crit damage and +13 Strength. Spend nothing more on it except a cheap Greater Tempered Rune.
 - **RF made the blue Kopis rare with an Essence of Electricity: Empyrean Fang.** Abrasion was far too expensive, and RF didn't want to hold a blue for 15 levels. The off-hand is a tie, so Blood Beak stays for its healing.
 - **The blue Kopis with 111% physical and +2 melee levels is the main craft**, ahead of whetstones on Oblivion Thirst and Exalted Orbs on Maelström Sever. Essence of Abrasion makes it rare. Order and numbers: `build.md`.
 - **Set 2 borrows Inspiring Leader until M3, and GLOBAL 56978 moves to the start of M2.** RF ran out of set 2 passives before M2: the plan's order had a gap, though its final tree is complete (30 of 30) and hasn't changed. Tainted Strike moves up so set 1 has passives to pair with. Boss, clear and toughness at M2 tie with the old order. Why and how much: `endgame-plan.md`, M1.
