@@ -183,7 +183,13 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
    - **Deadly Herald on Herald of Thunder** (tier 3, green, 20 Spirit): +1% pack damage.
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
-   - Fourth sockets are worth more: **Elemental Focus on Charged Slash**, +12% pack damage.
+   - Fourth sockets are worth more. RF has four Greater Jeweller's Orbs (2026-12-22). In order (level 55 save, sim; the blue Kopis doesn't change it):
+     1. **Charged Slash:** Elemental Focus (tier 3, blue), +11% pack damage.
+     2. **Blade Conduit:** Close Combat II (tier 5, green), +2% boss, +6% pack; Close Combat I (tier 3), +1% / +4%. Mana 92 to 110.
+     3. **Bloodied Blade:** Heft (tier 5, red), +4% boss; Close Combat I, +2%. Mana 42 to 50.
+     4. **Rending Dash:** Heft, +3% pack; Close Combat I, +1.5%. Small, so this orb can wait.
+     - **Sword Slash** should open its own fourth socket after the first orb: Heft, +19% boss. Concentrated Area is +24% but halves the reach.
+     - **Only one more blue support fits at 28 Intelligence**, and that is Elemental Focus. A second needs about 30.
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
 
 **All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
