@@ -20,6 +20,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 17 | Determination instead of Ruin on set 2 | First, with Ruin on: in a spread-out pack, do enemies a step outside Charged Slash's spin take damage? If they clearly do, splash is pulling its weight and Ruin stays. If not, check what changing a mastery costs, then clear a few maps with each | Which set 2 mastery to keep. See decisions.md, "Conviction on set 1, Ruin on set 2" |
 | 18 | Does Life Recovery rate speed up the life flask? | In set 3, read the life flask's healing per second or duration before and after taking Hale Heart (SET 3) | If not, Hale Heart's 3 points go to the flask charges path (+40 a second) or Knight of Chitus |
 | 15 | Does Echoing Strikes copy Charged Slash's spin and bolts? | Cut it from a spare level 11 uncut skill gem into Mortar Cannon's slot. Blade Conduit, hold Bloodied Blade, Rending Dash, Echoing Strikes, Charged Slash. Watch for extra spins and bolts, then try a lone rare | Whether Frenzy gets a real use in packs |
+| 19 | Does Blood Beak grant Parry from the off-hand? | RF thought only Viper Needle might (2026-12-22). Put Blood Beak in the off-hand and look for Parry in the skill list | If not, Viper Needle stays: the two tie on damage, and the boss opener needs the parry |
 
 ## Numbers to look up in game
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.

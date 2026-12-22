@@ -14,7 +14,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 ### Which set each skill fires from
 | Skill | Bound to | Why |
 |---|---|---|
-| Parry | **Set 1 only** | It needs dual swords, and a tower shield grants Raise Shield instead |
+| Parry | **Set 1 only** | The **off-hand** sword grants it, and only while dual wielding. The game data lists it on every ordinary one-hand sword base, so Blood Beak, Viper Needle and the Kopis should all give it there (test 19). A tower shield grants Raise Shield instead |
 | Sword Slash | **Set 1 only** (RF) | Boss skill. Pressing it swaps to set 1's boss passives |
 | Charged Slash | **Set 2 only** (RF) | Pack skill. Pressing it swaps to set 2's pack passives |
 | Bloodied Blade, Blade Conduit, Rending Dash | **Sets 1 and 2** | Used in both sequences, so they fire from the sword set in hand. Not set 3: there they would fire with the shield in hand instead of taking you back. Rending Dash culls, and Cull the Hordes is a set 1 passive |
