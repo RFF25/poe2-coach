@@ -90,7 +90,7 @@ Warnings that hold at every stage:
 - No Utility Ordnance (17303): it takes 80% off grenade damage.
 - No Flash Grenade ever: Sand in the Eyes turns your own Blind on you.
 - Spirit of Daresso scores 0 in the sim because PoB doesn't read "Echoed". By hand it's about +9%.
-- Initiative, Deadly Flourish and Slicing Stance need Blood Stance to count as Ready Stance. Run test 13 in `open-tests.md` before taking them.
+- Blood Stance counts as Ready Stance, so Initiative, Deadly Flourish and Slicing Stance work on bosses. "Skills used while Readied" boosts only the skill used from the stance (Sword Slash, Charged Slash). "If you have used a skill from Ready Stance Recently" boosts everything for 4 seconds after it.
 
 Skip:
 - Sword Range 10783 and 9762: +0.1 m and no damage; they lead nowhere.

@@ -9,7 +9,7 @@ RF chose Balanced over Damage first and Tougher on 2026-12-21. Built from the le
 How to play it is in `build.md`. The goals are in `goals.md`. Swords do the core damage, all three sets are used, and the elemental part is the lightning on Charged Slash, Blade Conduit and the Heralds. The tree itself no longer invests much in lightning; what that costs is in `decisions.md`.
 
 ## Know these first
-- **About half the boss gain rests on one unchecked thing: does Blood Stance count as Ready Stance?** An online database says yes. If it doesn't, the boss gain at level 90 is **+67% instead of +142%** (measured with the old swords). Clear and toughness don't change. The in-game test is number 13 in `open-tests.md`. **Run it before M2.**
+- **Blood Stance counts as Ready Stance** (settled 2026-12-23). About half the level 90 boss gain rests on it. The game's Ready Stance keyword text says Blood and Sand Stance "otherwise function identically to, and count as, Ready Stance" (poe2db, `Ready_Stance`).
 - **Bloodied Blade's mana cost has no fix yet**: about 154 of 500 mana at level 90.
 - **The biggest physical hit RF survives barely moves**: +4% in set 1 at M4. Passives here add armour, evasion and resistances. Life has to come from gear.
 - **Set 3 is the shield for now** (RF, 2026-12-21), and still open to better ideas. See "Set 3" in `build.md`.
@@ -55,7 +55,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 - Blade Capacitor 21816 does nothing here: it needs five Buried Blades, and none of RF's skills make them.
 
 ### M2: about level 65
-**Run test 13 first.** If Blood Stance doesn't count, take 54818, 2864, 39564, 62039, 49618, 3516 and 23227 as **SET 2** instead of GLOBAL. Charged Slash always follows Ready Stance, so they work on packs either way: +21% clear and +6% area for the seven (sim). They then come before Prolonged Assault. Take M3's GLOBAL nodes now, and SET 1's M4 nodes in place of Slicing Stance.
+**No test needed first:** Blood Stance counts (top of this file). The seven GLOBAL points from 54818 to Initiative are +19% boss, +18% clear and 6% more area on RF's gear at level 60. The first five, up to Deadly Flourish, are +13% / +10% (save of 2026-12-23 14:48, sim).
 - **GLOBAL** (9): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Melee Damage 53996.
 - **SET 1** (5): Bleeding Damage 65322, 58718 and 35015, **Slicing Stance** 33216, Physical Damage 33613.
 - **SET 2** (5): Attack Damage and Skill Duration 30820 and 25170, **Prolonged Assault** 19442, Lightning Damage 64352 and 44345.
@@ -157,10 +157,10 @@ Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds
 |---|---|
 | Wasting (51213) | +7.4% boss and +4.5% clear, but 10 points away |
 | Prolonged Assault (19442) | +2.3% boss for 5 points |
-| Flash Storm, Lightning Rod | About 7% more clear, for 19% less boss damage and 10% less toughness (`decisions.md`). If test 13 fails they come back into play |
+| Flash Storm, Lightning Rod | About 7% more clear, for 19% less boss damage and 10% less toughness (`decisions.md`). |
 
 ## Not verified
-- Test 13 in `open-tests.md`: Ready Stance. And whether set 3's flask passives count behind the shield.
+- Whether set 3's flask passives count behind the shield.
 - Milestone levels depend on when quest points arrive.
 - **The cap of 30 per set.** PoB warns that SET 1 and SET 2 are one over, because it adds the free mastery to that count, though its point total treats the mastery as free. If the game does stop at 29, leave out Bleeding Duration 62194 (SET 1) and Critical Hit Damage 30990 (SET 2), and spend the point on GLOBAL.
 - The level 90 gear is an assumption: +560 life, about 800 armour and evasion, better swords. Re-run the search when real gear changes a lot.

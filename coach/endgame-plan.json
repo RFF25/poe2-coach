@@ -11,8 +11,7 @@
   {
    "id": "M2",
    "points": 30,
-   "label": "about level 65",
-   "before": "Check in game whether Blood Stance counts as Ready Stance (test 13). About half this plan's boss gain rests on it. If it doesn't count, take 54818, 2864, 39564, 62039, 49618, 3516 and 23227 as SET 2 instead of GLOBAL: they still work on packs. Ask the coach before spending here."
+   "label": "about level 65"
   },
   {
    "id": "M3",
@@ -756,7 +755,7 @@
    "node": 49618,
    "set": 0,
    "milestone": "M2",
-   "note": "Deadly Flourish: Skills used while Readied have 50% increased Critical Damage Bonus. Boss and pack damage. On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it."
+   "note": "Deadly Flourish: Skills used while Readied have 50% increased Critical Damage Bonus. Boss and pack damage."
   },
   {
    "node": 3516,
@@ -768,7 +767,7 @@
    "node": 23227,
    "set": 0,
    "milestone": "M2",
-   "note": "Initiative: Skills used while Readied Gain 5% of Damage as Extra Physical Damage; Skills used while Readied have 10% increased Area of Effect. Boss and pack damage, and a wider Charged Slash. On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it."
+   "note": "Initiative: Skills used while Readied Gain 5% of Damage as Extra Physical Damage; Skills used while Readied have 10% increased Area of Effect. Boss and pack damage, and a wider Charged Slash."
   },
   {
    "node": 65322,
@@ -792,7 +791,7 @@
    "node": 33216,
    "set": 1,
    "milestone": "M2",
-   "note": "Slicing Stance: Skills used while Readied have 40% increased Bleeding Magnitude. The bleed Sword Slash leaves on bosses. On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it."
+   "note": "Slicing Stance: Skills used while Readied have 40% increased Bleeding Magnitude. The bleed Sword Slash leaves on bosses."
   },
   {
    "node": 33613,
@@ -1227,7 +1226,7 @@
    "note": "All sets. Granted by Pit Fighter."
   }
  ],
- "pob_notes": "Mithrilborne endgame plan: Balanced (Exile's Advisor, 2026-12-21). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 in each weapon set.\nSet 1: bosses (Sword Slash, Bloodied Blade, Parry). Set 2: packs (Charged Slash). Set 3, for now: one sword and a tower shield, an emergency button. Hold Raise Shield, drink the life flask, go back to the swords.\n\nBEFORE M2: check that Blood Stance counts as Ready Stance (test 13 in coach/open-tests.md). If it doesn't, take M3's global nodes first and ask the coach about the Initiative group. About half the plan's boss gain depends on it.\n\nNOT SOLVED: Bloodied Blade costs about 154 of 500 mana with its level 90 gems.\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set 3 mastery: Consideration (free).\n\nJEWEL SOCKET 20785: a Ruby with critical damage, bleeding magnitude, sword damage or attack damage.\n\nConfig: boss, enemy Bleeding on, and both \"Are you Readied?\" and \"Used a Skill from Ready Stance Recently?\" on.\n",
+ "pob_notes": "Mithrilborne endgame plan: Balanced (Exile's Advisor, 2026-12-21). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 in each weapon set.\nSet 1: bosses (Sword Slash, Bloodied Blade, Parry). Set 2: packs (Charged Slash). Set 3, for now: one sword and a tower shield, an emergency button. Hold Raise Shield, drink the life flask, go back to the swords.\n\nBlood Stance counts as Ready Stance (the game's own keyword text), so the 'while Readied' passives work on bosses too.\n\nNOT SOLVED: Bloodied Blade costs about 154 of 500 mana with its level 90 gems.\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set 3 mastery: Consideration (free).\n\nJEWEL SOCKET 20785: a Ruby with critical damage, bleeding magnitude, sword damage or attack damage.\n\nConfig: boss, enemy Bleeding on, and both \"Are you Readied?\" and \"Used a Skill from Ready Stance Recently?\" on.\n",
  "parked_set3": [
   {
    "name": "Crossbow grenade totem",

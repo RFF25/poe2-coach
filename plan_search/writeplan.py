@@ -17,14 +17,13 @@ import profiles
 PLAN = engine.REPO / 'coach/endgame-plan.json'
 POINTS = {'M1': 13, 'M2': 29, 'M3': 39, 'M4': 55}
 BUDGET = {0: 84, 1: 30, 2: 30, 3: 30}
-TEST = 'On bosses this needs Blood Stance to count as Ready Stance, which nobody has checked in game (test 13). Check before taking it.'
-BEFORE = {'M2': "Check in game whether Blood Stance counts as Ready Stance (test 13). About half this plan's boss gain rests on it, so ask the coach before spending here."}  # shown when a milestone's first point comes up
+BEFORE = {}  # milestone -> a warning shown when its first point comes up
 WHY = {
     35743: 'Taken early because defence is the weak side.',
     62237: 'Taken early because defence is the weak side.',
-    49618: 'Boss and pack damage. ' + TEST,
-    23227: 'Boss and pack damage, and a wider Charged Slash. ' + TEST,
-    33216: 'The bleed Sword Slash leaves on bosses. ' + TEST,
+    49618: 'Boss and pack damage.',
+    23227: 'Boss and pack damage, and a wider Charged Slash.',
+    33216: 'The bleed Sword Slash leaves on bosses.',
     4661: 'Works while War Banner stands. The biggest toughness gain in the plan until gear caps your resistances.',
     55483: 'Only the way to the jewel socket. It does nothing without Sand Stance, which this build never enters.',
     43370: 'Only a way through. It does nothing without Sand Stance.',
