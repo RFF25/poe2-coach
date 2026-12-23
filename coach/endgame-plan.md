@@ -137,6 +137,7 @@ Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds
 | 15% critical damage bonus | Ruby or Emerald | +2.1% | +0.9% |
 | 10% bleeding magnitude | Ruby | +1.9% | 0 |
 | 10% sword damage, or 10% attack damage | Ruby | +1.4% | +1.5% |
+| +2 maximum Rage | Ruby | about +1.3% | about +1.3% (hand estimate, level 59) |
 | 7% bleeding duration | Ruby | +1.3% | 0 |
 | 3% attack speed | Emerald | +0.8% | +1.9% |
 | 10% lightning damage | Emerald | +0.1% | +1.3% |

@@ -94,7 +94,10 @@ Warnings that hold at every stage:
 
 Skip:
 - Sword Range 10783 and 9762: +0.1 m and no damage; they lead nowhere.
-- The Rage cluster and Battle Trance: about 1.4% per point, only at full Rage.
+- The Rage nodes, for now. RF asked on 2026-12-23. Full Rage (30) is 30% more attack damage, and RF already holds about 26 to 28 on a boss from Rage I, Wings of Caelyn and Raging Cry (hand timeline on PoB swing times).
+  - **More maximum Rage:** +14 for 8 points through Battle Trance (37276), about +8% boss and +9% in packs. That's 1.0 to 1.2% a point, against about 2.6% boss and 2% clear a point for M2. It ties with M3 and M4 points, so weigh it at the next plan revision.
+  - **More Rage per hit:** 55746, 61935 and 4624 are +3 for 4 points. Worth about 1% if RF reaches the next pack within 4 or 5 seconds, 5 to 18% in packs if it takes 6 or more, because Rage then drains. Test 27 decides.
+  - **Battle Trance can also be an amulet anoint** (poe2db: Concentrated Liquid Isolation, Liquid Disgust, Concentrated Liquid Fear): +8 for no points, about +5%. Igniferis has no anoint yet. Not compared with other anoints or priced.
 - Combatant (11037), and Parried magnitude or duration nodes: Parried is used up by one hit.
 
 ## Set 3: the shield, for now
@@ -192,14 +195,14 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - **Only one more blue support fits at 28 Intelligence**, and that is Elemental Focus. A second needs about 30.
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
 6. **What level 4 uncut supports are for** (RF asked, 2026-12-23; level 57 save of 2026-12-22 13:40, sim unless marked). They also cut every lower tier.
-   - **Bloodied Blade's open socket:** Retaliate II is there now. Efficiency II (tier 4, red) replaces it only if packs still drain RF with the new belt, see "Mana" below.
+   - **Bloodied Blade's fourth socket: Efficiency II is in** (RF, 2026-12-23), in place of Retaliate II. See "Mana" below.
    - **Retaliate II** (red): keep the gem for Sword Slash's fourth socket at level 64. "40% more attack damage while you have Stun buildup" (tooltip, RF): all or nothing, any amount counts. RF gets it from the parry; it starts to drain 2 seconds later (PoB data).
      - Bloodied Blade lands about 0.8 seconds after the parry, or 1.7 with Intimidate first, so it always gets the bonus: +2% boss, no support removed, mana 50 to 58. The other choices there are the same size (Chaos Attunement +2.3%, Close Combat I +2%), but this one is also the gem level 64 needs.
      - **Not in Close Combat I's socket on Sword Slash.** The coach first said +16%. Counting time, only one or two Sword Slashes fit in each parry's window: +3 to 6% boss, or 9% worse if the first one misses it. With Intimidate first, that one lands at about 2.3 seconds, when the bar is already draining. **Test 22** settles it. Next unlock can't see any of this.
    - **Keep one for Vitality II.** With Igniferis on and Vitality I and Cannibalism I out, it needs 38 more Spirit, so Act 5's 40 covers it: about 40 life a second. Put it in one of Warmth's three open sockets (RF).
      - Warmth itself costs no Spirit (RF), but a Spirit support still costs its own: Blood of the Arena has no Spirit cost either, and it refused Vitality until RF freed some. Only Spirit supports fit Warmth (PoB data), so its sockets wait for Act 5.
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
-   - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I (5 Rage a hit instead of 3, about +1.5% by hand).
+   - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I (5 Rage a hit instead of 3: under 1%, because Rage is already near full, or 2 to 9% in packs if it drains between them, test 27).
    - **Innervate** (tier 1, green) on Blade Conduit in place of Close Combat I: a cheap test (test 25). Since 1.0, Shocking an enemy with Blade Conduit adds 25% of damage as lightning for 5 seconds. PoB still wants a kill, so it scores 0 there.
      - While it's up: +16% pack and +5% boss. While it's down: -3% and -1%. Mana 110 to 92. It has to be up about a fifth of the time to break even in packs.
      - It also halves the nova's own Shock chance, to about 7 to 9% an enemy (PoB). That's a proc in about a third of 5-enemy packs and half to 60% of 10-enemy packs. If Shocked Ground counts, it's up nearly always.
@@ -218,11 +221,11 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 **Mana** (RF, 2026-12-23: runs short in packs, spamming Bloodied Blade into Charged Slash, since Igniferis and Venopuncture went on. Bosses are fine, because Sword Slash is free). PoB costs on the save of 2026-12-22 with both items, Retaliate II in Bloodied Blade, level 58:
 - **The loop:** 57 + 31 mana every 1.55 seconds, about 57 a second against 28 regenerated. 338 mana lasts about 12 seconds. The ring swap took about 6 a second of regeneration, and Viper Idol took 30 mana. Retaliate II added 7 a loop, and Momentum 19 a dash.
 - **RF rejects weapon runes and weapon stats for mana** (2026-12-23, firm). Swords are for damage. Don't suggest Inspiration or Mind Runes in them.
-- **0. Damnation Shackle comes first** (2026-12-23). Its flask charges cover up to 19 a second of the 28 a second shortfall, if RF drinks the mana flask in packs. Try it before spending a gem on mana.
-- **1. If still dry: Efficiency II in Bloodied Blade's open socket** instead of Retaliate II: 57 to 30 mana. Efficiency I (tier 1) gives 35. It costs Retaliate II's 2% boss damage and nothing in packs. The shortfall drops from about 28 a second to 11.
-- **2. Probably not needed now: Mana Leech (tier 2, blue) in Bloodied Blade in place of Rage I:** about 29 mana a swing, by PoB. Only one mana leech runs at a time (poe2db), so hitting more enemies doesn't add more. With Efficiency II the loop then costs about 21 a second against 28 regenerated, so packs should stop draining RF. Not tried in game (test 24).
+- **RF would rather not lean on flasks for mana** (2026-12-23). Damnation Shackle's flask charges, up to 19 a second, are a bonus on top, and don't decide a gem or a belt.
+- **1. Done: Efficiency II in Bloodied Blade** instead of Retaliate II: 57 to 30 mana. It costs Retaliate II's 2% boss damage and nothing in packs. The shortfall drops from about 28 a second to 11.
+- **2. Only if packs still run RF dry: Mana Leech (tier 2, blue) in Bloodied Blade in place of Rage I:** about 29 mana a swing, by PoB. Only one mana leech runs at a time (poe2db), so hitting more enemies doesn't add more. With Efficiency II the loop then costs about 21 a second against 28 regenerated, so packs should stop draining RF. Not tried in game (test 24).
   - It needs 30 Intelligence and RF has 27, so Magnified Area I comes off War Banner first. That banner is rarely up in packs.
-  - Rage I shows 0 in the sim because the engine can't see it. By hand it's worth about 2%.
+  - Rage I shows 0 in the sim because the engine can't see it. By hand it's worth 1 to 3% on a boss and 2 to 5% in packs, which is what this swap costs.
   - Alone, in Retaliate II's place, it does slightly more than Efficiency II: 34 a second against 39. It only pays when the swing hits.
 - **Not gear.** Mana never leads a gear choice (`goals.md`). If a belt bought for life and resistances also has mana, good: 100 maximum mana lifts the pool to 438 and regeneration from 28 to 37 a second.
 - Gloves can roll 21 to 27 mana per kill, or 7% of physical attack damage leeched as mana. A bonus too: plain defensive gloves lose Dire Mitts' flat damage, -8% boss, -12% clear, +16% toughness.

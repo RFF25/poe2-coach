@@ -64,6 +64,11 @@ class SequenceTests(unittest.TestCase):
         self.lua.execute('kit.delay=0 kit.skills[1].parts[1].shock=1')
         self.assertAlmostEqual(self.run_plan('{1}', 1).total, 100+120)
 
+    def test_rage_waits_four_seconds_then_drains_once(self):
+        # Slash fills Rage at 0.5s, a 5.5s warcry adds none, and the next slash lands at 6.5s: 2 seconds of loss, so 20 left.
+        self.lua.execute('kit.rage=30 kit.skills[4].parts[1].time=5.5')
+        self.assertAlmostEqual(self.run_plan('{1,4}', 6.5).total, 100+100*1.2*1.1)
+
     def test_shock_expires_after_eight_seconds(self):
         # Engage shocks half the time at 1s. Slashes landing before 9s gain 10%, later ones nothing.
         self.lua.execute('kit.skills[3].parts[1].shock=.5 kit.skills[3].parts[1].time=1')

@@ -76,7 +76,7 @@ function M.simulate(kit,plan,window,opts)
   local delay=opts.delay or kit.delay or 0.1
   local s={frenzy=0,stance=nil,rage=0}
   local parriedTo=opts.parried and kit.parry.duration or -1
-  local intimTo,rageAt=-1,-99
+  local intimTo,rageAt,drained=-1,-99,0
   local ready,uses,byStep,lack={}, {}, {}, {}
   local t,mana,direct,overtime,short=0,kit.mana,0,0,0
   local bleeds,trace={}, opts.trace and {} or nil
@@ -128,7 +128,9 @@ function M.simulate(kit,plan,window,opts)
     end
     mana=math.min(kit.mana,mana+(finish-t)*kit.regen)-cost
     advance(finish)
-    if t-rageAt>2 then s.rage=math.max(0,s.rage-10*(t-rageAt-2)) end
+    -- Game constants: nothing is lost for 4 seconds after a gain, then 5 a second.
+    s.rage=math.max(0,s.rage-5*math.max(0,t-math.max(rageAt+4,drained)))
+    drained=t
     local amount,shock=0,shocked()
     for _,p in ipairs(use.parts) do
       local part,times=k.parts[p[1]],p[2]

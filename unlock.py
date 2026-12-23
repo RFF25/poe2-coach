@@ -31,7 +31,7 @@ HAND = (
     dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',
          why='A test. Shocking an enemy with Blade Conduit adds lightning damage for 5 seconds. Watch how often its buff icon appears in packs.'),
     dict(skill='Bloodied Blade', name='Efficiency II', tier=4, out='Retaliate II', gain='40% less mana',
-         why='Only if packs still run you dry with Damnation Shackle filling your mana flask. Keep Retaliate II for Sword Slash at level 64.'),
+         why='Only if packs run you dry. Keep Retaliate II for Sword Slash at level 64.'),
 )
 COLORS = ('Strength', 'Dexterity', 'Intelligence')
 
