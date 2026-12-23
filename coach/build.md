@@ -188,11 +188,11 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      2. **Blade Conduit:** Close Combat II (tier 5, green), +2% boss, +6% pack; Close Combat I (tier 3), +1% / +4%. Mana 92 to 110.
      3. **Bloodied Blade:** Heft (tier 5, red), +4% boss; Close Combat I, +2%. Mana 42 to 50.
      4. **Rending Dash:** Heft, +3% pack; Close Combat I, +1.5%. Small, so this orb can wait.
-     - **Sword Slash** should open its own fourth socket after the first orb: Heft, +19% boss. Concentrated Area is +24% but halves the reach.
+     - **Sword Slash** opens its own fourth socket at level 64 (RF, 2026-12-23), so it never needs an orb. RF's other main skills have theirs. What goes in it: `endgame-plan.md`, Gems.
      - **Only one more blue support fits at 28 Intelligence**, and that is Elemental Focus. A second needs about 30.
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
 6. **What level 4 uncut supports are for** (RF asked, 2026-12-23; level 57 save of 2026-12-22 13:40, sim unless marked). They also cut every lower tier.
-   - **Retaliate II** (red) on Sword Slash: 40% more attack damage while RF has any stun buildup, flat since 1.0 (poe2db). Parrying gives stun buildup, which starts to drain 2 seconds later (PoB data). Sword Slash is about 71% of the loop's damage, so by hand it's about +28% boss while it lasts in a fourth socket. In place of Close Combat I it's about +16% while it lasts and 9% worse once it has drained, so it needs to be up about a third of the time. Evasion can dodge the buildup. **Not checked in game: test 22.** Next unlock can't see it.
+   - **Retaliate II** (red) on Sword Slash: 40% more attack damage while RF has any stun buildup, flat since 1.0 (poe2db). Parrying gives stun buildup, which starts to drain 2 seconds later (PoB data). Planned for the fourth socket at level 64 (`endgame-plan.md`, Gems). To test it sooner, put it in Close Combat I's socket: about +16% boss while the buildup lasts, 9% worse once it has drained. Evasion can dodge the buildup. **Not checked in game: test 22.** Next unlock can't see it.
    - **Keep one for Vitality II.** With Igniferis on and Vitality I and Cannibalism I out, it needs 38 more Spirit, so Act 5's 40 covers it: about 40 life a second.
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
    - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I (5 Rage a hit instead of 3, about +1.5% by hand).
@@ -224,7 +224,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - "Tier" is the uncut gem level needed to cut it, from PoB-PoE2 v0.26.0 (`src/Data/Gems.lua`). An uncut gem of level N cuts anything of tier N or lower. The Roman numeral isn't the tier: Rapid Attacks II is tier 4.
 - **Each support costs about 5 of its colour's attribute.** `now.py` shows what you have against what you need.
 - Skill gem level caps: 9 at character level 31, 10 at 36, 11 at 41.
-- Sword Slash comes from the sword, not a gem. It gets its third socket by itself once another skill has three (RF confirmed), so it never needs a Jeweller's Orb.
+- Sword Slash comes from the sword, not a gem. It got its third socket by itself and gets its fourth at level 64 (RF confirmed), so it never needs a Jeweller's Orb.
 - Brutality halves elemental damage, so it never goes on Blade Conduit, Charged Slash or Herald of Thunder.
 - Blade Conduit's Shocked Ground feeds the whole sequence. Never put Elemental Focus on it: it stops the skill inflicting Shock.
 - Score Heralds and clear skills against a normal enemy, not a boss.

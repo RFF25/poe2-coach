@@ -80,7 +80,7 @@ Inspiring Leader gives +25% to all elemental resistances while War Banner stands
 - The whole Initiative group, and 38663, hangs on GLOBAL 2864.
 
 ## Attributes
-The eight attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 80 Strength, 80 Dexterity and 40 Intelligence. On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
+The eight attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 90 Strength, 75 Dexterity and 35 Intelligence. On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
 
 ## Ascendancy: the last 4 points
 Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points, Manifold Master, with Conviction in set 1 and Ruin in set 2.
@@ -97,13 +97,13 @@ Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points,
 - **Vaal Artefacts** (30% lower attribute requirements) is the fallback if attributes get tight.
 
 ## Gems and supports (5 supports each at the end)
-Unchanged from the first plan, and RF has no open skill slot, so nothing here adds a skill. PoB, level 47 gear, skill gems at 20/20%. Gains are against the level 47 supports.
+Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open skill slot, so nothing here adds a skill. PoB, level 47 gear, skill gems at 20/20%. Gains are against the level 47 supports.
 
 **Not solved: mana.** With these supports and a level 19 gem, Bloodied Blade costs about 154 of 500 mana. The damage numbers in this plan ignore that. It has to come from gear, flasks or cheaper supports.
 
 | Skill | Bound to | Supports, in the order to add them | Gain |
 |---|---|---|---|
-| Sword Slash (weapon skill) | Weapon (set 1 use) | Brutality II, Heft, Close Combat II, Chaos Attunement, Culling Strike II | DPS +51%, per use +66% |
+| Sword Slash (weapon skill) | Weapon (set 1 use) | Brutality II, Heavy Swing, Heft, Retaliate II, Close Combat II | boss +61% over the first plan's five while stun buildup lasts, +22% without it |
 | Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound | +69% |
 | Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
 | Blade Conduit | Unbound | Elemental Penetration, Cooldown Recovery II, Elemental Armament II, Lightning Attunement, Close Combat II | hit +57% |
@@ -115,9 +115,11 @@ Unchanged from the first plan, and RF has no open skill slot, so nothing here ad
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
 
 - **Sword Slash:**
-  - Heavy Swing (the Ditzualist borrow) wins at 3 supports, but with 5 sockets Culling Strike II and Chaos Attunement beat it, even per use.
-  - All the supports together need about 80 Strength, 80 Dexterity and 40 Intelligence (PoB). See "Attributes" below.
-  - Heft and Close Combat II are tier 5, so they need level 5 or higher uncut supports.
+  - **Retaliate II is in the plan** (RF, 2026-12-23). The fourth socket opens by itself at level 64 (RF). Then: Brutality II, Heavy Swing, Heft, Retaliate II. Heft takes Close Combat I's socket. Against today's three that's +43% boss while RF has stun buildup from the parry and +10% without it. Close Combat II goes in the fifth.
+  - **If test 22 fails** (the stun bar is empty by the time Sword Slash lands more than about half the time): Brutality II, Heavy Swing, Heft, Close Combat II, for +27%, then Chaos Attunement fifth.
+  - Heavy Swing stays for good. In the boss fight sim at level 90 it's worth about 22% more than Chaos Attunement in the same socket. The first plan dropped it for Culling Strike II, which the fight sim scores at zero; a cull is worth about 5% of a boss's life.
+  - All the supports together need about 90 Strength, 75 Dexterity and 35 Intelligence (PoB's 80, 80 and 40, moved by hand for the new Sword Slash set). See "Attributes" below.
+  - Heft and Close Combat II are tier 5, so they need level 5 or higher uncut supports. Retaliate II is tier 4.
 - **Charged Slash:** Elemental Focus adds the most damage, but it stops the skill from inflicting elemental ailments. The readied version never shocks anyway, and Blade Conduit stays the Shock source. If reach matters more than damage, swap it for Chain I (hit −34%). Gem quality still adds +0.1 chains per 1%.
 - **Blade Conduit:** no Elemental Focus, because it's the Shock source for Herald of Thunder.
 - **Excluded from the search** because PoB overrates them:

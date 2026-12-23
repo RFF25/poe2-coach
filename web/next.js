@@ -15,7 +15,7 @@ const NextUnlock=(()=>{
     const out=['Level '+v.tier+' uncut support'];
     if(v.out)out.push('replaces '+v.out);
     if(v.mana-v.manaWas>=1)out.push('mana cost '+Math.round(v.manaWas)+' to '+Math.round(v.mana));
-    if(v.free&&!v.out)out.push('should open by itself once another skill has four');
+    if(v.free&&!v.out)out.push('opens by itself at level 64');
     if(v.shorter)out.push('half the reach');
     return out.join(' · ');
   }

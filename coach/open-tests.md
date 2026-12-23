@@ -23,7 +23,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 19 | Does Blood Beak grant Parry from the off-hand? | RF thought only Viper Needle might (2026-12-22). GGG's character data still listed Parry with the Kopis and Blood Beak in hand (save of 02:01), so probably yes. Put Blood Beak in the off-hand and look for Parry in the skill list | If not, Viper Needle stays: the two tie on damage, and the boss opener needs the parry |
 | 20 | Does Igniferis's Warmth aura cost Spirit, and how much does it heal? | Read the Warmth tooltip, then get hurt and watch life jump every 4 seconds (about 238 by hand) | Whether Igniferis replaces Viper Idol |
 | 21 | Does Herald of Blood still explode with Venopuncture on? | The ring makes bleeding enemies shatter when killed. Clear a pack and watch for the blood explosions | Whether Venopuncture stays on for packs |
-| 22 | Does RF's stun bar last from the parry until Sword Slash lands? | Retaliate II on Sword Slash. Parry a boss, play the normal sequence, and see whether the stun bar is still showing when Sword Slash hits | Whether Retaliate II keeps its socket over Heft, and whether to teach it to `unlock.py` |
+| 22 | Does RF's stun bar last from the parry until Sword Slash lands? | Retaliate II on Sword Slash. Parry a boss, play the normal sequence, and see whether the stun bar is still showing when Sword Slash hits | Before level 64: whether Retaliate II or Close Combat II gets Sword Slash's fourth socket. It has to last about half the time |
 
 ## Numbers to look up in game
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
@@ -37,7 +37,6 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - What should go in Mortar Cannon's skill slot, now that the shield is in set 3?
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?
-- Does Sword Slash get its fourth socket by itself once another skill has four? It did at three. The Next unlock card assumes yes.
 - Concentrated Area on Sword Slash: does the tooltip damage go up about 30%, and is the shorter reach a problem?
 
 ## Next revision of the endgame plan

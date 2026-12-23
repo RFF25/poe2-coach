@@ -102,7 +102,7 @@ def lines(a):
     def say(v):
         swap = f" in place of {v['out']}" if v.get('out') else ''
         mana = f" Mana {v['manaWas']:.0f} to {v['mana']:.0f}." if v.get('mana') and v['mana'] - v['manaWas'] >= 1 else ''
-        free = ' Should open by itself once another skill has four.' if v['free'] and not swap else ''
+        free = ' Opens by itself at level 64.' if v['free'] and not swap else ''
         return f"{v['skill']}: {v['name']} (level {v['tier']} uncut support){swap}, {gains(v)}.{mana}{free}"
     for title, group in (('THIRD SLOT', a['third']), ('SWAP NOW, NO NEW SLOT', a['swap']), ('FOURTH SLOT', a['fourth'])):
         yield title
