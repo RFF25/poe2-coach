@@ -68,20 +68,22 @@ class LootFilter(unittest.TestCase):
         for rarity in ('Normal', 'Magic'):
             self.check(True, 'One Hand Swords', rarity, DropLevel=51)
             self.check(False, 'One Hand Swords', rarity, DropLevel=33)
-            for c in L.JEWELLERY + L.CASTER + L.SHIELDS + L.WEAPONS + ['Tower Shields', 'Quivers']:
+            for c in L.JEWELLERY + L.CASTER + L.SHIELDS + L.WEAPONS + ['Quivers']:
                 self.check(False, c, rarity)
             for c in L.ARMOUR:
                 self.check(False, c, rarity, BaseArmour=90)
         self.check(True, 'Spears', 'Normal', Quality=12)
 
-    def test_yellow(self):
-        for c in L.JEWELLERY + ['One Hand Swords', 'Tower Shields']:
+    def test_every_yellow_shows(self):
+        for c in L.JEWELLERY + L.CASTER + L.SHIELDS + L.WEAPONS + ['One Hand Swords', 'Quivers']:
             self.check(True, c, 'Rare')
         for c in L.ARMOUR:
-            self.check(True, c, 'Rare', BaseArmour=90, BaseEvasion=80)
-            self.check(False, c, 'Rare', BaseArmour=90, BaseEnergyShield=30)
-        self.check(False, 'Wands', 'Rare')
-        self.check(True, 'Wands', 'Rare', UnidentifiedItemTier=4)
+            for kind in ('BaseArmour', 'BaseEvasion', 'BaseEnergyShield'):
+                self.check(True, c, 'Rare', **{kind: 90})
+            self.check(True, c, 'Rare', BaseArmour=90, BaseEnergyShield=30)
+        for c in L.JEWELLERY + L.CASTER + L.SHIELDS + L.WEAPONS + L.ARMOUR + ['One Hand Swords', 'Quivers']:
+            for level in (65, 75, 82):
+                self.assertTrue(shown(self.new, item(c, 'Rare', AreaLevel=level, ItemLevel=level)), (c, level))
 
     def test_the_rest_is_untouched(self):
         for c in ('Stackable Currency', 'Life Flasks', 'Charms', 'Jewels', 'Support Gems', 'Waystones'):
@@ -89,7 +91,7 @@ class LootFilter(unittest.TestCase):
                 self.assertEqual(shown(self.old, item(c, r)), shown(self.new, item(c, r)), c)
         for c in L.JEWELLERY + L.ARMOUR + L.WEAPONS:
             self.check(True, c, 'Unique')
-            for r in ('Normal', 'Magic', 'Rare'):
+            for r in ('Normal', 'Magic'):
                 self.assertEqual(shown(self.old, item(c, r, AreaLevel=70, ItemLevel=70)), shown(self.new, item(c, r, AreaLevel=70, ItemLevel=70)))
 
 

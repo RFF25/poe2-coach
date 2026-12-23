@@ -47,5 +47,5 @@ RF plays self-found now and is open to trading **if the coach does almost all th
   - Never on a timer. Shop at a check-in or when RF asks. **Mid-map is a good time to prepare it**: have the slots, limits and links ready, so RF can look when they reach town. RF ignores the chat while fighting, so it doesn't interrupt.
   - Save the bulk of the currency for about level 65, when gear starts to last.
 - **The coach can't see RF's stash.** The login it uses covers characters only, and no stash access for PoE2 turned up (2026-12-21). RF pastes items instead.
-- **Drops:** RF only wants to see gear that could beat buying it (2026-12-23), keeps swords visible in case one Orb of Transmutation makes a great one, and never holds Alt. The loot filter does this: `tools.md`.
+- **Drops:** RF wants every yellow item visible, to disenchant for materials, but white and blue gear only where it could beat buying (2026-12-23). RF keeps swords visible in case one Orb of Transmutation makes a great one, and never holds Alt. The loot filter does this: `tools.md`.
 - Say when self-found is good enough. Trading is a tool, not the default.

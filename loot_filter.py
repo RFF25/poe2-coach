@@ -1,10 +1,11 @@
-"""Write RF's trimmed loot filter: NeverSink's own file plus a few Hide rules for the campaign.
+"""Write RF's trimmed loot filter: NeverSink's own file plus a few rules for gear.
 
 Usage: python loot_filter.py            writes "Mithrilborne - Strict trimmed.filter" beside NeverSink's files
 Run it again after updating NeverSink's files. NeverSink's own files are only read.
 
-The rules go in front of NeverSink's leveling section, so anything valuable is already shown by then: currency, gems,
-uniques, exceptional bases and high-tier rares. They stop at area level 64; maps get NeverSink's Strict unchanged.
+White and blue gear is hidden in front of NeverSink's leveling section, so anything valuable is already shown by then:
+currency, gems, uniques and exceptional bases. Those rules stop at area level 64, where NeverSink hides it anyway.
+Yellow gear always shows. NeverSink only hides it in maps, so one Show rule goes in front of that.
 """
 import re, sys
 from pathlib import Path
@@ -12,13 +13,15 @@ from pathlib import Path
 FOLDER = Path.home() / 'OneDrive/Documents/My Games/Path of Exile 2'
 SOURCE = "NeverSink's filter 2 - 3-STRICT.filter"
 OUT = 'Mithrilborne - Strict trimmed.filter'
-MARK = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Leveling - Salvagable')  # The section's own heading, not its line in the contents list.
+# Each section's own heading, not its line in the contents list.
+LEVELING = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Leveling - Salvagable')
+RARE_HIDER = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Hide Layer 2 - Rare Gear')
 
 SWORD_LEVEL = 45  # Cutlass. Lower bases do too little damage to craft on.
 WEAPONS = ['Bows', 'Crossbows', 'Daggers', 'One Hand Maces', 'Quarterstaves', 'Spears', 'Talismans', 'Traps',
            'Two Hand Maces', 'Two Hand Swords']
 CASTER = ['Foci', 'Sceptres', 'Staves', 'Wands']
-SHIELDS = ['Bucklers', 'Crest Shields', 'Targes']  # RF's set 3 uses a tower shield.
+SHIELDS = ['Bucklers', 'Crest Shields', 'Targes', 'Tower Shields']
 ARMOUR = ['Body Armours', 'Boots', 'Gloves', 'Helmets']
 JEWELLERY = ['Amulets', 'Belts', 'Rings']
 
@@ -31,26 +34,31 @@ def rule(why, classes, *conditions):
 
 def rules():
     return '\n'.join([
-        '# Mithrilborne: RF buys gear, so white and blue gear only shows for swords, and yellow gear for slots RF can wear.',
+        '# Mithrilborne: RF buys gear, so white and blue gear only shows for swords. All yellow gear shows: RF disenchants it.',
         # Weapons with 10% quality or more stay: they salvage into Blacksmith's Whetstones for RF's swords.
         rule('white and blue weapons', WEAPONS, 'Quality < 10', 'Rarity Normal Magic'),
         rule('white and blue swords too weak to craft on', ['One Hand Swords'], f'DropLevel < {SWORD_LEVEL}', 'Quality < 10',
              'Rarity Normal Magic'),
         rule('white and blue armour, jewellery and caster gear',
-             ARMOUR + JEWELLERY + CASTER + SHIELDS + ['Quivers', 'Tower Shields'], 'Rarity Normal Magic'),
-        rule('yellow weapons and off-hands RF does not use', WEAPONS + CASTER + SHIELDS + ['Quivers'], 'UnidentifiedItemTier <= 2',
-             'Rarity Rare'),
-        rule('yellow energy shield armour, which needs Intelligence', ARMOUR, 'UnidentifiedItemTier <= 2', 'BaseEnergyShield > 0',
-             'Rarity Rare'),
+             ARMOUR + JEWELLERY + CASTER + SHIELDS + ['Quivers'], 'Rarity Normal Magic'),
     ])
 
 
-def trim(text):
-    found = [m.start() for m in MARK.finditer(text)]
+def yellow():
+    names = ' '.join(f'"{c}"' for c in sorted(WEAPONS + CASTER + SHIELDS + ARMOUR + JEWELLERY + ['One Hand Swords', 'Quivers']))
+    return '\n\t'.join(['Show # Mithrilborne: every yellow item, for RF to disenchant', 'Rarity Rare', f'Class == {names}', 'AreaLevel >= 65',
+                        'SetFontSize 35', 'SetBackgroundColor 20 20 0 255']) + '\n'
+
+
+def insert(text, mark, new):
+    found = [m.start() for m in mark.finditer(text)]
     if len(found) != 1:
-        raise SystemExit('NeverSink moved the leveling section. Find where it starts and update MARK.')
-    cut = found[0]
-    text = text[:cut] + rules() + '\n' + text[cut:]
+        raise SystemExit(f'NeverSink moved a section. Find it and update this pattern: {mark.pattern}')
+    return text[:found[0]] + new + '\n' + text[found[0]:]
+
+
+def trim(text):
+    text = insert(insert(text, LEVELING, rules()), RARE_HIDER, yellow())
     return re.sub(r'(?m)^# TYPE:.*$', lambda m: m[0] + ' + Mithrilborne (loot_filter.py)', text, count=1)
 
 
