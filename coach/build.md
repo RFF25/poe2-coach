@@ -286,7 +286,11 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
-- **Helmet:** Wings of Caelyn gives Rage on melee hit, worth about 1% boss damage.
+- **Helmet: Wings of Caelyn.** RF keeps it only for the Rage (2026-12-23). It makes about 40% of RF's Rage in the usual loop: 2 of every 5, and Rage I on Bloodied Blade the other 3.
+  - **Without that Rage** (hand timeline): -1% on bosses and in back-to-back packs, up to about -18% in packs with 4 to 6 seconds between them. Test 27 says which.
+  - **As armour it does almost nothing.** A fair level 59 yellow helmet is +25% toughness today and +19% at endgame (sim), mostly life and a resistance.
+  - **The swap, proposed and waiting for RF's yes:** two GLOBAL points, Attribute 13241 (take Dexterity) and Rage on Hit 55746, give back exactly the helmet's Rage. The Dexterity matters: without the helmet RF has 63 and needs 65. They delay two M2 points, about 5% boss. Rage II for Rage I (level 4 uncut) covers most of it instead, for no points, but not the Dexterity.
+  - Search sent: 13 regeneration and 80 life, up to 1 exalted.
 - **Three uniques RF found** (2026-12-23; scored on the level 57 save of 2026-12-22 13:40; none on in that save; RF has decided on Igniferis, not yet on the other two):
   - **Igniferis is core** (RF, 2026-12-23): plan around it until something build-altering replaces it. Don't suggest an amulet swap for a plain stat gain. What follows from that, by hand, not checked in game:
     - Healing a second is twice the regeneration: (30 flat + % of life) x increased rate x 2. About 60 now, 140 at 2,000 life with Vitality II. SET 3: about 108, or 169 on low life.
