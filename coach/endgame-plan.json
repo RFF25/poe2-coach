@@ -1189,9 +1189,11 @@
    "id": "Metadata/Items/Gems/SkillGemRendingDash",
    "supports": [
     "Metadata/Items/Gems/SupportGemBrutalityTwo",
-    "Metadata/Items/Gems/SupportGemIngenuity"
+    "Metadata/Items/Gems/SupportGemIngenuity",
+    "Metadata/Items/Gems/SupportGemHeavySwing",
+    "Metadata/Items/Gems/SupportGemMomentum"
    ],
-   "note": "Unbound. Cull the Hordes is a set 1 passive, so cull from set 1."
+   "note": "Unbound. Supports in order: Brutality II, Cooldown Recovery I, Heavy Swing, Momentum. For culling, Frenzy Charges and moving, not for damage. Cull the Hordes is a set 1 passive, so cull from set 1."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",

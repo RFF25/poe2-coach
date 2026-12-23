@@ -109,7 +109,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Blade Conduit | Unbound | Elemental Penetration, Cooldown Recovery II, Elemental Armament II, Lightning Attunement, Close Combat II | hit +57% |
 | Parry | Set 1 | Steadfast I, Brutality I (unchanged, not simmed) | |
 | Intimidate | Set 1 | Raging Cry, Tireless (unchanged) | |
-| Rending Dash | Unbound | Brutality II, Cooldown Recovery I (unchanged) | |
+| Rending Dash | Unbound | Brutality II, Cooldown Recovery I, Heavy Swing, Momentum | see `build.md`, Rending Dash |
 | War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
 | Herald of Thunder | All sets | Elemental Armament I, Lightning Attunement | |
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |

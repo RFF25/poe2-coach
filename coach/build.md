@@ -176,7 +176,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - **Concentrated Area** (tier 1, blue) in the same socket is the cheap version: +20% against Heavy Swing's +18% (level 49), a tie, but it halves the reach. Not checked in game.
 2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF has 104 since Viper Idol and Apocalypse Grip.
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
-   - At five sockets, Heavy Swing gives way to Close Combat II, Chaos Attunement and Culling Strike II. Heft stays, so if only one of the two gets cut, cut Heft.
+   - Both stay for good. The full five are in `endgame-plan.md`, Gems.
    - RF hasn't said yes or no yet.
 3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
 4. Third sockets are worth little damage, because the four main attacks already have three. In order (level 49, `unlock.py`):
@@ -199,7 +199,14 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - Warmth itself costs no Spirit (RF), but a Spirit support still costs its own: Blood of the Arena has no Spirit cost either, and it refused Vitality until RF freed some. Only Spirit supports fit Warmth (PoB data), so its sockets wait for Act 5.
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
    - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I (5 Rage a hit instead of 3, about +1.5% by hand).
-   - **Next one after those:** Close Combat I (tier 3) on Blade Conduit, +4% pack and +1% boss. Then Magnified Area II (tier 3) on Rending Dash, +3% pack. A level 3 uncut makes both.
+   - **Next one after those:** Close Combat I (tier 3) on Blade Conduit, +4% pack and +1% boss. A level 3 uncut makes it.
+   - **Momentum** (tier 2, green) in Rending Dash's open socket.
+     - **What the dash is for** (RF, 2026-12-23): moving, Frenzy Charges from kills, and culling, on packs and on bosses. Not damage. RF has room for red and green supports, not blue, so not Magnified Area II.
+     - **Why Momentum:** 40% more damage once the skill has moved about 2 metres. A dash hits a level 57 normal enemy for about 54% of its life (PoB, average hit). It culls at 35%, so from full life they survive on 46%. With Momentum it's about 76%, so they die, and each death is a Frenzy Charge. Mana 95 to 114 of 334. PoB doesn't apply Momentum's bonus. **Not checked in game: test 23.**
+     - **If mana is short:** Soul Drain (tier 3, green) gives 12% of mana over 4 seconds per cull, about 40, at no extra cost. **For survival:** Life Drain (tier 1, green) does the same with life, about 120.
+     - **Cooldown Recovery II** (tier 4, green) for Cooldown Recovery I: a dash every 3.2 seconds instead of 3.4. A fair use for a spare level 4.
+     - **Skip:** Culling Strike I (the dash already culls everything), Second Wind II (two dashes in a row, but 5.6 seconds each to recharge), Execute II (low life is 35%, where normal enemies are culled anyway), Charge Profusion I (packs already fill all three charges).
+     - Cull range: normal 35%, magic 20%, rare 10%, unique 5% (PoB). Set 1's Cull the Hordes makes the last two 14% and 7%.
    - **Intimidate's two open sockets can stay empty.** Its shockwave is about 860 damage a hit (PoB), 1 to 3% of boss damage, so a damage support adds under 1%. Herald of Thunder and Herald of Blood: under 1% too.
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
 

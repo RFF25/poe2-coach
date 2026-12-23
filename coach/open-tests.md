@@ -24,6 +24,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 20 | How much does Igniferis's Warmth aura heal? (It costs no Spirit: RF, 2026-12-23) | Get hurt and watch life jump every 4 seconds (about 238 by hand) | Whether Igniferis replaces Viper Idol |
 | 21 | Does Herald of Blood still explode with Venopuncture on? | The ring makes bleeding enemies shatter when killed. Clear a pack and watch for the blood explosions | Whether Venopuncture stays on for packs |
 | 22 | Does RF's stun bar last from the parry until the first Sword Slash lands? | Retaliate II can sit in Bloodied Blade meanwhile. Parry a boss, play the normal sequence, with and without Intimidate, and see whether the bar is still showing when Sword Slash hits. RF hasn't found the bar yet, and no source says where it is | Before level 64: whether Retaliate II or Close Combat II gets Sword Slash's fourth socket |
+| 23 | Does Momentum work on Rending Dash? | Dash through a full-life pack from a few metres away. Do normal enemies now die in one dash, and do the Frenzy Charges jump? | Whether Momentum stays, or Life Drain takes the socket |
 
 ## Numbers to look up in game
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
