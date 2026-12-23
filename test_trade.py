@@ -60,6 +60,12 @@ class Links(unittest.TestCase):
                 dict(id='explicit.stat_2', weight=1, template='# to maximum life')]
         self.assertEqual(trade.weights(mods), [('explicit.stat_2', 1)])
 
+    def test_simple_search_asks_for_two_mods_and_no_score(self):
+        mods = [dict(id=f'explicit.stat_{n}', weight=1, amount=amount, gain=gain) for n, amount, gain in ((1, 110, 14), (2, 23, 11), (3, 23, 6))]
+        stats = trade.query(dict(ROW, mods=mods, must=[]), 2, simple=True)['stats']
+        self.assertEqual(stats, [{'type': 'and', 'filters': [{'id': 'explicit.stat_1', 'value': {'min': 82}}]},
+                                 {'type': 'count', 'value': {'min': 1}, 'filters': [{'id': 'explicit.stat_2', 'value': {'min': 17}}]}])
+
     def test_boots_can_ask_for_more_speed_and_yellow_only(self):
         row = trade.faster(json.loads(json.dumps(ROW)), 25)
         self.assertEqual(row['must'][0]['min'], 25)
