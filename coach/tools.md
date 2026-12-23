@@ -22,7 +22,7 @@ It prints level, stats, attribute shortfalls, skills and supports, gear, passive
 - If GGG refuses the login, RF signs in again once in the live planner.
 
 ## Which support next
-`python unlock.py`, or the Next unlock card on the app's Build tab. Same answer.
+`python unlock.py`, or the Next unlock card on the app's Build tab. Same answer. Its first block is picked by hand, because the engine can't score mana or a buff that comes and goes. Change that list, `HAND` in `unlock.py`, whenever `build.md` changes on those.
 - Boss is the Balanced plan's fight sim. Pack is one pack where Rending Dash, Blade Conduit, a Charged Slash cycle and each herald's hit all land once on a monster, so a skill counts for its real share.
 - One life a second counts as five extra life. That is a hand rule: the engine can't score healing. `healing.lua` works out the healing, and doubles it with Igniferis on. `trade.py` uses the same file but counts three, because regeneration on gear can't stop one big hit.
 - **It can't score** Intimidate, War Banner, Parry or Mortar Cannon. It leaves out supports with a catch the fight can't see (Hit and Run, Expanse, Concoct, Ambrosia and others, listed in `plan_search/engine.lua`).

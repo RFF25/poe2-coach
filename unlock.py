@@ -22,8 +22,19 @@ KEPT = engine.DATA / 'next-unlock.json'
 SOURCES = ('unlock.py', 'plan_search/engine.lua', 'plan_search/profiles.py', 'sequence.lua', 'healing.lua')
 SCRAP = 5      # Seconds of healing that count as extra life. By hand: the engine can't fight back.
 LEAST = .005   # Under half a percent is noise.
+WORTH = .03   # A new socket costs an orb and a gem, so its support has to add at least this much.
 TIE = .05      # Simulated gaps this small don't settle anything, so a swap has to beat it.
 SHORTER = {'Concentrated Area'}  # Halves the skill's reach, which the boss fight can't see, so it loses ties.
+# What the engine can't score, so these are picked by hand and shown first. The reasons are in coach/build.md, Gems and Mana.
+# Each one shows until it's socketed, while the support it replaces is still there. `after` waits for an earlier step.
+HAND = (
+    dict(skill='Bloodied Blade', name='Efficiency II', tier=4, out='Retaliate II', gain='40% less mana',
+         why='You run dry in packs, and this skill is the biggest drain. Keep Retaliate II for Sword Slash at level 64.'),
+    dict(skill='Bloodied Blade', name='Mana Leech', tier=2, out='Rage I', after='Efficiency II', gain='about 29 mana a swing',
+         why='Take Magnified Area I off War Banner first, for the Intelligence. With Efficiency II the pack loop should cost less than you regenerate.'),
+    dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',
+         why='A test. Shocking an enemy with Blade Conduit adds lightning damage for 5 seconds. Watch how often its buff icon appears in packs.'),
+)
 COLORS = ('Strength', 'Dexterity', 'Intelligence')
 
 def worth(v, life):
@@ -61,6 +72,12 @@ def best(rows, kind, report, count, least=LEAST):
         blocked = None
     return dict(picks=picked, blocked=blocked)
 
+def by_hand(rows):
+    """The hand picks RF hasn't done yet."""
+    held = {r['name']: r['supports'] for r in rows}
+    return [h for h in HAND if h['out'] in held.get(h['skill'], []) and h['name'] not in held[h['skill']]
+            and h.get('after', h['out']) in held[h['skill']]]
+
 def shape(report):
     """Turn every measured support into what the card shows."""
     slots = {}
@@ -73,8 +90,8 @@ def shape(report):
     def opened(slot):
         rows = [dict(r, add=[dict(v, spirit=v['spirit'] - (used if v['spirit'] < report['spirit'] else 0)) for v in r['add'] if not (healing and v['regen'])])
                 for r in slots.get(slot, [])]
-        return best(rows, 'add', report, 3)
-    return dict(level=report['level'], unscored=report['unscored'], third=opened(3), fourth=opened(4), swap=swap)
+        return best(rows, 'add', report, 3, WORTH)
+    return dict(level=report['level'], unscored=report['unscored'], hand=by_hand(report['rows']), third=opened(3), fourth=opened(4), swap=swap)
 
 def measure(raw):
     level = int(whatif.checked(raw).find('Build').get('level'))
@@ -101,19 +118,23 @@ def gains(v):
 def lines(a):
     def say(v):
         swap = f" in place of {v['out']}" if v.get('out') else ''
-        mana = f" Mana {v['manaWas']:.0f} to {v['mana']:.0f}." if v.get('mana') and v['mana'] - v['manaWas'] >= 1 else ''
+        mana = f" Mana {v['manaWas']:.0f} to {v['mana']:.0f}." if v.get('mana') and abs(v['mana'] - v['manaWas']) >= 1 else ''
         free = ' Opens by itself at level 64.' if v['free'] and not swap else ''
         return f"{v['skill']}: {v['name']} (level {v['tier']} uncut support){swap}, {gains(v)}.{mana}{free}"
+    if a['hand']:
+        yield 'FIRST, BY HAND (the engine can\'t score these)'
+    for h in a['hand']:
+        yield f"  {h['skill']}: {h['name']} (level {h['tier']} uncut support) in place of {h['out']}, {h['gain']}. {h['why']}"
     for title, group in (('THIRD SLOT', a['third']), ('SWAP NOW, NO NEW SLOT', a['swap']), ('FOURTH SLOT', a['fourth'])):
         yield title
         if not group['picks']:
-            yield '  nothing worth more than the margin of error'
+            yield '  nothing big enough to be worth it'
         for v in group['picks']:
             yield '  ' + say(v)
             if v['cheaper']:
                 yield '    Or cheaper: ' + say(v['cheaper']) + (' Half the reach.' if v['cheaper']['shorter'] else '')
         if group['blocked']:
-            yield f"  Better, but needs {group['blocked']['lacks']}: {say(group['blocked'])}"
+            yield f"  {'Better' if group['picks'] else 'Worth it'}, but needs {group['blocked']['lacks']}: {say(group['blocked'])}"
     yield f"Not scored: {', '.join(a['unscored'])}"
 
 def main(args=sys.argv[1:]):

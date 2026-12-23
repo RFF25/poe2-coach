@@ -174,12 +174,12 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 **Run `python unlock.py` for today's ranking.** This list is the reasoning behind it. It is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
 1. **Heavy Swing** (tier 4, red) on Sword Slash, replacing Rapid Attacks I: **+17 to 20% boss damage** (level 47).
    - **Concentrated Area** (tier 1, blue) in the same socket is the cheap version: +20% against Heavy Swing's +18% (level 49), a tie, but it halves the reach. Not checked in game.
-2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. Needs 70 Strength; RF has 104 since Viper Idol and Apocalypse Grip.
+2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. **It's the next level 5 to cut.** On its own at level 58: +10% boss at 2 metres, +3.5% touching the boss, +17% at 3 metres, because Close Combat I fades with distance. The fourth socket at level 64 is for Retaliate II (`endgame-plan.md`, Gems). Needs 70 Strength; RF has 104 since Viper Idol and Apocalypse Grip.
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
    - Both stay for good. The full five are in `endgame-plan.md`, Gems.
    - RF hasn't said yes or no yet.
 3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
-4. Third sockets are worth little damage, because the four main attacks already have three. In order (level 49, `unlock.py`):
+4. Third sockets are worth little damage, because the four main attacks already have three. **The two heralds can stay at two supports:** nothing adds more than about 1% (level 58). RF turned down Close Combat II on Herald of Thunder, and the numbers agree: +0.5% at 2 metres and nothing past 3.5, where most of its bolts land. Better for that herald: gem level 12, for a third bolt. It needs 82 Dexterity and RF has 84. The older list (level 49, `unlock.py`):
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
    - **Deadly Herald on Herald of Thunder** (tier 3, green, 20 Spirit): +1% pack damage.
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
@@ -200,7 +200,9 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - Warmth itself costs no Spirit (RF), but a Spirit support still costs its own: Blood of the Arena has no Spirit cost either, and it refused Vitality until RF freed some. Only Spirit supports fit Warmth (PoB data), so its sockets wait for Act 5.
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
    - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I (5 Rage a hit instead of 3, about +1.5% by hand).
-   - **Next one after those:** Close Combat I (tier 3) on Blade Conduit, +4% pack and +1% boss. A level 3 uncut makes it.
+   - **Innervate** (tier 1, green) on Blade Conduit in place of Close Combat I: a cheap test (test 25). Since 1.0, Shocking an enemy with Blade Conduit adds 25% of damage as lightning for 5 seconds. PoB still wants a kill, so it scores 0 there.
+     - While it's up: +16% pack and +5% boss. While it's down: -3% and -1%. Mana 110 to 92. It has to be up about a fifth of the time to break even in packs.
+     - It also halves the nova's own Shock chance, to about 7 to 9% an enemy (PoB). That's a proc in about a third of 5-enemy packs and half to 60% of 10-enemy packs. If Shocked Ground counts, it's up nearly always.
    - **Momentum** (tier 2, green) in Rending Dash's open socket.
      - **What the dash is for** (RF, 2026-12-23): moving, Frenzy Charges from kills, and culling, on packs and on bosses. Not damage. RF has room for red and green supports, not blue, so not Magnified Area II.
      - **Why Momentum:** 40% more damage once the skill has moved about 2 metres. A dash hits a level 57 normal enemy for about 54% of its life (PoB, average hit). It culls at 35%, so from full life they survive on 46%. With Momentum it's about 76%, so they die, and each death is a Frenzy Charge. Mana 95 to 114 of 334. PoB doesn't apply Momentum's bonus. RF says on a call that most white enemies without energy shield now die in one dash.
@@ -217,9 +219,13 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - **The loop:** 57 + 31 mana every 1.55 seconds, about 57 a second against 28 regenerated. 338 mana lasts about 12 seconds. The ring swap took about 6 a second of regeneration, and Viper Idol took 30 mana. Retaliate II added 7 a loop, and Momentum 19 a dash.
 - **RF rejects weapon runes and weapon stats for mana** (2026-12-23, firm). Swords are for damage. Don't suggest Inspiration or Mind Runes in them.
 - **1. Efficiency II in Bloodied Blade's open socket** instead of Retaliate II: 57 to 30 mana. Efficiency I (tier 1) gives 35. It costs Retaliate II's 2% boss damage and nothing in packs. The shortfall drops from about 28 a second to 11.
-- **2. A belt with about 100 maximum mana:** the pool grows to 438 and regeneration from 28 to 37 a second, because regeneration is a share of maximum mana. With Efficiency II the loop then costs 39 a second, close to break-even with no kills. With 80 life, 25 cold and 20 Strength as well it's +14% toughness over Invasion Snare. It can come without Strength (see Gear). Link sent: rare, 70 mana or more, at least as protective as Invasion Snare, up to 2 exalted. Not yet opened by RF.
-- **3. Gloves, next in line** (Dire Mitts are item level 34). They can roll 21 to 27 mana per kill, or 7% of physical attack damage leeched as mana, about 21 mana per Bloodied Blade. But plain defensive gloves lose Dire Mitts' flat damage: -8% boss, -12% clear, +16% toughness. So they need flat attack damage too.
-- **4. If still short: Soul Drain on Rending Dash** for Cooldown Recovery I. The dash drops from 114 to 88 mana, and each cull gives back about 40 over 4 seconds. The dash recharges in 4.4 seconds instead of 3.4.
+- **2. Mana Leech (tier 2, blue) in Bloodied Blade in place of Rage I:** about 29 mana a swing, by PoB. Only one mana leech runs at a time (poe2db), so hitting more enemies doesn't add more. With Efficiency II the loop then costs about 21 a second against 28 regenerated, so packs should stop draining RF. Not tried in game (test 24).
+  - It needs 30 Intelligence and RF has 27, so Magnified Area I comes off War Banner first. That banner is rarely up in packs.
+  - Rage I shows 0 in the sim because the engine can't see it. By hand it's worth about 2%.
+  - Alone, in Retaliate II's place, it does slightly more than Efficiency II: 34 a second against 39. It only pays when the swing hits.
+- **3. A belt with about 100 maximum mana:** the pool grows to 438 and regeneration from 28 to 37 a second, because regeneration is a share of maximum mana. With Efficiency II the loop then costs 39 a second, close to break-even with no kills. With 80 life, 25 cold and 20 Strength as well it's +14% toughness over Invasion Snare. It can come without Strength (see Gear). Link sent: rare, 70 mana or more, at least as protective as Invasion Snare, up to 2 exalted. Not yet opened by RF.
+- **4. Gloves, next in line** (Dire Mitts are item level 34). They can roll 21 to 27 mana per kill, or 7% of physical attack damage leeched as mana, about 21 mana per Bloodied Blade. But plain defensive gloves lose Dire Mitts' flat damage: -8% boss, -12% clear, +16% toughness. So they need flat attack damage too.
+- **5. If still short: Soul Drain on Rending Dash** for Cooldown Recovery I. The dash drops from 114 to 88 mana, and each cull gives back about 40 over 4 seconds. The dash recharges in 4.4 seconds instead of 3.4.
 - **The mana flask** gives 285 a use, about 10 uses when full.
 - No mana regeneration passives within 4 points of the tree.
 - Not Clarity II: no Spirit for it. Keep Wrath Eye's 29% mana regeneration.

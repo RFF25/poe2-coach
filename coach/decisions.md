@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **Close Combat II on Herald of Thunder: no** (RF, and a review agreed). Next unlock now drops third and fourth slot supports that add under 3%, measures the herald and Charged Slash's bolts at 3.5 metres, counts Bloodied Blade in packs, shows mana saved, and lists what the engine can't score first, picked by hand (`HAND` in `unlock.py`). Order: Efficiency II, then Mana Leech, on Bloodied Blade; Innervate on Blade Conduit as a test.
 - **RF sells Regals by default and crafts one thing to sell:** a Ruby with +2 to Maximum Rage, if the price check holds up. `goals.md`, Currency; `tools.md`, Craft to sell.
 - **The planner no longer imports, it only signs in and downloads.** It updated itself to PoB 0.27.0, which dropped the quest table our import reads, so the refresh stopped with "Import incomplete". `live_planner.py` now imports the download in our own engine (0.26.0). The download of 12:16 loaded that way. The new route has not yet run with a real planner window. `tools.md`.
 - **The three uniques were rechecked on RF's real gear:** Igniferis and Venopuncture stay on, The Three Dragons stays in the stash. `build.md`, Gear.

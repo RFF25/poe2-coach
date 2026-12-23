@@ -23,7 +23,7 @@ No automatic screen, keyboard, recording or clipboard monitoring occurs. Skill c
 
 **Next passive point** sits on top. It repeats the next step in `coach/endgame-plan.json` and nothing else, including what a weapon set point would buy in each set. The save says what is taken and the game log adds points spent since, so it moves on within seconds. It doesn't ask for passives RF has refunded.
 
-**Next unlock** follows: the best support for the next third slot, for a swap today, and for the next fourth slot, with the gain on bosses, on packs or in life a second. `unlock.py` works it out about 30 seconds after each new save, keeps the answer in `.advisor/next-unlock.json`, and prints the same thing in a terminal. It leaves out anything RF lacks the attributes or Spirit for, and names the best of those separately.
+**Next unlock** follows: first any picks made by hand, because the engine can't score them, then the best support for the next third slot, for a swap today, and for the next fourth slot, with the gain on bosses, on packs or in life a second. `unlock.py` works it out about 30 seconds after each new save, keeps the answer in `.advisor/next-unlock.json`, and prints the same thing in a terminal. It leaves out anything RF lacks the attributes or Spirit for, and names the best of those separately.
 
 The rest of this tab opens with the **Older analysis** button, because it keeps one processor core busy for a minute or two after every area change.
 

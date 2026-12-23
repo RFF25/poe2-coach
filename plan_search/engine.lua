@@ -278,6 +278,8 @@ local CATCH={'^Hourglass','^Ambrosia','^Overabundance','^Deliberation','^Perfect
 local NEVER={BladeConduitPlayer={['Elemental Focus']=true}} -- it is the Shock source
 -- Skills outside the boss loop and the pack cycle, and the part that does the damage. 0 means it deals none itself.
 local EXTRA={HeraldOfBloodPlayer=2,HeraldOfThunderPlayer=2,RendingDashPlayer=1,WeaponmasterBloodLossReservationPlayer=0}
+-- RF: the herald mostly hits enemies out at range (2026-12-23), and so do Charged Slash's bolts. 3.5 metres, where Close Combat adds nothing.
+local FAR={enemyDistance=35}
 local TRIES=4 -- how many of the best supports to try in place of each one already there
 SUPPORTS=function(text)
   local q=json.decode(text)
@@ -329,22 +331,28 @@ SUPPORTS=function(text)
       r.need={o.ReqStr or 0,o.ReqDex or 0,o.ReqInt or 0}
       r.have={o.Str or 0,o.Dex or 0,o.Int or 0}
       undo()
-      -- One pack: Rending Dash, Blade Conduit, a Charged Slash cycle and one of each herald's hits all land once on a monster.
+      -- One pack: Rending Dash, Blade Conduit, Bloodied Blade, a Charged Slash cycle and one of each herald's hits all land once on a monster.
       undo=settings(true,q.set)
       if fresh(BC) then r.pack[BC]=measure(BC,2,{1}).parts[1].hit else r.pack[BC]=was.pack[BC] end
       if fresh(CS) then
-        local k=measure(CS,2,{2,3})
-        r.pack[CS],r.cost[CS]=k.parts[2].hit*1.5*k.parts[2].area^.5+k.parts[3].hit,k.cost
+        local k=measure(CS,2,{2})
+        local near=settings(true,FAR)
+        r.pack[CS],r.cost[CS]=k.parts[2].hit*1.5*k.parts[2].area^.5+measure(CS,2,{3}).parts[3].hit,k.cost
+        near()
       else r.pack[CS],r.cost[CS]=was.pack[CS],was.cost[CS] end
+      -- Two slashes, and RF uses it once per Charged Slash.
+      if fresh(BB) then r.pack[BB]=measure(BB,2,{1}).parts[1].hit*2 else r.pack[BB]=was.pack[BB] end
       for _,x in ipairs(list) do if (EXTRA[x.id] or 0)>0 then
         if fresh(x.gi) then
           open(SS,1) build.mainSocketGroup=x.gi
           x.src.statSet=x.src.statSet or {}
           x.src.statSet[x.id]=EXTRA[x.id]
+          local near=settings(true,x.id=='HeraldOfThunderPlayer' and FAR)
           local h=calc({conditions={}},false)
+          near()
           x.src.statSet[x.id]=1
-          r.pack[x.gi]=(h.AverageDamage or 0)*(h.AreaOfEffectMod or 1)^.5
-        else r.pack[x.gi]=was.pack[x.gi] end
+          r.pack[x.gi],r.cost[x.gi]=(h.AverageDamage or 0)*(h.AreaOfEffectMod or 1)^.5,h.ManaCost or 0
+        else r.pack[x.gi],r.cost[x.gi]=was.pack[x.gi],was.cost[x.gi] end
       end end
       undo()
       r.clear=0

@@ -12,7 +12,7 @@ def report(*rows):
 
 class RankTests(unittest.TestCase):
     def test_groups_by_the_slot_that_opens(self):
-        a = unlock.shape(report(('Dash', 2, [option('Heft', boss=.02)], []), ('Slash', 3, [option('Heft', boss=.2)], [])))
+        a = unlock.shape(report(('Dash', 2, [option('Heft', boss=.04)], []), ('Slash', 3, [option('Heft', boss=.2)], [])))
         self.assertEqual([v['skill'] for v in a['third']['picks']], ['Dash'])
         self.assertEqual([v['skill'] for v in a['fourth']['picks']], ['Slash'])
         self.assertEqual(a['fourth']['picks'][0]['slot'], 4)
@@ -23,13 +23,13 @@ class RankTests(unittest.TestCase):
         self.assertEqual([v['skill'] for v in unlock.shape(r)['fourth']['picks']], ['Spin', 'Slash'])
 
     def test_one_pick_per_skill_and_one_healing_aura(self):
-        add = [option('Vitality', regen=9), option('Deadly', pack=.01)]
+        add = [option('Vitality', regen=9), option('Deadly', pack=.04)]
         a = unlock.shape(report(('Blood', 2, add, []), ('Thunder', 2, add, [])))['third']['picks']
         self.assertEqual([(v['skill'], v['name']) for v in a], [('Blood', 'Vitality'), ('Thunder', 'Deadly')])
         self.assertIsNone(a[1]['cheaper'])
 
     def test_healing_that_fits_an_old_socket_never_takes_the_new_one(self):
-        add = [option('Vitality', regen=9, spirit=10), option('Deadly', pack=.01, spirit=10), option('Swing', pack=.03, spirit=30)]
+        add = [option('Vitality', regen=9, spirit=10), option('Deadly', pack=.04, spirit=10), option('Swing', pack=.05, spirit=30)]
         swap = [option('Vitality', regen=9, pack=-.005, spirit=10, out='Attunement')]
         a = unlock.shape(report(('Blood', 2, add, swap)))
         self.assertEqual([v['name'] for v in a['swap']['picks']], ['Vitality'])
@@ -37,7 +37,7 @@ class RankTests(unittest.TestCase):
         self.assertEqual([v['name'] for v in a['third']['picks']], ['Swing'])
 
     def test_out_of_reach_supports_are_named_but_not_picked(self):
-        add = [option('Big', pack=.3, need=(50, 50, 55)), option('Aura', regen=40, spirit=-1), option('Small', pack=.02)]
+        add = [option('Big', pack=.3, need=(50, 50, 55)), option('Aura', regen=40, spirit=-1), option('Small', pack=.04)]
         a = unlock.shape(report(('Dash', 2, add, [])))['third']
         self.assertEqual([v['name'] for v in a['picks']], ['Small'])
         self.assertEqual((a['blocked']['name'], a['blocked']['lacks']), ('Big', '5 more Intelligence'))
@@ -50,7 +50,21 @@ class RankTests(unittest.TestCase):
     def test_swaps_inside_the_margin_of_error_are_left_out(self):
         a = unlock.shape(report(('Slash', 3, [], [option('Heft', boss=.04, out='Rapid')])))
         self.assertEqual(a['swap']['picks'], [])
-        self.assertIn('  nothing worth more than the margin of error', list(unlock.lines(dict(a, saved=''))))
+        self.assertIn('  nothing big enough to be worth it', list(unlock.lines(dict(a, saved=''))))
+
+    def test_a_tiny_gain_is_not_worth_an_orb(self):
+        # RF turned down Close Combat II on Herald of Thunder for +1%, and was right.
+        a = unlock.shape(report(('Thunder', 2, [option('Close Combat II', tier=5, pack=.01)], [])))
+        self.assertEqual(a['third']['picks'], [])
+
+    def test_hand_picks_show_until_they_are_done(self):
+        def names(*supports, skill='Bloodied Blade'):
+            return [h['name'] for h in unlock.by_hand([dict(name=skill, supports=list(supports))])]
+        self.assertEqual(names('Rage I', 'Retaliate II'), ['Efficiency II'])
+        self.assertEqual(names('Rage I', 'Efficiency II'), ['Mana Leech'])
+        self.assertEqual(names('Mana Leech', 'Efficiency II'), [])
+        self.assertEqual(names('Close Combat I', skill='Blade Conduit'), ['Innervate'])
+        self.assertEqual(names('Innervate', skill='Blade Conduit'), [])
 
     @unittest.skipUnless(LIVE.exists() and (unlock.engine.POB / 'src').is_dir(), 'needs the local engine and save')
     def test_live_character(self):
@@ -60,7 +74,7 @@ class RankTests(unittest.TestCase):
                 self.assertFalse(v['lacks'])
                 self.assertGreater(v['worth'], 0)
                 self.assertGreaterEqual(v['tier'], 1)
-        self.assertTrue(a['third']['picks'] or a['fourth']['picks'])
+        self.assertTrue(any(a[k] and (k == 'hand' or a[k]['picks']) for k in ('hand', 'third', 'fourth', 'swap')))
 
 if __name__ == '__main__':
     unittest.main()
