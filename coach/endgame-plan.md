@@ -103,7 +103,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 
 | Skill | Bound to | Supports, in the order to add them | Gain |
 |---|---|---|---|
-| Sword Slash (weapon skill) | Weapon (set 1 use) | Brutality II, Heavy Swing, Heft, Retaliate II, Close Combat II | boss +61% over the first plan's five while stun buildup lasts, +22% without it |
+| Sword Slash (weapon skill) | Weapon (set 1 use) | Brutality II, Heavy Swing, Heft, Retaliate II, Close Combat II | boss about +50% over the first plan's five, +22% if the stun buildup never lasts |
 | Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound | +69% |
 | Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
 | Blade Conduit | Unbound | Elemental Penetration, Cooldown Recovery II, Elemental Armament II, Lightning Attunement, Close Combat II | hit +57% |
@@ -115,8 +115,9 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
 
 - **Sword Slash:**
-  - **Retaliate II is in the plan** (RF, 2026-12-23). The fourth socket opens by itself at level 64 (RF). Then: Brutality II, Heavy Swing, Heft, Retaliate II. Heft takes Close Combat I's socket. Against today's three that's +43% boss while RF has stun buildup from the parry and +10% without it. Close Combat II goes in the fifth.
-  - **If test 22 fails** (the stun bar is empty by the time Sword Slash lands more than about half the time): Brutality II, Heavy Swing, Heft, Close Combat II, for +27%, then Chaos Attunement fifth.
+  - **Retaliate II is in the plan** (RF, 2026-12-23). The fourth socket opens by itself at level 64 (RF). Then: Brutality II, Heavy Swing, Heft, Retaliate II. Heft takes Close Combat I's socket. Against today's three that's +26 to 29% boss, counting only the one or two Sword Slashes that land before a parry's stun buildup drains; +10% if none do. Close Combat II goes in the fifth. Until 64 the gem sits in Bloodied Blade's open socket (`build.md`, Gems).
+  - **At level 64 it's a tie with Close Combat II** in the same socket (+27%). Retaliate II goes first because RF wants it and it saves a level 5 uncut. With five sockets it's clearly ahead: about 18 to 21% over Chaos Attunement.
+  - **If test 22 fails** (the stun bar is usually empty when the first Sword Slash after a parry lands): Brutality II, Heavy Swing, Heft, Close Combat II, then Chaos Attunement fifth.
   - Heavy Swing stays for good. In the boss fight sim at level 90 it's worth about 22% more than Chaos Attunement in the same socket. The first plan dropped it for Culling Strike II, which the fight sim scores at zero; a cull is worth about 5% of a boss's life.
   - All the supports together need about 90 Strength, 75 Dexterity and 35 Intelligence (PoB's 80, 80 and 40, moved by hand for the new Sword Slash set). See "Attributes" below.
   - Heft and Close Combat II are tier 5, so they need level 5 or higher uncut supports. Retaliate II is tier 4.

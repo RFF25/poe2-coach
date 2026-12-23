@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **RF's two level 4 uncut supports: Retaliate II in Bloodied Blade's open socket now, and one held for Vitality II in Warmth** when Act 5's Spirit arrives (coach's advice). RF confirmed Retaliate II's 40% is all or nothing. The coach's first figures (+16% as a swap, +43% at level 64) assumed the buildup never drained; timed against the parry they are +3 to 6% and +26 to 29%.
 - **RF put Retaliate II in the long-term build**, on Sword Slash. Its fourth socket opens by itself at level 64 (RF), not when another skill reaches four as the coach had assumed. Rescoring the slot also brought Heavy Swing back for good and dropped Culling Strike II and Chaos Attunement: `endgame-plan.md`, Gems.
 - **RF made Igniferis a core piece for the long term**, until a truly build-altering item comes along. Its regeneration counts double and its recoup grows with the damage taken. Cost: the amulet slot's Spirit, Strength and skill levels. What it changes: `build.md`, Gear.
 - **Regeneration now counts double in the gear search and Next unlock** while Igniferis is worn. Path of Building reports it as zero with that amulet on, so both would have rated Vitality and regeneration gear worthless.
