@@ -55,6 +55,11 @@ class Links(unittest.TestCase):
         self.assertEqual([f['id'] for f in weights['filters']], ['explicit.stat_1', 'explicit.stat_2', 'fractured.stat_1'])
         self.assertEqual((must['type'], must['value'], len(must['filters'])), ('count', {'min': 1}, 2))
 
+    def test_mods_that_drain_mana_are_never_asked_for(self):
+        mods = [dict(id='explicit.stat_1', weight=2, template='#% of damage is taken from mana before life', also=['crafted.stat_1']),
+                dict(id='explicit.stat_2', weight=1, template='# to maximum life')]
+        self.assertEqual(trade.weights(mods), [('explicit.stat_2', 1)])
+
     def test_boots_can_ask_for_more_speed_and_yellow_only(self):
         row = trade.faster(json.loads(json.dumps(ROW)), 25)
         self.assertEqual(row['must'][0]['min'], 25)

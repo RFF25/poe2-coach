@@ -30,6 +30,8 @@ import whatif
 ROOT = Path(__file__).resolve().parent
 SLOTS = now.SLOTS
 MOST = 25     # The site refuses searches that are too complex. Path of Building budgets for about 30 stats.
+# The engine assumes a full mana pool, so it likes these. RF runs dry in packs, and they'd drain it faster.
+UNWANTED = {'#% of damage is taken from mana before life'}
 SMALL = 10    # RF's rule in coach/goals.md: only suggest a buy when damage and survivability together gain this many percent.
 
 def find(text):
@@ -75,6 +77,7 @@ def least(row, aim=.5):
 
 def weights(mods):
     """(id, weight) for every mod, then the same mods from other sources while there is room, best mods first."""
+    mods = [m for m in mods if m.get('template') not in UNWANTED]
     found = [(m['id'], m['weight']) for m in mods]
     found += [(i, m['weight']) for m in mods for i in m.get('also', [])]
     return found[:MOST]
