@@ -88,11 +88,12 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 - The other two `.build` files there are RF's downloads. Don't touch them.
 
 ## The loot filter
-RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` from NeverSink's `3-STRICT` (1.0.1a, updated 2026-12-21). Both are local files in `Documents\My Games\Path of Exile 2`. The old files are in `.advisor/backup/`. RF has to pick the trimmed one in game (Options, UI); not confirmed yet.
+RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` from NeverSink's `3-STRICT` (1.0.1a, updated 2026-12-21). Both are local files in `Documents\My Games\Path of Exile 2`. The old files are in `.advisor/backup/`. The game has it loaded (its settings file, 2026-12-23).
 - **RF's rule** (2026-12-23): RF buys gear, so white and blue gear only shows if it could beat buying. Up to area level 64:
   - White and blue: only one-hand swords from Cutlass (level 45) up, plus weapons with 10% quality or more, which salvage into Blacksmith's Whetstones.
   - Yellow: all of it, in maps too, where Strict would hide most. RF disenchants the ones they don't wear for materials (RF, 2026-12-23).
   - Always shown: uniques, currency, gems, flasks, charms, jewels, bases with extra sockets or quality and special jewellery bases.
+  - **White Heavy Belts and Utility Belts show too,** with a sound and a red beam (NeverSink's rule; RF met one on 2026-12-23). They aren't for wearing: an Orb of Chance turns a white item into a unique of its type or destroys it, and these can become Headhunter and Mageblood. The odds are tiny: one guide says 0.05 to 0.1% for Headhunter. Advice to RF: use a spare Orb of Chance or sell the belt, never buy orbs for it, and put no other currency on it.
   - What it costs: fewer white and blue items to sell or salvage, so less gold and fewer Artificer's shards.
 - **In maps** (area level 65 and up) white and blue gear follows NeverSink's Strict, which hides ordinary pieces, swords included. If the yellows become too many there, change `yellow()`.
 - **To change what shows,** edit the lists at the top of `loot_filter.py`, run it, and have RF reselect the filter. Never edit NeverSink's files. `test_loot_filter.py` runs items through the rules.

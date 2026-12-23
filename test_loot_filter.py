@@ -48,7 +48,8 @@ def shown(filter_blocks, item):
 
 def item(cls, rarity, **more):
     base = dict(Class=cls, Rarity=rarity, BaseType='Plain Thing', AreaLevel=60, ItemLevel=60, DropLevel=50, Quality=0, Sockets=0, Width=2,
-                Height=2, UnidentifiedItemTier=0, BaseArmour=0, BaseEvasion=0, BaseEnergyShield=0, StackSize=1)
+                Height=2, UnidentifiedItemTier=0, BaseArmour=0, BaseEvasion=0, BaseEnergyShield=0, StackSize=1,
+                Mirrored=0, Corrupted=0)
     base.update(more)
     return base
 
@@ -73,6 +74,12 @@ class LootFilter(unittest.TestCase):
             for c in L.ARMOUR:
                 self.check(False, c, rarity, BaseArmour=90)
         self.check(True, 'Spears', 'Normal', Quality=12)
+
+    def test_white_belts_worth_an_orb_of_chance_show(self):
+        for base in ('Heavy Belt', 'Utility Belt'):
+            self.check(True, 'Belts', 'Normal', BaseType=base)
+            self.check(False, 'Belts', 'Magic', BaseType=base)
+        self.check(False, 'Belts', 'Normal', BaseType='Wide Belt')
 
     def test_every_yellow_shows(self):
         for c in L.JEWELLERY + L.CASTER + L.SHIELDS + L.WEAPONS + ['One Hand Swords', 'Quivers']:
