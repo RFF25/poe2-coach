@@ -30,8 +30,8 @@ SHORTER = {'Concentrated Area'}  # Halves the skill's reach, which the boss figh
 # What the engine can't score, so these are picked by hand and shown first. The reasons are in coach/build.md, Gems and Mana.
 # Each one shows until it's socketed, while the support it replaces is still there.
 HAND = (
-    dict(skill='Bloodied Blade', name='Rage II', tier=4, out='Rage I', gain='Keeps your Rage full without Wings of Caelyn',
-         why='A permanent piece of the level 90 build. Put it in, then swap the helmet for a proper yellow one.'),
+    dict(skill='Bloodied Blade', name='Rage II', tier=4, out='Rage I', gain='Keeps your Rage full now that Wings of Caelyn is off',
+         why='Your old helmet made about 40% of your Rage. Rage III takes this socket much later, after Heft and Close Combat II.'),
     dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',
          why='A test. Shocking an enemy with Blade Conduit adds lightning damage for 5 seconds. Watch how often its buff icon appears in packs.'),
 )
