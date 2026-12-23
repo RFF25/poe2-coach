@@ -40,6 +40,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - Concentrated Area on Sword Slash: does the tooltip damage go up about 30%, and is the shorter reach a problem?
 
 ## Next revision of the endgame plan
+- **Build it around Igniferis** (RF's core amulet since 2026-12-23), once test 20 passes. Find Spirit for Vitality II, cover the Strength an amulet usually gives, and check whether "% of life" regeneration passives now earn their points. The plan still assumes a normal amulet.
 - A guide site (poe2duelist.com, 2026-12-18) also says Blood Stance counts as Ready Stance. That supports test 13 but doesn't replace it.
 - If test 13 fails, search again with Ready Stance off for Sword Slash. Flash Storm and Lightning Rod come back into play.
 - Look at set 3 again when better gear or a new idea comes up. The totem's two unrun tests (does it keep firing, and keep set 3's passives, after a swap) only matter if the crossbow comes back.
