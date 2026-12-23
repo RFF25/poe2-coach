@@ -191,6 +191,12 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - **Sword Slash** should open its own fourth socket after the first orb: Heft, +19% boss. Concentrated Area is +24% but halves the reach.
      - **Only one more blue support fits at 28 Intelligence**, and that is Elemental Focus. A second needs about 30.
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
+6. **What level 4 uncut supports are for** (RF asked, 2026-12-23; level 57 save of 2026-12-22 13:40, sim unless marked). They also cut every lower tier.
+   - **Retaliate II** (red) on Sword Slash: 40% more attack damage while RF has any stun buildup, flat since 1.0 (poe2db). Parrying gives stun buildup, which starts to drain 2 seconds later (PoB data). Sword Slash is about 71% of the loop's damage, so by hand it's about +28% boss while it lasts in a fourth socket. In place of Close Combat I it's about +16% while it lasts and 9% worse once it has drained, so it needs to be up about a third of the time. Evasion can dodge the buildup. **Not checked in game: test 22.** Next unlock can't see it.
+   - **Keep one for Vitality II.** With Igniferis on and Vitality I and Cannibalism I out, it needs 38 more Spirit, so Act 5's 40 covers it: about 40 life a second.
+   - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
+   - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I (5 Rage a hit instead of 3, about +1.5% by hand).
+   - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
 
 **All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
 

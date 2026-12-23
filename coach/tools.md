@@ -92,3 +92,9 @@ RF uses NeverSink's `3-STRICT`, a local file in `Documents\My Games\Path of Exil
 - **It doesn't update itself.** A patch that renames an item makes the game reject the whole filter. The cure is the newest release from NeverSink's GitHub, then reselecting it in game. Patch 1.0.0c did this with the Crimson currencies.
 - **Keep 3-STRICT** (sample drops run through each file, 2026-12-21). In the campaign it shows the same gear and currency as the softer ones, including blue swords for essences. It hides only trial keys under item level 45. `4-VERY-STRICT` and up hide blue swords, small gold piles and later low currency.
 - **From area level 65**, every version except `0-SOFT` hides ordinary blue gear. Look again then if RF is still hunting blue swords.
+
+## When GGG refuses the saved login
+Only RF can sign in. Signing in on the website does nothing: it has to be the **Authorize with Path of Exile** button in the live planner (Start Live Planner.cmd, Import/Export tab).
+- The planner waits only 60 seconds for the approval. It worked when the browser says "Authentication Successful" and the planner says "Authenticated".
+- With PoE2 running, the planner then downloads the character itself, so it can stay open until the save is new.
+- Closing the planner before that can freeze it with no window (2026-12-23). It then blocks every refresh and uses a full processor core. Ask RF before ending it.
