@@ -293,6 +293,15 @@ RF compares drops better than the tool. Use this for what the build needs from e
     | 110% physical, 13 to 22 flat, no levels | +17% / +19% |
     | +3 levels alone | +8% / +4% |
   - Search sent, up to 5 exalted: 170 physical damage per second and +2 levels. +3 is the most RF can wear before level 65.
+  - **Two Falchions RF found, 2026-12-23: take A.** Nothing bought yet. Sim, boss / clear against Oblivion Thirst, in the off-hand (either hand scores the same):
+
+    | Sword | Level 59 today | Finished build, level 90 |
+    |---|---|---|
+    | **A**: 119% physical, 2 to 46 lightning, +2 levels, 4 life per hit, 50% chance of an extra Frenzy Charge; comes with 20% quality and a Greater Iron Rune | +31% / +38% | +17% / +22% |
+    | B: 89% physical, 13 to 20 cold, +3 levels, 6.4% mana leech; no quality or rune | +21% / +22% | +16% / +14% |
+    | B with 20% quality and a Lesser Iron Rune | +29% / +32% | +19% / +21% |
+  - The sim gives A's life per hit and Frenzy Charges, and B's mana leech, no value.
+  - **Rule of thumb:** one level to melee skills is worth about 25 to 30 points of increased physical damage on a sword like these.
 - **Set 3 crossbow:** a Bombard base, for the extra grenade. The grenade scales with the crossbow's average hit, all damage types together, so that matters after the base; attack speed, crit, leech and life on hit don't.
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
