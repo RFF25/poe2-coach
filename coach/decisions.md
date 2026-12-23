@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **RF bought both big pieces: the helmet Hypnotic Star and a Falchion for the off-hand.** Together about +34% boss, +40% clear and +28% toughness (sim, level 59, before Rage). `build.md`, Gear.
 - **RF spends real exalteds on two slots now: the off-hand sword and the helmet.** The slot ranking agrees: the sword is the biggest damage gain, the helmet the biggest defence gain left. `build.md`, Gear.
 - **Judge choices by the finished build, never by today's gear** (RF). `goals.md`.
 - **Rage II goes in Bloodied Blade for good, and Wings of Caelyn can go.** The level 90 gem list had no Rage at all. No passives go on Rage: the coach's two-point idea was a patch for one helmet. `endgame-plan.md`, `build.md`, Gear.

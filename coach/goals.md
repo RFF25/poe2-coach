@@ -44,7 +44,7 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 - The tool for this is `trade.py`; see `tools.md`.
 - **RF:** opens the link and buys. The trade site blocks the coach's browser with a bot check, and the coach can't buy in game.
 - **Spending while leveling** (RF agreed, 2026-12-21). Gear bought now gets replaced within 15 to 20 levels, so keep it cheap. These are defaults, not hard rules; RF decides each time:
-  - About 1 exalted per slot. **Off-hand sword and helmet are the two worth real exalteds** (RF, 2026-12-23): the coach's limits are 5 for the sword and 3 for the helmet. Belts only for small currency.
+  - About 1 exalted per slot. RF spent real exalteds on two slots, the off-hand sword and the helmet, and has both now (2026-12-23). Belts only for small currency.
   - **10% is the bar for showing RF a deal, not a reason to buy.** Under it, don't mention it. Over it, give the gain and the price and let RF judge. RF probably wouldn't spend 1 exalted on 11%.
   - The big wins come from stale gear: a piece 15 levels old can be a massive upgrade. Look for those first.
   - One shopping trip at a time, not item by item. **How soon to look again depends on the gear** (RF, 2026-12-21): each check-in sets the next one for each slot, 3 to 5 levels later. A slot that is still weak gets 3, a strong one gets 5 or is left alone. An amazing sword doesn't need a look 3 levels later; weak armour does.

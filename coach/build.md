@@ -293,7 +293,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
     | 110% physical, 13 to 22 flat, no levels | +17% / +19% |
     | +3 levels alone | +8% / +4% |
   - Search sent, up to 5 exalted: 170 physical damage per second and +2 levels. +3 is the most RF can wear before level 65.
-  - **Two Falchions RF found, 2026-12-23: take A.** Nothing bought yet. Sim, boss / clear against Oblivion Thirst, in the off-hand (either hand scores the same):
+  - **Two Falchions RF found, 2026-12-23. RF bought A.** Not worn yet in the save of 14:25, because it needs 65 Dexterity and RF has 63 (see Helmet). Sim, boss / clear against Oblivion Thirst, in the off-hand (either hand scores the same):
 
     | Sword | Level 59 today | Finished build, level 90 |
     |---|---|---|
@@ -306,13 +306,10 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
-- **Helmet: Wings of Caelyn.** RF keeps it only for the Rage (2026-12-23). It makes about 40% of RF's Rage in the usual loop: 2 of every 5, and Rage I on Bloodied Blade the other 3.
-  - **Without that Rage** (hand timeline): -1% on bosses and in back-to-back packs, up to about -18% in packs with 4 to 6 seconds between them. Test 27 says which.
-  - **As armour it does almost nothing.** A fair level 59 yellow helmet is about +24% toughness today and +28% at endgame (sim, with regeneration by the hand rule), from life, regeneration and a resistance.
-  - **The swap: Rage II in Bloodied Blade, then a yellow helmet** (2026-12-23). No passive points. Rage II replaces Rage I (level 4 uncut) and stays for good. Against today: nothing lost on bosses, 0 to 4% in most packs, up to 9% if packs are 6 seconds apart (hand timeline).
-    - Without the helmet RF has 63 Dexterity and needs 65, so switch one attribute passive from Strength to Dexterity first.
-    - Dropped: two passives (13241, 55746) to copy the helmet's Rage. That was a patch for one item.
-  - Search sent, up to 3 exalted (RF wants to spend real currency here, 2026-12-23): 110 life, plus any two of 18 regeneration, 23% cold, 23% lightning and 23% fire. By a rough model of random helmets that averages +27% toughness today and +30% at endgame. The first link, 13 regeneration and 80 life for 1 exalted, was about +20%.
+- **Helmet: Hypnotic Star, a Goliath Greathelm** (RF bought it; worn since the save of 2026-12-23 14:25). 191 life, 141 mana, 19.8 regeneration, 35% lightning, 24% crit, 15% armour. Level 59 save, sim, against Wings of Caelyn: +28% toughness, +3% boss, +2% clear, not counting Rage. Life 1361, resistances today fire 65, cold 63, lightning 52.
+  - **It has no socket and no quality.** An Artificer's Orb and a Storm Rune would bring lightning to about 66%. The old helmet's rune took 10% fire with it.
+  - **Rage II in Bloodied Blade now matters.** Wings of Caelyn made about 40% of RF's Rage. With Rage I alone (hand timeline): -1% on bosses and in back-to-back packs, up to about -18% in packs 4 to 6 seconds apart. With Rage II (level 4 uncut, permanent): nothing lost on bosses, 0 to 4% in most packs, up to 9% at 6 seconds. No Rage passives. Rage I was still in at 14:25.
+  - **It left RF 2 short on Dexterity:** 63 in sets 1 and 2, 58 in set 3, and 65 needed twice over, by the 13 green supports (5 each) and by the new Falchion. Fix: the GLOBAL attribute passive 58109, beside Dual Wielding Damage, from Strength to Dexterity. It's the only Strength one that counts in every set. Set 3 then has 63, so the next GLOBAL attribute passive (54818) is Dexterity too.
 - **What Intelligence costs now** (save of 2026-12-23 13:44): 25 needed, 5 for each blue support: Magnified Area I, Magnified Area II, Elemental Penetration, Elemental Focus, Clarity I. Four attribute passives pay for it (2847, 8493, 48635, 54099). Each one back on Strength is 10 life, about +0.9% toughness. Dropping any one blue support frees one; Magnified Area I on War Banner is the cheapest. 20 Intelligence on a ring, amulet or helmet frees all four.
 - **Three uniques RF found** (2026-12-23; scored on the level 57 save of 2026-12-22 13:40; none on in that save; RF has decided on Igniferis, not yet on the other two):
   - **Igniferis is core** (RF, 2026-12-23): plan around it until something build-altering replaces it. Don't suggest an amulet swap for a plain stat gain. What follows from that, by hand, not checked in game:
