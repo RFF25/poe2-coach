@@ -29,6 +29,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 26 | Does Ancestral Advantage boost Sword Slash? | Only with a spare level 3. Put it in Bloodied Blade in place of Brutality II. Parry, Bloodied Blade, Sword Slash, and see whether Sword Slash looks or hits bigger | About +7% boss if its bleed gets the boost too, about -3% if not |
 
 ## Numbers to look up in game
+- **Fire and lightning resistance on the character sheet, in Act 5.** RF read 69% cold at level 59 (2026-12-23). The save gives 64% with no campaign penalty and 24% with the -40% that guides expect in Act 5, so the penalty doesn't seem to be on. If lightning reads about 52 to 57, that confirms it, and `whatif.py`, `trade.py` and `unlock.py` should stop using -50% before endgame.
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
 - Can a Greater Essence go on an item level 52 sword? One forum report says a greater essence worked on an act 2 item; one guide says item level caps it (2026-12-22).

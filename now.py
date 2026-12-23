@@ -169,9 +169,12 @@ def report(root, saved, log, plan, names, full=False, now=None, checked=None):
             ('took ' if kind == 'passive' else 'refunded ') + detail.partition('|')[2]
         out.append(f'  {t:%H:%M} {text}')
 
-    out += ['', 'STATS (PoB, with the endgame resistance penalty)',
+    # The save always carries the endgame -60%. RF's sheet read 69% cold where the save said 4%, so never quote these as today's.
+    bare = [f"{e.lower()} {min(75, int(float(get(e + 'Resist')) + 60))}" for e in ('Fire', 'Cold', 'Lightning') if get(e + 'Resist')]
+    out += ['', 'STATS (PoB)',
             f"  Life {get('Life')}  Mana {get('Mana')}  Armour {get('Armour')}  Evasion {get('Evasion')}  ES {get('EnergyShield')}",
-            f"  Resistances: fire {get('FireResist')}  cold {get('ColdResist')}  lightning {get('LightningResist')}  chaos {get('ChaosResist')}",
+            f"  Resistances with no campaign penalty: {'  '.join(bare)}. Closest to RF's sheet; ask RF if it matters",
+            f"  Resistances at endgame, -60%: fire {get('FireResist')}  cold {get('ColdResist')}  lightning {get('LightningResist')}  chaos {get('ChaosResist')}",
             f"  Spirit {get('Spirit')}, {get('SpiritUnreserved')} free"]
     needs = [(a, get(a), get('Req' + a)) for a in ('Str', 'Dex', 'Int')]
     out.append('  ' + '  '.join(f"{a} {have} (needs {need}{', SHORT' if have < need else ''})" for a, have, need in needs))
