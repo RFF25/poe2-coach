@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **Damnation Shackle replaces Invasion Snare** (RF bought it for 3 Orbs of Transmutation): +24.5% toughness, and its flask charges may fix mana on their own. So Mana Leech is off the Next unlock card and Efficiency II is only for if RF still runs dry. `build.md`, Gear and Mana.
 - **Mana never leads a gear choice** (RF, every slot). The mana belt search is dropped for one ranked on survivability, and `trade.py` no longer asks for "damage taken from mana before life". `goals.md`, trading.
 - **Close Combat II on Herald of Thunder: no** (RF, and a review agreed). Next unlock now drops third and fourth slot supports that add under 3%, measures the herald and Charged Slash's bolts at 3.5 metres, counts Bloodied Blade in packs, shows mana saved, and lists what the engine can't score first, picked by hand (`HAND` in `unlock.py`). Order: Efficiency II, then Mana Leech, on Bloodied Blade; Innervate on Blade Conduit as a test.
 - **RF sells Regals by default and crafts one thing to sell:** a Ruby with +2 to Maximum Rage, if the price check holds up. `goals.md`, Currency; `tools.md`, Craft to sell.

@@ -65,6 +65,7 @@ class Links(unittest.TestCase):
         stats = trade.query(dict(ROW, mods=mods, must=[]), 2, simple=True)['stats']
         self.assertEqual(stats, [{'type': 'and', 'filters': [{'id': 'explicit.stat_1', 'value': {'min': 82}}]},
                                  {'type': 'count', 'value': {'min': 1}, 'filters': [{'id': 'explicit.stat_2', 'value': {'min': 17}}]}])
+        self.assertEqual(trade.plain(mods, .9)[0]['filters'][0]['value'], {'min': 104})
 
     def test_boots_can_ask_for_more_speed_and_yellow_only(self):
         row = trade.faster(json.loads(json.dumps(ROW)), 25)

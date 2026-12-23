@@ -7,7 +7,7 @@
   python trade.py boots --max 1 --speed 25  boots with at least this much movement speed
   python trade.py boots --max 1 --speed 30 --level 52  shop ahead: what RF can wear at that level
   python trade.py boots --max 5 --aim 0.9   ask for more when a search finds hundreds
-  python trade.py belt --max 2 --simple     no scoring: the best mod, plus any one of the next best
+  python trade.py belt --max 2            belts, rings and amulets ask for two mods instead of a score
 
 Nothing here contacts the trade site. The whole search is packed into the link, the way Path of Building does it,
 and it opens in RF's own browser. GGG's terms forbid bots and data gathering on the site, so keep it that way.
@@ -83,10 +83,10 @@ def weights(mods):
     found += [(i, m['weight']) for m in mods for i in m.get('also', [])]
     return found[:MOST]
 
-def plain(mods):
-    """The best mod, plus any one of the others worth at least half as much, each at three quarters of a fair roll."""
+def plain(mods, aim=.5):
+    """The best mod, plus any one of the others worth at least half as much. Aim 0.5 asks for three quarters of a fair roll."""
     best, *rest = [m for m in mods if m['id'].startswith('explicit') and m.get('template') not in UNWANTED]
-    ask = lambda m: {'id': m['id'], 'value': {'min': int(m['amount'] * .75)}}
+    ask = lambda m: {'id': m['id'], 'value': {'min': int(m['amount'] * (1 + aim) / 2)}}
     rest = [ask(m) for m in rest if m['gain'] >= best['gain'] / 2]
     return [{'type': 'and', 'filters': [ask(best)]}, *([{'type': 'count', 'value': {'min': 1}, 'filters': rest}] if rest else [])]
 
@@ -111,7 +111,7 @@ def query(row, price, currency=None, aim=.5, rare=False, simple=False):
     return {
         'status': {'option': 'securable'},  # instant buyout: no whispering to sellers
         'stats': [
-            *(plain(row['mods']) if simple else [
+            *(plain(row['mods'], aim) if simple else [
                 {'type': 'weight', 'value': {'min': round(least(row, aim), 1)},
                  'filters': [{'id': i, 'value': {'weight': round(w, 3)}} for i, w in weights(row['mods'])]}]),
             *({'type': 'count', 'value': {'min': 1},
@@ -149,7 +149,7 @@ def main(args=None):
     ask.add_argument('--aim', type=float, default=.5, help='how much of a fair buy to demand. 0.5 is half. Raise it when a search finds hundreds.')
     ask.add_argument('--speed', type=int, default=0, help='least movement speed on boots. 30 needs level 52, 35 needs level 65.')
     ask.add_argument('--level', type=int, help='shop ahead for this level. Leave out for the level in the save.')
-    ask.add_argument('--simple', action='store_true', help='ask for two mods instead of a score. Use it when a search comes back empty.')
+    ask.add_argument('--simple', action='store_true', help='ask for two mods instead of a score. Belts, rings and amulets always do: scored belt searches came back empty.')
     ask.add_argument('--rare', action='store_true', help='yellow items only. Leave it off unless RF asks, so uniques show up.')
     got = ask.parse_args(args)
     slot = find(' '.join(got.slot))
@@ -186,7 +186,8 @@ def main(args=None):
             continue
         print(f'\n{n}. {reason(row)}' if not slot else f'\n{reason(row)}')
         if got.max and row['mods']:
-            print('   ' + link(league, query(row, got.max, got.currency, got.aim, got.rare, got.simple)))
+            print('   ' + link(league, query(row, got.max, got.currency, got.aim, got.rare,
+                                              got.simple or row['category'].startswith('accessory'))))
     return 0
 
 if __name__ == '__main__':

@@ -61,8 +61,7 @@ class RankTests(unittest.TestCase):
         def names(*supports, skill='Bloodied Blade'):
             return [h['name'] for h in unlock.by_hand([dict(name=skill, supports=list(supports))])]
         self.assertEqual(names('Rage I', 'Retaliate II'), ['Efficiency II'])
-        self.assertEqual(names('Rage I', 'Efficiency II'), ['Mana Leech'])
-        self.assertEqual(names('Mana Leech', 'Efficiency II'), [])
+        self.assertEqual(names('Rage I', 'Efficiency II'), [])
         self.assertEqual(names('Close Combat I', skill='Blade Conduit'), ['Innervate'])
         self.assertEqual(names('Innervate', skill='Blade Conduit'), [])
 
