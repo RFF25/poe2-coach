@@ -67,6 +67,15 @@ class Links(unittest.TestCase):
                                  {'type': 'count', 'value': {'min': 1}, 'filters': [{'id': 'explicit.stat_2', 'value': {'min': 17}}]}])
         self.assertEqual(trade.plain(mods, .9)[0]['filters'][0]['value'], {'min': 104})
 
+    def test_must_haves_replace_the_score(self):
+        mods = [dict(id='explicit.stat_1', template='# to maximum life'), dict(id='explicit.stat_2', template='#% to fire resistance'),
+                dict(id='explicit.stat_3', template='#% to cold resistance'), dict(id='implicit.stat_3', template='#% to cold resistance')]
+        life, either = trade.query(dict(ROW, mods=mods, must=[]), 1, needs=['maximum life=80', 'resistance=15'])['stats']
+        self.assertEqual(life['filters'], [{'id': 'explicit.stat_1', 'value': {'min': 80}}])
+        self.assertEqual((either['value'], [f['id'] for f in either['filters']]), ({'min': 1}, ['explicit.stat_2', 'explicit.stat_3']))
+        with self.assertRaises(ValueError):
+            trade.insist(mods, ['mana=10'])
+
     def test_boots_can_ask_for_more_speed_and_yellow_only(self):
         row = trade.faster(json.loads(json.dumps(ROW)), 25)
         self.assertEqual(row['must'][0]['min'], 25)
