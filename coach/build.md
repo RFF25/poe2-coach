@@ -282,6 +282,17 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 RF compares drops better than the tool. Use this for what the build needs from each slot.
 - **Main hand:** high physical damage, and +levels to melee skills. The Kopis (Oblivion Thirst) is there now. Blood Beak's 59% increased physical and +1 work the same from the off-hand.
 - **Off hand:** makes the strongest bleed, so it wants physical damage too.
+  - **Buying one** (RF, 2026-12-23; sim, level 59 save, boss / clear against Oblivion Thirst, each with a Lesser Iron Rune). It needs both high physical damage and + levels to melee skills, on a Falchion if possible:
+
+    | Sword | Boss / clear |
+    |---|---|
+    | 130% physical, 13 to 22 flat, +3 levels | +39% / +43% |
+    | 130% physical, 13 to 22 flat, +2 levels | +33% / +36% |
+    | 97% physical, 13 to 22 flat, +2 levels | +26% / +28% (Kopis +23% / +23%) |
+    | 110% physical, +2 levels | +18% / +18% |
+    | 110% physical, 13 to 22 flat, no levels | +17% / +19% |
+    | +3 levels alone | +8% / +4% |
+  - Search sent, up to 5 exalted: 170 physical damage per second and +2 levels. +3 is the most RF can wear before level 65.
 - **Set 3 crossbow:** a Bombard base, for the extra grenade. The grenade scales with the crossbow's average hit, all damage types together, so that matters after the base; attack speed, crit, leech and life on hit don't.
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
@@ -292,7 +303,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - **The swap: Rage II in Bloodied Blade, then a yellow helmet** (2026-12-23). No passive points. Rage II replaces Rage I (level 4 uncut) and stays for good. Against today: nothing lost on bosses, 0 to 4% in most packs, up to 9% if packs are 6 seconds apart (hand timeline).
     - Without the helmet RF has 63 Dexterity and needs 65, so switch one attribute passive from Strength to Dexterity first.
     - Dropped: two passives (13241, 55746) to copy the helmet's Rage. That was a patch for one item.
-  - Search sent: 13 regeneration and 80 life, up to 1 exalted.
+  - Search sent, up to 3 exalted (RF wants to spend real currency here, 2026-12-23): 110 life, plus any two of 18 regeneration, 23% cold, 23% lightning and 23% fire. By a rough model of random helmets that averages +27% toughness today and +30% at endgame. The first link, 13 regeneration and 80 life for 1 exalted, was about +20%.
 - **What Intelligence costs now** (save of 2026-12-23 13:44): 25 needed, 5 for each blue support: Magnified Area I, Magnified Area II, Elemental Penetration, Elemental Focus, Clarity I. Four attribute passives pay for it (2847, 8493, 48635, 54099). Each one back on Strength is 10 life, about +0.9% toughness. Dropping any one blue support frees one; Magnified Area I on War Banner is the cheapest. 20 Intelligence on a ring, amulet or helmet frees all four.
 - **Three uniques RF found** (2026-12-23; scored on the level 57 save of 2026-12-22 13:40; none on in that save; RF has decided on Igniferis, not yet on the other two):
   - **Igniferis is core** (RF, 2026-12-23): plan around it until something build-altering replaces it. Don't suggest an amulet swap for a plain stat gain. What follows from that, by hand, not checked in game:
@@ -309,10 +320,10 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - **Rechecked on the save of 2026-12-23 12:18, with the amulet and ring worn: all three answers stand.** Taking Venopuncture back off costs 10% boss and 3% clear for 5% toughness. Viper Idol is a tie with Igniferis in the sim, which can't see Warmth's healing. The Three Dragons is +19% toughness and -3% boss, but it needs 36 Intelligence (RF has 27) and leaves 63 of 65 Dexterity.
   - Strength is 103 and the gems need 80 (same save), so a belt without Strength just fits: 82. Heft adds 5 to the need.
 - **Rings (2026-12-21, level 47): Apocalypse Grip and Wrath Eye.** All three pairs with Rune Nail are within about 1% boss damage, a tie. Apocalypse Grip carries 16 Intelligence: without it RF has 12 and the gems need 24. Wrath Eye carries 25% fire resistance and the leech. Rune Nail is the spare. Before replacing Apocalypse Grip, find 12 Intelligence elsewhere.
-- **Belt: Damnation Shackle** (RF bought it for 3 Orbs of Transmutation, 2026-12-23; Heavy Belt). 149 life, 34% cold resistance, 24 Strength, 3.1 regeneration, flasks gain 0.43 charges a second, 2 charm slots. **+28% toughness over Invasion Snare today, +24% at endgame** (sim, level 59 save, RF's real resistances). Life 1,015 to 1,170, cold 29% to 63%, and the biggest cold hit RF survives more than doubles. **Not worn yet on 2026-12-23:** the 13:44 save shows Invasion Snare, and RF's sheet read 29% cold. Armour drops 1,134 to 788. Damage unchanged. It should last well past level 65.
+- **Belt: Damnation Shackle** (RF bought it for 3 Orbs of Transmutation, 2026-12-23; Heavy Belt). 149 life, 34% cold resistance, 24 Strength, 3.1 regeneration, flasks gain 0.43 charges a second, 2 charm slots. **+28% toughness over Invasion Snare today, +24% at endgame** (sim, level 59 save, RF's real resistances). Life 1,015 to 1,170, cold 29% to 63%, and the biggest cold hit RF survives more than doubles. Worn since the save of 2026-12-23 13:59. Armour drops 1,134 to 788. Damage unchanged. It should last well past level 65.
   - **The flask line** gives each flask one free use about every 23 seconds, on bosses too. For the mana flask (285, +54%) that's up to 19 mana a second, against 29 from regeneration.
   - Strength goes from 103 to 106, so Heft on Sword Slash (85) fits.
-  - Lightning resistance is the lowest of the three elements (17% today, -3% at endgame), and **RF wants cold or lightning on gear, whichever comes** (2026-12-23). Fire is exactly at its 75% cap in Act 5 and drops to 55% at endgame.
+  - Lightning resistance is the lowest of the three elements (17% today, -3% at endgame; cold is 63% and 43% with the belt), and **RF wants cold or lightning on gear, whichever comes** (2026-12-23). Fire is exactly at its 75% cap in Act 5 and drops to 55% at endgame.
   - **Best belt mods for RF today** (sim, a fair roll each, by toughness, against a plain belt): 110 life +10%, 16 regeneration +9.5% (32 a second with Igniferis, a hand rule), 23% cold +9%, 23% lightning +8%, 23 Strength +4%, 164 armour +2%. At endgame fire (+10%) counts too.
   - **27 regeneration** (RF asked) is 54 life a second with Igniferis, on top of about 60 now. Worth about 160 life by the hand rule, but it doesn't help against one big hit. A belt with it needs about 100 life as well to beat Damnation Shackle.
   - **Next belt, only for small currency** (RF, 2026-12-23): regeneration first, ahead of life, because Igniferis doubles it. Search sent: 23 regeneration, 80 life and 15% cold or lightning, up to 1 exalted in value, so Regals and augmentations count. By a rough model of random belts, about 9 in 10 matches beat Damnation Shackle, by 8 to 10% on average. **Regeneration alone doesn't:** without life, only about 1 in 6 do. Too few results: drop regeneration to 18 and raise the resistance to 20. The model leaves out Damnation Shackle's flask charges.

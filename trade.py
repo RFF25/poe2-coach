@@ -98,7 +98,8 @@ def insist(mods, needs):
     groups = []
     for need in needs:
         text, _, least = need.rpartition('=')
-        ids = [m['id'] for m in mods if m['id'].startswith('explicit') and text and any(t in m['template'] for t in text.lower().split('|'))]
+        fits = [m for m in mods if m['id'].startswith('explicit') and text and any(t in m['template'] for t in text.lower().split('|'))]
+        ids = [i for m in fits for i in (m['id'], *m.get('also', []))]
         if not ids or not least.isdigit():
             raise ValueError(f"'{need}' fits no useful mod here. Write it like 'maximum life=80'.")
         groups.append({'type': 'count', 'value': {'min': 1}, 'filters': [{'id': i, 'value': {'min': int(least)}} for i in ids]})
