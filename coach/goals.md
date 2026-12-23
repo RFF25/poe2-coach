@@ -49,3 +49,8 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 - **The coach can't see RF's stash.** The login it uses covers characters only, and no stash access for PoE2 turned up (2026-12-21). RF pastes items instead.
 - **Drops:** RF wants every yellow item visible, to disenchant for materials, but white and blue gear only where it could beat buying (2026-12-23). RF keeps swords visible in case one Orb of Transmutation makes a great one, and never holds Alt. The loot filter does this: `tools.md`.
 - Say when self-found is good enough. Trading is a tool, not the default.
+
+## Currency (RF, 2026-12-23)
+- **Sell Regals by default.** RF doesn't want to work out whether finishing an item with exalts pays. Cheap crafting is for selling, not for RF's own gear.
+- **One narrow craft-to-sell target at a time,** using a transmutation, an augmentation and a Regal, with at most one exalt, and only for a lopsided payout. The current target is in `tools.md`, Craft to sell.
+- Said on a call: keep Divines for gear at level 80 and up, spend exalts on leveling gear because they lose value, and measure value in Divines.

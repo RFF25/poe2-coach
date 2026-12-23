@@ -87,6 +87,15 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 - Don't add a `description` field.
 - The other two `.build` files there are RF's downloads. Don't touch them.
 
+## Craft to sell
+**Target: a Ruby jewel with +2 to Maximum Rage** (2026-12-23). RF hasn't checked prices yet, so no go-ahead to spend.
+- **Why this one:** jewel mods have no item level and equal weight (PoB data), so level 55 drops are as good as any. The plain gear bases NeverSink ranks as valuable all need item level 79 to 82. On poe.ninja 76% of characters wear a rare jewel, and Master at Arms with Eviscerate and one is 16,386 characters. In 14 players opened by hand, 10 of 14 rubies had Maximum Rage, always the top roll.
+- **Good partners:** armour, attack, melee, sword or physical damage, area of effect; skill duration, Rage when hit, Rage on melee hit, critical damage. The list is a judgement from the same small sample.
+- **Odds:** 1 ruby in 58 after a transmutation and an augmentation. From there a Regal adds a good partner 19% of the time. Regal plus one exalt: at least one 35%, both 4%.
+- **Go only if** the cheapest rares with one partner cost about five times (blue price + 2 exalted). Break-even is about three times. If the blue alone sells well, sell it blue.
+- **Prices** (poe.ninja, 2026-12-23, in exalted): Regal 0.89, augmentation 0.27, transmutation 0.26, Orb of Chance 14.7, Divine 303. So transmutations and augmentations are worth selling too. The currency page: `https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors%20of%20Wraeclast&type=Currency`. Its build pages are behind a bot check for scripts, so open a few by hand in the browser only.
+- Old guides say a jewel with three good mods rarely passes 1 Divine and that rubies sell worst. Those prices are from patch 0.3, before Duelists.
+
 ## The loot filter
 RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` from NeverSink's `3-STRICT` (1.0.1a, updated 2026-12-21). Both are local files in `Documents\My Games\Path of Exile 2`. The old files are in `.advisor/backup/`. The game has it loaded (its settings file, 2026-12-23).
 - **RF's rule** (2026-12-23): RF buys gear, so white and blue gear only shows if it could beat buying. Up to area level 64:
