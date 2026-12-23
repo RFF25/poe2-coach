@@ -33,7 +33,7 @@ HAND = (
     dict(skill='Bloodied Blade', name='Rage II', tier=4, out='Rage I', gain='Keeps your Rage full now that Wings of Caelyn is off',
          why='Your old helmet made about 40% of your Rage. Rage III takes this socket much later, after Heft and Close Combat II.'),
     dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',
-         why='A test. Shocking an enemy with Blade Conduit adds lightning damage for 5 seconds. Watch how often its buff icon appears in packs.'),
+         why='Suits an occasional opener: Shocking an enemy with Blade Conduit adds lightning damage to your attacks for 5 seconds. If its buff icon rarely shows in big packs, use Deliberation (level 3) instead.'),
 )
 COLORS = ('Strength', 'Dexterity', 'Intelligence')
 

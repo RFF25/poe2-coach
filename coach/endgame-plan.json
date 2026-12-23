@@ -1177,12 +1177,12 @@
    "id": "Metadata/Items/Gems/SkillGemBladeConduit",
    "supports": [
     "Metadata/Items/Gems/SupportGemElementalPenetration",
-    "Metadata/Items/Gems/SupportGemIngenuityTwo",
+    "Metadata/Items/Gem/SupportGemInnervate",
     "Metadata/Items/Gems/SupportGemPrimalArmamentTwo",
     "Metadata/Items/Gems/SupportGemLightningInfusion",
-    "Metadata/Items/Gems/SupportGemCloseCombatTwo"
+    "Metadata/Items/Gem/SupportGemDeliberation"
    ],
-   "note": "Unbound. Pack Shock (Shocked Ground) and boss weave, never between Bloodied Blade and Sword Slash. No Elemental Focus here: this is the Shock source."
+   "note": "Unbound. Pack Shock (Shocked Ground) and boss weave, never between Bloodied Blade and Sword Slash. No Elemental Focus here: this is the Shock source. Innervate: a Shock from this cast adds 25% lightning damage to your attacks for 5 seconds, so attack straight after it."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemRendingDash",

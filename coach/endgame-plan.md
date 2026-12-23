@@ -108,7 +108,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Sword Slash (weapon skill) | Weapon (set 1 use) | Brutality II, Heavy Swing, Heft, Retaliate II, Close Combat II | boss about +50% over the first plan's five, +22% if the stun buildup never lasts |
 | Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Rage III, Open Wound | +69% with Chaos Attunement in Rage II's place |
 | Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
-| Blade Conduit | Unbound | Elemental Penetration, Cooldown Recovery II, Elemental Armament II, Lightning Attunement, Close Combat II | hit +57% |
+| Blade Conduit | Unbound | Elemental Penetration, Elemental Armament II, Lightning Attunement, Innervate, Deliberation | see below |
 | Parry | Set 1 | Steadfast I, Brutality I (unchanged, not simmed) | |
 | Intimidate | Set 1 | Raging Cry, Tireless (unchanged) | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I, Heavy Swing, Momentum | see `build.md`, Rending Dash |
@@ -124,11 +124,16 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
   - All the supports together need about 95 Strength, 75 Dexterity and 30 Intelligence (PoB's 80, 80 and 40, moved by hand for the new Sword Slash set). See "Attributes" below.
   - Heft and Close Combat II are tier 5, so they need level 5 or higher uncut supports. Retaliate II is tier 4.
 - **Charged Slash:** Elemental Focus adds the most damage, but it stops the skill from inflicting elemental ailments. The readied version never shocks anyway, and Blade Conduit stays the Shock source. If reach matters more than damage, swap it for Chain I (hit −34%). Gem quality still adds +0.1 chains per 1%.
-- **Blade Conduit:** no Elemental Focus, because it's the Shock source for Herald of Thunder.
+- **Blade Conduit is an occasional opener** (RF, 2026-12-23), so each cast has to count and its cooldown doesn't matter. Level 60 save, sim:
+  - **Innervate replaces Cooldown Recovery II.** While it's up, Charged Slash does +22%, for 5 seconds after the cast. It needs a Shock (test 25). Cooldown Recovery added nothing to a cast and 30% to its mana.
+  - **Deliberation replaces Close Combat II.** +20% hit at any distance and no extra mana, for a level 3 uncut. Its catch is moving slower during the cast (0.7 seconds). Close Combat II is +18% on enemies close by, fades with distance, adds 20% mana and needs a level 5.
+  - **Nothing trades a longer cooldown for damage here.** Hourglass, Expanse, Excise and Execrate refuse a skill that already has a cooldown, and this one has 6 seconds. Second Wind I does fit (two casts stored, 12 seconds each), but a second cast does about what Bloodied Blade into Charged Slash does in the same time, at about 150 mana a cast.
+  - Magnified Area II is the pick for a wider cast (+27% area, 3.9 to 4.3 metres), but it's blue and adds 30% mana.
+  - No Elemental Focus, because it's the Shock source for Herald of Thunder.
 - **Excluded from the search** because PoB overrates them:
   - Hourglass: it puts a long cooldown on the filler.
   - Ambrosia: PoB assumes full flasks.
-  - Overabundance, Deliberation and Perfection: conditional.
+  - Overabundance, Deliberation and Perfection: conditional. Deliberation is picked by hand for Blade Conduit.
 - **Rage III finishes the Rage socket; Rage II holds it until then** (RF asked, 2026-12-23). Both give 5 Rage a hit. Rage III (tier 5, level 5 uncut) adds 10% attack speed while Rage isn't full: at most +2.3% boss and +3.0% clear if it never fills, and under 1% on most bosses (sim at level 59, plus a hand timeline). No downside, but it's the last level 5 to spend, after Heft and both Close Combat IIs.
 - **A Rage support is in Bloodied Blade for good** (2026-12-23), in place of Chaos Attunement. The old list left the finished build with no Rage except Intimidate's, because it assumed today's Wings of Caelyn and Rage I. By hand it's about +22% boss and +19% packs, for 1% boss (sim). It also needs 5 less Intelligence.
   - **The Rage passives don't add enough on top:** 2 to 4 points are worth about +3 to 4%, and the cheapest planned points to drop for them cost about the same (sim). Without a Rage support they would be worth 5 to 8% a point, so they're the fallback if that socket is ever needed.

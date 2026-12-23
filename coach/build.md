@@ -60,7 +60,7 @@ Rules:
 
 ## Pack sequence (set 2)
 1. **Rending Dash** in. Each kill gives a Frenzy Charge.
-2. **Blade Conduit** in the middle of the pack.
+2. **Blade Conduit** in the middle of a big pack. RF skips it on small ones (2026-12-23).
 3. **Bloodied Blade**, held, for Ready Stance.
 4. **Charged Slash**: the spin plus 5 lightning bolts that chain.
 5. Repeat 3 and 4. Small packs only need 3 and 4.
@@ -188,7 +188,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
    - Fourth sockets are worth more. In order (level 55 save, sim; the blue Kopis doesn't change it):
      1. **Charged Slash:** Elemental Focus (tier 3, blue), +11% pack damage.
-     2. **Blade Conduit:** Close Combat II (tier 5, green), +2% boss, +6% pack; Close Combat I (tier 3), +1% / +4%. Mana 92 to 110.
+     2. **Blade Conduit:** Innervate, then Deliberation (tier 3, green). It's an occasional opener; reasons in `endgame-plan.md`, Gems.
      3. **Bloodied Blade:** Heft (tier 5, red), +4% boss; Close Combat I, +2%. Mana 42 to 50.
      4. **Rending Dash:** Heft, +3% pack; Close Combat I, +1.5%. Small, so this orb can wait.
      - **Sword Slash** opens its own fourth socket at level 64 (RF, 2026-12-23), so it never needs an orb. RF's other main skills have theirs. What goes in it: `endgame-plan.md`, Gems.
@@ -203,7 +203,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - Warmth itself costs no Spirit (RF), but a Spirit support still costs its own: Blood of the Arena has no Spirit cost either, and it refused Vitality until RF freed some. Only Spirit supports fit Warmth (PoB data), so its sockets wait for Act 5.
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
    - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I, now a must with the helmet swap, see Gear (5 Rage a hit instead of 3: under 1%, because Rage is already near full, or 2 to 9% in packs if it drains between them, test 27).
-   - **Innervate** (tier 1, green) on Blade Conduit in place of Close Combat I: a cheap test (test 25). Since 1.0, Shocking an enemy with Blade Conduit adds 25% of damage as lightning for 5 seconds. PoB still wants a kill, so it scores 0 there.
+   - **Innervate** (tier 1, green) on Blade Conduit in place of Close Combat I. It suits how RF plays: one cast at the start of a big pack, then 5 seconds of +22% Charged Slash. By hand it beats Close Combat I or Deliberation if it comes up in more than about one cast in five. PoB gives each enemy about a 9% chance to be Shocked by the hit, so about 60% with 10 enemies, more if the Shocked Ground counts too. PoB itself wants a kill, so it scores 0 there. Test 25.
      - While it's up: +16% pack and +5% boss. While it's down: -3% and -1%. Mana 110 to 92. It has to be up about a fifth of the time to break even in packs.
      - It also halves the nova's own Shock chance, to about 7 to 9% an enemy (PoB). That's a proc in about a third of 5-enemy packs and half to 60% of 10-enemy packs. If Shocked Ground counts, it's up nearly always.
    - **Momentum** (tier 2, green) in Rending Dash's open socket.

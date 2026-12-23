@@ -25,7 +25,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 22 | Does RF's stun bar last from the parry until the first Sword Slash lands? | No gem needed to check. Parry a boss, play the normal sequence, with and without Intimidate, and see whether the bar is still showing when Sword Slash hits. RF hasn't found the bar yet, and no source says where it is | Before level 64: whether Retaliate II or Close Combat II gets Sword Slash's fourth socket |
 | 24 | Does Efficiency II fix mana in packs? | Spam the pack loop without the mana flask | If yes, done. If no: Mana Leech for Rage I (`build.md`, Mana) |
 | 27 | How much Rage does RF have on reaching the next pack? | Look at the Rage number while clearing a map, best after Rage II is in and the helmet is swapped | Above 20: fine. Near 0: look at the Rage passives again (`endgame-plan.md`) |
-| 25 | How often is Innervate up? | Put it on Blade Conduit in place of Close Combat I. Cast into packs and watch for its buff icon | Up most of the time: it stays, about +16% in packs. Rarely: Close Combat I goes back |
+| 25 | How often is Innervate up? | Put it on Blade Conduit in place of Close Combat I. Cast into packs and watch for its buff icon | Up after most big-pack casts: it stays. Fewer than about one in five: Deliberation takes the socket |
 | 26 | Does Ancestral Advantage boost Sword Slash? | Only with a spare level 3. Put it in Bloodied Blade in place of Brutality II. Parry, Bloodied Blade, Sword Slash, and see whether Sword Slash looks or hits bigger | About +7% boss if its bleed gets the boost too, about -3% if not |
 
 ## Numbers to look up in game
