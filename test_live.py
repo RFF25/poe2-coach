@@ -9,6 +9,7 @@ import io
 import json
 import tempfile
 import urllib.error
+from unittest import mock
 import headless_sync
 import live_planner
 from live_planner import PLANNER, EXTENSION
@@ -24,39 +25,57 @@ def load(lua, name='Mithrilborne'):
     return lua.execute(EXTENSION.read_text(encoding='utf8'))
 
 class SyncTests(unittest.TestCase):
+    def test_a_downloaded_character_is_imported_by_our_engine(self):
+        save='<PathOfBuilding2><Build/><Items><Item>x</Item></Items><Skills><Gem/></Skills><Tree><Spec/></Tree></PathOfBuilding2>'
+        with tempfile.TemporaryDirectory() as d:
+            d=Path(d); live=d/'Live/A.xml'; build=d/'A.xml'; build.write_text('old')
+            with mock.patch.object(live_planner,'PLANNER',d), mock.patch.object(live_planner,'CHAR',d/'c.json'), \
+                 mock.patch.object(headless_sync,'imported',return_value=save.encode()) as engine:
+                (d/'c.json').write_text('{}')
+                live_planner.receive(live,build,'A')
+                engine.assert_called_once_with(b'old',b'{}','A')
+                self.assertEqual(live.read_text(),save)
+                engine.side_effect=headless_sync.SyncError('no')
+                (d/'c.json').write_text('{}')
+                with self.assertRaises(headless_sync.SyncError): live_planner.receive(live,build,'A')
+                self.assertFalse((d/'c.json').exists())
+                self.assertEqual(live.read_text(),save)
+
     def test_timer_game_gate_and_character(self):
         lua=LuaRuntime()
         lua.execute("data={questRewards={}}")
         tick=load(lua)
         lua.globals().tick=tick
         lua.execute("""
-        local f,now,n,trees,items={},10000,0,0,0
+        local f,now,n={},10000,0
+        package.loaded.dkjson={encode=function(c) return 'json:'..c.name end}
         os.time=function()return now end
+        os.remove=function(a) f[a]=nil end
         os.rename=function(a,b) f[b]=f[a];return true end
         io.open=function(path,mode)
           return {read=function()return f[path] end,write=function(_,v) f[path]=v;return true end,close=function()return true end}
         end
         local char={name='Mithrilborne',skills={},equipment={},passives={}}
-        local t={charImportMode='GETACCOUNTNAME',controls={charSelect={list={{char=char}},selIndex=1}}}
+        local sel={list={{char={name='Someone Else'}},{char=char}},selIndex=1}
+        local t={charImportMode='GETACCOUNTNAME',controls={charSelect=sel}}
         function t:DownloadCharacterList() n=n+1;self.charImportMode='SELECTCHAR' end
-        function t:DownloadCharacter(cb) cb(char) end
-        function t:ImportPassiveTreeAndJewels() trees=trees+1 end
-        function t:ImportItemsAndSkills() items=items+1 end
-        local b={importTab=t,dbFileName='AdvisorLive.xml',ResetModFlags=function()end,SaveDB=function()return 'xml' end,configTab={input={}}}
-        local a={mode='BUILD',modes={BUILD=b},userPath='',popups={}}
+        function t:DownloadCharacter(cb) cb(sel.list[sel.selIndex].char) end
+        -- Any open build will do, and unsaved edits are safe: nothing is imported in the window.
+        local a={mode='BUILD',modes={BUILD={importTab=t,dbFileName='Endgame.xml',unsaved=true}},userPath='',popups={{}}}
         local function frame(seconds,live)
           now=now+seconds
           f['advisor-game.txt']=live and now or 0
           tick(a)
         end
         frame(1,false);assert(n==0)
-        b.unsaved=true;frame(1,true);assert(n==0)
-        b.unsaved=false;frame(1,true);frame(1,true);frame(1,true)
-        assert(n==1 and trees==1 and items==1 and f['advisor-ready.xml']=='xml')
-        frame(897,true);assert(n==1)
+        t.charImportMode='AUTHENTICATION';frame(1,true);assert(n==0 and f['advisor-status.txt']:find('Authorize'))
+        t.charImportMode='GETACCOUNTNAME';frame(1,true);frame(1,true)
+        assert(n==1 and sel.selIndex==2 and f['advisor-char.json']=='json:Mithrilborne')
+        f['advisor-char.json']=nil
+        frame(898,true);assert(n==1)
         frame(1,true);assert(n==2)
-        frame(1,false);assert(trees==1)
-        frame(900,true);char.name='Other';frame(1,true);assert(trees==1)
+        frame(1,false);assert(not f['advisor-char.json'])
+        frame(900,true);char.name='Other';frame(1,true);assert(not f['advisor-char.json'])
         """)
 
     def test_no_character_never_imports(self):
@@ -81,10 +100,6 @@ assert(n==0 and f['advisor-status.txt']:find('No character'))
         g.data=lua.table(questRewards=lua.execute(QUESTS.read_text(encoding='utf8')))
         g.tick=load(lua)
         lua.execute("""
-        local f,now={},10000
-        os.time=function()return now end
-        os.rename=function(a,b) f[b]=f[a];return true end
-        io.open=function(path) return {read=function()return f[path] end,write=function(_,v) f[path]=v;return true end,close=function()return true end} end
         local passives={hashes={2394,34570,46213,17386,22820},
           skill_overrides={['22820']={stats={'+1 [Charm] Slot','30% increased [Charm] Charges gained'}}}}
         local char={name='Mithrilborne',skills={},equipment={},passives=passives}
@@ -94,17 +109,12 @@ assert(n==0 and f['advisor-status.txt']:find('No character'))
         input['questAct 2Valley of the TitansMedallion']='None'
         local built=0
         local c={input=input,BuildModList=function() built=built+1 end,UpdateControls=function()end}
-        local t={charImportMode='GETACCOUNTNAME',controls={charSelect={list={{char=char}},selIndex=1}}}
-        function t:DownloadCharacterList() self.charImportMode='SELECTCHAR' end
-        function t:DownloadCharacter(cb) cb(char) end
+        local t={}
         function t:ImportPassiveTreeAndJewels()  -- PoB's own import clears everything
           for k in pairs(input) do input[k]=(type(input[k])=='string') and 'None' or false end
         end
         function t:ImportItemsAndSkills() end
-        local b={importTab=t,dbFileName='AdvisorLive.xml',ResetModFlags=function()end,SaveDB=function()return 'xml' end,configTab=c}
-        local a={mode='BUILD',modes={BUILD=b},userPath='',popups={}}
-        for i=1,4 do now=now+1;f['advisor-game.txt']=now;b.buildFlag=false;tick(a) end
-        assert(f['advisor-ready.xml']=='xml','sync did not finish: '..tostring(f['advisor-status.txt']))
+        tick.import({importTab=t,configTab=c},char)
         assert(input['questAct 1ClearfellBeira']==true)
         assert(input['questAct 1FreythornKing In The Mists']==true)
         assert(input['questAct 1Ogham ManorCandlemass']==true)

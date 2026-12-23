@@ -1,4 +1,6 @@
--- Runs in the dedicated portable UI. headless_sync.py reuses import() without the window.
+-- Runs in the dedicated portable UI, where it only downloads the character and hands the JSON to
+-- live_planner.py. The import itself always runs in our own engine, through import() below: the planner
+-- updates itself, and PoB 0.27 dropped the quest table import() needs (2026-12-23).
 -- Source of truth: pob-ext/AdvisorSync.lua in the repo. live_planner.py copies it into the planner.
 -- live_planner.py passes the character to refresh. Without one, nothing is imported.
 local NAME=os.getenv('ADVISOR_CHARACTER') or ''
@@ -81,28 +83,21 @@ local function import(b,char)
 end
 local last,stage,started=0,'wait',0
 local function status(s) write('advisor-status.txt',s) end
+-- The character list opens on whichever character was imported last, so pick ours by name.
+local function choose(sel)
+  for i,item in ipairs(sel.list) do
+    if item.char and item.char.name==NAME then sel.selIndex=i;return true end
+  end
+end
 local function tick(app)
   local now=os.time()
-  if now==last and stage~='save' then return end
+  if now==last then return end
   last=now
   if not active() then stage='wait';return end
-  if stage=='failed' then return end
   if NAME=='' then status('No character set · reopen the live planner');return end
-  if app.mode~='BUILD' or app.newMode or app.popups[1] then return end
-  local b=app.modes.BUILD
-  local t=b.importTab
-  if not t or b.dbFileName~=app.userPath..'AdvisorLive.xml' then return end
-  if stage=='save' then
-    if b.buildFlag then return end
-    if not active() then return end
-    local xml=assert(b:SaveDB('AdvisorLive'))
-    write('advisor-stage.xml',xml)
-    assert(os.rename('advisor-stage.xml','advisor-ready.xml'))
-    b:ResetModFlags()
-    stage='wait'
-    return
-  end
-  if b.unsaved or b.actionOnSave then status('Paused for unsaved edits');return end
+  if app.mode~='BUILD' or app.newMode then return end
+  local t=app.modes.BUILD.importTab
+  if not t then return end
   if stage=='wait' then
     if now<read('advisor-next.txt') then return end
     if t.charImportMode=='AUTHENTICATION' then status('Authorize in Path of Building');return end
@@ -116,9 +111,7 @@ local function tick(app)
     stage='wait'
     status('Import timed out · waiting until next interval')
   elseif stage=='list' and t.charImportMode=='SELECTCHAR' then
-    local sel=t.controls.charSelect
-    local item=sel.list[sel.selIndex]
-    if not item or not item.char or item.char.name~=NAME then
+    if not choose(t.controls.charSelect) then
       stage='wait';status('Select '..NAME..' in the correct league');return
     end
     stage='download'
@@ -127,16 +120,16 @@ local function tick(app)
     t:DownloadCharacter(function(char)
       if stage~='download' or started~=attempt then return end
       stage='wait'
-      if not active() or app.mode~='BUILD' or b.importTab~=t or b.unsaved or app.popups[1]
-         or char.name~=NAME or not char.passives or not char.skills or not char.equipment then return end
-      stage='failed'
-      local ok=pcall(import,b,char)
-      if ok and not app.popups[1] then stage='save'
-      else status('Import incomplete · review Path of Building') end
+      if char.name~=NAME or not char.passives or not char.skills or not char.equipment then
+        status('Download incomplete · waiting until next interval');return
+      end
+      write('advisor-stage.json',require('dkjson').encode(char))
+      os.remove('advisor-char.json')
+      assert(os.rename('advisor-stage.json','advisor-char.json'))
     end)
   end
 end
--- Callable from Main.lua's hook. headless_sync.py's sync.lua reuses import() so both routes match.
+-- Callable from Main.lua's hook. sync.lua calls import() for both routes.
 return setmetatable({import=import},{__call=function(_,app)
   if stage=='failed' then return end
   if not pcall(tick,app) then stage='failed';pcall(status,'Sync paused · reopen the live planner') end

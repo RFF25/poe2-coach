@@ -103,5 +103,6 @@ RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` 
 ## When GGG refuses the saved login
 Only RF can sign in. Signing in on the website does nothing: it has to be the **Authorize with Path of Exile** button in the live planner (Start Live Planner.cmd, Import/Export tab).
 - The planner waits only 60 seconds for the approval. It worked when the browser says "Authentication Successful" and the planner says "Authenticated".
-- With PoE2 running, the planner then downloads the character itself, so it can stay open until the save is new.
+- With PoE2 running, the planner then downloads the character itself, whichever build it has open, so it can stay open until the save is new.
+- The planner only signs in and downloads. `live_planner.py` imports the download in our own engine (PoB 0.26.0), because the planner updates itself: 0.27.0 dropped the quest table the import needs, and the refresh of 2026-12-23 stopped with "Import incomplete".
 - Closing the planner before that can freeze it with no window (2026-12-23). It then blocks every refresh and uses a full processor core. Ask RF before ending it.

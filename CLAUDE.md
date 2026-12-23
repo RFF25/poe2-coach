@@ -48,7 +48,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 
 ## The scripts
 - `now.py` is the readout. It reads the live save and, through `gamelog.py`, the game's own log.
-- `headless_sync.py` downloads the character from GGG and imports it with no Path of Building (PoB) window: every 15 minutes in the background, or when `now.py --fresh` asks. `live_planner.py` does the same through a PoB window. Never run both; they share one login.
+- `headless_sync.py` downloads the character from GGG and imports it with no Path of Building (PoB) window: every 15 minutes in the background, or when `now.py --fresh` asks. `live_planner.py` signs in and downloads through a PoB window, then imports in the same engine. Never run both; they share one login.
 - `whatif.py` scores a change. It runs `pob_worker.py`, which drives PoB-PoE2 v0.26.0's Lua engine (in `.advisor/pob`): `compare.lua` is the entry point, `plan.lua` measures skill parts, and `sequence.lua` simulates a 20-second boss fight that opens with a parry.
 - `passive.py` gives the next passive point: the plan's own next step, plus what the game log has seen since the save. `now.py` prints it first. **To change the advice, change `coach/endgame-plan.json`**, never this script.
 - `unlock.py` ranks the next support for every skill: third slot, swaps and fourth slot. The app's Next unlock card shows the same answer, so use it for any "which support" question. About 30 seconds after a new save, then instant.

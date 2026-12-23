@@ -5,6 +5,8 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **The planner no longer imports, it only signs in and downloads.** It updated itself to PoB 0.27.0, which dropped the quest table our import reads, so the refresh stopped with "Import incomplete". `live_planner.py` now imports the download in our own engine (0.26.0). The download of 12:16 loaded that way. The new route has not yet run with a real planner window. `tools.md`.
+- **The three uniques were rechecked on RF's real gear:** Igniferis and Venopuncture stay on, The Three Dragons stays in the stash. `build.md`, Gear.
 - **RF rejected weapon runes and weapon stats for mana** (firm). Mana ran short in packs after the amulet and ring swap; RF keeps both, and Momentum. Coach's advice instead, not yet confirmed: Efficiency II in Bloodied Blade until level 64, then a belt with maximum mana. `build.md`, Mana.
 - **Momentum stays on Rending Dash:** RF says most white enemies without energy shield now die in one dash.
 - **RF stays on NeverSink's Strict, trimmed by slot**, instead of moving to Very Strict. White and blue gear only shows for swords. All yellow gear shows, because RF disenchants it; the coach had first hidden the types RF can't wear. White and blue belts are hidden too: RF doubted they could beat the worn one, and only about 1 in 80 could. `tools.md`, The loot filter.

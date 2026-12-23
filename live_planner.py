@@ -11,7 +11,7 @@ import settings
 ROOT = Path(__file__).resolve().parent
 PLANNER = ROOT / '.advisor/planner'
 EXTENSION = ROOT / 'pob-ext/AdvisorSync.lua'
-READY = PLANNER / 'advisor-ready.xml'
+CHAR = PLANNER / 'advisor-char.json'  # the downloaded character, written by the extension
 PULSE = PLANNER / 'advisor-game.txt'
 STATUS = PLANNER / 'advisor-status.txt'
 GAME = {'pathofexilesteam.exe','pathofexile_x64steam.exe','pathofexile.exe',
@@ -110,6 +110,16 @@ def publish(source,destination):
     destination.parent.mkdir(exist_ok=True)
     source.replace(destination)
 
+def receive(live,build,name):
+    """Import the character the planner downloaded, in our own engine, and publish it as the live save."""
+    import headless_sync  # it imports this module
+    char=CHAR.read_bytes()
+    CHAR.unlink()  # a download that can't be imported is dropped, not retried every pass
+    source=max([p for p in (live,build) if p.exists()],key=lambda p:p.stat().st_mtime_ns)
+    stage=PLANNER/'advisor-stage.xml'
+    stage.write_bytes(headless_sync.imported(source.read_bytes(),char,name))
+    publish(stage,live)
+
 def main():
     def fail(text):
         ctypes.windll.user32.MessageBoxW(0,text,'Advisor',16)
@@ -136,8 +146,7 @@ def main():
     shutil.copyfile(latest,PLANNER/'AdvisorLive.xml')
     write(PULSE,'0')
     write(STATUS,'Waiting for PoE2')
-    if READY.exists():
-        READY.replace(PLANNER/'advisor-previous.xml')
+    CHAR.unlink(missing_ok=True)
     child=subprocess.Popen([str(PLANNER/'Path of Building-PoE2.exe')],cwd=PLANNER,
                            env={**os.environ,'ADVISOR_LIVE':'1','ADVISOR_CHARACTER':name})
     try:
@@ -145,15 +154,11 @@ def main():
             try:
                 active=playing() and not (PLANNER/'pause-sync.txt').exists()
                 write(PULSE,str(int(time.time())) if active else '0')
-                if READY.exists():
-                    if active:
-                        publish(READY,live)
-                        write(STATUS,'Saved '+time.strftime('%Y-%m-%d %H:%M:%S'))
-                    else:
-                        READY.replace(PLANNER/'advisor-previous.xml')
-            except (OSError,ValueError,ET.ParseError,subprocess.SubprocessError):
-                write(PULSE,'0')
-                write(STATUS,'Paused · check the live snapshot and planner')
+                if CHAR.exists():
+                    receive(live,build,name)
+                    write(STATUS,'Saved '+time.strftime('%Y-%m-%d %H:%M:%S'))
+            except Exception as err:  # keep the planner's pulse going whatever one download did
+                write(STATUS,'Import failed · '+str(err)[:200])
             time.sleep(3)
     finally:
         write(PULSE,'0')
