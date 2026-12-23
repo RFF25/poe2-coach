@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **Advice on three uniques: wear Igniferis, then Venopuncture, and stash The Three Dragons.** The coach first undersold Igniferis by missing its Warmth aura. Reasons and numbers: `build.md`, Gear.
 - **Buy swords instead of crafting them, unless a drop already has high physical and + melee levels.** RF's view, and the numbers back it: Dusk Gutter needs three lucky Exalted Orbs to match what up to 3 exalted should buy. `build.md` has them.
 
 ## 2026-12-22
