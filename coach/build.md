@@ -177,7 +177,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 **Run `python unlock.py` for today's ranking.** This list is the reasoning behind it. It is for the sockets you have now. The final five supports for each skill are in `endgame-plan.md`. Boss gains are from the fight sim; clear gains are PoB hit values.
 1. **Heavy Swing** (tier 4, red) on Sword Slash, replacing Rapid Attacks I: **+17 to 20% boss damage** (level 47).
    - **Concentrated Area** (tier 1, blue) in the same socket is the cheap version: +20% against Heavy Swing's +18% (level 49), a tie, but it halves the reach. Not checked in game.
-2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. **It's the next level 5 to cut.** On its own at level 58: +10% boss at 2 metres, +3.5% touching the boss, +17% at 3 metres, because Close Combat I fades with distance. The fourth socket at level 64 is for Retaliate II (`endgame-plan.md`, Gems). Needs 70 Strength; RF has 104 since Viper Idol and Apocalypse Grip.
+2. **Heft** (tier 5, red) on Sword Slash, replacing Close Combat I, so it runs Brutality II + Heavy Swing + Heft: **+26 to 29%** in total. **It's in** (save of 2026-12-23 14:48). Next level 5: Close Combat II. On its own at level 58: +10% boss at 2 metres, +3.5% touching the boss, +17% at 3 metres, because Close Combat I fades with distance. The fourth socket at level 64 is for Retaliate II (`endgame-plan.md`, Gems).
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
    - Both stay for good. The full five are in `endgame-plan.md`, Gems.
    - RF hasn't said yes or no yet.
@@ -293,7 +293,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
     | 110% physical, 13 to 22 flat, no levels | +17% / +19% |
     | +3 levels alone | +8% / +4% |
   - Search sent, up to 5 exalted: 170 physical damage per second and +2 levels. +3 is the most RF can wear before level 65.
-  - **Two Falchions RF found, 2026-12-23. RF bought A.** Not worn yet in the save of 14:25, because it needs 65 Dexterity and RF has 63 (see Helmet). Sim, boss / clear against Oblivion Thirst, in the off-hand (either hand scores the same):
+  - **Two Falchions RF found, 2026-12-23. RF bought A, Damnation Razor,** and wears it in the off-hand since the save of 14:48. Sim, boss / clear against Oblivion Thirst, in the off-hand (either hand scores the same):
 
     | Sword | Level 59 today | Finished build, level 90 |
     |---|---|---|
@@ -307,9 +307,9 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
 - **Helmet: Hypnotic Star, a Goliath Greathelm** (RF bought it; worn since the save of 2026-12-23 14:25). 191 life, 141 mana, 19.8 regeneration, 35% lightning, 24% crit, 15% armour. Level 59 save, sim, against Wings of Caelyn: +28% toughness, +3% boss, +2% clear, not counting Rage. Life 1361, resistances today fire 65, cold 63, lightning 52.
-  - **It has no socket and no quality.** An Artificer's Orb and a Storm Rune would bring lightning to about 66%. The old helmet's rune took 10% fire with it.
+  - **It has one open socket and no quality.** A Greater Storm Rune is the best fit: lightning is the lowest elemental resistance. See Runes.
   - **Rage II in Bloodied Blade now matters.** Wings of Caelyn made about 40% of RF's Rage. With Rage I alone (hand timeline): -1% on bosses and in back-to-back packs, up to about -18% in packs 4 to 6 seconds apart. With Rage II (level 4 uncut; Rage III much later, `endgame-plan.md`): nothing lost on bosses, 0 to 4% in most packs, up to 9% at 6 seconds. No Rage passives. Rage I was still in at 14:25.
-  - **It left RF 2 short on Dexterity:** 63 in sets 1 and 2, 58 in set 3. Herald of Thunder (gem level 10) and the new Falchion each need 65, so Herald of Thunder is probably off too (PoB data, not checked in game). **Fix, two attribute passives from Strength to Dexterity:** GLOBAL 58109, beside Dual Wielding Damage, the only Strength one that counts in every set; and any one SET 3 attribute, so the Herald isn't lost when the shield comes out. That leaves 68 in every set, and Strength to spare.
+  - **Dexterity is fixed** (save of 14:48): 68, and Herald of Thunder (gem level 10) and the Falchion each need 65. RF swapped one attribute passive from Strength. Set 3 has no Dexterity passive of its own, so it's 5 lower there unless one of its attributes is switched too.
 - **What Intelligence costs now** (save of 2026-12-23 13:44): 25 needed, 5 for each blue support: Magnified Area I, Magnified Area II, Elemental Penetration, Elemental Focus, Clarity I. Four attribute passives pay for it (2847, 8493, 48635, 54099). Each one back on Strength is 10 life, about +0.9% toughness. Dropping any one blue support frees one; Magnified Area I on War Banner is the cheapest. 20 Intelligence on a ring, amulet or helmet frees all four.
 - **Three uniques RF found** (2026-12-23; scored on the level 57 save of 2026-12-22 13:40; none on in that save; RF has decided on Igniferis, not yet on the other two):
   - **Igniferis is core** (RF, 2026-12-23): plan around it until something build-altering replaces it. Don't suggest an amulet swap for a plain stat gain. What follows from that, by hand, not checked in game:
@@ -338,7 +338,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Belt and amulet both hold up Strength** (level 53, 2026-12-21). RF has 125 and needs 85. Invasion Snare gives 21 and Viper Idol 32, so either can go but not both, unless the new pair brings at least 13. `trade.py` checks one slot at a time and can't see this.
 
 ### Runes
-- **In place now:** Lesser Iron in the Kopis, Storm in Blood Beak. The Greater Storm in Viper Needle can't be taken out. All are fine until a Tempered or Greater Tempered turns up.
+- **Storm runes go in armour, not in these swords** (RF asked; level 60 save of 2026-12-23 14:48, sim). A Greater Storm Rune over Empyrean Fang's Lesser Iron: 0% boss, +2% clear. Over the Falchion's Greater Iron: -1% / +1%. Ties, and the old rune is destroyed. **In the helmet's open socket: +18% lightning resistance (52% to 70%), +10% toughness.** For the swords, only a Greater Tempered beats the iron runes: +6% / +4% in Empyrean Fang.
 - **Greater runes: Greater Tempered first, in both swords** (adds 9 to 12 physical damage). Sim, live save of 2026-12-21, against Storm in Blood Beak and Lesser Iron in Viper Needle. The Balanced tree gives the same order.
 
   | Rune | In Blood Beak: boss / clear | In Viper Needle: boss / clear |
