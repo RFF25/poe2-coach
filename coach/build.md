@@ -276,6 +276,10 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - Bloodied Blade costs 50 mana with it and Blood Beak, 45 with Oblivion Thirst.
 - **For the next blue sword:** quality first, then one essence, which makes it rare, then Exalted Orbs. An Essence of Abrasion cost far too much this time.
 
+**When to craft a sword and when to buy** (RF raised it, 2026-12-23; the coach agrees). Buy by default. Spend Exalted Orbs only on a sword that already has both rare parts: about 100% physical or more, and + levels to melee skills. Empyrean Fang had both. Most Exalted Orb results add little.
+- **Dusk Gutter**, a Kopis RF made with an Essence of Electricity (70% physical, 2 to 60 lightning, 9 mana per kill, no socket, 0% quality), has neither. In the off-hand against Oblivion Thirst (level 57 save of 2026-12-22 13:40, sim, boss / clear): +3% / +5% as it is, a tie; 20% quality +7% / +10%; quality and an Iron Rune +9% / +12%. One Exalted Orb on top of as it is: flat physical +9% / +12%, + levels +13% / +16%, attack speed +6% / +10%. Everything landing well: +22% / +28%. A fair bought sword is +22 to 26% boss for up to 3 exalted.
+- So wear it if RF wants the mana, and spend nothing more on it.
+
 **Essences on swords** (sim, level 48 save, 2026-12-21). An ordinary essence turns a Magic item into a Rare one, so it can't improve either worn sword. Each figure is that roll added to Viper Needle, boss / clear:
 - **Essence of Abrasion** (12 to 22 physical): +14% / +9%. The one to use.
 - Essence of Ice (18 to 29 cold): +6.5% / +7%, or +3.4% / +4% at level 90. Brutality II halves elemental damage on Sword Slash and Bloodied Blade.

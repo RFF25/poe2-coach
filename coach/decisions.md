@@ -4,6 +4,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
+## 2026-12-23
+- **Buy swords instead of crafting them, unless a drop already has high physical and + melee levels.** RF's view, and the numbers back it: Dusk Gutter needs three lucky Exalted Orbs to match what up to 3 exalted should buy. `build.md` has them.
+
 ## 2026-12-22
 - **Empyrean Fang is finished:** the Exalted Orbs added 4 to 11 physical, +10% crit damage and +13 Strength. Spend nothing more on it except a cheap Greater Tempered Rune.
 - **RF made the blue Kopis rare with an Essence of Electricity: Empyrean Fang.** Abrasion was far too expensive, and RF didn't want to hold a blue for 15 levels. RF then put Oblivion Thirst in the off-hand.
