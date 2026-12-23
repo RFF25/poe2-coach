@@ -59,6 +59,8 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 - **GLOBAL** (9): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Melee Damage 53996.
 - **SET 1** (5): Bleeding Damage 65322, 58718 and 35015, **Slicing Stance** 33216, Physical Damage 33613.
 - **SET 2** (5): Attack Damage and Skill Duration 30820 and 25170, **Prolonged Assault** 19442, Lightning Damage 64352 and 44345.
+  - **Why Prolonged Assault first** (RF asked, 2026-12-23; level 60 save, sim, with the Deadly Flourish group taken). The three points are 32% increased attack damage: +5.7% clear, 1.9% a point. The two Lightning Damage nodes are 1.6% a point. Every notable within 7 points of SET 2 was scored, and the next best is about 1.0% a point. It only counts the damage: 32% longer skill effects (Shocked Ground, War Banner) and buffs expiring 10% slower are extra.
+  - It adds no reach. The nearest notable that does is Catapult, 6 points for about 7% more area. For defence instead, Armour and Evasion 50124 is one point for +2.0% toughness in SET 2.
 - **SET 3** (8, free): Life Flask Recovery 48589, **Heavy Drinker** 15617; Armour applies to Elemental Damage 61657, 17750 and 658; Armour and Evasion 36170, **Backup Plan** 53853, Armour and Evasion 14394.
 
 ### M3: about level 75
@@ -156,7 +158,7 @@ Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds
 | Left out | Why |
 |---|---|
 | Wasting (51213) | +7.4% boss and +4.5% clear, but 10 points away |
-| Prolonged Assault (19442) | +2.3% boss for 5 points |
+| Prolonged Assault (19442) in SET 1 | +2.3% boss for 5 points. It's in SET 2, for packs |
 | Flash Storm, Lightning Rod | About 7% more clear, for 19% less boss damage and 10% less toughness (`decisions.md`). |
 
 ## Not verified
