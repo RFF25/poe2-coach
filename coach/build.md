@@ -214,6 +214,8 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - **Skip:** Culling Strike I (the dash already culls everything), Second Wind II (two dashes in a row, but 5.6 seconds each to recharge), Execute II (low life is 35%, where normal enemies are culled anyway), Charge Profusion I (packs already fill all three charges).
      - Cull range: normal 35%, magic 20%, rare 10%, unique 5% (PoB). Set 1's Cull the Hordes makes the last two 14% and 7%.
    - **Intimidate's two open sockets can stay empty.** Its shockwave is about 860 damage a hit (PoB), 1 to 3% of boss damage, so a damage support adds under 1%. Herald of Thunder and Herald of Blood: under 1% too.
+     - **Leech there doesn't reach the attacks it empowers** (RF asked, 2026-12-23; PoB data). Life Leech covers physical damage "from Supported Skills", so on Intimidate it could only count the shockwaves, about 100 life each at most by hand, and PoB says it doesn't fit a warcry at all. Wrath Eye's 7.54% already covers every attack, empowered or not.
+     - Where it works (level 59 save with the new Falchion, sim): Life Leech I on Sword Slash in Close Combat I's place, leech while swinging 142 to 322 life a second, -9% boss. Heft is the better use of that socket. Vampirism (tier 1, green) only fits Strikes: one hit every 6 seconds gets 30% more physical and 30% leech. Not scored.
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
 
 **All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
