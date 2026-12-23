@@ -5,6 +5,8 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **Mana ran short in packs after the amulet and ring swap** (RF). Coach's advice, not yet confirmed: an Inspiration Rune in the off-hand, then Efficiency II instead of Retaliate II in Bloodied Blade until level 64. RF keeps the ring and Momentum. `build.md`, Mana.
+- **Momentum stays on Rending Dash:** RF says most white enemies without energy shield now die in one dash.
 - **RF stays on NeverSink's Strict, trimmed by slot**, instead of moving to Very Strict. White and blue gear only shows for swords. All yellow gear shows, because RF disenchants it; the coach had first hidden the types RF can't wear. White and blue belts are hidden too: RF doubted they could beat the worn one, and only about 1 in 80 could. `tools.md`, The loot filter.
 - **Rending Dash is judged on culling, Frenzy Charges and moving, not damage** (RF). Coach's pick for its open socket: Momentum, not Magnified Area II, which is blue and only adds reach. `build.md`, Gems.
 - **RF's two level 4 uncut supports: Retaliate II in Bloodied Blade's open socket now, and one held for Vitality II in Warmth** when Act 5's Spirit arrives (coach's advice). RF confirmed Retaliate II's 40% is all or nothing. The coach's first figures (+16% as a swap, +43% at level 64) assumed the buildup never drained; timed against the parry they are +3 to 6% and +26 to 29%.

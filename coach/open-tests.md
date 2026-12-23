@@ -23,8 +23,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 19 | Does Blood Beak grant Parry from the off-hand? | RF thought only Viper Needle might (2026-12-22). GGG's character data still listed Parry with the Kopis and Blood Beak in hand (save of 02:01), so probably yes. Put Blood Beak in the off-hand and look for Parry in the skill list | If not, Viper Needle stays: the two tie on damage, and the boss opener needs the parry |
 | 20 | How much does Igniferis's Warmth aura heal? (It costs no Spirit: RF, 2026-12-23) | Get hurt and watch life jump every 4 seconds (about 238 by hand) | Whether Igniferis replaces Viper Idol |
 | 21 | Does Herald of Blood still explode with Venopuncture on? | The ring makes bleeding enemies shatter when killed. Clear a pack and watch for the blood explosions | Whether Venopuncture stays on for packs |
-| 22 | Does RF's stun bar last from the parry until the first Sword Slash lands? | Retaliate II can sit in Bloodied Blade meanwhile. Parry a boss, play the normal sequence, with and without Intimidate, and see whether the bar is still showing when Sword Slash hits. RF hasn't found the bar yet, and no source says where it is | Before level 64: whether Retaliate II or Close Combat II gets Sword Slash's fourth socket |
-| 23 | Does Momentum work on Rending Dash? | Dash through a full-life pack from a few metres away. Do normal enemies now die in one dash, and do the Frenzy Charges jump? | Whether Momentum stays, or Life Drain takes the socket |
+| 22 | Does RF's stun bar last from the parry until the first Sword Slash lands? | No gem needed to check. Parry a boss, play the normal sequence, with and without Intimidate, and see whether the bar is still showing when Sword Slash hits. RF hasn't found the bar yet, and no source says where it is | Before level 64: whether Retaliate II or Close Combat II gets Sword Slash's fourth socket |
 
 ## Numbers to look up in game
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
@@ -47,7 +46,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - A guide site (poe2duelist.com, 2026-12-18) also says Blood Stance counts as Ready Stance. That supports test 13 but doesn't replace it.
 - If test 13 fails, search again with Ready Stance off for Sword Slash. Flash Storm and Lightning Rod come back into play.
 - Look at set 3 again when better gear or a new idea comes up. The totem's two unrun tests (does it keep firing, and keep set 3's passives, after a swap) only matter if the crossbow comes back.
-- Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500).
+- Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500). First candidates: Efficiency II (40% less, one socket) and an Inspiration Rune (`build.md`, Mana).
 - Re-run with better weapons at each milestone.
 
 ## Fixes the app needs

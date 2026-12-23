@@ -192,7 +192,8 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - **Only one more blue support fits at 28 Intelligence**, and that is Elemental Focus. A second needs about 30.
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
 6. **What level 4 uncut supports are for** (RF asked, 2026-12-23; level 57 save of 2026-12-22 13:40, sim unless marked). They also cut every lower tier.
-   - **Retaliate II** (red) in Bloodied Blade's open socket now, then moved to Sword Slash's fourth at level 64. "40% more attack damage while you have Stun buildup" (tooltip, RF): all or nothing, any amount counts. RF gets it from the parry; it starts to drain 2 seconds later (PoB data).
+   - **Mana comes first in Bloodied Blade's open socket** (2026-12-23): Efficiency II (tier 4, red), see "Mana" below. Retaliate II was the pick until RF ran dry in packs.
+   - **Retaliate II** (red): keep the gem for Sword Slash's fourth socket at level 64. "40% more attack damage while you have Stun buildup" (tooltip, RF): all or nothing, any amount counts. RF gets it from the parry; it starts to drain 2 seconds later (PoB data).
      - Bloodied Blade lands about 0.8 seconds after the parry, or 1.7 with Intimidate first, so it always gets the bonus: +2% boss, no support removed, mana 50 to 58. The other choices there are the same size (Chaos Attunement +2.3%, Close Combat I +2%), but this one is also the gem level 64 needs.
      - **Not in Close Combat I's socket on Sword Slash.** The coach first said +16%. Counting time, only one or two Sword Slashes fit in each parry's window: +3 to 6% boss, or 9% worse if the first one misses it. With Intimidate first, that one lands at about 2.3 seconds, when the bar is already draining. **Test 22** settles it. Next unlock can't see any of this.
    - **Keep one for Vitality II.** With Igniferis on and Vitality I and Cannibalism I out, it needs 38 more Spirit, so Act 5's 40 covers it: about 40 life a second. Put it in one of Warmth's three open sockets (RF).
@@ -202,7 +203,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - **Next one after those:** Close Combat I (tier 3) on Blade Conduit, +4% pack and +1% boss. A level 3 uncut makes it.
    - **Momentum** (tier 2, green) in Rending Dash's open socket.
      - **What the dash is for** (RF, 2026-12-23): moving, Frenzy Charges from kills, and culling, on packs and on bosses. Not damage. RF has room for red and green supports, not blue, so not Magnified Area II.
-     - **Why Momentum:** 40% more damage once the skill has moved about 2 metres. A dash hits a level 57 normal enemy for about 54% of its life (PoB, average hit). It culls at 35%, so from full life they survive on 46%. With Momentum it's about 76%, so they die, and each death is a Frenzy Charge. Mana 95 to 114 of 334. PoB doesn't apply Momentum's bonus. **Not checked in game: test 23.**
+     - **Why Momentum:** 40% more damage once the skill has moved about 2 metres. A dash hits a level 57 normal enemy for about 54% of its life (PoB, average hit). It culls at 35%, so from full life they survive on 46%. With Momentum it's about 76%, so they die, and each death is a Frenzy Charge. Mana 95 to 114 of 334. PoB doesn't apply Momentum's bonus. RF says on a call that most white enemies without energy shield now die in one dash.
      - **If mana is short:** Soul Drain (tier 3, green) gives 12% of mana over 4 seconds per cull, about 40, at no extra cost. **For survival:** Life Drain (tier 1, green) does the same with life, about 120.
      - **Cooldown Recovery II** (tier 4, green) for Cooldown Recovery I: a dash every 3.2 seconds instead of 3.4. A fair use for a spare level 4.
      - **Skip:** Culling Strike I (the dash already culls everything), Second Wind II (two dashes in a row, but 5.6 seconds each to recharge), Execute II (low life is 35%, where normal enemies are culled anyway), Charge Profusion I (packs already fill all three charges).
@@ -211,6 +212,14 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
 
 **All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
+
+**Mana** (RF, 2026-12-23: runs short in packs, spamming Bloodied Blade into Charged Slash, since Igniferis and Venopuncture went on. Bosses are fine, because Sword Slash is free). PoB costs on the save of 2026-12-22 with both items, Retaliate II in Bloodied Blade, level 58:
+- **The loop:** 57 + 31 mana every 1.55 seconds, about 57 a second against 28 regenerated. 338 mana lasts about 12 seconds. The ring swap took about 6 a second of regeneration, and Viper Idol took 30 mana. Retaliate II added 7 a loop, and Momentum 19 a dash.
+- **1. Inspiration Rune in the off-hand** (Oblivion Thirst), over its Lesser Iron Rune: 20 mana per enemy killed, by any skill. Greater gives 30. It costs under 2% boss and clear, a tie; the main sword would lose about twice that. Two or three kills a loop cover the shortfall. It does nothing on a lone boss.
+- **2. Efficiency II in Bloodied Blade's open socket** instead of Retaliate II: 57 to 30 mana. Efficiency I (tier 1) gives 35. It costs Retaliate II's 2% boss damage and nothing in packs. The shortfall drops from about 28 a second to 11, so the pool lasts about 30 seconds without a kill.
+- **3. If still short: Soul Drain on Rending Dash** for Cooldown Recovery I. The dash drops from 114 to 88 mana, and each cull gives back about 40 over 4 seconds. The dash recharges in 4.4 seconds instead of 3.4.
+- **For bosses, if it ever matters:** a Mind Rune (6% of physical damage leeched as mana) in the off-hand, for the same small cost. Only one mana leech runs at a time.
+- Not Clarity II: no Spirit for it. Keep Wrath Eye's 29% mana regeneration.
 
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
 
