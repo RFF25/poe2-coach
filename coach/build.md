@@ -215,10 +215,13 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 
 **Mana** (RF, 2026-12-23: runs short in packs, spamming Bloodied Blade into Charged Slash, since Igniferis and Venopuncture went on. Bosses are fine, because Sword Slash is free). PoB costs on the save of 2026-12-22 with both items, Retaliate II in Bloodied Blade, level 58:
 - **The loop:** 57 + 31 mana every 1.55 seconds, about 57 a second against 28 regenerated. 338 mana lasts about 12 seconds. The ring swap took about 6 a second of regeneration, and Viper Idol took 30 mana. Retaliate II added 7 a loop, and Momentum 19 a dash.
-- **1. Inspiration Rune in the off-hand** (Oblivion Thirst), over its Lesser Iron Rune: 20 mana per enemy killed, by any skill. Greater gives 30. It costs under 2% boss and clear, a tie; the main sword would lose about twice that. Two or three kills a loop cover the shortfall. It does nothing on a lone boss.
-- **2. Efficiency II in Bloodied Blade's open socket** instead of Retaliate II: 57 to 30 mana. Efficiency I (tier 1) gives 35. It costs Retaliate II's 2% boss damage and nothing in packs. The shortfall drops from about 28 a second to 11, so the pool lasts about 30 seconds without a kill.
-- **3. If still short: Soul Drain on Rending Dash** for Cooldown Recovery I. The dash drops from 114 to 88 mana, and each cull gives back about 40 over 4 seconds. The dash recharges in 4.4 seconds instead of 3.4.
-- **For bosses, if it ever matters:** a Mind Rune (6% of physical damage leeched as mana) in the off-hand, for the same small cost. Only one mana leech runs at a time.
+- **RF rejects weapon runes and weapon stats for mana** (2026-12-23, firm). Swords are for damage. Don't suggest Inspiration or Mind Runes in them.
+- **1. Efficiency II in Bloodied Blade's open socket** instead of Retaliate II: 57 to 30 mana. Efficiency I (tier 1) gives 35. It costs Retaliate II's 2% boss damage and nothing in packs. The shortfall drops from about 28 a second to 11.
+- **2. A belt with about 100 maximum mana:** the pool grows to 438 and regeneration from 28 to 37 a second, because regeneration is a share of maximum mana. With Efficiency II the loop then costs 39 a second, close to break-even with no kills. With 80 life, 25 cold and 20 Strength as well it's +14% toughness over Invasion Snare. It needs 3 Strength, or one attribute passive changed to Strength. Link sent: rare, 70 mana or more, at least as protective as Invasion Snare, up to 2 exalted. Not yet opened by RF.
+- **3. Gloves, next in line** (Dire Mitts are item level 34). They can roll 21 to 27 mana per kill, or 7% of physical attack damage leeched as mana, about 21 mana per Bloodied Blade. But plain defensive gloves lose Dire Mitts' flat damage: -8% boss, -12% clear, +16% toughness. So they need flat attack damage too.
+- **4. If still short: Soul Drain on Rending Dash** for Cooldown Recovery I. The dash drops from 114 to 88 mana, and each cull gives back about 40 over 4 seconds. The dash recharges in 4.4 seconds instead of 3.4.
+- **The mana flask** gives 285 a use, about 10 uses when full.
+- No mana regeneration passives within 4 points of the tree.
 - Not Clarity II: no Spirit for it. Keep Wrath Eye's 29% mana regeneration.
 
 **Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.

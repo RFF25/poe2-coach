@@ -46,7 +46,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - A guide site (poe2duelist.com, 2026-12-18) also says Blood Stance counts as Ready Stance. That supports test 13 but doesn't replace it.
 - If test 13 fails, search again with Ready Stance off for Sword Slash. Flash Storm and Lightning Rod come back into play.
 - Look at set 3 again when better gear or a new idea comes up. The totem's two unrun tests (does it keep firing, and keep set 3's passives, after a swap) only matter if the crossbow comes back.
-- Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500). First candidates: Efficiency II (40% less, one socket) and an Inspiration Rune (`build.md`, Mana).
+- Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500). First candidates: Efficiency II (40% less, one socket), and mana on the belt and gloves. No weapon runes (RF). `build.md`, Mana.
 - Re-run with better weapons at each milestone.
 
 ## Fixes the app needs
