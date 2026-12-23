@@ -112,9 +112,18 @@ class Links(unittest.TestCase):
 class Engine(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        def wearing(*amulet):
+            root = trade.ET.fromstring(LIVE.read_bytes())
+            item = trade.ET.Element('Item', id='999')
+            item.text = '\n'.join(('Rarity: UNIQUE', 'Tester', 'Crimson Amulet', 'Implicits: 0', '10 Life Regeneration per second') + amulet)
+            root.find('Items').insert(0, item)
+            for slot in root.findall("Items/ItemSet/Slot[@name='Amulet']"):
+                slot.set('itemId', '999')
+            return whatif.configure(trade.ET.tostring(root), None, 'boss')
         raw = whatif.configure(LIVE.read_bytes(), None, 'boss')
-        with ThreadPoolExecutor(2) as pool:
-            cls.sword, cls.belt = pool.map(lambda s: trade.score(raw, s), ('Weapon 1', 'Belt'))
+        jobs = ((raw, 'Weapon 1'), (raw, 'Belt'), (wearing(), 'Belt'), (wearing('Life Recovery from Regeneration is not applied'), 'Belt'))
+        with ThreadPoolExecutor(4) as pool:
+            cls.sword, cls.belt, cls.plain, cls.igniferis = pool.map(lambda job: trade.score(*job), jobs)
 
     def test_weights_are_usable(self):
         for row in (self.sword, self.belt):
@@ -128,6 +137,10 @@ class Engine(unittest.TestCase):
         found = {m['template']: m for m in self.belt['mods'] if m['id'].startswith('explicit')}
         self.assertGreater(found['# to maximum life']['safe'], 0)
         self.assertEqual(found['# to maximum life']['damage'], 0)
+
+    def test_igniferis_doubles_regeneration(self):
+        once, twice = ({m['template']: m for m in row['mods']}['# life regeneration per second'] for row in (self.plain, self.igniferis))
+        self.assertAlmostEqual(twice['weight'] / once['weight'], 2, delta=.1)
 
 if __name__ == '__main__':
     unittest.main()

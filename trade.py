@@ -119,8 +119,9 @@ def faster(row, speed):
 
 def reason(row):
     fair = row['fair']
+    heals = f", counting {fair['heal']:+.0f} life a second," if abs(fair.get('heal', 0)) >= 1 else ''
     text = (f"{row['slot']}: replace {row['worn']}. A fair rare is about {fair['damage']:+.0f}% boss damage and "
-            f"{fair['safe']:+.0f}% survivability ({', '.join(fair['lines'])}).")
+            f"{fair['safe']:+.0f}% survivability{heals} ({', '.join(fair['lines'])}).")
     if row['must']:
         text += ' Must have ' + ' and '.join(m['text'].replace('#', str(m['min'])).replace(' to ', ' ') for m in row['must']) + '.'
     return text + (' Not worth a trip.' if gain(row) < SMALL else '')

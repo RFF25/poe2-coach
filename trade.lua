@@ -4,6 +4,8 @@
 local SLOTS={'Weapon 1','Weapon 2','Helmet','Body Armour','Gloves','Boots','Amulet','Ring 1','Ring 2','Belt'}
 local SAFE=1.5     -- One percent of survivability counts as this many percent of damage: defence is the build's weak side.
 local LEAST=2      -- Leave out mods worth less than this many points. The fight sim can't tell them from noise.
+local HEAL=3       -- Seconds of regeneration that count as extra life. By hand: it can't save RF from one big hit.
+local healing=dofile('../../../healing.lua')
 return function(json,number,enemy)
   local slot=assert(SLOTS[number],'Unknown gear slot')
   return function(judge,calc,rageIn)
@@ -12,13 +14,17 @@ return function(json,number,enemy)
     assert(worn and worn.base,'Nothing is worn in '..slot)
     local category=LoadModule('Classes/TradeHelpers').getTradeCategory(slot,worn)
 
+    local now=calc(nil,false)
+    local healed,life=healing(now),now.Life
     local function item(lines)
       return new('Item'):Item('Rarity: RARE\nStat Tester\n'..worn.baseName..'\nImplicits: 0\n'..table.concat(lines,'\n'))
     end
     local function value(lines)
       local it=item(lines)
       local d,s=judge({repSlotName=slot,repItem=it},rageIn(it.explicitModLines)-rageIn(worn.explicitModLines)-rageIn(worn.implicitModLines))
-      return 100*(d+SAFE*s),100*d,100*s
+      local heal=healing(calc({repSlotName=slot,repItem=it},false))-healed
+      s=s+HEAL*heal/life
+      return 100*(d+SAFE*s),100*d,100*s,heal
     end
     -- "+(6-10)% to Fire Resistance" and "+8% to Fire Resistance" both become "#% to fire resistance".
     local function template(line) return (line:gsub('%(%-?[%d%.]+%-[%d%.]+%)','#'):gsub('%d[%d%.]*','#'):gsub('%+',''):lower()) end
@@ -148,7 +154,7 @@ return function(json,number,enemy)
         for _,p in ipairs(a.parts) do lines[#lines+1]=p.text end
       end
     end
-    local fair,fairDamage,fairSafe=value(lines)
+    local fair,fairDamage,fairSafe,fairHeal=value(lines)
     local mods={}
     for _,s in pairs(stats) do if s.gain>LEAST then s.also=also(s.id) mods[#mods+1]=s end end
     table.sort(mods,function(a,b) if a.gain==b.gain then return a.id<b.id end return a.gain>b.gain end)
@@ -156,6 +162,6 @@ return function(json,number,enemy)
       -- Stat weights can't see a better or worse weapon base, so the search also asks for this much damage per second.
       physical=worn.weaponData and worn.weaponData[1] and worn.weaponData[1].PhysicalDPS or nil,
       blank={score=blank,damage=blankDamage,safe=blankSafe},mods=mods,must=must,wear=wear,
-      fair={score=fair,damage=fairDamage,safe=fairSafe,sum=sum,lines=lines}})
+      fair={score=fair,damage=fairDamage,safe=fairSafe,heal=fairHeal,sum=sum,lines=lines}})
   end
 end

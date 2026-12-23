@@ -46,6 +46,7 @@ local function honest(tree,nodes)
 end
 local json=require('dkjson')
 local M=dofile(root..'/sequence.lua')
+local healing=dofile(root..'/healing.lua')
 loadBuildFromXML(xml,'Plan search')
 runCallback('OnFrame')
 honest(build.spec.tree,build.spec.tree.nodes)
@@ -324,7 +325,7 @@ SUPPORTS=function(text)
       else r.boss=was.boss end
       open(SS,1)
       local o=calc({conditions={}},false)
-      r.regen,r.life,r.spirit=o.LifeRegenRecovery or 0,o.Life,o.SpiritUnreserved or 0
+      r.regen,r.life,r.spirit=healing(o),o.Life,o.SpiritUnreserved or 0
       r.need={o.ReqStr or 0,o.ReqDex or 0,o.ReqInt or 0}
       r.have={o.Str or 0,o.Dex or 0,o.Int or 0}
       undo()

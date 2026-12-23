@@ -19,7 +19,7 @@ import settings
 import whatif
 
 KEPT = engine.DATA / 'next-unlock.json'
-SOURCES = ('unlock.py', 'plan_search/engine.lua', 'plan_search/profiles.py', 'sequence.lua')
+SOURCES = ('unlock.py', 'plan_search/engine.lua', 'plan_search/profiles.py', 'sequence.lua', 'healing.lua')
 SCRAP = 5      # Seconds of healing that count as extra life. By hand: the engine can't fight back.
 LEAST = .005   # Under half a percent is noise.
 TIE = .05      # Simulated gaps this small don't settle anything, so a swap has to beat it.

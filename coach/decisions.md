@@ -6,6 +6,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 ## 2026-12-23
 - **RF made Igniferis a core piece for the long term**, until a truly build-altering item comes along. Its regeneration counts double and its recoup grows with the damage taken. Cost: the amulet slot's Spirit, Strength and skill levels. What it changes: `build.md`, Gear.
+- **Regeneration now counts double in the gear search and Next unlock** while Igniferis is worn. Path of Building reports it as zero with that amulet on, so both would have rated Vitality and regeneration gear worthless.
 - **Advice on three uniques: wear Igniferis, then Venopuncture, and stash The Three Dragons.** The coach first undersold Igniferis by missing its Warmth aura. Reasons and numbers: `build.md`, Gear.
 - **Buy swords instead of crafting them, unless a drop already has high physical and + melee levels.** RF's view, and the numbers back it: Dusk Gutter needs three lucky Exalted Orbs to match what up to 3 exalted should buy. `build.md` has them.
 
