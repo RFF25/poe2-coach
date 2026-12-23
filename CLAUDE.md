@@ -53,6 +53,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - `passive.py` gives the next passive point: the plan's own next step, plus what the game log has seen since the save. `now.py` prints it first. **To change the advice, change `coach/endgame-plan.json`**, never this script.
 - `unlock.py` ranks the next support for every skill: third slot, swaps and fourth slot. The app's Next unlock card shows the same answer, so use it for any "which support" question. About 30 seconds after a new save, then instant.
 - `trade.py` ranks gear slots and prints a trade site link for RF to open. `trade.lua` scores the mods through `plan.lua`. It never contacts the trade site, and neither should you.
+- `loot_filter.py` writes RF's loot filter from NeverSink's Strict. Run it again after updating NeverSink's files; `coach/tools.md` has the rules.
 - `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone.
 - The character comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
 - **The app** (`advisor.py`, `web/`) opens on the Build tab, with Next passive point (`web/passive.js`) and Next unlock (`web/next.js`) on top.
@@ -64,5 +65,5 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - RF's two downloaded builds in the game's BuildPlanner folder stay untouched. Only write `Mithrilborne - Exiles Advisor.build`.
 
 ## Conventions
-- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now test_trade test_unlock test_passive`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js`, `test_build.js`, `test_next.js` and `test_passive.js`. Cases that need the local engine skip without it.
+- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now test_trade test_unlock test_passive test_loot_filter`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js`, `test_build.js`, `test_next.js` and `test_passive.js`. Cases that need the local engine skip without it.
 - RF lets Claude open and merge pull requests in this repo without asking (2026-12-21). This repo only. Run the tests first.

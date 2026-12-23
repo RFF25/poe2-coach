@@ -88,8 +88,15 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 - The other two `.build` files there are RF's downloads. Don't touch them.
 
 ## The loot filter
-RF uses NeverSink's `3-STRICT`, a local file in `Documents\My Games\Path of Exile 2`, updated to 1.0.1a on 2026-12-21. The old files are in `.advisor/backup/`.
-- **It doesn't update itself.** A patch that renames an item makes the game reject the whole filter. The cure is the newest release from NeverSink's GitHub, then reselecting it in game. Patch 1.0.0c did this with the Crimson currencies.
+RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` from NeverSink's `3-STRICT` (1.0.1a, updated 2026-12-21). Both are local files in `Documents\My Games\Path of Exile 2`. The old files are in `.advisor/backup/`. RF has to pick the trimmed one in game (Options, UI); not confirmed yet.
+- **RF's rule** (2026-12-23): RF buys gear, so a drop only shows if it could beat buying. Up to area level 64:
+  - White and blue: only one-hand swords from Cutlass (level 45) up, plus weapons with 10% quality or more, which salvage into Blacksmith's Whetstones.
+  - Yellow: every slot RF can wear. Hidden: other weapon types, off-hands except tower shields, and energy shield armour (needs Intelligence).
+  - Always shown: uniques, currency, gems, flasks, charms, jewels, bases with extra sockets or quality, special jewellery bases, and unidentified rares of tier 3 or higher.
+  - What it costs: fewer items to sell or salvage, so less gold and fewer Regal and Artificer's shards.
+- **In maps** (area level 65 and up) it is NeverSink's Strict unchanged. Ask RF again then.
+- **To change what shows,** edit the lists at the top of `loot_filter.py`, run it, and have RF reselect the filter. Never edit NeverSink's files. `test_loot_filter.py` runs items through the rules.
+- **It doesn't update itself.** A patch that renames an item makes the game reject the whole filter. The cure is the newest release from NeverSink's GitHub, then `python loot_filter.py`, then reselecting it in game. Patch 1.0.0c did this with the Crimson currencies.
 - **Keep 3-STRICT** (sample drops run through each file, 2026-12-21). In the campaign it shows the same gear and currency as the softer ones, including blue swords for essences. It hides only trial keys under item level 45. `4-VERY-STRICT` and up hide blue swords, small gold piles and later low currency.
 - **From area level 65**, every version except `0-SOFT` hides ordinary blue gear. Look again then if RF is still hunting blue swords.
 
