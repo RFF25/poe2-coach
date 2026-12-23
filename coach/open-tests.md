@@ -39,7 +39,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - What the passive tooltip leaves out: it doesn't list every skill a node affects. Compare gem tooltip damage between sets instead.
 
 ## Questions for RF
-- Is there a Merchant's Tab under Manage Shop at Ange? If not, any old Premium tab or leftover points? (`selling.md`)
+- Do RF's three old Premium tabs show under Eligible Premium Tabs on the upgrade page? (`selling.md`)
 - What should go in Mortar Cannon's skill slot, now that the shield is in set 3?
 - Heavy Swing, then Heft, on Sword Slash: yes or no?
 - Has the Spires of Deshar shrine been claimed?

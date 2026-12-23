@@ -53,10 +53,23 @@ Everything else gets disenchanted. The buyer also pays gold, sometimes thousands
 - **Exact clicks aren't confirmed.** A price box should open when the item goes in; to change a price, right-click the item **[G]**. Correct this once RF has done it.
 - **Shift+Alt+click** came in 0.5.0. Two December guides say it still works in 1.0, two say unconfirmed. It doesn't work in maps. Backup: press `/` for the market and type the name.
 
-## What the tab costs
+## Getting the tab: convert an old one, free
+RF has three old tabs that look Premium (screenshot, 2026-12-23): `trade`, and two named `~price 1 exalted`. Not confirmed as eligible yet.
+
+1. Sign in on pathofexile.com (the shared site, not pathofexile2.com) and open the account page.
+2. In the links on the right, under Refund Mtx, open **Merchant's Tab Upgrade**. The same page: `pathofexile2.com/support/merchants-tabs`.
+3. Under Eligible Premium Tabs, press Upgrade to a Merchant's Tab on **one** row. Rows show purchase dates.
+4. Use it through Ange, Manage Shop. It can't be opened from the stash.
+
+- **Still open:** a player converted theirs on 2026-12-13 **[C]**. Game8 says the offer expired, but that page is from December 2025.
+- **Eligible:** Premium tabs bought before 2025-08-29, and extra tabs upgraded to Premium before then. **Not eligible:** the account's first four tabs even if upgraded, Quad tabs, and special tabs such as Currency.
+- **Permanent, and in PoE1 too.** Items inside stay in a remove-only tab, so empty it first. Convert one; keep the rest.
+- **A tab named `~price 1 exalted` prices everything in it at 1 exalted** if it is set to public, for buyers who whisper. Keep good items out of those two, or turn public off.
+
+## What a new tab costs
 - **40 points**, or 200 for six. One is enough. Points are 10 to the dollar and the smallest PC pack is 50 points for $5. Steam's own pack prices weren't checked.
 - **It may cost RF nothing:**
-  - A Premium tab bought before 2025-08-29 converts for free in the account settings on pathofexile2.com. Quad tabs don't.
+  - An old Premium tab converts for free, as above.
   - The $30 early access pack came with 300 points. RF's game log starts 2024-12-07, so some may be left. Check the balance in the shop.
 - **Sales:** 30 points in the launch sale, which ended 2026-12-15. No next sale is announced. They have come about every three weeks.
 - RF decides on real money. Don't push it.
@@ -67,7 +80,7 @@ Everything else gets disenchanted. The buyer also pays gold, sometimes thousands
 - A public Premium tab also lists items, but buyers whisper and meet in person. RF doesn't want that.
 
 ## Not known yet
-- Whether RF owns a Merchant's Tab, an old Premium tab or leftover points. Ange, Manage Shop shows it.
+- Whether RF's three old tabs show as eligible on the upgrade page.
 - The log shows RF in a Shoreline Hideout on 2026-12-23, the one that quest unlocks, so Ange is probably ready.
 - Whether 5 then 2 sells. Adjust after the first week.
 
@@ -76,6 +89,7 @@ Everything else gets disenchanted. The buyer also pays gold, sometimes thousands
 - Mythras trading guide, 2026-12-17: `gamertagmythras.com/blog/path-of-exile-2/path-of-exile-2-trading-guide`. Checked against the 1.0 notes; prices, sale, Ange's quest.
 - VGTimes, 2026-12-13, `vgtimes.com/guides/177726-...`: free conversion, remembered price. Outputlag, 2026-12-11: gold examples.
 - Price checks and signs: CFNBoost, 2026-12-23; games.gg, 2026-12-18. Amulet rule and 10 minutes: unstoppablepoe.com, 2026-11-28.
+- Converting a tab: `note.com/bluepg/n/n73d9ffae51be`, 2026-12-13, by a player who did it that day. Rules also on `poedb.tw/us/Merchants_Tab`, a copy of GGG's FAQ.
 - Point packs: kami-labs.fr, 2026-12-10. Early access points: `pathofexile.com/purchase` and the Epic store, by search summary.
 - Disenchanting: poe2wiki Vendor and Regal Shard pages, by search summary (the site blocks the coach).
 - Orb prices: poe.ninja currency page, 2026-12-23.
