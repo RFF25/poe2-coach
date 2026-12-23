@@ -148,7 +148,7 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 **Raise Shield's supports** (PoB data, 2026-12-21). Blocking too much damage while it's raised can Heavy Stun RF, which is the way the button fails.
 1. **Steadfast II** (tier 3): 50% more Stun Threshold and double the Ailment Threshold while holding it. Steadfast I (tier 1) has only the stun part.
 2. **Mobility** (tier 3): cuts the 50% walking slow while holding it to about 37%, so RF can walk out behind the shield.
-- Cheap uncut supports do; don't spend the level 4s. Vanguard (Guard when the bash stuns) and damage supports don't fit a button RF only holds.
+- Cheap uncut supports do; this button isn't worth a level 4. Vanguard (Guard when the bash stuns) and damage supports don't fit a button RF only holds.
 
 **A different buff in set 3 only?** RF asked whether Time of Need should replace a buff just for the shield (2026-12-21). No.
 - It heals once every 8.9 seconds, and the shield is up for about 2, so it would usually miss. Nothing found says it heals on the swap.
@@ -186,7 +186,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
    - **Deadly Herald on Herald of Thunder** (tier 3, green, 20 Spirit): +1% pack damage.
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
-   - Fourth sockets are worth more. RF has four Greater Jeweller's Orbs (2026-12-22). In order (level 55 save, sim; the blue Kopis doesn't change it):
+   - Fourth sockets are worth more. In order (level 55 save, sim; the blue Kopis doesn't change it):
      1. **Charged Slash:** Elemental Focus (tier 3, blue), +11% pack damage.
      2. **Blade Conduit:** Close Combat II (tier 5, green), +2% boss, +6% pack; Close Combat I (tier 3), +1% / +4%. Mana 92 to 110.
      3. **Bloodied Blade:** Heft (tier 5, red), +4% boss; Close Combat I, +2%. Mana 42 to 50.
@@ -196,10 +196,10 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: about +5% in the seconds after a parry, by hand.
 6. **What level 4 uncut supports are for** (RF asked, 2026-12-23; level 57 save of 2026-12-22 13:40, sim unless marked). They also cut every lower tier.
    - **Bloodied Blade's fourth socket: Efficiency II is in** (RF, 2026-12-23), in place of Retaliate II. See "Mana" below.
-   - **Retaliate II** (red): keep the gem for Sword Slash's fourth socket at level 64. "40% more attack damage while you have Stun buildup" (tooltip, RF): all or nothing, any amount counts. RF gets it from the parry; it starts to drain 2 seconds later (PoB data).
+   - **Retaliate II** (red): for Sword Slash's fourth socket at level 64. "40% more attack damage while you have Stun buildup" (tooltip, RF): all or nothing, any amount counts. RF gets it from the parry; it starts to drain 2 seconds later (PoB data).
      - Bloodied Blade lands about 0.8 seconds after the parry, or 1.7 with Intimidate first, so it always gets the bonus: +2% boss, no support removed, mana 50 to 58. The other choices there are the same size (Chaos Attunement +2.3%, Close Combat I +2%), but this one is also the gem level 64 needs.
      - **Not in Close Combat I's socket on Sword Slash.** The coach first said +16%. Counting time, only one or two Sword Slashes fit in each parry's window: +3 to 6% boss, or 9% worse if the first one misses it. With Intimidate first, that one lands at about 2.3 seconds, when the bar is already draining. **Test 22** settles it. Next unlock can't see any of this.
-   - **Keep one for Vitality II.** With Igniferis on and Vitality I and Cannibalism I out, it needs 38 more Spirit, so Act 5's 40 covers it: about 40 life a second. Put it in one of Warmth's three open sockets (RF).
+   - **Vitality II, once Act 5's Spirit is in.** With Igniferis on and Vitality I and Cannibalism I out, it needs 38 more Spirit, so Act 5's 40 covers it: about 40 life a second. Put it in one of Warmth's three open sockets (RF).
      - Warmth itself costs no Spirit (RF), but a Spirit support still costs its own: Blood of the Arena has no Spirit cost either, and it refused Vitality until RF freed some. Only Spirit supports fit Warmth (PoB data), so its sockets wait for Act 5.
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
    - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I, now a must with the helmet swap, see Gear (5 Rage a hit instead of 3: under 1%, because Rage is already near full, or 2 to 9% in packs if it drains between them, test 27).
@@ -249,9 +249,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - Healing numbers are from gem data and by hand. The sim can't score them.
 - If the amulet or Blood Hide goes, so does the Spirit for this.
 
-**Untested idea for clear:** Eviscerate (tier 11). RF has spare level 11 uncut skill gems, so trying it is cheap.
-
-**Spare supports RF owned on 2026-12-20:** Brutality I ×2, Charge Profusion ×2, Infernal Empowerment, Life Leech I, Sharpened Blades, Vampirism. Ask before counting on them.
+**Untested idea for clear:** Eviscerate (tier 11).
 
 ## Gems: rules
 - The same support can go on several skills. Two versions of one support (Elemental Armament I and II) can't share a skill.
@@ -338,7 +336,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Belt and amulet both hold up Strength** (level 53, 2026-12-21). RF has 125 and needs 85. Invasion Snare gives 21 and Viper Idol 32, so either can go but not both, unless the new pair brings at least 13. `trade.py` checks one slot at a time and can't see this.
 
 ### Runes
-- **In place now:** Lesser Iron in the Kopis, Storm in Blood Beak. RF's only greater rune so far, a Greater Storm, is in Viper Needle and can't be taken out. All are fine until a Tempered or Greater Tempered turns up.
+- **In place now:** Lesser Iron in the Kopis, Storm in Blood Beak. The Greater Storm in Viper Needle can't be taken out. All are fine until a Tempered or Greater Tempered turns up.
 - **Greater runes: Greater Tempered first, in both swords** (adds 9 to 12 physical damage). Sim, live save of 2026-12-21, against Storm in Blood Beak and Lesser Iron in Viper Needle. The Balanced tree gives the same order.
 
   | Rune | In Blood Beak: boss / clear | In Viper Needle: boss / clear |

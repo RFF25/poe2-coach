@@ -30,7 +30,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 - **Judge every choice by the finished build, not by today's gear** (RF, 2026-12-23). Never spend passives or lasting gems to patch a leveling item that will be replaced. Ask what is strongest for the whole character, then use gear to fill the gap.
 - **RF is better than the tool at comparing gear.** Spend effort on skills, passives, sequences and combination maths, which can't be done in your head and which the game has no combat log for. RF still asks gear questions, and those deserve real answers.
 - RF catches real errors by asking "why". Check the mechanism again before defending a number.
-- RF has plenty of leftover level 11 uncut skill gems (2026-12-21), so skill gems aren't the constraint. **Skill slots are full** (RF, 2026-12-21), so a new skill has to replace one. Mortar Cannon is the one to replace: it does nothing without the crossbow. Rare supports, sockets, Spirit and attributes are also tight.
+- **Skill slots are full, and they are the constraint, not skill gems** (RF, 2026-12-21), so a new skill has to replace one. Mortar Cannon is the one to replace: it does nothing without the crossbow. Sockets, Spirit and attributes are also tight.
 - RF isn't following a guide (2026-12-19). The two other builds in the BuildPlanner folder are references.
 
 ## Finding gear and trading (RF, 2026-12-21)

@@ -46,6 +46,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - When something is decided or dropped, add a dated line with the reason to `coach/decisions.md`.
 - When RF runs a test, move it from `coach/open-tests.md` to `coach/decisions.md` and fix every doc that relied on the old answer.
 - Give sim numbers with the save level and date.
+- **Never write down what RF is holding** (RF, 2026-12-23): uncut gems, orbs, currency, runes, spare supports. It changes constantly, so a note is wrong within hours. Use it for the answer at hand, then drop it. Write what a thing is best used for and in what order, never how many RF has. This covers every doc and memory. When an answer depends on it, say what it needs, or ask.
 
 ## The scripts
 - `now.py` is the readout. It reads the live save and, through `gamelog.py`, the game's own log.
