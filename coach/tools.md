@@ -43,7 +43,7 @@ python trade.py                  rank every slot by what a fair buy would add
 python trade.py boots --max 1    one link, up to 1 exalted or the same value in other currencies
 python trade.py boots --max 1 --speed 25 --rare   boots with at least 25% movement speed, yellow only
 python trade.py boots --max 1 --speed 30 --rare --level 52   shop ahead for a level RF hasn't reached; doesn't count as a gear check
-python trade.py belt --max 1 --need "life regeneration=23" "maximum life=80" "resistance=15"   RF's own must-haves, no score
+python trade.py belt --max 1 --need "life regeneration=23" "maximum life=80" "cold resistance|lightning resistance=15"   RF's own must-haves, no score
 python trade.py --max 1          the ranking with a link for every slot
 ```
 Run `now.py --fresh` first if gear changed. All ten slots take about 20 seconds. Give RF one link, not ten, and only when the gain is worth stopping for. **Belts, rings and amulets ask for two mods, not a score:** the best mod plus any one of the next best. Three scored belt searches came back empty (2026-12-22 and 23); the simple one found 6,127 and RF bought from it (2026-12-23). The cause is unknown. Scored sword searches do work. With thousands of results, raise `--aim`. The simple search doesn't compare with the worn item, so have RF paste a find that isn't nearly free. If any other search comes back empty, add `--simple`. RF confirmed the links on 2026-12-21. The site shows Equipment Filters, Requirements and Trade Filters folded and unticked, but they do apply: a sword search gave 39 results, 40 with the groups ticked by hand, and about 5,700 with them off. Tell RF not to untick them.

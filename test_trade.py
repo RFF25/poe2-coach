@@ -73,6 +73,7 @@ class Links(unittest.TestCase):
         life, either = trade.query(dict(ROW, mods=mods, must=[]), 1, needs=['maximum life=80', 'resistance=15'])['stats']
         self.assertEqual(life['filters'], [{'id': 'explicit.stat_1', 'value': {'min': 80}}])
         self.assertEqual((either['value'], [f['id'] for f in either['filters']]), ({'min': 1}, ['explicit.stat_2', 'explicit.stat_3']))
+        self.assertEqual(len(trade.insist(mods, ['maximum life|cold=15'])[0]['filters']), 2)
         with self.assertRaises(ValueError):
             trade.insist(mods, ['mana=10'])
 

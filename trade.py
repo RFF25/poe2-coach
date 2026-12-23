@@ -8,7 +8,7 @@
   python trade.py boots --max 1 --speed 30 --level 52  shop ahead: what RF can wear at that level
   python trade.py boots --max 5 --aim 0.9   ask for more when a search finds hundreds
   python trade.py belt --max 2            belts, rings and amulets ask for two mods instead of a score
-  python trade.py belt --max 1 --need "life regeneration=23" "maximum life=80" "resistance=15"
+  python trade.py belt --max 1 --need "life regeneration=23" "maximum life=80" "cold resistance|lightning resistance=15"
                                             RF's own must-haves, no score. A word that fits several mods means any one of them
 
 Nothing here contacts the trade site. The whole search is packed into the link, the way Path of Building does it,
@@ -93,11 +93,12 @@ def plain(mods, aim=.5):
     return [{'type': 'and', 'filters': [ask(best)]}, *([{'type': 'count', 'value': {'min': 1}, 'filters': rest}] if rest else [])]
 
 def insist(mods, needs):
-    """Must-haves RF picked: 'maximum life=80'. A word that fits several mods, such as 'resistance=15', means any one of them."""
+    """Must-haves RF picked: 'maximum life=80'. A word that fits several mods, such as 'resistance=15', means any one of them.
+    So does a bar: 'cold|lightning=15'."""
     groups = []
     for need in needs:
         text, _, least = need.rpartition('=')
-        ids = [m['id'] for m in mods if m['id'].startswith('explicit') and text and text.lower() in m['template']]
+        ids = [m['id'] for m in mods if m['id'].startswith('explicit') and text and any(t in m['template'] for t in text.lower().split('|'))]
         if not ids or not least.isdigit():
             raise ValueError(f"'{need}' fits no useful mod here. Write it like 'maximum life=80'.")
         groups.append({'type': 'count', 'value': {'min': 1}, 'filters': [{'id': i, 'value': {'min': int(least)}} for i in ids]})
