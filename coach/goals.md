@@ -56,5 +56,6 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 
 ## Currency (RF, 2026-12-23)
 - **Sell Regals by default.** RF doesn't want to work out whether finishing an item with exalts pays. Cheap crafting is for selling, not for RF's own gear.
+- **Spare yellows and uniques:** RF wants some return for almost no effort, not the best price (2026-12-23). `selling.md`.
 - **One narrow craft-to-sell target at a time,** using a transmutation, an augmentation and a Regal, with at most one exalt, and only for a lopsided payout. The current target is in `tools.md`, Craft to sell.
 - Said on a call: keep Divines for gear at level 80 and up, spend exalts on leveling gear because they lose value, and measure value in Divines.

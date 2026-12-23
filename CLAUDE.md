@@ -18,6 +18,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 | `coach/endgame-plan.md` | The path to level 90 by milestone, and why. Its data is `endgame-plan.json` | "What next" and passive questions |
 | `coach/open-tests.md` | What nobody has checked in game, questions for RF, and the next plan revision | Before relying on an "unverified" claim |
 | `coach/decisions.md` | Dated decisions with reasons, and rejected ideas | Before proposing something new or reopening something old |
+| `coach/selling.md` | The low-effort routine for selling spare yellows and uniques | When RF asks about selling |
 | `coach/tools.md` | Scoring a change, writing the in-game build file, and what the sim can't see | Before running the sim |
 | `coach/archive/` | Old research into meta builds, partly superseded | Only when looking for ideas to borrow |
 
