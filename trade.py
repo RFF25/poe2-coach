@@ -84,9 +84,11 @@ def query(row, price, currency=None, aim=.5, rare=False):
     cost = {'max': int(price) if price == int(price) else price}
     if currency:
         cost['option'] = currency
+    # Belts, rings and amulets never need attributes. Both belt searches that asked for a limit came back empty.
+    wear = {} if row['category'].startswith('accessory') else row['wear']
     filters = {
         'type_filters': {'filters': {'category': {'option': row['category']}}},
-        'req_filters': {'filters': {'lvl': {'max': row['level']}, **{k: {'max': v} for k, v in row['wear'].items()}}},
+        'req_filters': {'filters': {'lvl': {'max': row['level']}, **{k: {'max': v} for k, v in wear.items()}}},
         'trade_filters': {'filters': {'price': cost}},
     }
     if rare:

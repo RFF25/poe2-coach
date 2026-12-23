@@ -38,6 +38,8 @@ class Links(unittest.TestCase):
         self.assertEqual(filters['req_filters']['filters']['int'], {'max': 27})
         self.assertEqual(trade.query(ROW, 5, aim=1)['stats'][0]['value'], {'min': 30})
         self.assertNotIn('equipment_filters', filters)
+        belt = trade.query(dict(ROW, category='accessory.belt'), 5)['filters']['req_filters']['filters']
+        self.assertEqual(belt, {'lvl': {'max': 47}})  # belts have no attribute requirements to limit
         self.assertTrue(all(g['disabled'] is False for g in filters.values()))
         self.assertEqual(trade.query(ROW, 1, 'divine')['filters']['trade_filters']['filters']['price'], {'max': 1, 'option': 'divine'})
         sword = trade.query(dict(ROW, physical=61.6), 5)
