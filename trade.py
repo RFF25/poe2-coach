@@ -150,6 +150,10 @@ def reason(row):
     heals = f", counting {fair['heal']:+.0f} life a second," if abs(fair.get('heal', 0)) >= 1 else ''
     text = (f"{row['slot']}: replace {row['worn']}. A fair rare is about {fair['damage']:+.0f}% boss damage and "
             f"{fair['safe']:+.0f}% survivability{heals} ({', '.join(fair['lines'])}).")
+    if row.get('switch'):
+        name = {'Str': 'Strength', 'Dex': 'Dexterity'}
+        text += ' First switch {} attribute passive{} from {} to {}.'.format(
+            row['switch']['count'], 's' if row['switch']['count'] > 1 else '', name[row['switch']['from']], name[row['switch']['to']])
     if row['must']:
         text += ' Must have ' + ' and '.join(m['text'].replace('#', str(m['min'])).replace(' to ', ' ') for m in row['must']) + '.'
     return text + (' Not worth a trip.' if gain(row) < SMALL else '')
@@ -188,7 +192,7 @@ def main(args=None):
         root.find('Build').set('level', str(got.level))
         raw = ET.tostring(root, encoding='utf-8')
         print(f'Shopping ahead for level {got.level}.')
-    raw = whatif.configure(raw, None, 'boss')
+    raw = whatif.configure(raw, None, 'boss', now.penalty(now.events(name)))
     with ThreadPoolExecutor(4) as pool:
         rows = list(pool.map(lambda s: score(raw, s), [slot] if slot else SLOTS))
     rows = [faster(row, got.speed) for row in rows]

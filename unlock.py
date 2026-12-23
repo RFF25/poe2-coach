@@ -7,6 +7,7 @@ One run takes under a minute at low priority. The answer is kept until the save 
 """
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -15,6 +16,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'plan_search')]
 import engine
 import headless_sync
 import profiles
+import now
 import settings
 import whatif
 
@@ -28,10 +30,10 @@ SHORTER = {'Concentrated Area'}  # Halves the skill's reach, which the boss figh
 # What the engine can't score, so these are picked by hand and shown first. The reasons are in coach/build.md, Gems and Mana.
 # Each one shows until it's socketed, while the support it replaces is still there.
 HAND = (
+    dict(skill='Bloodied Blade', name='Rage II', tier=4, out='Rage I', gain='Keeps your Rage full without Wings of Caelyn',
+         why='A permanent piece of the level 90 build. Put it in, then swap the helmet for a proper yellow one.'),
     dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',
          why='A test. Shocking an enemy with Blade Conduit adds lightning damage for 5 seconds. Watch how often its buff icon appears in packs.'),
-    dict(skill='Bloodied Blade', name='Efficiency II', tier=4, out='Retaliate II', gain='40% less mana',
-         why='Only if packs run you dry. Keep Retaliate II for Sword Slash at level 64.'),
 )
 COLORS = ('Strength', 'Dexterity', 'Intelligence')
 
@@ -39,16 +41,26 @@ def worth(v, life):
     """One number to rank by: boss damage, pack damage and survival count the same."""
     return v['boss'] + v['pack'] + v['regen'] * SCRAP / life - (TIE if v['name'] in SHORTER else 0)
 
+def switch(v, report):
+    """RF moves attribute passives between Strength and Dexterity freely, 5 points each. What to move first, in words."""
+    spare = [have - need for need, have in zip(v['need'], report['have'])]
+    for to, other in ((0, 1), (1, 0)):
+        count = math.ceil(-spare[to] / 5)
+        if spare[to] < 0 and spare[other] >= 5 * count:
+            return to, f"switch {count} attribute passive{'s' if count > 1 else ''} from {COLORS[other]} to {COLORS[to]}"
+    return None, ''
+
 def lacks(v, report):
     """What stops RF using it today, in words."""
-    short = [f'{need - have:.0f} more {name}' for need, have, name in zip(v['need'], report['have'], COLORS) if need > have]
+    covered = switch(v, report)[0]
+    short = [f'{need - have:.0f} more {name}' for i, (need, have, name) in enumerate(zip(v['need'], report['have'], COLORS)) if need > have and i != covered]
     if v['spirit'] < 0:
         short.append(f"{-v['spirit']:.0f} more Spirit")
     return ' and '.join(short)
 
 def best(rows, kind, report, count, least=LEAST):
     """The best pick for each skill, best skill first. Healing auras don't stack, so each support is suggested once."""
-    options = [dict(v, skill=r['name'], free=bool(r.get('weapon')), slot=len(r['supports']) + 1, shorter=v['name'] in SHORTER, lacks=lacks(v, report),
+    options = [dict(v, skill=r['name'], free=bool(r.get('weapon')), slot=len(r['supports']) + 1, shorter=v['name'] in SHORTER, lacks=lacks(v, report), first=switch(v, report)[1],
                     worth=worth(v, report['life'])) for r in rows for v in r[kind]]
     # Healing isn't a simulated gap, so the margin of error doesn't apply to it.
     options = [v for v in options if v['worth'] > (LEAST if v['regen'] else least)]
@@ -90,21 +102,22 @@ def shape(report):
         return best(rows, 'add', report, 3, WORTH)
     return dict(level=report['level'], unscored=report['unscored'], hand=by_hand(report['rows']), third=opened(3), fourth=opened(4), swap=swap)
 
-def measure(raw):
+def measure(raw, loss=None):
     level = int(whatif.checked(raw).find('Build').get('level'))
-    today = dict(level=level, enemy=level, penalty=-10 * (whatif.act_for(level) - 1), gem=None, planned=False, mods=[])
+    today = dict(level=level, enemy=level, penalty=-10 * (whatif.act_for(level) - 1) if loss is None else loss, gem=None, planned=False, mods=[])
     xml, taken = profiles.build(today, raw)
     return shape(engine.Engine(xml)._ask('SUPPORTS', taken, None, 0, None))
 
 def answer(raw):
-    key = hashlib.sha256(raw + b''.join((ROOT / f).read_bytes() for f in SOURCES)).hexdigest()
+    loss = now.penalty(now.events(settings.character() or headless_sync.live_planner.chosen()))
+    key = hashlib.sha256(str(loss).encode() + raw + b''.join((ROOT / f).read_bytes() for f in SOURCES)).hexdigest()
     try:
         kept = json.loads(KEPT.read_text(encoding='utf-8'))
         if kept['key'] == key:
             return kept['answer']
     except (OSError, ValueError, KeyError):
         pass
-    found = measure(raw)
+    found = measure(raw, loss)
     KEPT.write_text(json.dumps(dict(key=key, answer=found)), encoding='utf-8')
     return found
 
@@ -117,7 +130,8 @@ def lines(a):
         swap = f" in place of {v['out']}" if v.get('out') else ''
         mana = f" Mana {v['manaWas']:.0f} to {v['mana']:.0f}." if v.get('mana') and abs(v['mana'] - v['manaWas']) >= 1 else ''
         free = ' Opens by itself at level 64.' if v['free'] and not swap else ''
-        return f"{v['skill']}: {v['name']} (level {v['tier']} uncut support){swap}, {gains(v)}.{mana}{free}"
+        first = f" First {v['first']}." if v.get('first') else ''
+        return f"{v['skill']}: {v['name']} (level {v['tier']} uncut support){swap}, {gains(v)}.{mana}{free}{first}"
     if a['hand']:
         yield 'FIRST, BY HAND (the engine can\'t score these)'
     for h in a['hand']:

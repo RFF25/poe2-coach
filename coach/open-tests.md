@@ -25,12 +25,12 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 21 | Does Herald of Blood still explode with Venopuncture on? | The ring makes bleeding enemies shatter when killed. Clear a pack and watch for the blood explosions | Whether Venopuncture stays on for packs |
 | 22 | Does RF's stun bar last from the parry until the first Sword Slash lands? | No gem needed to check. Parry a boss, play the normal sequence, with and without Intimidate, and see whether the bar is still showing when Sword Slash hits. RF hasn't found the bar yet, and no source says where it is | Before level 64: whether Retaliate II or Close Combat II gets Sword Slash's fourth socket |
 | 24 | Does Efficiency II fix mana in packs? | Spam the pack loop without the mana flask | If yes, done. If no: Mana Leech for Rage I (`build.md`, Mana) |
-| 27 | How much Rage does RF have on reaching the next pack? | Look at the Rage number while clearing a map | Above 20: Rage per hit is a waste and only maximum Rage helps. Near 0: the 4 points at 55746 are worth 5 to 18% in packs (`build.md`, Passive rules) |
+| 27 | How much Rage does RF have on reaching the next pack? | Look at the Rage number while clearing a map, best after Rage II is in and the helmet is swapped | Above 20: fine. Near 0: look at the Rage passives again (`endgame-plan.md`) |
 | 25 | How often is Innervate up? | Put it on Blade Conduit in place of Close Combat I. Cast into packs and watch for its buff icon | Up most of the time: it stays, about +16% in packs. Rarely: Close Combat I goes back |
 | 26 | Does Ancestral Advantage boost Sword Slash? | Only with a spare level 3. Put it in Bloodied Blade in place of Brutality II. Parry, Bloodied Blade, Sword Slash, and see whether Sword Slash looks or hits bigger | About +7% boss if its bleed gets the boost too, about -3% if not |
 
 ## Numbers to look up in game
-- **Fire and lightning resistance on the character sheet, in Act 5.** RF read 69% cold at level 59 (2026-12-23). The save gives 64% with no campaign penalty and 24% with the -40% that guides expect in Act 5, so the penalty doesn't seem to be on. If lightning reads about 52 to 57, that confirms it, and `whatif.py`, `trade.py` and `unlock.py` should stop using -50% before endgame.
+- **Where RF's extra +5% to each element comes from.** Settled by RF's sheet on 2026-12-23: 29% cold and 17% lightning in Act 5, a -40% penalty plus 5%. Probably the three tests in Act 4's Halls of the Dead. `now.py` adds it by hand (`MISSED`). The 69% cold RF read earlier was a temporary buff.
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
 - Can a Greater Essence go on an item level 52 sword? One forum report says a greater essence worked on an act 2 item; one guide says item level caps it (2026-12-22).
@@ -51,7 +51,8 @@ Things the build leans on that nobody has checked in game, in order of how much 
 - A guide site (poe2duelist.com, 2026-12-18) also says Blood Stance counts as Ready Stance. That supports test 13 but doesn't replace it.
 - If test 13 fails, search again with Ready Stance off for Sword Slash. Flash Storm and Lightning Rod come back into play.
 - Look at set 3 again when better gear or a new idea comes up. The totem's two unrun tests (does it keep firing, and keep set 3's passives, after a swap) only matter if the crossbow comes back.
-- Weigh 7 or 8 points for Battle Trance (+14 maximum Rage) against M3 and M4 points, using test 27's answer (`build.md`, Passive rules).
+- Weigh Battle Trance (+14 maximum Rage for 7 points, or +8 as an amulet anoint for none) against M3 and M4 points, now that Rage II keeps Rage full (`build.md`, Passive rules).
+- Find Intelligence on gear, or drop a blue support: the plan still needs 30, and RF doesn't want passives on it.
 - Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500). First candidates: Efficiency II (40% less, one socket), and mana on the belt and gloves. No weapon runes (RF). `build.md`, Mana.
 - Re-run with better weapons at each milestone.
 

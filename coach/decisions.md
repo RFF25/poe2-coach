@@ -5,8 +5,11 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
+- **Judge choices by the finished build, never by today's gear** (RF). `goals.md`.
+- **Rage II goes in Bloodied Blade for good, and Wings of Caelyn can go.** The level 90 gem list had no Rage at all. No passives go on Rage: the coach's two-point idea was a patch for one helmet. `endgame-plan.md`, `build.md`, Gear.
+- **Strength and Dexterity count as one pool, and Intelligence passives are unwelcome** (RF). The gear search and Next unlock follow it. `goals.md`.
 - **Efficiency II is in Bloodied Blade** (RF), and flask mana no longer decides anything. Mana Leech only if packs still run RF dry. `build.md`, Mana.
-- **Damnation Shackle replaces Invasion Snare** (RF bought it for 3 Orbs of Transmutation): +15% toughness today, +24% at endgame (the coach first said 24.5% and 4% cold; RF's sheet said 69% cold), and its flask charges may fix mana on their own. So Mana Leech is off the Next unlock card and Efficiency II is only for if RF still runs dry. `build.md`, Gear and Mana.
+- **Damnation Shackle replaces Invasion Snare** (RF bought it for 3 Orbs of Transmutation): +28% toughness today, +24% at endgame, on RF's own sheet numbers (29% cold, 17% lightning), and its flask charges may fix mana on their own. So Mana Leech is off the Next unlock card and Efficiency II is only for if RF still runs dry. `build.md`, Gear and Mana.
 - **Mana never leads a gear choice** (RF, every slot). The mana belt search is dropped for one ranked on survivability, and `trade.py` no longer asks for "damage taken from mana before life". `goals.md`, trading.
 - **Close Combat II on Herald of Thunder: no** (RF, and a review agreed). Next unlock now drops third and fourth slot supports that add under 3%, measures the herald and Charged Slash's bolts at 3.5 metres, counts Bloodied Blade in packs, shows mana saved, and lists what the engine can't score first, picked by hand (`HAND` in `unlock.py`). Order: Efficiency II, then Mana Leech, on Bloodied Blade; Innervate on Blade Conduit as a test.
 - **RF sells Regals by default and crafts one thing to sell:** a Ruby with +2 to Maximum Rage, if the price check holds up. `goals.md`, Currency; `tools.md`, Craft to sell.
@@ -113,4 +116,4 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 | Conduit of the Stormy Seas (Lessons in War) | It throws one of your swords until you recall it, which breaks dual wield mid-fight | A respec is wanted for more lightning |
 | Sulphite Grenade in Mortar Cannon | No known way to get it in 1.0. [poe2k](https://poe2k.com/db/gems) lists it under "No known source", and PoB gives it no cut level and no item that grants it. The earlier "it has to be found" was a guess from that missing level | A patch or a player shows a real source |
 | Greentusk in the main hand | Would keep Parried up for several hits, roughly +30% before losing Blood Beak's stats. Expensive and never simmed | One drops, or the price falls |
-| Rage nodes before M2 | Rage already sits near full; +14 maximum is about 1.2% a point against M2's 2.6% (RF asked, 2026-12-23) | The next plan revision, or test 27 shows Rage draining between packs |
+| Rage nodes before M2 | Rage already sits near full; +14 maximum is about 1.2% a point against M2's 2.6% (RF asked, 2026-12-23) | Rage II's socket is needed for something else, or test 27 shows Rage draining between packs |

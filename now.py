@@ -123,6 +123,20 @@ def events(name, path=None, tail=TAIL):
             found.append((stamp, event[0], event[2], event[3]))
     return found
 
+# RF's sheet on 2026-12-23 read 29% cold and 17% lightning in Act 5: a -40% penalty, plus 5% on each element that GGG's data
+# doesn't list. Probably the three tests in Act 4's Halls of the Dead.
+MISSED = 5
+
+def penalty(log):
+    """What RF's resistances lose right now, from the furthest act in the game's log. None if the log names no act.
+    Areas don't say whose they are, so only those since this character's first level count: RF's older ones reached maps."""
+    born = next((e[0] for e in log if e[1] == 'level'), None)
+    areas = [gamelog.location(e[2]) for e in log if e[1] == 'area' and born and e[0] >= born]
+    if any(a['code'].startswith('Map') for a in areas):
+        return MISSED - 60
+    acts = [a['act'] for a in areas if a['act']]
+    return MISSED - 10 * (max(acts) - 1) if acts else None
+
 def refresh(live, wait=45):
     """Get a new save. The 15-minute watcher holds the login while it runs, so ask it instead of competing."""
     before = live.stat().st_mtime if live.exists() else 0
@@ -169,12 +183,14 @@ def report(root, saved, log, plan, names, full=False, now=None, checked=None):
             ('took ' if kind == 'passive' else 'refunded ') + detail.partition('|')[2]
         out.append(f'  {t:%H:%M} {text}')
 
-    # The save always carries the endgame -60%. RF's sheet read 69% cold where the save said 4%, so never quote these as today's.
-    bare = [f"{e.lower()} {min(75, int(float(get(e + 'Resist')) + 60))}" for e in ('Fire', 'Cold', 'Lightning') if get(e + 'Resist')]
+    # The save always carries the endgame -60%, so never quote its numbers as today's.
+    elements = ('Fire', 'Cold', 'Lightning')
+    at = lambda loss: '  '.join(f"{e.lower()} {min(75, get(e + 'Resist') + 60 + loss)}" for e in elements)
+    today = penalty(log)
     out += ['', 'STATS (PoB)',
             f"  Life {get('Life')}  Mana {get('Mana')}  Armour {get('Armour')}  Evasion {get('Evasion')}  ES {get('EnergyShield')}",
-            f"  Resistances with no campaign penalty: {'  '.join(bare)}. Closest to RF's sheet; ask RF if it matters",
-            f"  Resistances at endgame, -60%: fire {get('FireResist')}  cold {get('ColdResist')}  lightning {get('LightningResist')}  chaos {get('ChaosResist')}",
+            *([f"  Resistances today: {at(today)}  chaos {get('ChaosResist')}"] if today is not None else []),
+            f"  Resistances at endgame: {at(MISSED - 60)}  chaos {get('ChaosResist')}",
             f"  Spirit {get('Spirit')}, {get('SpiritUnreserved')} free"]
     needs = [(a, get(a), get('Req' + a)) for a in ('Str', 'Dex', 'Int')]
     out.append('  ' + '  '.join(f"{a} {have} (needs {need}{', SHORT' if have < need else ''})" for a, have, need in needs))

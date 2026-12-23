@@ -27,6 +27,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 - **Coaching is live.** RF plays while talking, often by voice. Answer the question first, in a line or two RF can act on mid-game, and keep the workings for when RF asks.
 - **One whole plan, revised as we learn** (2026-12-21). RF asked for the entire build with full paths for every set, not a step at a time.
 - Goal-level guidance and full paths beat a list of similarly named small nodes.
+- **Judge every choice by the finished build, not by today's gear** (RF, 2026-12-23). Never spend passives or lasting gems to patch a leveling item that will be replaced. Ask what is strongest for the whole character, then use gear to fill the gap.
 - **RF is better than the tool at comparing gear.** Spend effort on skills, passives, sequences and combination maths, which can't be done in your head and which the game has no combat log for. RF still asks gear questions, and those deserve real answers.
 - RF catches real errors by asking "why". Check the mechanism again before defending a number.
 - RF has plenty of leftover level 11 uncut skill gems (2026-12-21), so skill gems aren't the constraint. **Skill slots are full** (RF, 2026-12-21), so a new skill has to replace one. Mortar Cannon is the one to replace: it does nothing without the crossbow. Rare supports, sockets, Spirit and attributes are also tight.
@@ -37,6 +38,7 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 - **Boots: movement speed is the one hard requirement** (RF, 2026-12-21). Never suggest slower boots. RF asked for a yellow pair above the worn 20%; link sent for 25% or more, up to 1 exalted, nothing bought yet. Look again at level 52, when 30% can be worn.
 - **Mana never leads a gear choice** (RF, 2026-12-23, for every slot). RF doesn't want worse gear, or a lower-value mod over a more important one, to fix mana. The weapon runes were that mistake, and so was a belt search that required mana. Rank gear by damage and survivability; mana on it is a bonus. Fix mana with support gems first, and accept being a bit short while leveling.
 - **Regeneration comes before life on gear** while Igniferis is worn (RF, 2026-12-23), because it counts double. It still needs some life beside it.
+- **Strength and Dexterity are one pool** (RF, 2026-12-23). RF swaps attribute passives between them easily, so only the total matters. **Intelligence is the one RF doesn't like spending passives on.** `trade.py` and `unlock.py` follow this: Dexterity or Intelligence on gear counts like Strength, because it frees a passive.
 - **Instant buyout only** (RF, 2026-12-21). Never suggest whispering a seller or trading in person. `trade.py` links already filter for it (`securable`); keep it in any link built by hand.
 - **The coach:** notices when a slot is holding the build back, decides exactly what to look for, sets a price ceiling, and hands over one ready search. Only bring it up when the gain is worth stopping for.
 - The tool for this is `trade.py`; see `tools.md`.

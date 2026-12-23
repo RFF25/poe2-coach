@@ -17,6 +17,7 @@ const NextUnlock=(()=>{
     if(Math.abs(v.mana-v.manaWas)>=1)out.push('mana cost '+Math.round(v.manaWas)+' to '+Math.round(v.mana));
     if(v.free&&!v.out)out.push('opens by itself at level 64');
     if(v.shorter)out.push('half the reach');
+    if(v.first)out.push('first '+v.first);
     return out.join(' · ');
   }
   function row(v){

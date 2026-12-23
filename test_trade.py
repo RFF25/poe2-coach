@@ -145,9 +145,9 @@ class Engine(unittest.TestCase):
                 slot.set('itemId', '999')
             return whatif.configure(trade.ET.tostring(root), None, 'boss')
         raw = whatif.configure(LIVE.read_bytes(), None, 'boss')
-        jobs = ((raw, 'Weapon 1'), (raw, 'Belt'), (wearing(), 'Belt'), (wearing('Life Recovery from Regeneration is not applied'), 'Belt'))
-        with ThreadPoolExecutor(4) as pool:
-            cls.sword, cls.belt, cls.plain, cls.igniferis = pool.map(lambda job: trade.score(*job), jobs)
+        jobs = ((raw, 'Helmet'), (raw, 'Ring 1'), (raw, 'Weapon 1'), (raw, 'Belt'), (wearing(), 'Belt'), (wearing('Life Recovery from Regeneration is not applied'), 'Belt'))
+        with ThreadPoolExecutor(6) as pool:
+            cls.helmet, cls.ring, cls.sword, cls.belt, cls.plain, cls.igniferis = pool.map(lambda job: trade.score(*job), jobs)
 
     def test_weights_are_usable(self):
         for row in (self.sword, self.belt):
@@ -161,6 +161,11 @@ class Engine(unittest.TestCase):
         found = {m['template']: m for m in self.belt['mods'] if m['id'].startswith('explicit')}
         self.assertGreater(found['# to maximum life']['safe'], 0)
         self.assertEqual(found['# to maximum life']['damage'], 0)
+
+    def test_strength_and_dexterity_are_one_pool(self):
+        found = {m['template']: m for m in self.ring['mods'] if m['id'].startswith('explicit')}
+        self.assertAlmostEqual(found['# to dexterity']['weight'], found['# to strength']['weight'], delta=.01)
+        self.assertFalse([m for m in self.helmet['must'] if m['text'] in ('# to strength', '# to dexterity')])
 
     def test_igniferis_doubles_regeneration(self):
         once, twice = ({m['template']: m for m in row['mods']}['# life regeneration per second'] for row in (self.plain, self.igniferis))

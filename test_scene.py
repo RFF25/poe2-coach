@@ -32,6 +32,9 @@ class EnemyTests(unittest.TestCase):
             with self.assertRaises(HTTPException):
                 whatif.configure(bad, None, 'boss')
 
+    def test_a_known_penalty_beats_the_act(self):
+        self.assertEqual(inputs(whatif.configure(SAVE, dict(level=20, act=2), 'boss', -35), 2)['resistancePenalty'], '-35')
+
     def test_acts(self):
         self.assertEqual([whatif.act_for(n) for n in (1,15,16,32,33,45,46,53,54,58,62,80)],
                          [1,1,2,2,3,3,4,4,5,6,7,7])

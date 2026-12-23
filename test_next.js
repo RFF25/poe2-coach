@@ -7,6 +7,7 @@ assert.equal(N.gains(v),'+3% packs');
 assert.equal(N.gains({...v,boss:-.021,regen:8.9}),'−2% bosses, +3% packs, +9 life a second');
 assert.equal(N.notes({...v,out:'Rapid',mana:12.4}),'Level 4 uncut support · replaces Rapid · mana cost 10 to 12');
 assert.match(N.notes({...v,free:true,shorter:true}),/opens by itself at level 64.*half the reach/);
+assert.match(N.notes({...v,first:'switch 1 attribute passive from Strength to Dexterity'}),/first switch 1 attribute passive/);
 const a={level:50,saved:'2026-12-21T15:00:00',unscored:['Parry'],third:{picks:[v,{...v,skill:'Herald'}],blocked:{...v,lacks:'1 more Spirit'}},swap:none,fourth:none};
 const html=N.html(a);
 assert.match(html,/<h2>Heavy &lt;Swing&gt; on Dash<\/h2>/);

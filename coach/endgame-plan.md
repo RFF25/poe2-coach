@@ -80,7 +80,7 @@ Inspiring Leader gives +25% to all elemental resistances while War Banner stands
 - The whole Initiative group, and 38663, hangs on GLOBAL 2864.
 
 ## Attributes
-The eight attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 90 Strength, 75 Dexterity and 35 Intelligence. On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
+The eight attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 95 Strength, 75 Dexterity and 30 Intelligence. Strength and Dexterity are one pool (`goals.md`). On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
 
 ## Ascendancy: the last 4 points
 Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points, Manifold Master, with Conviction in set 1 and Ruin in set 2.
@@ -104,7 +104,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Skill | Bound to | Supports, in the order to add them | Gain |
 |---|---|---|---|
 | Sword Slash (weapon skill) | Weapon (set 1 use) | Brutality II, Heavy Swing, Heft, Retaliate II, Close Combat II | boss about +50% over the first plan's five, +22% if the stun buildup never lasts |
-| Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound | +69% |
+| Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Rage II, Open Wound | +69% with Chaos Attunement in Rage II's place |
 | Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
 | Blade Conduit | Unbound | Elemental Penetration, Cooldown Recovery II, Elemental Armament II, Lightning Attunement, Close Combat II | hit +57% |
 | Parry | Set 1 | Steadfast I, Brutality I (unchanged, not simmed) | |
@@ -119,7 +119,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
   - **At level 64 it's a tie with Close Combat II** in the same socket (+27%). Retaliate II goes first because RF wants it and it saves a level 5 uncut. With five sockets it's clearly ahead: about 18 to 21% over Chaos Attunement.
   - **If test 22 fails** (the stun bar is usually empty when the first Sword Slash after a parry lands): Brutality II, Heavy Swing, Heft, Close Combat II, then Chaos Attunement fifth.
   - Heavy Swing stays for good. In the boss fight sim at level 90 it's worth about 22% more than Chaos Attunement in the same socket. The first plan dropped it for Culling Strike II, which the fight sim scores at zero; a cull is worth about 5% of a boss's life.
-  - All the supports together need about 90 Strength, 75 Dexterity and 35 Intelligence (PoB's 80, 80 and 40, moved by hand for the new Sword Slash set). See "Attributes" below.
+  - All the supports together need about 95 Strength, 75 Dexterity and 30 Intelligence (PoB's 80, 80 and 40, moved by hand for the new Sword Slash set). See "Attributes" below.
   - Heft and Close Combat II are tier 5, so they need level 5 or higher uncut supports. Retaliate II is tier 4.
 - **Charged Slash:** Elemental Focus adds the most damage, but it stops the skill from inflicting elemental ailments. The readied version never shocks anyway, and Blade Conduit stays the Shock source. If reach matters more than damage, swap it for Chain I (hit −34%). Gem quality still adds +0.1 chains per 1%.
 - **Blade Conduit:** no Elemental Focus, because it's the Shock source for Herald of Thunder.
@@ -127,6 +127,8 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
   - Hourglass: it puts a long cooldown on the filler.
   - Ambrosia: PoB assumes full flasks.
   - Overabundance, Deliberation and Perfection: conditional.
+- **Rage II is in Bloodied Blade for good** (2026-12-23), in place of Chaos Attunement. The old list left the finished build with no Rage except Intimidate's, because it assumed today's Wings of Caelyn and Rage I. By hand it's about +22% boss and +19% packs, for 1% boss (sim). It also needs 5 less Intelligence.
+  - **The Rage passives don't add enough on top:** 2 to 4 points are worth about +3 to 4%, and the cheapest planned points to drop for them cost about the same (sim). Without a Rage support they would be worth 5 to 8% a point, so they're the fallback if that socket is ever needed.
 - **Open Wound** is in Bloodied Blade's fifth socket because it debuffs bleeding enemies (an earlier hand estimate was +5% over the 10 seconds after a parry). PoB doesn't model it.
 
 ## Jewels

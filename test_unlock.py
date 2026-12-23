@@ -60,10 +60,17 @@ class RankTests(unittest.TestCase):
     def test_hand_picks_show_until_they_are_done(self):
         def names(*supports, skill='Bloodied Blade'):
             return [h['name'] for h in unlock.by_hand([dict(name=skill, supports=list(supports))])]
-        self.assertEqual(names('Rage I', 'Retaliate II'), ['Efficiency II'])
-        self.assertEqual(names('Rage I', 'Efficiency II'), [])
+        self.assertEqual(names('Rage I', 'Efficiency II'), ['Rage II'])
+        self.assertEqual(names('Rage II', 'Efficiency II'), [])
         self.assertEqual(names('Close Combat I', skill='Blade Conduit'), ['Innervate'])
         self.assertEqual(names('Innervate', skill='Blade Conduit'), [])
+
+    def test_strength_and_dexterity_cover_each_other(self):
+        had = dict(have=[60, 48, 25])
+        short = dict(need=[50, 50, 25], spirit=0)
+        self.assertEqual(unlock.lacks(short, had), '')
+        self.assertEqual(unlock.switch(short, had)[1], 'switch 1 attribute passive from Strength to Dexterity')
+        self.assertEqual(unlock.lacks(dict(need=[58, 50, 30], spirit=0), had), '2 more Dexterity and 5 more Intelligence')
 
     @unittest.skipUnless(LIVE.exists() and (unlock.engine.POB / 'src').is_dir(), 'needs the local engine and save')
     def test_live_character(self):

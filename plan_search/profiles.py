@@ -24,7 +24,7 @@ PROFILES = {
 # The planned supports for the skills the search measures (coach/endgame-plan.md).
 SUPPORTS = {
     'Sword Slash': ['Brutality II', 'Heft', 'Close Combat II', 'Chaos Attunement', 'Culling Strike II'],
-    'Bloodied Blade': ['Brutality II', 'Heft', 'Close Combat II', 'Chaos Attunement', 'Open Wound'],
+    'Bloodied Blade': ['Brutality II', 'Heft', 'Close Combat II', 'Rage II', 'Open Wound'],
     'Charged Slash': ['Elemental Penetration', 'Lightning Attunement', 'Elemental Armament II', 'Elemental Focus', 'Volt'],
     'Blade Conduit': ['Elemental Penetration', 'Cooldown Recovery II', 'Elemental Armament II', 'Lightning Attunement', 'Close Combat II'],
 }

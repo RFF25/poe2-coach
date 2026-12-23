@@ -1142,10 +1142,10 @@
     "Metadata/Items/Gems/SupportGemBrutalityTwo",
     "Metadata/Items/Gem/SupportGemHeft",
     "Metadata/Items/Gems/SupportGemCloseCombatTwo",
-    "Metadata/Items/Gems/SupportGemChaosInfusion",
+    "Metadata/Items/Gems/SupportGemRageTwo",
     "Metadata/Items/Gems/SupportGemOpenWound"
    ],
-   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Chaos Attunement, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): now Brutality II, Heavy Swing, Close Combat I. At level 64 its fourth socket opens by itself: add Retaliate II, and swap Close Combat I for Heft. Fifth socket: Close Combat II. Until then Bloodied Blade's open socket holds Efficiency II, for mana. If your stun bar is usually empty when the first Sword Slash after a parry lands (test 22), use Close Combat II in the fourth and Chaos Attunement in the fifth instead.\nNot solved: with these supports at level 90 it costs about 154 of 500 mana."
+   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Rage II, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): now Brutality II, Heavy Swing, Close Combat I. At level 64 its fourth socket opens by itself: add Retaliate II, and swap Close Combat I for Heft. Fifth socket: Close Combat II. Until then Bloodied Blade's open socket holds Efficiency II, for mana. If your stun bar is usually empty when the first Sword Slash after a parry lands (test 22), use Close Combat II in the fourth and Chaos Attunement in the fifth instead.\nNot solved: with these supports at level 90 it costs about 154 of 500 mana."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemParrySword",

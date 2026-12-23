@@ -13,4 +13,4 @@ Chooses, orders and writes the passives in `coach/endgame-plan.json`. It uses th
 
 `balanced-order.json` is the order behind the current plan: `search.py --tough 0.4,1.0,1.5` and `--tough 0.6,0.75` on the 12:46 save of 2026-12-21, tree 0.75, then `assemble.py --first M1:35743,62237 M2:49618,23227,33216,56978 M3:4661` and `writeplan.py`. Set 3 was chosen by hand and by a separate healing search, and `writeplan.py` leaves it alone.
 
-What it can't see: mana, Intimidate's shockwaves, Spirit of Daresso, and the grenade totem. It assumes Blood Stance counts as Ready Stance.
+What it can't see: Rage (score that by hand, `build.md`), mana, Intimidate's shockwaves, Spirit of Daresso, and the grenade totem. It assumes Blood Stance counts as Ready Stance.

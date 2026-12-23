@@ -72,8 +72,8 @@ def checked(raw):
     except (ValueError,ET.ParseError):
         raise HTTPException(422,'Choose a saved Path of Building 2 XML file.')
 
-def configure(raw,scene,enemy):
-    """Set the enemy and campaign penalty on an in-memory copy. PoB defaults to an endgame boss."""
+def configure(raw,scene,enemy,penalty=None):
+    """Set the enemy and campaign penalty on an in-memory copy. PoB defaults to an endgame boss. penalty beats the act's own."""
     root=checked(raw)
     if enemy=='pob':
         return raw
@@ -98,7 +98,7 @@ def configure(raw,scene,enemy):
             chosen.remove(item)
     ET.SubElement(chosen,'Input',name='enemyIsBoss',string='Boss' if enemy=='boss' else 'None')
     ET.SubElement(chosen,'Input',name='enemyLevel',number=str(level))
-    ET.SubElement(chosen,'Input',name='resistancePenalty',number=str(-10*(act-1)))
+    ET.SubElement(chosen,'Input',name='resistancePenalty',number=str(-10*(act-1) if penalty is None else penalty))
     return ET.tostring(root,encoding='utf-8')
 
 @lru_cache(maxsize=24)
