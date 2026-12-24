@@ -7,15 +7,17 @@ RF wants some return for spare items with almost no effort, not the best price (
 ## The routine
 1. **Spare unique:** in town or hideout, hold Shift+Alt and click it. The game's own market opens on that item. Read the first five instant buyout prices.
 2. **Spare yellow:** keep it only if it has one of the signs below. Disenchant the rest.
-3. **Hideout, Ange, Manage Shop:** put the keepers in the Merchant's Tab at **5 exalted** each. The price box remembers the last price typed.
-4. **Next session:** take the money from Ange's Earnings tab. Drop whatever is left to **2 exalted**.
+3. **Hideout, Ange, Manage Shop:** put the keepers in the Merchant's Tab at the prices below. The price box remembers the last price typed, so list all the 1 exalted items together.
+4. **Next session:** take the money from Ange's Earnings tab. Drop anything above 1 exalted that hasn't sold.
 5. **The session after:** disenchant what still hasn't sold.
 
 ## Pricing
 There is no single price for a whole Merchant's Tab, so each item gets its own **[C]**. The remembered price makes a flat price nearly as quick.
 
 - **Several of the five prices close together** are the real price. Ignore one odd cheap one **[C]**.
-- Real price above 5 exalted: list at it or just under. Under 2: disenchant now. Otherwise 5, then 2, then out **[G]**.
+- **Leveling yellows (about level 45 to 60): 1 exalted each.** RF looked at the market on 2026-12-23: most go for well under 5, and some under 2. The first version of this page said 5 then 2, which was a guess and too high. Even 1 exalted is about ten times what disenchanting gives.
+- **A yellow with two or more signs:** look at what similar ones ask. If there's no time, 3 exalted, then 1 next session **[G]**.
+- **Uniques:** list at the real price or just under. Under 2: disenchant, because that is worth about 1.5.
 - Sold within minutes: it was too cheap. Start higher on the next one like it **[G]**.
 - Looks like 1 Divine or more: stop and ask the coach first.
 - **Never sell a unique for 1 exalted.** Disenchanted it gives a Chance Shard, and ten make an Orb of Chance. That is about 1.5 exalted per unique.
@@ -25,13 +27,13 @@ There is no single price for a whole Merchant's Tab, so each item gets its own *
 | Unique | 1 Chance Shard, 10 make an Orb of Chance (14.9 exalted) | about 1.5 exalted |
 | Yellow | 1 Regal Shard, or 2 with six modifiers; 10 make a Regal (0.91 exalted) | about 0.1 exalted |
 
-Sell the finished orbs on Ange's Currency Exchange. It needs no paid tab. 5 and 2 are today's numbers: exalts lose value, so keep the bottom price above a tenth of an Orb of Chance.
+Sell the finished orbs on Ange's Currency Exchange. It needs no paid tab. These are today's numbers, and exalts lose value. Keep a unique's bottom price above a tenth of an Orb of Chance.
 
 ## Uniques: the beam already sorts them
 From RF's loaded filter (NeverSink 1.0.1a). It goes by base type, so it is a hint, not a price.
 - **Red beam:** usually valuable. Always check.
 - **Blue or purple beam:** the base has both cheap and expensive uniques, or this one has something extra. Always check.
-- **Brown beam:** usually cheap. Check if there's time, or list at 5.
+- **Brown beam:** usually cheap. Check if there's time, or disenchant.
 - Beam forgotten: RF can say the item's name and base, and the coach looks it up in the filter file.
 
 ## Yellows: signs worth keeping
@@ -61,7 +63,7 @@ RF converted an old Premium tab for free on 2026-12-23. Two of the three old tab
 
 ## Not known yet
 - The log shows RF in a Shoreline Hideout on 2026-12-23, the one that quest unlocks, so Ange is probably ready.
-- Whether 5 then 2 sells. Adjust after the first week.
+- Whether leveling yellows sell at 1. Adjust after the first week.
 
 ## Sources
 - GGG, Asynchronous Trade FAQ, 2025-08-25: `pathofexile.com/forum/view-thread/3828185`. Tab price, conversion, buyer's gold, Earnings, cooldown. Old, but the guides below still agree.

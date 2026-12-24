@@ -5,7 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-23
-- **RF has a Merchant's Tab** (converted from an old Premium tab, free; two of three were eligible). The selling routine in `selling.md` can start.
+- **RF has a Merchant's Tab** (converted from an old Premium tab, free; two of three were eligible). The selling routine in `selling.md` can start. Leveling yellows list at 1 exalted, not 5: RF saw the market is lower.
 - **Blade Conduit is an occasional opener, so its level 90 supports changed** (RF asked for a bigger hit with a longer cooldown). No support makes that trade on it. Innervate and Deliberation replace Cooldown Recovery II and Close Combat II. `endgame-plan.md`, Gems.
 - **Blood Stance counts as Ready Stance** (test 13, RF asked). Settled from the game's own keyword text, which says Blood and Sand Stance count as it, not from play. The warning is off the Next passive card, and the Deadly Flourish group stays GLOBAL. If RF ever sees Charged Slash fail to spin from Blood Stance, reopen this. `endgame-plan.md`.
 - **RF bought both big pieces: the helmet Hypnotic Star and a Falchion for the off-hand.** Together about +34% boss, +40% clear and +28% toughness (sim, level 59, before Rage). `build.md`, Gear.
