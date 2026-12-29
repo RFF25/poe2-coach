@@ -181,7 +181,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - Why it wins: the loop uses one Sword Slash per Bloodied Blade, so a bigger hit beats a faster one. Earlier sims only searched low-tier supports and missed it.
    - Both stay for good. The full five are in `endgame-plan.md`, Gems.
    - RF hasn't said yes or no yet.
-3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
+3. **More bounces for Charged Slash:** see "More bounces" below. Chain I is one more bounce for 30% less damage after the first hit.
 4. Third sockets are worth little damage, because the four main attacks already have three. **Herald of Blood can stay at two supports:** nothing adds more than about 1% (level 58). The older list (level 49, `unlock.py`):
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
@@ -217,7 +217,15 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - Where it works (level 59 save with the new Falchion, sim): Life Leech I on Sword Slash in Close Combat I's place, leech while swinging 142 to 322 life a second, -9% boss. Heft is the better use of that socket. Vampirism (tier 1, green) only fits Strikes: one hit every 6 seconds gets 30% more physical and 30% leech. Not scored.
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
 
-**All Gemcutter's Prisms go to Charged Slash.** Quality gives +0.1 chains per 1%, so +2 chains at 20% with no damage penalty. This is the best step toward RF's full screen clear.
+**More bounces on Charged Slash** (RF's goal: one slash clears a screen or more; asked again 2026-12-29; level 62 save). It fires 5 bolts that each bounce 3 times, 4 with Volt fully charged, so up to 25 hits. A bounce reaches the nearest enemy within about 6 metres that hasn't been hit (poe2wiki). In order:
+1. **Quality: all Gemcutter's Prisms go here.** +0.1 bounces per 1% (PoB data), so +1 at 10% and +2 at 20%, with no damage lost.
+2. **Levinstone** (unique Topaz Ring, level 16): Lightning Skills Chain +1. In Wrath Eye's place, never Venopuncture's: -3% boss and clear, -13% toughness today (sim), and it loses 29% mana regeneration. Vengeance Touch covers the leech. Not checked: that the game counts Charged Slash's bolts as a Lightning Skill; the data tags them so.
+3. **Keep Volt:** 10 metres of moving fills it, for +1 bounce and 40% extra lightning damage. PoB scores it 0.
+4. **Bombardment** as the set 2 mastery: about half a bounce more per bolt, for Determination's Intimidate. A small step, so last of the free ones.
+5. **Chain III** (tier 5, green, +2) only once bolts kill easily: 40% less damage after the first hit, and the support it replaces is worth another 20%, so a bounced bolt does about half of today's.
+- Late chase: Dominus' Grasp, a lineage support, doubles the bounces.
+- Not Multishot II: +2 bolts, but 40% less damage and a slower spin.
+- **First find out which problem it is:** untouched enemies at the edge need bounces; hurt ones need damage. Test 10.
 
 **Mana** (RF, 2026-12-23: runs short in packs, spamming Bloodied Blade into Charged Slash, since Igniferis and Venopuncture went on. Bosses are fine, because Sword Slash is free). PoB costs on the save of 2026-12-22 with both items, Retaliate II in Bloodied Blade, level 58:
 - **The loop:** 57 + 31 mana every 1.55 seconds, about 57 a second against 28 regenerated. 338 mana lasts about 12 seconds. The ring swap took about 6 a second of regeneration, and Viper Idol took 30 mana. Retaliate II added 7 a loop, and Momentum 19 a dash.

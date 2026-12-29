@@ -12,7 +12,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 7 | Does Shocked Ground keep a boss Shocked? | Blade Conduit under a boss; watch the Shock icon | Blade Conduit as the opener in place of Charged Slash |
 | 8 | Does Glory carry into a boss room? | Fill it on the last pack, then enter | Opening every boss with War Banner |
 | 9 | What does an Echo do? | With Spirit of Daresso, watch for a full free repeat of Sword Slash | Its value: about +9% if it is a full repeat |
-| 10 | How many times do Charged Slash's bolts chain? | Compare the gem tooltip with and without Volt or Chain I | The full screen clear goal |
+| 10 | Does Charged Slash run out of bounces or damage? | Walk 10 metres to fill Volt, slash a big pack, and look at who is left: untouched at the edge, or hurt but alive | Untouched: bounces (`build.md`, More bounces). Hurt: damage, so no Chain supports |
 | 11 | Do stances survive a set swap? | Enter Ready Stance in set 1, swap to set 2, use Charged Slash | Chaining across sets |
 | 12 | Can Blood Beak's rune be overwritten while corrupted? | RF changed it from Lesser Iron to Storm between saves, so probably yes. Confirm | Future rune upgrades |
 | 16 | Intimidate bound to set 2 only, cast before the parry | Set 2's Ruin mastery should empower one more attack, and Parry swaps back to set 1 before anything else. Check that the empowers last until the boss swings, and whether Parry uses one up | Whether Intimidate moves to set 2 only. Cast after the parry from set 2, it would swap sets between Bloodied Blade and Sword Slash, so don't |
