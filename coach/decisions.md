@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-29
+- **Forgemarks: spend basic and Upgrading ones while leveling, save or sell Greater and Perfect** (coach's advice, from guides, not tested by RF). A Forgemark swaps one marked modifier for a random one that is then locked (Fractured); an Upgrading one raises the marked modifier a tier. One reforge per item, at Varric's Reforging Bench. Use basic ones on a dead modifier of a piece staying 5+ levels, Upgrading ones on its best modifier. Never on the only good line. [Guide](https://rankedboost.com/path-of-exile-2/crafting/forgemark-crafting/).
 - **RF wants bounces on Charged Slash above all.** Order: quality, Levinstone in Wrath Eye's place, then Chain III only when damage is spare (coach's advice). `build.md`, More bounces.
 - **RF bought Vengeance Touch for the gloves slot** and put Innervate on Blade Conduit (test 25 can run). `build.md`, Gear.
 - **Act 5's 40 Spirit goes to Vitality II, and Berserk replaces Herald of Thunder** (RF socketed both; Vitality II went into Berserk, which works the same). Berserk is about +11% on every attack at full Rage, against about 2% of a pack for the herald. Vitality II's healing more than covers Berserk's drain. Time of Need, the earlier pick, heals less for its Spirit. `build.md`, Spirit; test 28.

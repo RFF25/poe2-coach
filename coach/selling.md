@@ -27,6 +27,8 @@ There is no single price for a whole Merchant's Tab, so each item gets its own *
 | Unique | 1 Chance Shard, 10 make an Orb of Chance (14.9 exalted) | about 1.5 exalted |
 | Yellow | 1 Regal Shard, or 2 with six modifiers; 10 make a Regal (0.91 exalted) | about 0.1 exalted |
 
+**Before disenchanting a low-level unique weapon or armour, check its upgraded version.** Uniques that normally drop below level 55 can have their base upgraded to Runeforged or Runemastered at the Verisium Anvil (unlocked in Act 3) **[C]**, by search summary. The upgraded one can be worth far more: on poe.ninja, 2026-12-29, Double Vision asked about 0.2 exalted plain (10,000 listed), 48 Runeforged (40 listed) and 96 Runemastered (70 listed). The upgrade's cost isn't known yet, so compare it with the price first; few listings also means a slow or uncertain sale. The same day an Orb of Chance was about 12 exalted, so a disenchanted unique was about 1.2.
+
 Sell the finished orbs on Ange's Currency Exchange. It needs no paid tab. These are today's numbers, and exalts lose value. Keep a unique's bottom price above a tenth of an Orb of Chance.
 
 ## Uniques: the beam already sorts them
