@@ -76,6 +76,12 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 | Fire Damage 52746 + Smoke Inhalation 54148 | +2.7% | +0.9% | +2.5% | +0.8% |
 | Two Attack Speed, 63445 + 49231 | +2.0% | +6.3% | +1.5% | +4.5% |
 
+- **Bigger passives a point or two out of reach** (RF asked, 2026-12-29; level 67 save, sim). Every notable within 5 points of SET 1 was scored, and the best six again with SET 1's cheapest refunds. All tie with the chosen pair, now and at level 90, so nothing changes:
+  - **Blurred Motion** 42177 (4 points, refund 2): -2% boss, +2% opening now; -1% and -1% at 90. The sim never misses and doesn't count evasion while moving, so its accuracy and evasion are extra.
+  - **Swift Flight** 56714 (4 points, refund 2) and **Passthrough Rounds** 56016 (3 points, refund 1): +1% boss, opening level. Swift Flight starts with 43843, so it stays open.
+  - **Deterioration** 14343 (5 points, refund 3): +1% boss, -2% opening.
+  - **Gem Enthusiast** 32976 (4 points, refund 2): +7% toughness in SET 1 for -5% boss.
+  - Refunding **Cull the Hordes** 36341 makes each about 1 to 2% better in the sim, because the sim can't see it. It ends a rare at 14% life instead of 10% and a boss at 7% instead of 5%, which is worth at least as much. Keep it.
 - For defence instead, once GLOBAL 52442 is taken: Armour and Evasion 34061 and **Untouchable** 56910 are +2.5% toughness in SET 1.
 - Critical Damage while Readied 38663 is the best single point (+3.1% boss now), but it stays GLOBAL. Moving it to SET 1 gained nothing by level 90 and cost set 2 1.6% clear.
 - SET 2's three are +4.0% clear on the level 66 save, and nothing clearly beats them.
