@@ -890,16 +890,16 @@
    "note": "Bleeding Duration: 5% increased Bleeding Duration."
   },
   {
-   "node": 52746,
+   "node": 63445,
    "set": 1,
    "milestone": "M2",
-   "note": "Fire Damage: 12% increased Fire Damage."
+   "note": "Attack Speed: 3% increased Attack Speed. The one beside your two SET 1 Attack Speed passives."
   },
   {
-   "node": 54148,
+   "node": 43843,
    "set": 1,
    "milestone": "M2",
-   "note": "Smoke Inhalation: Ignites you inflict deal Damage 12% faster; 15% increased Duration of Damaging Ailments on Enemies. The longer bleed is what counts here."
+   "note": "Projectile Speed and Physical Damage: 8% increased Physical Damage; 5% increased Projectile Speed. The physical damage is what counts."
   },
   {
    "node": 48833,
