@@ -100,12 +100,14 @@ assert(n==0 and f['advisor-status.txt']:find('No character'))
         g.data=lua.table(questRewards=lua.execute(QUESTS.read_text(encoding='utf8')))
         g.tick=load(lua)
         lua.execute("""
-        local passives={hashes={2394,34570,46213,17386,22820},
-          skill_overrides={['22820']={stats={'+1 [Charm] Slot','30% increased [Charm] Charges gained'}}}}
+        local passives={hashes={2394,34570,46213,17386,22820,61559,61963,55625},
+          skill_overrides={['22820']={stats={'+1 [Charm] Slot','30% increased [Charm] Charges gained'}},
+            ['61559']={stats={'+5% to [Resistances|Cold Resistance]'}},
+            ['61963']={stats={'30% increased [Armour], [Evasion] and [EnergyShield|Energy Shield]'}}}}
         local char={name='Mithrilborne',skills={},equipment={},passives=passives}
         local input={}
         input['questAct 3Azak BogIgnagduk']=true            -- the game says no: cleared
-        input['questAct 4Eye of HinekoraSilent Hall']=true  -- not in the table: kept
+        input['questInterlude 2QimahSeven Pillars']='+5 to all Attributes'  -- not in the table: kept
         input['questAct 2Valley of the TitansMedallion']='None'
         local built=0
         local c={input=input,BuildModList=function() built=built+1 end,UpdateControls=function()end}
@@ -120,7 +122,11 @@ assert(n==0 and f['advisor-status.txt']:find('No character'))
         assert(input['questAct 1Ogham ManorCandlemass']==true)
         assert(input['questAct 2Spires of DesharSisters of Garukhan Shrine']==false)
         assert(input['questAct 3Azak BogIgnagduk']==false)
-        assert(input['questAct 4Eye of HinekoraSilent Hall']==true)
+        assert(input['questInterlude 2QimahSeven Pillars']=='+5 to all Attributes')
+        assert(input['questInterlude 3Kriar VillageLythara']==true)
+        assert(input['questAct 4Eye of HinekoraSilent Hall']==false)
+        assert(input["questAct 4Halls Of The DeadTasalio's Test"]=='+5% to Cold Resistance')
+        assert(input['questAct 4Eye of HinekoraTribal Medicine']:find('Armour, Evasion'))
         assert(input['questAct 2Valley of the TitansMedallion']:find('Charm Charges Gained'),input['questAct 2Valley of the TitansMedallion'])
         assert(input['questAct 3Venom CryptsVenom Draught']=='None')
         assert(built==1)

@@ -21,7 +21,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs set 2's Ruin mastery empowers one more attack |
 | Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
 | Free skill slot (Mortar Cannon's, which RF dropped) | Sets 1 and 2 for Echoing Strikes; all three for Time of Need | See "Using Frenzy Charges" and "The freed skill slot" |
-| War Banner, Herald of Blood, Berserk (in Herald of Thunder's place, see "Spirit"), Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
+| War Banner, Herald of Blood, Berserk, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
 
 The character import doesn't show bindings. Ask RF; don't infer them from the save. RF gave Sword Slash and Charged Slash's on 2026-12-21; the rest are the advice.
 
@@ -65,7 +65,7 @@ Rules:
 4. **Charged Slash**: the spin plus 5 lightning bolts that chain.
 5. Repeat 3 and 4. Small packs only need 3 and 4.
 
-- From Ready Stance, Charged Slash can't Shock. Herald of Thunder needs a Shocked kill, so Blade Conduit's Shocked Ground has to supply it.
+- From Ready Stance, Charged Slash can't Shock. Blade Conduit's Shocked Ground is the main Shock source.
 - Damage is roughly half spin, half bolts. Area scales the spin; lightning scales both.
 - After a parry you're in set 1. Swap by hand to clear with set 2's passives.
 
@@ -156,7 +156,7 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 - If set 3 ever gets its own buff, take out a herald there: nothing attacks from set 3. War Banner needs every set for its Glory.
 - Of the other 30 Spirit buffs a level 12 gem can make, Magma Barrier fits the shield best (25% increased block chance, an Endurance Charge on a block every 4 seconds), but Raise Shield already blocks while held.
 
-**Levelling the buffs instead** (gem data, 2026-12-21): War Banner gains only radius from 10 to 12. Herald of Thunder 12 gives 13% more damage and a third charged hit, but needs 82 Dexterity and RF has 79. Herald of Blood 12 gives about 13% more hit damage and fits today. Heralds are a small part of pack damage, so all of these are small.
+**Levelling the buffs** (gem data): War Banner gains only radius. Herald of Blood gains about 7% hit damage a level. Berserk gains 1% Rage effect a level, under 0.5% damage.
 
 **Buying the shield** (RF asked for a very cheap rare, 2026-12-21; bought for 1 Regal and worn in set 3).
 - **Only pure Strength tower shields.** They grant Raise Shield, and RF's Strength covers them (48 to 69 at these levels). Targes and bucklers grant Parry. Crests need Intelligence RF doesn't have.
@@ -182,9 +182,8 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - Both stay for good. The full five are in `endgame-plan.md`, Gems.
    - RF hasn't said yes or no yet.
 3. **Chain I** (tier 1, green) on Charged Slash, replacing Lightning Attunement: one more bounce, 30% less damage after chaining.
-4. Third sockets are worth little damage, because the four main attacks already have three. **The two heralds can stay at two supports:** nothing adds more than about 1% (level 58). RF turned down Close Combat II on Herald of Thunder, and the numbers agree: +0.5% at 2 metres and nothing past 3.5, where most of its bolts land. Better for that herald: gem level 12, for a third bolt. It needs 82 Dexterity and RF has 84. The older list (level 49, `unlock.py`):
+4. Third sockets are worth little damage, because the four main attacks already have three. **Herald of Blood can stay at two supports:** nothing adds more than about 1% (level 58). The older list (level 49, `unlock.py`):
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
-   - **Deadly Herald on Herald of Thunder** (tier 3, green, 20 Spirit): +1% pack damage.
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
    - Fourth sockets are worth more. In order (level 55 save, sim; the blue Kopis doesn't change it):
      1. **Charged Slash:** Elemental Focus (tier 3, blue), +11% pack damage.
@@ -199,7 +198,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - **Retaliate II** (red): for Sword Slash's fourth socket at level 64. "40% more attack damage while you have Stun buildup" (tooltip, RF): all or nothing, any amount counts. RF gets it from the parry; it starts to drain 2 seconds later (PoB data).
      - Bloodied Blade lands about 0.8 seconds after the parry, or 1.7 with Intimidate first, so it always gets the bonus: +2% boss, no support removed, mana 50 to 58. The other choices there are the same size (Chaos Attunement +2.3%, Close Combat I +2%), but this one is also the gem level 64 needs.
      - **Not in Close Combat I's socket on Sword Slash.** The coach first said +16%. Counting time, only one or two Sword Slashes fit in each parry's window: +3 to 6% boss, or 9% worse if the first one misses it. With Intimidate first, that one lands at about 2.3 seconds, when the bar is already draining. **Test 22** settles it. Next unlock can't see any of this.
-   - **Vitality II** in one of Warmth's three open sockets: see "Spirit" below.
+   - **Vitality II: done,** see "Spirit" below.
      - Warmth itself costs no Spirit (RF), but a Spirit support in it still costs its own. Only Spirit supports fit Warmth (PoB data).
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
    - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I, now a must with the helmet swap, see Gear (5 Rage a hit instead of 3: under 1%, because Rage is already near full, or 2 to 9% in packs if it drains between them, test 27).
@@ -213,7 +212,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - **Cooldown Recovery II** (tier 4, green) for Cooldown Recovery I: a dash every 3.2 seconds instead of 3.4. A fair use for a spare level 4.
      - **Skip:** Culling Strike I (the dash already culls everything), Second Wind II (two dashes in a row, but 5.6 seconds each to recharge), Execute II (low life is 35%, where normal enemies are culled anyway), Charge Profusion I (packs already fill all three charges).
      - Cull range: normal 35%, magic 20%, rare 10%, unique 5% (PoB). Set 1's Cull the Hordes makes the last two 14% and 7%.
-   - **Intimidate's two open sockets can stay empty.** Its shockwave is about 860 damage a hit (PoB), 1 to 3% of boss damage, so a damage support adds under 1%. Herald of Thunder and Herald of Blood: under 1% too.
+   - **Intimidate's two open sockets can stay empty.** Its shockwave is about 860 damage a hit (PoB), 1 to 3% of boss damage, so a damage support adds under 1%. Herald of Blood: under 1% too.
      - **Leech there doesn't reach the attacks it empowers** (RF asked, 2026-12-23; PoB data). Life Leech covers physical damage "from Supported Skills", so on Intimidate it could only count the shockwaves, about 100 life each at most by hand, and PoB says it doesn't fit a warcry at all. Wrath Eye's 7.54% already covers every attack, empowered or not.
      - Where it works (level 59 save with the new Falchion, sim): Life Leech I on Sword Slash in Close Combat I's place, leech while swinging 142 to 322 life a second, -9% boss. Heft is the better use of that socket. Vampirism (tier 1, green) only fits Strikes: one hit every 6 seconds gets 30% more physical and 30% leech. Not scored.
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
@@ -236,21 +235,22 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - No mana regeneration passives within 4 points of the tree.
 - Not Clarity II: no Spirit for it. Keep Wrath Eye's 29% mana regeneration.
 
-**Spirit** (coach's advice, 2026-12-29, after Act 5's +40; not yet tried in game). RF has 142: 100 from the campaign and 42 from Blood Hide. Spend 140:
+**Spirit** (RF socketed this on 2026-12-29). RF has 142: 100 from the campaign and 42 from Blood Hide. 140 is spent:
 
 | Spirit | On | Why |
 |---|---|---|
 | 30 | War Banner | Keep both supports. 25% more attack damage and 25% attack speed for 10 seconds |
 | 30 | Herald of Blood | Small, but nothing better fits that 30 |
-| 30 | **Berserk** (tier 14, red), in Herald of Thunder's place | Level 14: Rage works 53% harder, so full Rage gives 45% more attack damage instead of 30%. That's about +11% on every attack, bosses and packs |
-| 40 | **Vitality II** (tier 4, red) in Warmth | 2% of life a second, doubled by Igniferis: +55 a second at 1,375 life |
+| 30 | **Berserk** (tier 14, red), which replaced Herald of Thunder | Level 14: Rage works 53% harder, so full Rage gives 45% more attack damage instead of 30%. That's about +11% on every attack, bosses and packs |
+| 40 | **Vitality II** (tier 4, red), socketed in Berserk | 2% of life a second, doubled by Igniferis: +59 a second at 1,477 life |
 | 10 | Clarity I in Blood of the Arena | 15% of mana regeneration, and mana is short |
 
-- **Berserk's price:** it takes 0.1% of life a second for each Rage while Rage isn't dropping (PoB data and poe2db). At 30 Rage that's 3%, 41 a second at 1,375 life. Healing in a fight goes 103 now, 158 with Vitality II alone, 117 with both (by hand). So take Vitality II first, and don't run Berserk without it. Test 28.
-- **It needs 103 Strength at gem level 14** (PoB's formula). The next GLOBAL attribute, 2864, covers it.
+- **Berserk's price:** it takes 0.1% of life a second for each Rage while Rage isn't dropping (PoB data and poe2db). At 30 Rage that's 3%, 44 a second at 1,477 life. Healing in a fight is 162 a second before the drain and about 118 after it (level 62 save, by hand). Without either gem it would be about 103. So don't run Berserk without it. Test 28.
+- **It needs 103 Strength at gem level 14**, and RF has it. Nothing needs 65 Dexterity any more (52 is the most, level 62 save).
 - **Why Herald of Thunder goes:** one hit is about 2% of a pack (level 61 save, sim), it needs Shocked kills, and the main Shock source, Blade Conduit, is only an occasional opener. It does nothing on a boss without adds. Herald of Blood measures 1% but doesn't need Shock.
 - **More maximum Rage is worth more with Berserk on.** Battle Trance's +14 goes from about +11% to +15% at full Rage, by hand. Weigh it at the next plan revision.
-- **If Berserk's drain feels bad:** take it out, put Herald of Thunder back, keep Vitality II.
+- **If Berserk's drain feels bad:** Vitality II sits inside it, so move that to one of Warmth's three open sockets first. Then take Berserk out and put Herald of Thunder back.
+- **Don't build Charged Slash around Herald of Thunder** (RF asked, 2026-12-29; it was big on RF's Huntress with Lightning Spear). Lightning Spear Shocks as it clears. From Ready Stance, Charged Slash can't, with or without Elemental Focus, and dropping that support costs about 10% of pack damage. The herald tops out near 5% of a pack.
 - **Turned down:**
   - **Time of Need** (level 13: 262 life every 8.8 seconds, 30 a second, clears curses and elemental ailments): less healing per Spirit than Vitality II, and it needs about 29 Intelligence.
   - **Attrition:** 1% more a second on rares and bosses, too slow for how fast RF kills.
@@ -269,7 +269,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - **Each support costs about 5 of its colour's attribute.** `now.py` shows what you have against what you need.
 - Skill gem level caps: 9 at character level 31, 10 at 36, 11 at 41.
 - Sword Slash comes from the sword, not a gem. It got its third socket by itself and gets its fourth at level 64 (RF confirmed), so it never needs a Jeweller's Orb.
-- Brutality halves elemental damage, so it never goes on Blade Conduit, Charged Slash or Herald of Thunder.
+- Brutality halves elemental damage, so it never goes on Blade Conduit or Charged Slash.
 - Blade Conduit's Shocked Ground feeds the whole sequence. Never put Elemental Focus on it: it stops the skill inflicting Shock.
 - Score Heralds and clear skills against a normal enemy, not a boss.
 
@@ -319,7 +319,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Helmet: Hypnotic Star, a Goliath Greathelm** (RF bought it; worn since the save of 2026-12-23 14:25). 191 life, 141 mana, 19.8 regeneration, 35% lightning, 24% crit, 15% armour. Level 59 save, sim, against Wings of Caelyn: +28% toughness, +3% boss, +2% clear, not counting Rage. Life 1361, resistances today fire 65, cold 63, lightning 52.
   - **It has one open socket and no quality.** A Greater Storm Rune is the best fit: lightning is the lowest elemental resistance. See Runes.
   - **Rage II in Bloodied Blade now matters.** Wings of Caelyn made about 40% of RF's Rage. With Rage I alone (hand timeline): -1% on bosses and in back-to-back packs, up to about -18% in packs 4 to 6 seconds apart. With Rage II (level 4 uncut; Rage III much later, `endgame-plan.md`): nothing lost on bosses, 0 to 4% in most packs, up to 9% at 6 seconds. No Rage passives. Rage I was still in at 14:25.
-  - **Dexterity is fixed** (save of 14:48): 68, and Herald of Thunder (gem level 10) and the Falchion each need 65. RF swapped one attribute passive from Strength. Set 3 has no Dexterity passive of its own, so it's 5 lower there unless one of its attributes is switched too.
+  - **Dexterity is fine:** 52 is needed (level 62 save), and RF has more in every set.
 - **What Intelligence costs now** (save of 2026-12-23 13:44): 25 needed, 5 for each blue support: Magnified Area I, Magnified Area II, Elemental Penetration, Elemental Focus, Clarity I. Four attribute passives pay for it (2847, 8493, 48635, 54099). Each one back on Strength is 10 life, about +0.9% toughness. Dropping any one blue support frees one; Magnified Area I on War Banner is the cheapest. 20 Intelligence on a ring, amulet or helmet frees all four.
 - **Three uniques RF found** (2026-12-23; scored on the level 57 save of 2026-12-22 13:40; none on in that save; RF has decided on Igniferis, not yet on the other two):
   - **Igniferis is core** (RF, 2026-12-23): plan around it until something build-altering replaces it. Don't suggest an amulet swap for a plain stat gain. What follows from that, by hand, not checked in game:

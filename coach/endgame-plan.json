@@ -1203,12 +1203,11 @@
    "note": "All three sets. Bound to set 3 alone it builds no Glory."
   },
   {
-   "id": "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+   "id": "Metadata/Items/Gem/SkillGemBerserk",
    "supports": [
-    "Metadata/Items/Gems/SupportGemPrimalArmament",
-    "Metadata/Items/Gems/SupportGemLightningInfusion"
+    "Metadata/Items/Gems/SupportGemVitalityTwo"
    ],
-   "note": "All three sets."
+   "note": "All three sets. Rage works harder, about +11% on every attack at full Rage. It drains about 3% of life a second at full Rage, so keep Vitality II with it."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",

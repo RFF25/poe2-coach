@@ -23,13 +23,17 @@ end
 -- PoE2 1.0 reports campaign rewards as hidden passives, but PoB still reads quest_stats
 -- (PoB-PoE2 issue #2835), so every import unticks them. Hashes from that issue (RePoE 1.0.0.4).
 local REWARDS={[34570]='Beira',[46213]='King In The Mists',[17386]='Candlemass',[22820]='Medallion',
-  [49308]='Sisters of Garukhan Shrine',[14354]='Ignagduk',[52660]='Venom Draught',[49123]='Blackjaw'}
+  [49308]='Sisters of Garukhan Shrine',[14354]='Ignagduk',[52660]='Venom Draught',[49123]='Blackjaw',
+  -- Read from RF's own character. The game names the choices itself; the last three were matched by what was left over
+  -- (2026-12-29). RF has both Act 5 ones, so 48343 and 55625 could be the wrong way round.
+  [30762]="Tawhoa's Test",[61559]="Tasalio's Test",[7855]="Ngamahu's Test",[61963]='Tribal Medicine',[64768]='Goddess of Justice',
+  [9654]='Silent Hall',[48343]='Molten Shrine',[55625]='Lythara'}
 local KNOWN={}
 for _,info in pairs(REWARDS) do KNOWN[info]=true end
 local function lines(text)
   local out,n={},0
   for line in tostring(text):gmatch('[^\r\n]+') do
-    line=line:gsub('%[[^%]|]*|([^%]]*)%]','%1'):gsub('[%[%]]',''):lower():gsub('^%s+',''):gsub('%s+$','')
+    line=line:gsub('%[[^%]|]*|([^%]]*)%]','%1'):gsub('[%[%]]',''):lower():gsub('global ',''):gsub('^%s+',''):gsub('%s+$','')
     if line~='' then out[line]=true;n=n+1 end
   end
   return out,n

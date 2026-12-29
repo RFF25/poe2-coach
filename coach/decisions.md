@@ -5,7 +5,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-29
-- **Act 5's 40 Spirit goes to Vitality II in Warmth, and Berserk replaces Herald of Thunder** (coach's advice, RF asked; not yet confirmed or tried). Berserk is about +11% on every attack at full Rage, against about 2% of a pack for the herald. Vitality II's healing more than covers Berserk's drain. Time of Need, the earlier pick, heals less for its Spirit. `build.md`, Spirit; test 28.
+- **Act 5's 40 Spirit goes to Vitality II, and Berserk replaces Herald of Thunder** (RF socketed both; Vitality II went into Berserk, which works the same). Berserk is about +11% on every attack at full Rage, against about 2% of a pack for the herald. Vitality II's healing more than covers Berserk's drain. Time of Need, the earlier pick, heals less for its Spirit. `build.md`, Spirit; test 28.
+- **Elemental Focus stays on Charged Slash, and the build doesn't lean into Herald of Thunder** (RF asked). `build.md`, Spirit.
+- **The refresh now reads every campaign reward RF has.** It had missed Act 5's 40 Spirit, 5% life and 5% mana, 30% armour and evasion, 30% flask healing and the 5% resistances, which `now.py` had been adding by hand. Older sims lack them, so their life and armour are a little low.
 
 ## 2026-12-23
 - **RF has a Merchant's Tab** (converted from an old Premium tab, free; two of three were eligible). The selling routine in `selling.md` can start. Leveling yellows list at 1 exalted, not 5: RF saw the market is lower.

@@ -63,6 +63,7 @@ Trust the order of options and large gaps. Treat gaps under about 5% as a tie. I
 It plays a 20-second fight against one boss that opens with a parry. It doesn't cover:
 - Clear speed, or anything about packs.
 - Misses. Every hit lands, so accuracy looks worthless.
+- Berserk's stronger Rage and its life drain.
 - Intimidate's shockwaves and empowered hits, War Banner, Shocked Ground, Mortar Cannon's damage.
 - Spirit of Daresso. PoB doesn't read "Echoed", so it scores 0.
 - Area damage on the new sword skills. PoB leaves their area flag blank. RF's tooltip check showed area damage does reach Charged Slash.

@@ -5,7 +5,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 ## Quick checks in game
 | # | Test | How | What it decides |
 |---|---|---|---|
-| 28 | Does life hold up with Berserk on? | Vitality II in first, then Berserk. Fight at full Rage without the flask and watch life between Igniferis's 4-second heals. Expect about 117 a second healed after the drain. Check the shield too: the drain runs until Rage starts dropping | Whether Berserk stays or Herald of Thunder comes back (`build.md`, Spirit) |
+| 28 | Does life hold up with Berserk on? | Both are in (RF, 2026-12-29). Fight at full Rage without the flask and watch life between Igniferis's 4-second heals. Expect about 118 a second healed after the drain. Check the shield too: the drain runs until Rage starts dropping | Whether Berserk stays or Herald of Thunder comes back (`build.md`, Spirit) |
 | 2 | Does the first hit after a parry remove Parried? | Parry, hit once with Sword Slash, watch the Parried icon | The rule that nothing goes between Parry and Bloodied Blade |
 | 3 | Does Parried last through Intimidate? | Parry → Intimidate → Bloodied Blade. Does it still explode and enter Blood Stance? | Whether Intimidate goes after or before the parry |
 | 4 | Which attacks does Intimidate empower? | Same sequence; watch which hits release shockwaves | The same, and the Ruby jewel pick |
@@ -29,7 +29,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 | 26 | Does Ancestral Advantage boost Sword Slash? | Only with a spare level 3. Put it in Bloodied Blade in place of Brutality II. Parry, Bloodied Blade, Sword Slash, and see whether Sword Slash looks or hits bigger | About +7% boss if its bleed gets the boost too, about -3% if not |
 
 ## Numbers to look up in game
-- **Where RF's extra +5% to each element comes from.** Settled by RF's sheet on 2026-12-23: 29% cold and 17% lightning in Act 5, a -40% penalty plus 5%. Probably the three tests in Act 4's Halls of the Dead. `now.py` adds it by hand (`MISSED`). The 69% cold RF read earlier was a temporary buff.
+- **Which Act 5 reward is which in the download.** The import matched 48343 to +5% life and 55625 to +40 Spirit by elimination (2026-12-29). RF has both, so it only matters for another character.
 - Do set 3's flask passives count on a flask drunk behind the shield? After taking Desperate Times (SET 3), compare the flask's healing in set 3 and set 1 below 35% life.
 - The weapon set point maximum. The level 90 plan assumes 30 for each set, from PoB's own count.
 - Can a Greater Essence go on an item level 52 sword? One forum report says a greater essence worked on an act 2 item; one guide says item level caps it (2026-12-22).

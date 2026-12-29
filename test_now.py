@@ -66,8 +66,8 @@ class Penalty(unittest.TestCase):
         def area(*codes):
             older = [(datetime(2025, 1, 1), 'area', 'MapSeepage', 71)]  # another character's
             return older + [(datetime(2026, 1, 1), 'level', '', 2)] + [(datetime(2026, 1, 2), 'area', code, 1) for code in codes]
-        self.assertEqual(now.penalty(area('G5_town', 'G2_1', 'HideoutFelled')), -40 + now.MISSED)
-        self.assertEqual(now.penalty(area('G5_town', 'MapRiverbank')), -60 + now.MISSED)
+        self.assertEqual(now.penalty(area('G5_town', 'G2_1', 'HideoutFelled')), -40)
+        self.assertEqual(now.penalty(area('G5_town', 'MapRiverbank')), -60)
         self.assertIsNone(now.penalty(area('HideoutFelled')))
         self.assertIsNone(now.penalty([(datetime(2026, 1, 1), 'area', 'G5_town', 60)]))
 

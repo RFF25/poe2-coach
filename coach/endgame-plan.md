@@ -113,8 +113,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Intimidate | Set 1 | Raging Cry, Tireless (unchanged) | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I, Heavy Swing, Momentum | see `build.md`, Rending Dash |
 | War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
-| Berserk (replaces Herald of Thunder, 2026-12-29) | All sets | none needed | about +11% on every attack at full Rage, +13% at gem level 20 (`build.md`, Spirit) |
-| Warmth (from Igniferis) | All sets | Vitality II | 2% of life a second, doubled |
+| Berserk (replaced Herald of Thunder, 2026-12-29) | All sets | Vitality II: 2% of life a second, doubled by Igniferis | about +11% on every attack at full Rage, +13% at gem level 20 (`build.md`, Spirit) |
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
 
 - **Sword Slash:**
