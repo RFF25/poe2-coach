@@ -1,5 +1,6 @@
 """How next supports are ranked, and one full run against the local engine when it is available."""
 import unittest
+import unittest.mock
 import unlock
 LIVE = unlock.engine.LIVE
 
@@ -56,6 +57,15 @@ class RankTests(unittest.TestCase):
         # RF turned down Close Combat II on Herald of Thunder for +1%, and was right.
         a = unlock.shape(report(('Thunder', 2, [option('Close Combat II', tier=5, pack=.01)], [])))
         self.assertEqual(a['third']['picks'], [])
+
+    def test_higher_versions_show_on_every_skill(self):
+        gems = lambda *names: '<Skill>' + ''.join(f'<Gem nameSpec="{n}"/>' for n in names) + '</Skill>'
+        raw = ('<PathOfBuilding2><Build level="66"/><Skills>' + gems('Intimidate', 'Tireless', 'Cooldown Recovery I') + gems('Blood', 'Clarity I')
+               + gems('Blade', 'Open Wound', 'Rage III') + '</Skills></PathOfBuilding2>').encode()
+        data = {'Cooldown Recovery II': 4, 'Clarity II': 4, 'Open Wound II': 5}, {'Clarity I': 10, 'Clarity II': 20}
+        with unittest.mock.patch.object(unlock.whatif, 'checked', unlock.whatif.ET.fromstring):
+            self.assertEqual([(u['skill'], u['name'], u['tier']) for u in unlock.upgrades(raw, 2, data)], [('Intimidate', 'Cooldown Recovery II', 4)])
+            self.assertEqual(len(unlock.upgrades(raw, 10, data)), 2)
 
     def test_hand_picks_show_until_they_are_done(self):
         def names(*supports, skill='Bloodied Blade'):

@@ -8,6 +8,7 @@ One run takes under a minute at low priority. The answer is kept until the save 
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -39,6 +40,7 @@ HAND = (
     dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',
          why='Suits an occasional opener: Shocking an enemy with Blade Conduit adds lightning damage to your attacks for 5 seconds. If its buff icon rarely shows in big packs, use Deliberation (level 3) instead.'),
 )
+NOT_BETTER = {'Open Wound II'}  # Only lengthens a bleed that already outlasts the loop.
 COLORS = ('Strength', 'Dexterity', 'Intelligence')
 
 def worth(v, life):
@@ -91,6 +93,39 @@ def by_hand(rows):
     held = {r['name']: r['supports'] for r in rows}
     return [h for h in HAND if h['out'] in held.get(h['skill'], []) and h['name'] not in held[h['skill']]]
 
+def next_version(name):
+    """Heft I to Heft II, and so on. Supports without a number are left alone."""
+    found = re.fullmatch(r'(.+) (I|II)', name)
+    return f"{found[1]} {found[2]}I" if found else None
+
+def support_data():
+    """Each support's uncut level and Spirit cost, from the planner's game data."""
+    tiers, spirit = {}, {}
+    text = (headless_sync.PLANNER / 'Data/Gems.lua').read_text(encoding='utf-8')
+    for block in re.split(r'\n\t\["', text):
+        name, tier = re.search(r'\bname = "([^"]+)"', block), re.search(r'\bTier = (\d+)', block)
+        if name and tier:
+            tiers[name[1]] = int(tier[1])
+    for file in (headless_sync.PLANNER / 'Data/Skills').glob('sup_*.lua'):
+        for block in re.split(r'\nskills\["', file.read_text(encoding='utf-8')):
+            name, cost = re.search(r'\bname = "([^"]+)"', block), re.search(r'spiritReservationFlat = (\d+)', block)
+            if name and cost:
+                spirit[name[1]] = int(cost[1])
+    return tiers, spirit
+
+def upgrades(raw, spare, data):
+    """Every socketed support with a higher version, on every skill. The engine skips some skills, so this reads the save itself."""
+    tiers, spirit = data
+    out = []
+    for skill in whatif.checked(raw).iter('Skill'):
+        gems = [g.get('nameSpec') for g in skill.findall('Gem')]
+        for name in gems[1:]:
+            better = next_version(name)
+            if better in tiers and better not in NOT_BETTER and spirit.get(better, 0) - spirit.get(name, 0) <= spare:
+                out.append(dict(skill=gems[0], name=better, tier=tiers[better], out=name, gain='The same support, one version higher',
+                                why='A small upgrade in the same socket.'))
+    return out
+
 def shape(report):
     """Turn every measured support into what the card shows."""
     slots = {}
@@ -104,13 +139,15 @@ def shape(report):
         rows = [dict(r, add=[dict(v, spirit=v['spirit'] - (used if v['spirit'] < report['spirit'] else 0)) for v in r['add'] if not (healing and v['regen'])])
                 for r in slots.get(slot, [])]
         return best(rows, 'add', report, 3, WORTH)
-    return dict(level=report['level'], unscored=report['unscored'], hand=by_hand(report['rows']), third=opened(3), fourth=opened(4), swap=swap)
+    return dict(level=report['level'], unscored=report['unscored'], hand=by_hand(report['rows']) + report.get('upgrades', []), third=opened(3), fourth=opened(4), swap=swap)
 
 def measure(raw, loss=None):
     level = int(whatif.checked(raw).find('Build').get('level'))
     today = dict(level=level, enemy=level, penalty=-10 * (whatif.act_for(level) - 1) if loss is None else loss, gem=None, planned=False, mods=[])
     xml, taken = profiles.build(today, raw)
-    return shape(engine.Engine(xml)._ask('SUPPORTS', taken, None, 0, None))
+    report = engine.Engine(xml)._ask('SUPPORTS', taken, None, 0, None)
+    report['upgrades'] = upgrades(raw, report['spirit'], support_data())
+    return shape(report)
 
 def answer(raw):
     loss = now.penalty(now.events(settings.character() or headless_sync.live_planner.chosen()))
