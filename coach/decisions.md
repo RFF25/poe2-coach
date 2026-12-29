@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-29
+- **Uniques checked and turned down** (sim, level 62 save; the level 90 plan gives nearly the same). **Ming's Heart** (40% extra chaos): in Wrath Eye's slot +11% boss, +17% clear, -34% toughness; in Venopuncture's +4%, +14%, -21%. Too much toughness while defence is the weak side; look again if survival is ever to spare. **Innsmouth** (helmet): -34% toughness, -3% boss. **Hysseg's Claw**: a talisman, so it can't join the swords.
 - **Forgemarks: spend basic and Upgrading ones while leveling, save or sell Greater and Perfect** (coach's advice, from guides, not tested by RF). A Forgemark swaps one marked modifier for a random one that is then locked (Fractured); an Upgrading one raises the marked modifier a tier. One reforge per item, at Varric's Reforging Bench. Use basic ones on a dead modifier of a piece staying 5+ levels, Upgrading ones on its best modifier. Never on the only good line. [Guide](https://rankedboost.com/path-of-exile-2/crafting/forgemark-crafting/).
 - **RF wants bounces on Charged Slash above all.** Order: quality, Levinstone in Wrath Eye's place, then Chain III only when damage is spare (coach's advice). `build.md`, More bounces.
 - **RF bought Vengeance Touch for the gloves slot** and put Innervate on Blade Conduit (test 25 can run). `build.md`, Gear.
