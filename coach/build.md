@@ -316,6 +316,12 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
 - **Body:** Blood Hide's +42 Spirit holds up the three Spirit skills. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
+- **Gloves: at least as much damage as Dire Mitts** (RF, 2026-12-29). Their two added damage lines are worth 6% boss and 9% clear (level 62 save, sim, everything else kept). What matches them:
+  - Two added damage types, such as physical averaging 9 with lightning averaging 15: +3% boss, +4% clear. Best.
+  - Lightning alone averaging 21 (1 to 41): level on bosses, +2% clear. +2 melee levels alone: +3% boss, +1% clear.
+  - Physical alone needs to average 14 (10 to 18), and still loses 2% clear. Averaging 12 loses 3%.
+  - 14% attack speed alone falls 1% short. Cold averaging 18 or fire averaging 23 alone falls 2 to 3% short.
+  - **For a search,** a weighted sum of at least 7.5: physical 0.525, attack speed 0.45, lightning 0.40, cold 0.25, fire 0.24, melee level 4.7. Then two of: 25% cold, lightning or fire resistance, or 80 life. `trade.py` doesn't do this by itself; its own glove link lets damage drop.
 - **Helmet: Hypnotic Star, a Goliath Greathelm** (RF bought it; worn since the save of 2026-12-23 14:25). 191 life, 141 mana, 19.8 regeneration, 35% lightning, 24% crit, 15% armour. Level 59 save, sim, against Wings of Caelyn: +28% toughness, +3% boss, +2% clear, not counting Rage. Life 1361, resistances today fire 65, cold 63, lightning 52.
   - **It has one open socket and no quality.** A Greater Storm Rune is the best fit: lightning is the lowest elemental resistance. See Runes.
   - **Rage II in Bloodied Blade now matters.** Wings of Caelyn made about 40% of RF's Rage. With Rage I alone (hand timeline): -1% on bosses and in back-to-back packs, up to about -18% in packs 4 to 6 seconds apart. With Rage II (level 4 uncut; Rage III much later, `endgame-plan.md`): nothing lost on bosses, 0 to 4% in most packs, up to 9% at 6 seconds. No Rage passives. Rage I was still in at 14:25.
