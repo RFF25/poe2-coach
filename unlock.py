@@ -30,6 +30,10 @@ SHORTER = {'Concentrated Area'}  # Halves the skill's reach, which the boss figh
 # What the engine can't score, so these are picked by hand and shown first. The reasons are in coach/build.md, Gems and Mana.
 # Each one shows until it's socketed, while the support it replaces is still there.
 HAND = (
+    dict(skill='Bloodied Blade', name='Open Wound', tier=1, out='Brutality II', gain='about +12% boss damage, same mana',
+         why='Bosses take 15% more physical damage from everything while this skill keeps them Bleeding. Level 1 does as much as level 5.'),
+    dict(skill='Blade Conduit', name='Deliberation', tier=3, out='Elemental Penetration', gain='+20% hit in packs, less mana',
+         why='Elemental Penetration does nothing to ordinary pack enemies. You move slower during the cast.'),
     dict(skill='Bloodied Blade', name='Rage II', tier=4, out='Rage I', gain='Keeps your Rage full now that Wings of Caelyn is off',
          why='Your old helmet made about 40% of your Rage. Rage III takes this socket much later, after Heft and Close Combat II.'),
     dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',

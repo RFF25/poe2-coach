@@ -137,7 +137,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 - **Rage III finishes the Rage socket; Rage II holds it until then** (RF asked, 2026-12-23). Both give 5 Rage a hit. Rage III (tier 5, level 5 uncut) adds 10% attack speed while Rage isn't full: at most +2.3% boss and +3.0% clear if it never fills, and under 1% on most bosses (sim at level 59, plus a hand timeline). No downside, but it's the last level 5 to spend, after Heft and both Close Combat IIs.
 - **A Rage support is in Bloodied Blade for good** (2026-12-23), in place of Chaos Attunement. The old list left the finished build with no Rage except Intimidate's, because it assumed today's Wings of Caelyn and Rage I. By hand it's about +22% boss and +19% packs, for 1% boss (sim). It also needs 5 less Intelligence.
   - **The Rage passives don't add enough on top:** 2 to 4 points are worth about +3 to 4%, and the cheapest planned points to drop for them cost about the same (sim). Without a Rage support they would be worth 5 to 8% a point, so they're the fallback if that socket is ever needed.
-- **Open Wound** is in Bloodied Blade's fifth socket because it debuffs bleeding enemies (an earlier hand estimate was +5% over the 10 seconds after a parry). PoB doesn't model it.
+- **Open Wound** is in Bloodied Blade's fifth socket because it debuffs bleeding enemies (+12% boss in Brutality II's place at level 66; `build.md`, Gems). PoB doesn't model it. Use it before the fifth socket too: it goes in ahead of Brutality II, which comes back when there is room.
 
 ## Jewels
 Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds, from PoB's data, measured on the M4 tree with a middling roll:
