@@ -50,6 +50,9 @@ function navigate(dest){
   $('build').hidden=dest!=='build';
   $('buildNav').setAttribute('aria-pressed',String(dest==='build'));
   if(dest==='build')BuildPlan.show();
+  $('sells').hidden=dest!=='sells';
+  $('sellsNav').setAttribute('aria-pressed',String(dest==='sells'));
+  if(dest==='sells')Sells.show();
   $('play').hidden=dest!=='play';
   $('playNav').setAttribute('aria-pressed',String(dest==='play'));
   if(dest==='play')PlayMode.render(data,db);
@@ -97,6 +100,7 @@ async function refresh(){
 $('labNav').onclick=()=>navigate('lab');
 $('playNav').onclick=()=>navigate('play');
 $('buildNav').onclick=()=>navigate('build');
+$('sellsNav').onclick=()=>navigate('sells');
 $('whatNav').onclick=()=>navigate('what');
 $('insightsNav').onclick=()=>navigate('insights');
 $('journalNav').onclick=()=>navigate('journal');

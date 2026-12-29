@@ -11,11 +11,13 @@
 <link rel="stylesheet" href="/play.css">
 <link rel="stylesheet" href="/whatif.css">
 <link rel="stylesheet" href="/build.css">
+<link rel="stylesheet" href="/sells.css">
 <script src="/whatif.js" defer></script>
 <script src="/survival.js" defer></script>
 <script src="/next.js" defer></script>
 <script src="/passive.js" defer></script>
 <script src="/build.js" defer></script>
+<script src="/sells.js" defer></script>
 <script src="/play.js" defer></script>
 <script src="/model.js" defer></script>
 <script src="/learning.js" defer></script>
@@ -26,7 +28,7 @@
 <body>
 <header><div class="wrap bar">
 <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="16"/><path d="M24 1 30 18 47 24 30 30 24 47 18 30 1 24 18 18Z M10 10 18 14 M38 10 30 14 M10 38 18 34 M38 38 30 34"/></g><path fill="currentColor" d="M24 11 28 24 24 37 20 24Z"/></svg>Exile’s Advisor</div>
-<nav class="tabs"><button id="playNav">Play</button><button id="buildNav">Build</button><button id="whatNav">What if?</button><button id="labNav">Combat lab</button><button id="insightsNav">Insights</button><button id="journalNav">Journal &amp; guides</button></nav>
+<nav class="tabs"><button id="playNav">Play</button><button id="buildNav">Build</button><button id="sellsNav">What sells</button><button id="whatNav">What if?</button><button id="labNav">Combat lab</button><button id="insightsNav">Insights</button><button id="journalNav">Journal &amp; guides</button></nav>
 <div class="grow"></div><button id="connection" title="Tracking details">Connecting…</button>
 <button class="icon" id="config" title="Character and build" aria-label="Character and build"></button>
 <button class="icon" id="expand" title="Toggle full screen" aria-label="Toggle full screen"></button>
@@ -38,6 +40,7 @@
 <section id="lab" hidden></section>
 <section id="play" hidden></section>
 <section id="build" hidden></section>
+<section id="sells" hidden></section>
 <section id="what" hidden></section>
 <section id="insights" hidden></section>
 <div id="layout" hidden>

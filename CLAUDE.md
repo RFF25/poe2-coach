@@ -2,7 +2,7 @@
 
 This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you, often by voice. You are the ongoing expert on everything: builds, passives, gems, sequences, gear, defences, and what to do next.
 
-**The coaching conversation is the product.** The scripts exist to tell you what is true. RF asked for two cards on the app's Build tab (2026-12-21), to glance at while playing: **Next passive point**, straight from the plan, and **Next unlock**, which support to add next. RF hasn't used the rest, so don't point RF to it.
+**The coaching conversation is the product.** The scripts exist to tell you what is true. RF asked for two cards on the app's Build tab (2026-12-21), to glance at while playing: **Next passive point**, straight from the plan, and **Next unlock**, which support to add next. On 2026-12-29 RF asked for a third thing: the **What sells** tab, for sorting spare yellows. RF hasn't used the rest, so don't point RF to it.
 
 ## Every session
 1. **Run `python now.py` first**, and again whenever RF says something changed. It prints the live character, what changed since the last save, and what is missing from the plan. Add `--fresh` if the save is more than a few minutes old and gear or gems matter, `--gear` for item mods.
@@ -58,7 +58,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - `loot_filter.py` writes RF's loot filter from NeverSink's Strict. Run it again after updating NeverSink's files; `coach/tools.md` has the rules.
 - `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone.
 - The character comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
-- **The app** (`advisor.py`, `web/`) opens on the Build tab, with Next passive point (`web/passive.js`) and Next unlock (`web/next.js`) on top.
+- **The app** (`advisor.py`, `web/`) opens on the Build tab, with Next passive point (`web/passive.js`) and Next unlock (`web/next.js`) on top. The **What sells** tab (`web/sells.js`) lists which spare yellows are worth listing.
 - **Unused:** the app's other tabs and the older analysis under the card (`plan.lua`'s page, `trials.py`, `launch.py`, `check_ui.py`) and `plan_build.py`. `README.md` has their detail.
 
 ## Hard rules
@@ -67,5 +67,5 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - RF's two downloaded builds in the game's BuildPlanner folder stay untouched. Only write `Mithrilborne - Exiles Advisor.build`.
 
 ## Conventions
-- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now test_trade test_unlock test_passive test_loot_filter`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js`, `test_build.js`, `test_next.js` and `test_passive.js`. Cases that need the local engine skip without it.
+- Tests: `python -m unittest test_advisor test_scene test_plan test_sequence test_live test_now test_trade test_unlock test_passive test_loot_filter`, plus `node` on each of `test_model.js`, `test_learning.js`, `test_survival.js`, `test_build.js`, `test_next.js`, `test_passive.js` and `test_sells.js`. Cases that need the local engine skip without it.
 - RF lets Claude open and merge pull requests in this repo without asking (2026-12-21). This repo only. Run the tests first.

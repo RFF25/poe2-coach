@@ -333,7 +333,7 @@ def health():
 @app.get('/')
 @app.get('/{asset}')
 def files(asset: str='index.html'):
-    if asset not in ('index.html','app.js','style.css','dusk.svg','model.js','lab.js','lab.css','learning.js','insights.js','insights.css','play.js','play.css','whatif.js','whatif.css','survival.js','build.js','build.css','next.js','passive.js'):
+    if asset not in ('index.html','app.js','style.css','dusk.svg','model.js','lab.js','lab.css','learning.js','insights.js','insights.css','play.js','play.css','whatif.js','whatif.css','survival.js','build.js','build.css','next.js','passive.js','sells.js','sells.css'):
         raise HTTPException(status_code=404)
     return FileResponse(ROOT/'web'/asset, headers={'Cache-Control':'no-cache',
         'Content-Security-Policy':"default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"})

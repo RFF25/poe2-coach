@@ -1,0 +1,10 @@
+#sells .card{padding:1.1em 1.35em}
+#sells h3{font-size:.92em;font-weight:600;color:var(--gold);margin:.9em 0 .25em}
+#sells ul{margin:0;padding-left:1.15em}
+#sells li{padding:.16em 0;color:#e6eded}
+#sells li::marker{color:var(--gold)}
+.sellRule{margin-bottom:1.15em;border-color:#35524d;background:linear-gradient(120deg,#102325,#1a3435)}
+.sellRule ol{margin:0 0 .6em;padding-left:1.3em}
+.sellGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18.5em),1fr));gap:1.15em}
+#sells .need{color:#f2b096;margin-top:.4em}
+#sells .limits{font-size:.82em;margin:1.1em 0;line-height:1.55}

@@ -5,7 +5,7 @@ A coach that knows the live character. Open a Claude Code session in this folder
 1. Before playing, double-click **Start Headless Sync.cmd**. It refreshes the character every 15 minutes while the game runs.
 2. `python now.py` prints the character right now: stats, gems, gear, passives by weapon set, and what is missing from the plan. `--fresh` downloads the character first, `--gear` adds item mods.
 
-Everything below is reference for the older dashboard and the engine setup. From the dashboard, RF uses the **Next passive point** and **Next unlock** cards on the Build tab, which is where it opens.
+Everything below is reference for the older dashboard and the engine setup. From the dashboard, RF uses the **Next passive point** and **Next unlock** cards on the Build tab, which is where it opens. The **What sells** tab lists which spare yellows are worth listing.
 
 # Exile’s Advisor (the dashboard)
 

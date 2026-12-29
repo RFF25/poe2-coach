@@ -6,7 +6,7 @@ RF wants some return for spare items with almost no effort, not the best price (
 
 ## The routine
 1. **Spare unique:** in town or hideout, hold Shift+Alt and click it. The game's own market opens on that item. Read the first five instant buyout prices.
-2. **Spare yellow:** keep it only if it passes the table below. Disenchant the rest.
+2. **Spare yellow:** keep it only if it matches the **What sells** tab. Sell the rest to a vendor when gold is short, otherwise disenchant it.
 3. **Hideout, Ange, Manage Shop:** put the keepers in the Merchant's Tab at the prices below. The price box remembers the last price typed, so list all the 1 exalted items together.
 4. **Next session:** take the money from Ange's Earnings tab. Drop anything above 1 exalted that hasn't sold.
 5. **The session after:** disenchant what still hasn't sold.
@@ -16,7 +16,7 @@ There is no single price for a whole Merchant's Tab, so each item gets its own *
 
 - **Several of the five prices close together** are the real price. Ignore one odd cheap one **[C]**.
 - **Leveling yellows (about level 45 to 60): 1 exalted each.** RF looked at the market on 2026-12-23: most go for well under 5, and some under 2. The first version of this page said 5 then 2, which was a guess and too high. Even 1 exalted is about ten times what disenchanting gives.
-- **A yellow that beats the table easily** (three good stats, or one from each column): look at what similar ones ask. If there's no time, 3 exalted, then 1 next session **[G]**.
+- **A yellow that beats the list easily** (three good stats, or one from each column): look at what similar ones ask. If there's no time, 3 exalted, then 1 next session **[G]**.
 - **Uniques:** list at the real price or just under. Under 2: disenchant, because that is worth about 1.5.
 - Sold within minutes: it was too cheap. Start higher on the next one like it **[G]**.
 - Looks like 1 Divine or more: stop and ask the coach first.
@@ -38,29 +38,12 @@ From RF's loaded filter (NeverSink 1.0.1a). It goes by base type, so it is a hin
 - **Brown beam:** usually cheap. Check if there's time, or disenchant.
 - Beam forgotten: RF can say the item's name and base, and the coach looks it up in the filter file.
 
-## Yellows: what to look for (drops from about level 45 to 60)
-The values are close to the best that can drop there, from PoB's mod data. What buyers want is the coach's judgement **[G]**: no current guide by item type could be read (2026-12-23). Fix this table as RF learns what sells.
+## Yellows: what to look for
+**The list is the app's What sells tab**, and its numbers live in `web/sells.js`. It covers drops from item level 65 to 75. The values are strong rolls from PoB's mod data. What buyers want is the coach's judgement **[G]**: two guides read on 2026-12-29 gave no numbers by item type. Fix the list as RF learns what sells, and raise it when the maps drop item level 75 and up.
 
-**Worth listing alone:** the first column. **Otherwise it needs two from the second column.**
+- **Teal text on the ground** before identifying: the game rates its modifiers high. Identify those first. A yellow that misses the list still goes.
 
-| Item | Lists on this alone | Or two of these |
-|---|---|---|
-| Boots | 25% movement speed with any life or resistance | life 80+, a resistance 25%+ (and at least 20% movement speed) |
-| Gloves | +2 melee levels | attack speed 11%+, life 80+, a resistance 25%+, good added damage |
-| Helmet | +2 minion levels | life 80+, a resistance 25%+ (two count as two) |
-| Body armour | Spirit 40+ | life 100+, a resistance 25%+ |
-| Belt | | life 100+, a resistance 25%+ |
-| Ring | | life 80+, a resistance 25%+, strong added damage |
-| Amulet | +2 levels to a skill type, or Spirit 40+ | life 80+, a resistance 25%+ |
-| Melee weapon | 110%+ physical damage, or +3 melee levels | 80%+ physical, big added damage, attack speed 15%+ |
-| Bow, crossbow | 110%+ physical damage, or +3 projectile levels | as melee |
-| Wand, staff | wand +2 spell levels, staff +4 | spell damage, cast speed |
-| Shield, quiver, focus, sceptre | | only when two stats are clearly strong; weak demand |
-
-- **Can't drop yet:** 30% movement speed needs item level 65, and an amulet's +3 needs 75. When maps start, raise the table.
-- **Teal text on the ground** before identifying: the game rates its modifiers high. Identify those first. A yellow that misses the table still goes.
-
-Everything else gets disenchanted. The buyer also pays gold, sometimes thousands (one guide shows 16,054 on boots priced at 15 exalted), so filler yellows sell badly even when cheap.
+Everything else goes to a vendor or gets disenchanted. The buyer also pays gold, sometimes thousands (one guide shows 16,054 on boots priced at 15 exalted), so filler yellows sell badly even when cheap.
 
 ## How selling works **[C]**
 - **Needs:** Ange in the hideout (Act 4, the Hostile Takeover quest) and one Merchant's Tab. Not in Solo Self-Found.
