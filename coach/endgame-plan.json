@@ -884,6 +884,66 @@
    "note": "Lightning Damage: 10% increased Lightning Damage."
   },
   {
+   "node": 62194,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Bleeding Duration: 5% increased Bleeding Duration."
+  },
+  {
+   "node": 52746,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Fire Damage: 12% increased Fire Damage."
+  },
+  {
+   "node": 54148,
+   "set": 1,
+   "milestone": "M2",
+   "note": "Smoke Inhalation: Ignites you inflict deal Damage 12% faster; 15% increased Duration of Damaging Ailments on Enemies. The longer bleed is what counts here."
+  },
+  {
+   "node": 48833,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Lightning Damage: 10% increased Lightning Damage. Stop here: the shock and electrocute passives past it do nothing for this build."
+  },
+  {
+   "node": 26319,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Critical Damage: 15% increased Critical Damage Bonus."
+  },
+  {
+   "node": 30990,
+   "set": 2,
+   "milestone": "M2",
+   "note": "Critical Hit Damage: 15% increased Critical Damage Bonus."
+  },
+  {
+   "node": 49280,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
+  },
+  {
+   "node": 1861,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Knight of Tarcus: +20% of Armour also applies to Elemental Damage; 30% increased Presence Area of Effect; 15% increased Glory generation."
+  },
+  {
+   "node": 65324,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Armour applies to Elemental Damage and Deflection: +5% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 5% of Evasion Rating."
+  },
+  {
+   "node": 9863,
+   "set": 3,
+   "milestone": "M2",
+   "note": "Knight of Izaro: +12% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 10% of Evasion Rating; 25% reduced Armour Break taken; Banner Skills have 15% increased Aura Magnitudes."
+  },
+  {
    "node": 64471,
    "set": 0,
    "milestone": "M3",
@@ -1014,66 +1074,6 @@
    "set": 0,
    "milestone": "M4",
    "note": "Critical Damage while Readied: Skills used while Readied have 20% increased Critical Damage Bonus."
-  },
-  {
-   "node": 52746,
-   "set": 1,
-   "milestone": "M4",
-   "note": "Fire Damage: 12% increased Fire Damage."
-  },
-  {
-   "node": 54148,
-   "set": 1,
-   "milestone": "M4",
-   "note": "Smoke Inhalation: Ignites you inflict deal Damage 12% faster; 15% increased Duration of Damaging Ailments on Enemies. The longer bleed is what counts here."
-  },
-  {
-   "node": 62194,
-   "set": 1,
-   "milestone": "M4",
-   "note": "Bleeding Duration: 5% increased Bleeding Duration."
-  },
-  {
-   "node": 49280,
-   "set": 3,
-   "milestone": "M4",
-   "note": "Armour and Evasion: 12% increased Armour and Evasion Rating."
-  },
-  {
-   "node": 1861,
-   "set": 3,
-   "milestone": "M4",
-   "note": "Knight of Tarcus: +20% of Armour also applies to Elemental Damage; 30% increased Presence Area of Effect; 15% increased Glory generation."
-  },
-  {
-   "node": 65324,
-   "set": 3,
-   "milestone": "M4",
-   "note": "Armour applies to Elemental Damage and Deflection: +5% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 5% of Evasion Rating."
-  },
-  {
-   "node": 9863,
-   "set": 3,
-   "milestone": "M4",
-   "note": "Knight of Izaro: +12% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 10% of Evasion Rating; 25% reduced Armour Break taken; Banner Skills have 15% increased Aura Magnitudes."
-  },
-  {
-   "node": 48833,
-   "set": 2,
-   "milestone": "M4",
-   "note": "Lightning Damage: 10% increased Lightning Damage. Stop here: the shock and electrocute passives past it do nothing for this build."
-  },
-  {
-   "node": 26319,
-   "set": 2,
-   "milestone": "M4",
-   "note": "Critical Damage: 15% increased Critical Damage Bonus."
-  },
-  {
-   "node": 30990,
-   "set": 2,
-   "milestone": "M4",
-   "note": "Critical Hit Damage: 15% increased Critical Damage Bonus."
   }
  ],
  "ascendancy_nodes": [

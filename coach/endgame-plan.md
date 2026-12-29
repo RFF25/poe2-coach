@@ -63,6 +63,14 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
   - It adds no reach. The nearest notable that does is Catapult, 6 points for about 7% more area. For defence instead, Armour and Evasion 50124 is one point for +2.0% toughness in SET 2.
 - **SET 3** (8, free): Life Flask Recovery 48589, **Heavy Drinker** 15617; Armour applies to Elemental Damage 61657, 17750 and 658; Armour and Evasion 36170, **Backup Plan** 53853, Armour and Evasion 14394.
 
+**The last weapon set points** (moved here from M4 on 2026-12-29, because RF's quest points arrived by level 66). They fill all three sets at 30, and every point after them is GLOBAL.
+- **SET 1** (3): Fire Damage 52746, **Smoke Inhalation** 54148 (for the longer bleed), Bleeding Duration 62194.
+- **SET 2** (3): Lightning Damage 48833, Critical Damage 26319, Critical Hit Damage 30990.
+- **SET 3** (4, free): **Knight of Tarcus** 1861, Armour applies to Elemental Damage 65324, **Knight of Izaro** 9863, Armour and Evasion 49280.
+
+**Why Smoke Inhalation** (RF asked, 2026-12-21). Nothing here ignites. It's taken for its second line, 15% longer damaging ailments, and bleeding is one: the big bleed goes from 8.3 to 9.3 seconds. The Fire Damage node before it is worth nothing and is the only way in. Together the two are +3% boss damage, and all three SET 1 points here are +4% (level 51 save, sim, 20-second fight). Every other 1 to 3 point route within reach was scored. The only equal one is **the crit route**, Attribute 14340, Critical Damage 26319, Critical Hit Damage 30990: also +4%, and better in the opening burst (+4% against +2%). That's a tie, so choose between them with the gear RF has when these points come up. Since 2026-12-22 set 2 uses 14340, 26319 and 30990, so check in game that set 1 can take them too.
+Rechecked on the level 66 save (sim): Fire Damage and Smoke Inhalation are +2.7% boss, SET 2's three are +4.0% clear. The few options that score higher, by about 2% at most, borrow passives the plan takes as GLOBAL later, so nothing changes.
+
 ### M3: about level 75
 - **GLOBAL** (9): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, **Master of the Arena** 55483, **Jewel Socket** 20785, **Inspiring Leader** 4661.
 
@@ -70,11 +78,6 @@ Inspiring Leader gives +25% to all elemental resistances while War Banner stands
 
 ### M4: about level 90
 - **GLOBAL** (13): Readied Stance Damage 16234, Attribute 56978, Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442, Critical Damage while Readied 38663.
-- **SET 1** (3): Fire Damage 52746, **Smoke Inhalation** 54148 (for the longer bleed), Bleeding Duration 62194.
-- **SET 2** (3): Lightning Damage 48833, Critical Damage 26319, Critical Hit Damage 30990.
-- **SET 3** (4, free): **Knight of Tarcus** 1861, Armour applies to Elemental Damage 65324, **Knight of Izaro** 9863, Armour and Evasion 49280.
-
-**Why Smoke Inhalation** (RF asked, 2026-12-21). Nothing here ignites. It's taken for its second line, 15% longer damaging ailments, and bleeding is one: the big bleed goes from 8.3 to 9.3 seconds. The Fire Damage node before it is worth nothing and is the only way in. Together the two are +3% boss damage, and all three SET 1 points here are +4% (level 51 save, sim, 20-second fight). Every other 1 to 3 point route within reach was scored. The only equal one is **the crit route**, Attribute 14340, Critical Damage 26319, Critical Hit Damage 30990: also +4%, and better in the opening burst (+4% against +2%). That's a tie, so choose between them with the gear RF has when these points come up. Since 2026-12-22 set 2 uses 14340, 26319 and 30990, so check in game that set 1 can take them too.
 
 ### Links to keep
 - SET 2's pack line hangs on SET 2 14340 and 26786. Don't refund either.
