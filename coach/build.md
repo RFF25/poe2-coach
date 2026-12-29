@@ -21,7 +21,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs set 2's Ruin mastery empowers one more attack |
 | Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
 | Free skill slot (Mortar Cannon's, which RF dropped) | Sets 1 and 2 for Echoing Strikes; all three for Time of Need | See "Using Frenzy Charges" and "The freed skill slot" |
-| War Banner, Herald of Blood, Herald of Thunder, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
+| War Banner, Herald of Blood, Berserk (in Herald of Thunder's place, see "Spirit"), Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
 
 The character import doesn't show bindings. Ask RF; don't infer them from the save. RF gave Sword Slash and Charged Slash's on 2026-12-21; the rest are the advice.
 
@@ -143,7 +143,7 @@ Three ideas have been measured. They are reference data, not a shortlist (level 
 
 The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% fire and cold resistance. A crest or tower shield grants Raise Shield; a targe or buckler grants Parry instead.
 
-**The freed skill slot:** Mortar Cannon's. Keep it for Time of Need once Act 5's 40 Spirit is in (see "Spirit" below). It heals on a timer in every set, so it isn't a shield button. Not now: RF has 4 free Spirit, and no running buff is worth dropping for it.
+**The freed skill slot:** Mortar Cannon's, still open. Once Act 5's Spirit is spent as below, nothing worth a slot is left to pay for.
 
 **Raise Shield's supports** (PoB data, 2026-12-21). Blocking too much damage while it's raised can Heavy Stun RF, which is the way the button fails.
 1. **Steadfast II** (tier 3): 50% more Stun Threshold and double the Ailment Threshold while holding it. Steadfast I (tier 1) has only the stun part.
@@ -153,7 +153,7 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 **A different buff in set 3 only?** RF asked whether Time of Need should replace a buff just for the shield (2026-12-21). No.
 - It heals once every 8.9 seconds, and the shield is up for about 2, so it would usually miss. Nothing found says it heals on the swap.
 - Players reported set swaps delaying it for minutes. The 1.0.0 patch notes list a fix for its timer slowing down on swaps. Watch for it if RF runs it in Act 5.
-- If set 3 ever gets its own buff, take out **Herald of Thunder** there: nothing attacks from set 3. Herald of Blood carries Vitality I, and War Banner needs every set for its Glory.
+- If set 3 ever gets its own buff, take out a herald there: nothing attacks from set 3. War Banner needs every set for its Glory.
 - Of the other 30 Spirit buffs a level 12 gem can make, Magma Barrier fits the shield best (25% increased block chance, an Endurance Charge on a block every 4 seconds), but Raise Shield already blocks while held.
 
 **Levelling the buffs instead** (gem data, 2026-12-21): War Banner gains only radius from 10 to 12. Herald of Thunder 12 gives 13% more damage and a third charged hit, but needs 82 Dexterity and RF has 79. Herald of Blood 12 gives about 13% more hit damage and fits today. Heralds are a small part of pack damage, so all of these are small.
@@ -199,8 +199,8 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - **Retaliate II** (red): for Sword Slash's fourth socket at level 64. "40% more attack damage while you have Stun buildup" (tooltip, RF): all or nothing, any amount counts. RF gets it from the parry; it starts to drain 2 seconds later (PoB data).
      - Bloodied Blade lands about 0.8 seconds after the parry, or 1.7 with Intimidate first, so it always gets the bonus: +2% boss, no support removed, mana 50 to 58. The other choices there are the same size (Chaos Attunement +2.3%, Close Combat I +2%), but this one is also the gem level 64 needs.
      - **Not in Close Combat I's socket on Sword Slash.** The coach first said +16%. Counting time, only one or two Sword Slashes fit in each parry's window: +3 to 6% boss, or 9% worse if the first one misses it. With Intimidate first, that one lands at about 2.3 seconds, when the bar is already draining. **Test 22** settles it. Next unlock can't see any of this.
-   - **Vitality II, once Act 5's Spirit is in.** With Igniferis on and Vitality I and Cannibalism I out, it needs 38 more Spirit, so Act 5's 40 covers it: about 40 life a second. Put it in one of Warmth's three open sockets (RF).
-     - Warmth itself costs no Spirit (RF), but a Spirit support still costs its own: Blood of the Arena has no Spirit cost either, and it refused Vitality until RF freed some. Only Spirit supports fit Warmth (PoB data), so its sockets wait for Act 5.
+   - **Vitality II** in one of Warmth's three open sockets: see "Spirit" below.
+     - Warmth itself costs no Spirit (RF), but a Spirit support in it still costs its own. Only Spirit supports fit Warmth (PoB data).
    - **Elemental Focus** (tier 3) on Charged Slash, if its fourth socket is open and empty: +11% pack. It also stops Charged Slash chilling with Venopuncture; Bloodied Blade still does.
    - Small, same socket, no downside: on Bloodied Blade, **Rapid Attacks II** for Rapid Attacks I (+1.6% boss) and **Rage II** for Rage I, now a must with the helmet swap, see Gear (5 Rage a hit instead of 3: under 1%, because Rage is already near full, or 2 to 9% in packs if it drains between them, test 27).
    - **Innervate** (tier 1, green) on Blade Conduit in place of Close Combat I. It suits how RF plays: one cast at the start of a big pack, then 5 seconds of +22% Charged Slash. By hand it beats Close Combat I or Deliberation if it comes up in more than about one cast in five. PoB gives each enemy about a 9% chance to be Shocked by the hit, so about 60% with 10 enemies, more if the Shocked Ground counts too. PoB itself wants a kill, so it scores 0 there. Test 25.
@@ -236,20 +236,30 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - No mana regeneration passives within 4 points of the tree.
 - Not Clarity II: no Spirit for it. Keep Wrath Eye's 29% mana regeneration.
 
-**Spirit:** War Banner, Herald of Blood and Herald of Thunder take 30 each, Clarity I takes 10. That's 100.
+**Spirit** (coach's advice, 2026-12-29, after Act 5's +40; not yet tried in game). RF has 142: 100 from the campaign and 42 from Blood Hide. Spend 140:
 
-**The 39 spare Spirit from Viper Idol (level 47, 2026-12-21).** RF has no open skill slot, so it goes into supports on the buffs already running, not a fourth buff. RF is leaning this way; nothing is socketed yet.
-1. **Vitality I** (tier 1, red, 20 Spirit) in Herald of Blood's third slot, which RF opened on 2026-12-21: 1% of life per second, about 9 at 897 life, all the time.
-   - **Vitality II** (tier 4, 40 Spirit) gives 18, but RF has 39 free, 1 short. It fits only if Clarity I comes out, which costs 15% of mana regeneration (30 a second to about 25.6). The nearest passive that saves Spirit is 5 points away (Herald Reservation 22188), so wait for the Act 5 Spirit below.
-2. **Cannibalism I** (tier 3, red, 15 Spirit) in one of Blood of the Arena's open sockets: 2% of life per kill, about 18, with no orb and nothing removed. With Vitality I and Clarity I, 135 of 139 Spirit is used.
+| Spirit | On | Why |
+|---|---|---|
+| 30 | War Banner | Keep both supports. 25% more attack damage and 25% attack speed for 10 seconds |
+| 30 | Herald of Blood | Small, but nothing better fits that 30 |
+| 30 | **Berserk** (tier 14, red), in Herald of Thunder's place | Level 14: Rage works 53% harder, so full Rage gives 45% more attack damage instead of 30%. That's about +11% on every attack, bosses and packs |
+| 40 | **Vitality II** (tier 4, red) in Warmth | 2% of life a second, doubled by Igniferis: +55 a second at 1,375 life |
+| 10 | Clarity I in Blood of the Arena | 15% of mana regeneration, and mana is short |
+
+- **Berserk's price:** it takes 0.1% of life a second for each Rage while Rage isn't dropping (PoB data and poe2db). At 30 Rage that's 3%, 41 a second at 1,375 life. Healing in a fight goes 103 now, 158 with Vitality II alone, 117 with both (by hand). So take Vitality II first, and don't run Berserk without it. Test 28.
+- **It needs 103 Strength at gem level 14** (PoB's formula). The next GLOBAL attribute, 2864, covers it.
+- **Why Herald of Thunder goes:** one hit is about 2% of a pack (level 61 save, sim), it needs Shocked kills, and the main Shock source, Blade Conduit, is only an occasional opener. It does nothing on a boss without adds. Herald of Blood measures 1% but doesn't need Shock.
+- **More maximum Rage is worth more with Berserk on.** Battle Trance's +14 goes from about +11% to +15% at full Rage, by hand. Weigh it at the next plan revision.
+- **If Berserk's drain feels bad:** take it out, put Herald of Thunder back, keep Vitality II.
+- **Turned down:**
+  - **Time of Need** (level 13: 262 life every 8.8 seconds, 30 a second, clears curses and elemental ailments): less healing per Spirit than Vitality II, and it needs about 29 Intelligence.
+  - **Attrition:** 1% more a second on rares and bosses, too slow for how fast RF kills.
+  - **Vitality I and Cannibalism I** (35 Spirit): half of Vitality II's healing, plus about 27 life a kill.
+  - **Levelling the heralds and War Banner:** small, or radius only.
+  - **Deadly Herald** (20 Spirit): about +1% pack.
 - **"This support can't be socketed into this skill" can just mean not enough Spirit** (RF worked it out, 2026-12-21). A skill can hold several Spirit supports. Check the cost first.
-- **Act 5 gives +40 more Spirit for good:** kill the boss of the Blighted Crypt, then use the Gemcrust Skull it drops (several 1.0 guides, 2026-12-21; PoB has the same +40 but still places it in Kriar Village, from before 1.0). RF's 139 is 60 from Acts 1 and 3, 42 from Blood Hide and 37 from Viper Idol. At 179, put **Time of Need** (30) in Mortar Cannon's old slot first: at gem level 12 it heals 226 every 8.9 seconds, about 25 a second, against 9 more from Vitality II for 20 Spirit. RF has a level 12 uncut Spirit gem to keep for it.
 - **Each Spirit support works once per rank** across the whole character (GGG developer post, 2025-08-31).
-- Keep both War Banner supports. The banner gives 25% more attack damage and 25% attack speed for 10 seconds, so Prolonged Duration I earns its place.
-- **Deadly Herald** (tier 3, green, 20 Spirit) on Herald of Blood is the damage option: +14% explosion damage in place of Lightning Attunement, +33% in place of Magnified Area II but with less reach (PoB, normal enemy). It doesn't fit beside Vitality. Better with a third socket.
-- **Time of Need** (30 Spirit, tier 8 uncut Spirit gem) heals more on bosses: 194 life every 9 seconds at gem level 11, and it clears curses and ailments. It needs a skill slot. Look again if set 3's totem goes.
-- Healing numbers are from gem data and by hand. The sim can't score them.
-- If the amulet or Blood Hide goes, so does the Spirit for this.
+- If Blood Hide goes, so does 42 of this.
 
 **Untested idea for clear:** Eviscerate (tier 11).
 

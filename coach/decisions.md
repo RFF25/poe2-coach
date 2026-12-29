@@ -4,6 +4,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
+## 2026-12-29
+- **Act 5's 40 Spirit goes to Vitality II in Warmth, and Berserk replaces Herald of Thunder** (coach's advice, RF asked; not yet confirmed or tried). Berserk is about +11% on every attack at full Rage, against about 2% of a pack for the herald. Vitality II's healing more than covers Berserk's drain. Time of Need, the earlier pick, heals less for its Spirit. `build.md`, Spirit; test 28.
+
 ## 2026-12-23
 - **RF has a Merchant's Tab** (converted from an old Premium tab, free; two of three were eligible). The selling routine in `selling.md` can start. Leveling yellows list at 1 exalted, not 5: RF saw the market is lower.
 - **Blade Conduit is an occasional opener, so its level 90 supports changed** (RF asked for a bigger hit with a longer cooldown). No support makes that trade on it. Innervate and Deliberation replace Cooldown Recovery II and Close Combat II. `endgame-plan.md`, Gems.

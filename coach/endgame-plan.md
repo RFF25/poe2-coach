@@ -113,7 +113,8 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Intimidate | Set 1 | Raging Cry, Tireless (unchanged) | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I, Heavy Swing, Momentum | see `build.md`, Rending Dash |
 | War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
-| Herald of Thunder | All sets | Elemental Armament I, Lightning Attunement | |
+| Berserk (replaces Herald of Thunder, 2026-12-29) | All sets | none needed | about +11% on every attack at full Rage, +13% at gem level 20 (`build.md`, Spirit) |
+| Warmth (from Igniferis) | All sets | Vitality II | 2% of life a second, doubled |
 | Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
 
 - **Sword Slash:**
@@ -129,7 +130,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
   - **Deliberation replaces Close Combat II.** +20% hit at any distance and no extra mana, for a level 3 uncut. Its catch is moving slower during the cast (0.7 seconds). Close Combat II is +18% on enemies close by, fades with distance, adds 20% mana and needs a level 5.
   - **Nothing trades a longer cooldown for damage here.** Hourglass, Expanse, Excise and Execrate refuse a skill that already has a cooldown, and this one has 6 seconds. Second Wind I does fit (two casts stored, 12 seconds each), but a second cast does about what Bloodied Blade into Charged Slash does in the same time, at about 150 mana a cast.
   - Magnified Area II is the pick for a wider cast (+27% area, 3.9 to 4.3 metres), but it's blue and adds 30% mana.
-  - No Elemental Focus, because it's the Shock source for Herald of Thunder.
+  - No Elemental Focus, because Innervate needs its Shock.
 - **Excluded from the search** because PoB overrates them:
   - Hourglass: it puts a long cooldown on the filler.
   - Ambrosia: PoB assumes full flasks.
