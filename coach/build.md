@@ -164,6 +164,7 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 - **Later, once resistances are capped:** life still first, then "Armour also applies to Elemental Damage", block chance, physical damage reduction and maximum resistances. Resistance rolls stop counting.
 - **Stun Threshold** scores 0 in the sim but should slow the stun bar while blocking. Count it as a tiebreak.
 - **Worn:** Hate Bastion, a Stone Tower Shield with a Lesser Desert Rune (10% fire resistance, not in the score below) (30% block, 63 life, 18% cold resistance, 4% physical damage reduction). Set 3 is 38% tougher than set 2 with it (level 49, 2026-12-21).
+- **Not Window to Paradise** (unique; a 66% armour, 61 mana, 14% resistances roll): 9% less toughness in set 3 today, 4% less at the endgame resistance penalty (sim, level 62 save, 2026-12-29). It loses 63 life, 4% block and 4% physical reduction. Its Elemental Exposure, if it is the usual 20%, is about +19% pack damage on normal enemies but only +0.6% on bosses (sim), within 3 metres, for 4 seconds. It would mean opening packs with the shield, and set 3 is an emergency button. Not checked: that Exposure stays after leaving set 3.
 - With 70 life and two resistances near 20%, set 3 is 42% tougher than set 2 on the 14:48 save, before any set 3 passives. A plain one is +18%.
 - `trade.py` doesn't cover this slot. The search was built by hand with its `link`: shield, rare, Strength 45 to 94, level up to 48, weighted sum at least 16.
 
