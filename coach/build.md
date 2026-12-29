@@ -8,7 +8,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Set | Weapons | Job | Mastery |
 |---|---|---|---|
 | **1** | Dual swords | Bosses, rares and the parry | Conviction: Physical Damage with Hits is Lucky, Final Strikes can be performed twice, 20% of Blood Loss leeched on killing blow |
-| **2** | The same two swords | Packs | Ruin: Strikes deal Splash Damage, 1 Glory per kill, warcries Empower one more attack |
+| **2** | The same two swords | Packs | Determination: a kill Intimidates enemies in your Presence, one Strike every 6 seconds is Vampirically Boosted, Parried lasts 1 second longer |
 | **3** | One sword and a tower shield, "Hate Bastion" | Emergency: block and heal when nearly dead | Consideration is free to take: +15% block chance, 10% increased Spirit |
 
 ### Which set each skill fires from
@@ -18,7 +18,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Sword Slash | **Set 1 only** (RF) | Boss skill. Pressing it swaps to set 1's boss passives |
 | Charged Slash | **Set 2 only** (RF) | Pack skill. Pressing it swaps to set 2's pack passives |
 | Bloodied Blade, Blade Conduit, Rending Dash | **Sets 1 and 2** | Used in both sequences, so they fire from the sword set in hand. Not set 3: there they would fire with the shield in hand instead of taking you back. Rending Dash culls, and Cull the Hordes is a set 1 passive |
-| Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs set 2's Ruin mastery empowers one more attack |
+| Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs it's rarely needed: set 2's Determination Intimidates on a kill |
 | Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
 | Free skill slot (Mortar Cannon's, which RF dropped) | Sets 1 and 2 for Echoing Strikes; all three for Time of Need | See "Using Frenzy Charges" and "The freed skill slot" |
 | War Banner, Herald of Blood, Berserk, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |

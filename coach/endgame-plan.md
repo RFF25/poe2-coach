@@ -85,7 +85,7 @@ Inspiring Leader gives +25% to all elemental resistances while War Banner stands
 The eight attribute nodes each give 5 of one attribute. Pick what the gems are short of at the time. The final supports need about 95 Strength, 75 Dexterity and 30 Intelligence. Strength and Dexterity are one pool (`goals.md`). On the level 48 gear RF has 104, 79 and 28, so today that means one Dexterity, then three Intelligence. **It leans on leveling gear** (Apocalypse Grip and Viper Idol), so check again after each gear change. A SET 1 or SET 2 attribute only counts in that set.
 
 ## Ascendancy: the last 4 points
-Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points, Manifold Master, with Conviction in set 1 and Ruin in set 2.
+Taken: start, Formative Years (Pit Fighter), Armour and Evasion, Passive Points, Manifold Master, with Conviction in set 1 and Determination in set 2.
 
 | When | Node | Why |
 |---|---|---|
