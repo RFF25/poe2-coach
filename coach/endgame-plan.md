@@ -56,7 +56,8 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 
 ### M2: about level 65
 **No test needed first:** Blood Stance counts (top of this file). The seven GLOBAL points from 54818 to Initiative are +19% boss, +18% clear and 6% more area on RF's gear at level 60. The first five, up to Deadly Flourish, are +13% / +10% (save of 2026-12-23 14:48, sim).
-- **GLOBAL** (9): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Melee Damage 53996.
+- **GLOBAL** (10): Attribute 15182, 54818 and 2864, Readied Stance Damage and Critical Damage 39564, Readied Stance Damage 62039, **Deadly Flourish** 49618, Readied Stance Damage 3516, **Initiative** 23227, Critical Damage while Readied 38663, Melee Damage 53996.
+  - **38663 comes first of what is left** (moved up from M4 on 2026-12-29): +3.1% boss and +1.7% clear for one point, against +1.6% and +1.2% for Melee Damage and about +1.4% and +0.6% a point for the way to Champion of Theopolis (level 68 save, sim).
 - **SET 1** (5): Bleeding Damage 65322, 58718 and 35015, **Slicing Stance** 33216, Physical Damage 33613.
 - **SET 2** (5): Attack Damage and Skill Duration 30820 and 25170, **Prolonged Assault** 19442, Lightning Damage 64352 and 44345.
   - **Why Prolonged Assault first** (RF asked, 2026-12-23; level 60 save, sim, with the Deadly Flourish group taken). The three points are 32% increased attack damage: +5.7% clear, 1.9% a point. The two Lightning Damage nodes are 1.6% a point. Every notable within 7 points of SET 2 was scored, and the next best is about 1.0% a point. It only counts the damage: 32% longer skill effects (Shocked Ground, War Banner) and buffs expiring 10% slower are extra.
@@ -64,7 +65,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 - **SET 3** (8, free): Life Flask Recovery 48589, **Heavy Drinker** 15617; Armour applies to Elemental Damage 61657, 17750 and 658; Armour and Evasion 36170, **Backup Plan** 53853, Armour and Evasion 14394.
 
 **The last weapon set points** (moved here from M4 on 2026-12-29, because RF's quest points arrived by level 66). They fill all three sets at 30, and every point after them is GLOBAL.
-- **SET 1** (3): Bleeding Duration 62194, Attack Speed 63445, Projectile Speed and Physical Damage 43843.
+- **SET 1** (3): Bleeding Duration 62194, Attack Speed 49231, Projectile Speed and Physical Damage 43843.
 - **SET 2** (3): Lightning Damage 48833, Critical Damage 26319, Critical Hit Damage 30990.
 - **SET 3** (4, free): **Knight of Tarcus** 1861, Armour applies to Elemental Damage 65324, **Knight of Izaro** 9863, Armour and Evasion 49280.
 
@@ -72,7 +73,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 
 | Pair | Boss now | Opening now | Boss at 90 | Opening at 90 |
 |---|---|---|---|---|
-| **63445 + 43843** (chosen) | +2.6% | +4.7% | +1.8% | +4.1% |
+| **63445 + 43843** (chosen; RF took 49231 for 63445, the same 3%) | +2.6% | +4.7% | +1.8% | +4.1% |
 | Fire Damage 52746 + Smoke Inhalation 54148 | +2.7% | +0.9% | +2.5% | +0.8% |
 | Two Attack Speed, 63445 + 49231 | +2.0% | +6.3% | +1.5% | +4.5% |
 
@@ -84,6 +85,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
   - Refunding **Cull the Hordes** 36341 makes each about 1 to 2% better in the sim, because the sim can't see it. It ends a rare at 14% life instead of 10% and a boss at 7% instead of 5%, which is worth at least as much. Keep it.
 - For defence instead, once GLOBAL 52442 is taken: Armour and Evasion 34061 and **Untouchable** 56910 are +2.5% toughness in SET 1.
 - Critical Damage while Readied 38663 is the best single point (+3.1% boss now), but it stays GLOBAL. Moving it to SET 1 gained nothing by level 90 and cost set 2 1.6% clear.
+- **Not strike range** (RF asked, 2026-12-29): Sword Range 10783 and 9762 are +0.1 m each, with no damage. Unerring Impact 38888 is +0.3 m, two points past Melee Damage 53996.
 - SET 2's three are +4.0% clear on the level 66 save, and nothing clearly beats them.
 
 ### M3: about level 75
@@ -92,7 +94,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 Inspiring Leader gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances. Master of the Arena is only the way to the jewel socket: it needs Sand Stance, which the build never enters.
 
 ### M4: about level 90
-- **GLOBAL** (13): Readied Stance Damage 16234, Attribute 56978, Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442, Critical Damage while Readied 38663.
+- **GLOBAL** (12): Readied Stance Damage 16234, Attribute 56978, Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442.
 
 ### Links to keep
 - SET 2's pack line hangs on SET 2 14340 and 26786. Don't refund either.

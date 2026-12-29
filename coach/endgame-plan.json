@@ -848,6 +848,12 @@
    "note": "Armour and Evasion: +2% to Lightning Resistance; 8% increased Armour and Evasion Rating."
   },
   {
+   "node": 38663,
+   "set": 0,
+   "milestone": "M2",
+   "note": "Critical Damage while Readied: Skills used while Readied have 20% increased Critical Damage Bonus."
+  },
+  {
    "node": 53996,
    "set": 0,
    "milestone": "M2",
@@ -890,10 +896,10 @@
    "note": "Bleeding Duration: 5% increased Bleeding Duration."
   },
   {
-   "node": 63445,
+   "node": 49231,
    "set": 1,
    "milestone": "M2",
-   "note": "Attack Speed: 3% increased Attack Speed. The one beside your two SET 1 Attack Speed passives."
+   "note": "Attack Speed: 3% increased Attack Speed. The one beside your SET 1 Attribute."
   },
   {
    "node": 43843,
@@ -1068,12 +1074,6 @@
    "set": 0,
    "milestone": "M4",
    "note": "Attack Speed: 3% increased Attack Speed."
-  },
-  {
-   "node": 38663,
-   "set": 0,
-   "milestone": "M4",
-   "note": "Critical Damage while Readied: Skills used while Readied have 20% increased Critical Damage Bonus."
   }
  ],
  "ascendancy_nodes": [
