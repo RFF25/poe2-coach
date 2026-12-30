@@ -309,6 +309,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 
 ## Gear
 RF compares drops better than the tool. Use this for what the build needs from each slot.
+- **Comparing swords quickly** (level 72 save of 2026-12-30, off-hand, sim). Score = physical DPS + 30 for each +1 to melee skills + three quarters of the elemental DPS. With no quality, multiply physical DPS by 1.2 first. Every 10 points is about +2% boss, +1.3% clear. Damnation Razor scores about 300. % physical is already inside the DPS. +3% to critical hit chance is worth about 30 more. Attack speed is worth only about a third of the DPS it adds, so prefer a slow, hard-hitting sword: a fast base such as a Sabre scores too high.
 - **Main hand:** high physical damage, and +levels to melee skills. The Kopis (Oblivion Thirst) is there now. Blood Beak's 59% increased physical and +1 work the same from the off-hand.
 - **Off hand:** makes the strongest bleed, so it wants physical damage too.
   - **Buying one** (RF, 2026-12-23; sim, level 59 save, boss / clear against Oblivion Thirst, each with a Lesser Iron Rune). It needs both high physical damage and + levels to melee skills, on a Falchion if possible:
