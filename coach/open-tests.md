@@ -5,6 +5,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
 ## Quick checks in game
 | # | Test | How | What it decides |
 |---|---|---|---|
+| 29 | Does Sword Slash count as moving? | RF sees a small step, straight after walking in Bloodied Blade's Ready Stance. In PoE 1 you are stationary the instant you stop (poewiki). No test without a "while moving" passive or item, so check when one turns up | Whether Battle Dance beats Unexpected Finesse (`endgame-plan.md`, M4) |
 | 28 | Does life hold up with Berserk on? | Both are in (RF, 2026-12-29). Fight at full Rage without the flask and watch life between Igniferis's 4-second heals. Expect about 118 a second healed after the drain. Check the shield too: the drain runs until Rage starts dropping | Whether Berserk stays or Herald of Thunder comes back (`build.md`, Spirit) |
 | 2 | Does the first hit after a parry remove Parried? | Parry, hit once with Sword Slash, watch the Parried icon | The rule that nothing goes between Parry and Bloodied Blade |
 | 3 | Does Parried last through Intimidate? | Parry → Intimidate → Bloodied Blade. Does it still explode and enter Blood Stance? | Whether Intimidate goes after or before the parry |

@@ -36,6 +36,16 @@ def load():
                 near[b].add(a)
     return near, info
 
+def locks():
+    """node -> the passives the game wants first, wherever they sit. Master of the Arena needs both Champions, and stays hidden until then."""
+    text = (engine.POB / 'src/TreeData/1_0/tree.lua').read_text(encoding='utf-8').replace('\r\n', '\n')
+    out = {}
+    for nid, body in re.findall(r'\n\t\t\[(\d+)\]=\{\n(.*?)\n\t\t\}', text, re.S):
+        lock = re.search(r'unlockConstraint=\{.*?nodes=\{(.*?)\}', body, re.S)
+        if lock:
+            out[int(nid)] = set(map(int, re.findall(r'\]=(\d+)', lock[1])))
+    return out
+
 def loose(tree, near):
     """Nodes that don't connect to the start: a set's node may lean on global nodes and its own set, never another set."""
     bad = []

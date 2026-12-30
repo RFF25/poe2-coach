@@ -83,19 +83,25 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
   - **Deterioration** 14343 (5 points, refund 3): +1% boss, -2% opening.
   - **Gem Enthusiast** 32976 (4 points, refund 2): +7% toughness in SET 1 for -5% boss.
   - Refunding **Cull the Hordes** 36341 makes each about 1 to 2% better in the sim, because the sim can't see it. It ends a rare at 14% life instead of 10% and a boss at 7% instead of 5%, which is worth at least as much. Keep it.
-- For defence instead, once GLOBAL 52442 is taken: Armour and Evasion 34061 and **Untouchable** 56910 are +2.5% toughness in SET 1.
+- For defence instead (needs GLOBAL 52442, no longer in the plan): Armour and Evasion 34061 and **Untouchable** 56910 are +2.5% toughness in SET 1.
 - Critical Damage while Readied 38663 is the best single point (+3.1% boss now), but it stays GLOBAL. Moving it to SET 1 gained nothing by level 90 and cost set 2 1.6% clear.
 - **Not strike range** (RF asked, 2026-12-29): Sword Range 10783 and 9762 are +0.1 m each, with no damage. Unerring Impact 38888 is +0.3 m, two points past Melee Damage 53996.
 - SET 2's three are +4.0% clear on the level 66 save, and nothing clearly beats them.
 
-### M3: about level 79
-- **GLOBAL** (13): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, 16234 and 51422, **Champion of Sarn** 43370, **Master of the Arena** 55483, **Jewel Socket** 20785, Readied Stance Damage 21507, **Inspiring Leader** 4661.
+### M3: about level 82
+- **GLOBAL** (16): Attribute 64471, Readied Stance Damage 7094, Bleeding Duration 19129, **Coagulation** 9290, **Jewel Socket** 59740, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, 16234 and 51422, **Champion of Sarn** 43370, **Master of the Arena** 55483, **Jewel Socket** 20785, Readied Stance Damage 21507, **Inspiring Leader** 4661.
+- **The near jewel socket comes first** (added 2026-12-30). Three points with a middling Ruby (10% attack damage, 15% critical damage bonus, 10% bleeding magnitude) are +7.8% boss and +2.8% clear on the level 71 save (sim); without a Ruby, about +1% boss. The planner used to score an empty socket as nothing, so it never saw this one. It replaces three Attack Speed passives at the end of the plan: +3.5% boss, -2.9% clear at level 90, a tie. The gain is having it now.
 - **Champion of Sarn is only a key** (RF asked, 2026-12-30). The game locks Master of the Arena until both Champions are taken (PoB tree data), and the jewel socket is behind it. Until that day the plan had Champion of Sarn in M4, so RF would have got stuck at Master of the Arena. Neither does anything here: only Sand Scour and Gladiator's Prowess enter Sand Stance, and RF uses neither.
 - **Why the branch still earns its points** (level 90, sim). Champion of Sarn, 21507, Master of the Arena and the socket are +11% boss and +6% clear for 4 points with a strong Ruby (20% attack damage, 15% critical damage bonus, 15% bleeding magnitude), about +7% and +4% with a middling one, and only +2% and +2% with no jewel. Other points nearby give about 1 to 1.5% toughness each and almost no damage. So have the Ruby before taking Champion of Sarn.
-- **Inspiring Leader** gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances.
+- **Inspiring Leader** gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances. Attack Speed 14254 is the best use of its point then.
+- **The other way to Inspiring Leader** (2026-12-30): Attribute 28175, Banner Glory Gained 48026, Banner Area 20842, then 4661 and the socket 20785, with no Champion of Sarn or Master of the Arena. It ends about 2% lower for boss and packs, a tie. Take it if elemental damage on bosses becomes the problem: Inspiring Leader is then 4 points away (+23% toughness while the banner stands, level 71 save).
 
 ### M4: about level 90
-- **GLOBAL** (8): Attribute 56978, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, Attack Speed 97, 14254 and 52442.
+- **GLOBAL** (5): Attribute 56978, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189.
+
+### Checked and left out (2026-12-30, level 71 save, sim)
+- **Battle Dance** 3608: 35% increased attack damage while moving, 3 points (27240, 58827). RF moves during Bloodied Blade and Charged Slash, so it is +0.7% boss and +4.6% clear at level 90 as GLOBAL points. In SET 2, in place of its three weakest passives, it is +2.4% clear: a tie. If Sword Slash counts as moving it is about +5.5% boss and +5.4% clear today, and it beats Unexpected Finesse a point (`open-tests.md`, 29).
+- **Refunding freely** (39 points): about +18% boss, -7% clear and +4 to 15% toughness against this plan at level 90, but less toughness on today's gear. It gives up Spirit of Daresso, which the sim can't see, and most of set 2's lightning and area. It also needs six jewels. Not worth it.
 
 ### Links to keep
 - SET 2's pack line hangs on SET 2 14340 and 26786. Don't refund either.
@@ -161,7 +167,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 - **Open Wound** is in Bloodied Blade's fifth socket because it debuffs bleeding enemies (+12% boss in Brutality II's place at level 66; `build.md`, Gems). PoB doesn't model it. Use it before the fifth socket too: it goes in ahead of Brutality II, which comes back when there is room.
 
 ## Jewels
-Sockets: 2491 is taken; 20785 comes at M3. Mods that roll on Rubies and Emeralds, from PoB's data, measured on the M4 tree with a middling roll:
+Sockets: 2491 is taken; 59740 and then 20785 come at M3. Mods that roll on Rubies and Emeralds, from PoB's data, measured on the M4 tree with a middling roll:
 
 | Mod | Base | Boss | Clear |
 |---|---|---|---|

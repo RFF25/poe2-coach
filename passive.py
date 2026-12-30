@@ -54,14 +54,7 @@ def waiting(log, extra=()):
 
 @lru_cache(maxsize=1)
 def locks():
-    """node -> the passives the game wants first, wherever they sit. Master of the Arena needs both Champions."""
-    text = now.TREE.read_text(encoding='utf-8').replace('\r\n', '\n')
-    out = {}
-    for nid, body in re.findall(r'\n\t\t\[(\d+)\]=\{\n(.*?)\n\t\t\}', text, re.S):
-        lock = re.search(r'unlockConstraint=\{.*?nodes=\{(.*?)\}', body, re.S)
-        if lock:
-            out[int(nid)] = set(map(int, re.findall(r'\]=(\d+)', lock[1])))
-    return out
+    return graph.locks()
 
 def reachable(p, taken, near):
     """A set's passive may lean on global ones and its own set, never on another set. A locked one also waits for its keys."""

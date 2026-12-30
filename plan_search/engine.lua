@@ -51,6 +51,13 @@ loadBuildFromXML(xml,'Plan search')
 runCallback('OnFrame')
 honest(build.spec.tree,build.spec.tree.nodes)
 honest(build.spec.tree,build.spec.nodes)
+-- An empty jewel socket scores nothing, so the search walked past them. Give each one a middling Ruby (coach/endgame-plan.md, Jewels).
+local RUBY={'10% increased Attack Damage','15% increased Critical Damage Bonus','10% increased Magnitude of Bleeding you inflict'}
+for _,nodes in ipairs({build.spec.tree.nodes,build.spec.nodes}) do
+  for id,n in pairs(nodes) do
+    if n.type=='Socket' and not n.ascendancyName and (build.spec.jewels[id] or 0)==0 then n.sd={unpack(RUBY)} build.spec.tree:ProcessStats(n) end
+  end
+end
 local groups=build.skillsTab.socketGroupList
 local config=build.configTab
 local input=config.configSets[config.activeConfigSetId].input
@@ -114,6 +121,8 @@ local function measure(gi,set,wanted,stats)
     src.statSet[effect.id]=n
     local cond={'UsedSkillFromReadyStanceRecently'}
     if (M.stanceParts[effect.id] or {})[n] then cond[2]='Readied' end
+    -- RF walks during Bloodied Blade and Charged Slash (2026-12-30). Sword Slash attacks in place, so it doesn't count.
+    if gi==BB or gi==CS then cond[#cond+1]='Moving' end
     local o=calc({conditions=cond,addNodes=adding,removeNodes=removing},false,nil,not (stats and i==1))
     local speed=o.Speed or 0
     local part={hit=speed>0 and (o.TotalDPS or 0)/speed*(both[gi][n] and 2 or 1) or 0,time=speed>0 and 1/speed or 0,

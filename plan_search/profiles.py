@@ -51,7 +51,11 @@ def build(name, raw=None):
     for key, value in (('enemyLevel', p['enemy']), ('resistancePenalty', p['penalty'])):
         ET.SubElement(conf, 'Input', name=key, number=str(value))
     ET.SubElement(conf, 'Input', name='conditionEnemyBleeding', boolean='true')
-    conf.find('CustomModifierBlock').text = '\n'.join(p['mods'])
+    mods = list(p['mods'])
+    # PoB skips the bleeding half of Herald of Blood: 20% at gem level 14.
+    if any(g.get('nameSpec') == 'Herald of Blood' for g in root.iter('Gem')):
+        mods.append('20% increased Magnitude of Bleeding you inflict')
+    conf.find('CustomModifierBlock').text = '\n'.join(mods)
     # The save leaves set 2's slots empty. RF holds the same two swords there.
     slots = {s.get('name'): s for s in root.findall('Items/ItemSet/Slot')}
     for hand in ('Weapon 1', 'Weapon 2'):
