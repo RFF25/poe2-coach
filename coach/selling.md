@@ -29,6 +29,8 @@ There is no single price for a whole Merchant's Tab, so each item gets its own *
 
 **Before disenchanting a low-level unique weapon or armour, check its upgraded version.** Uniques that normally drop below level 55 can have their base upgraded to Runeforged or Runemastered at the Verisium Anvil (unlocked in Act 3) **[C]**, by search summary. The upgraded one can be worth far more: on poe.ninja, 2026-12-29, Double Vision asked about 0.2 exalted plain (10,000 listed), 48 Runeforged (40 listed) and 96 Runemastered (70 listed). The upgrade's cost isn't known yet, so compare it with the price first; few listings also means a slow or uncertain sale. The same day an Orb of Chance was about 12 exalted, so a disenchanted unique was about 1.2.
 
+**Enfolding Dawn is one to check at the anvil** (poe.ninja asking prices, 2026-12-30): about 1 exalted plain (8,000 listed), about 4.2 Chaos or roughly 100 exalted Runemastered (200 listed, up 22% in a week). Its own cost isn't known. Two other uniques at a similar tier needed 520 to 590 Verisium and one Crest, from guides. Read the anvil's cost before paying, and don't take the cheap Runeforged step first: one guide says an item can't be upgraded twice.
+
 Sell the finished orbs on Ange's Currency Exchange. It needs no paid tab. These are today's numbers, and exalts lose value. Keep a unique's bottom price above a tenth of an Orb of Chance.
 
 ## Uniques: the beam already sorts them
