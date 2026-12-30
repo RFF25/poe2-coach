@@ -254,13 +254,13 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 | Spirit | On | Why |
 |---|---|---|
 | 30 | War Banner | Keep both supports. 25% more attack damage and 25% attack speed for 10 seconds |
-| 30 | **Herald of Blood** | 20% increased Bleeding magnitude in every fight: about +4% boss. Plus explosions in packs, see below |
+| 30 | **Herald of Blood** | 20% increased Bleeding magnitude in every fight: about +2% boss. Plus explosions in packs, see below |
 | 30 | **Berserk** (tier 14, red), which replaced Herald of Thunder | Level 14: Rage works 53% harder, so full Rage gives 45% more attack damage instead of 30%. That's about +11% on every attack, bosses and packs |
 | 40 | **Vitality II** (tier 4, red), socketed in Berserk | 2% of life a second, doubled by Igniferis: +59 a second at 1,477 life |
 | 10 | Clarity I in Blood of the Arena | 15% of mana regeneration, and mana is short |
 
 - **Herald of Blood is worth more than the sim says** (RF doubted the old 1%, 2026-12-30, and was right). PoB skips two of its lines (gem level 14, PoB data; level 71 save, area level 67):
-  - **20% increased Bleeding magnitude, always on.** Added by hand, Bloodied Blade's bleed goes from 2,316 to 2,702 a second: +4.4% boss, +4.9% over the first 6 seconds.
+  - **20% increased Bleeding magnitude, always on.** Added by hand, Bloodied Blade's bleed goes from 2,316 to 2,702 a second. That was +4.4% boss before the sim's bleed was corrected (2026-12-30), so about half that now.
   - **Each explosion also deals 15% of the dead enemy's Blood Loss.** With its own 411 damage, one explosion takes roughly 5% (hardly bled) to 20% (bled to death) of a normal monster's life from everything within 1.8 metres, and several can overlap. The old 1% counted one plain explosion.
   - **It doesn't spread bleeding:** the explosion "cannot cause bleeding". In packs only Bloodied Blade bleeds; Charged Slash, Blade Conduit and Rending Dash have 0% chance (PoB). So hit the pack with Bloodied Blade first. Test 21 still matters.
 - **Berserk's price:** it takes 0.1% of life a second for each Rage while Rage isn't dropping (PoB data and poe2db). At 30 Rage that's 3%, 44 a second at 1,477 life. Healing in a fight is 162 a second before the drain and about 118 after it (level 62 save, by hand). Without either gem it would be about 103. So don't run Berserk without it. Test 28.

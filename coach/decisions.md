@@ -5,8 +5,10 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
-- **Don't chase bleeding duration** (RF's point, and the sim agrees when RF parries every 7 to 9 seconds). It's off the Ruby list. The passive to the near socket stays, as a toll. `endgame-plan.md`, M3.
-- **The near jewel socket 59740 is the next goal,** ahead of the Champions, in place of three Attack Speed passives at the end. RF doubted the passives were optimised. A full search found no other swap worth more than about 2%, so the rest of the plan stands. `endgame-plan.md`, M3.
+- **The sim's boss bleed was 2.75 times too strong; fixed.** PoB rates a bleed as the strongest of about 22 hits, nearly always a critical one. RF's big bleed comes from one Sword Slash after a parry. Every boss number before this counted it that way, so bleed gains there are too high. Hits, packs and toughness weren't affected. `tools.md`.
+- **The near jewel socket is out of the plan again,** a few hours after it went in, because of that fix. The Champion of Theopolis route comes first and the three Attack Speed passives are back. A full search found nothing more than about 2% better. `endgame-plan.md`, M3.
+- **Don't chase bleeding duration** (RF's point, and the sim agrees). `endgame-plan.md`, M3.
+- **Jewel bonuses ranked** (RF asked): swords, attack, critical damage bonus, melee. `endgame-plan.md`, Jewels.
 - **Battle Dance stays out** (RF asked). RF moves during Bloodied Blade and Charged Slash, which the planner now counts. It comes back if Sword Slash turns out to count as moving. `endgame-plan.md`, M4.
 - **Champion of Sarn moved ahead of Master of the Arena,** which stays locked without it. RF asked why it was on the path; the plan's order was wrong. The Next passive card now checks locks. The branch stays for its jewel socket. `endgame-plan.md`, M3.
 - **What a two-hander would give, for information only** (RF asked; the core stays dual wield). Same skills, equally good weapons, and the one-hand and dual wield passives swapped for equal two-hand ones: about -18% boss and -40% clear at level 71, -24% and -43% at 90 (sim). Each hit is about 27% bigger and the bleed about 13%, but it swings a third slower and loses the second sword's hits and +skill levels. Without the respec: -37% and -56%. Not measured: a real two-hander build with its own skills and tree, which is what the meta runs.

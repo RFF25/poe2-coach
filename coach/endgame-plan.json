@@ -15,8 +15,8 @@
   },
   {
    "id": "M3",
-   "points": 46,
-   "label": "about level 82"
+   "points": 43,
+   "label": "about level 79"
   },
   {
    "id": "M4",
@@ -962,24 +962,6 @@
    "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
   },
   {
-   "node": 19129,
-   "set": 0,
-   "milestone": "M3",
-   "note": "Bleeding Duration: 5% increased Bleeding Duration. The way to the near jewel socket."
-  },
-  {
-   "node": 9290,
-   "set": 0,
-   "milestone": "M3",
-   "note": "Coagulation: Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time; 20% more Area of Effect of Ground Surfaces you create. The way to the near jewel socket."
-  },
-  {
-   "node": 59740,
-   "set": 0,
-   "milestone": "M3",
-   "note": "Jewel Socket. Have the Ruby ready before this point: attack or sword damage, critical damage bonus, bleeding magnitude."
-  },
-  {
    "node": 48811,
    "set": 0,
    "milestone": "M3",
@@ -1074,6 +1056,24 @@
    "set": 0,
    "milestone": "M4",
    "note": "Unexpected Finesse: 20% increased Attack Damage; 30% increased Accuracy Rating while moving."
+  },
+  {
+   "node": 97,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Attack Speed: 3% increased Attack Speed."
+  },
+  {
+   "node": 14254,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Attack Speed: 3% increased Attack Speed."
+  },
+  {
+   "node": 52442,
+   "set": 0,
+   "milestone": "M4",
+   "note": "Attack Speed: 3% increased Attack Speed."
   }
  ],
  "ascendancy_nodes": [

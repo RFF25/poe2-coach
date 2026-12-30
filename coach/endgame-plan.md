@@ -83,27 +83,26 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
   - **Deterioration** 14343 (5 points, refund 3): +1% boss, -2% opening.
   - **Gem Enthusiast** 32976 (4 points, refund 2): +7% toughness in SET 1 for -5% boss.
   - Refunding **Cull the Hordes** 36341 makes each about 1 to 2% better in the sim, because the sim can't see it. It ends a rare at 14% life instead of 10% and a boss at 7% instead of 5%, which is worth at least as much. Keep it.
-- For defence instead (needs GLOBAL 52442, no longer in the plan): Armour and Evasion 34061 and **Untouchable** 56910 are +2.5% toughness in SET 1.
+- For defence instead, once GLOBAL 52442 is taken: Armour and Evasion 34061 and **Untouchable** 56910 are +2.5% toughness in SET 1.
 - Critical Damage while Readied 38663 is the best single point (+3.1% boss now), but it stays GLOBAL. Moving it to SET 1 gained nothing by level 90 and cost set 2 1.6% clear.
 - **Not strike range** (RF asked, 2026-12-29): Sword Range 10783 and 9762 are +0.1 m each, with no damage. Unerring Impact 38888 is +0.3 m, two points past Melee Damage 53996.
 - SET 2's three are +4.0% clear on the level 66 save, and nothing clearly beats them.
 
-### M3: about level 82
-- **GLOBAL** (16): Attribute 64471, Readied Stance Damage 7094, Bleeding Duration 19129, **Coagulation** 9290, **Jewel Socket** 59740, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, 16234 and 51422, **Champion of Sarn** 43370, **Master of the Arena** 55483, **Jewel Socket** 20785, Readied Stance Damage 21507, **Inspiring Leader** 4661.
-- **The near jewel socket comes first** (added 2026-12-30). Three points with a middling Ruby (10% attack damage, 15% critical damage bonus, 10% bleeding magnitude) are +7.8% boss and +2.8% clear on the level 71 save (sim); without a Ruby, about +1% boss. The planner used to score an empty socket as nothing, so it never saw this one. It replaces three Attack Speed passives at the end of the plan: +3.5% boss, -2.9% clear at level 90, a tie. The gain is having it now.
-- **Bleeding duration is close to a trap here** (RF, 2026-12-30: packs die at once, and RF reapplies bleeds on bosses). Only the strongest bleed deals damage. That is Sword Slash from Blood Stance, after a parry or a spent Frenzy Charge: about 42,000 a second for 8.7 seconds, nine times Bloodied Blade's own (level 71 save, sim). So duration only pays when the next one comes later than that. Parrying every 7 to 9 seconds, 5% duration is +0.4% boss; one parry a fight, +1.8%; packs, 0. Bleeding Duration 19129 stays only as the toll to the socket, which is still +7.5% boss for three points without counting on it.
-- **Optional SET 1 swap:** Bleeding Duration 62194 for Bleeding Speed 63814, about +1.4% boss while RF keeps parrying every 7 to 9 seconds. It loses about 1.8% in a fight with one parry.
+### M3: about level 79
+- **GLOBAL** (13): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, 16234 and 51422, **Champion of Sarn** 43370, **Master of the Arena** 55483, **Jewel Socket** 20785, Readied Stance Damage 21507, **Inspiring Leader** 4661.
+- **The near jewel socket is a spare, not the plan** (2026-12-30): Bleeding Duration 19129, Coagulation 9290, Jewel Socket 59740. With a middling Ruby the three are +4.6% boss and +2.8% clear, against about +5.7% and +3.4% for three average points on the Champion route (level 71 save, sim). It ties with the three Attack Speed passives in M4. It was the plan for a few hours, on a bleed number that was 2.75 times too high (`tools.md`).
+- **Bleeding duration is close to a trap here** (RF, 2026-12-30: packs die at once, and RF reapplies bleeds on bosses). Only the strongest bleed deals damage. That is Sword Slash from Blood Stance, after a parry or a spent Frenzy Charge: about 15,000 a second for 8.7 seconds, seven times Bloodied Blade's own (level 71 save, sim). Longer only pays when the next one comes later than that. 5% duration is about +0.4% boss and nothing in packs.
 - **Champion of Sarn is only a key** (RF asked, 2026-12-30). The game locks Master of the Arena until both Champions are taken (PoB tree data), and the jewel socket is behind it. Until that day the plan had Champion of Sarn in M4, so RF would have got stuck at Master of the Arena. Neither does anything here: only Sand Scour and Gladiator's Prowess enter Sand Stance, and RF uses neither.
 - **Why the branch still earns its points** (level 90, sim). Champion of Sarn, 21507, Master of the Arena and the socket are +11% boss and +6% clear for 4 points with a strong Ruby (20% attack damage, 15% critical damage bonus, 15% bleeding magnitude), about +7% and +4% with a middling one, and only +2% and +2% with no jewel. Other points nearby give about 1 to 1.5% toughness each and almost no damage. So have the Ruby before taking Champion of Sarn.
-- **Inspiring Leader** gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances. Attack Speed 14254 is the best use of its point then.
+- **Inspiring Leader** gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances.
 - **The other way to Inspiring Leader** (2026-12-30): Attribute 28175, Banner Glory Gained 48026, Banner Area 20842, then 4661 and the socket 20785, with no Champion of Sarn or Master of the Arena. It ends about 2% lower for boss and packs, a tie. Take it if elemental damage on bosses becomes the problem: Inspiring Leader is then 4 points away (+23% toughness while the banner stands, level 71 save).
 
 ### M4: about level 90
-- **GLOBAL** (5): Attribute 56978, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189.
+- **GLOBAL** (8): Attribute 56978, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, Attack Speed 97, 14254 and 52442.
 
 ### Checked and left out (2026-12-30, level 71 save, sim)
 - **Battle Dance** 3608: 35% increased attack damage while moving, 3 points (27240, 58827). RF moves during Bloodied Blade and Charged Slash, so it is +0.7% boss and +4.6% clear at level 90 as GLOBAL points. In SET 2, in place of its three weakest passives, it is +2.4% clear: a tie. If Sword Slash counts as moving it is about +5.5% boss and +5.4% clear today, and it beats Unexpected Finesse a point (`open-tests.md`, 29).
-- **Refunding freely** (39 points): about +18% boss, -7% clear and +4 to 15% toughness against this plan at level 90, but less toughness on today's gear. It gives up Spirit of Daresso, which the sim can't see, and most of set 2's lightning and area. It also needs six jewels. Not worth it.
+- **Refunding freely** (44 points, bleed corrected): about -5% boss, +11% clear and +4% toughness against this plan at level 90. It gives up Spirit of Daresso, which the sim can't see. Not worth it.
 
 ### Links to keep
 - SET 2's pack line hangs on SET 2 14340 and 26786. Don't refund either.
@@ -169,19 +168,27 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 - **Open Wound** is in Bloodied Blade's fifth socket because it debuffs bleeding enemies (+12% boss in Brutality II's place at level 66; `build.md`, Gems). PoB doesn't model it. Use it before the fifth socket too: it goes in ahead of Brutality II, which comes back when there is room.
 
 ## Jewels
-Sockets: 2491 is taken; 59740 and then 20785 come at M3. Mods that roll on Rubies and Emeralds, from PoB's data, measured on the M4 tree with a middling roll:
+Sockets: 2491 is taken; 20785 comes at M3. A rare jewel has up to two prefixes and two suffixes. Every bonus was scored at a middling roll on the level 71 save (2026-12-30, sim, bleed corrected):
 
-| Mod | Base | Boss | Clear |
-|---|---|---|---|
-| 15% critical damage bonus | Ruby or Emerald | +2.1% | +0.9% |
-| 10% bleeding magnitude | Ruby | +1.9% | 0 |
-| 10% sword damage, or 10% attack damage | Ruby | +1.4% | +1.5% |
-| +2 maximum Rage | Ruby | about +1.3% | about +1.3% (hand estimate, level 59) |
-| 7% bleeding duration | Ruby | 0 to +2.5% (see below) | 0 |
-| 3% attack speed | Emerald | +0.8% | +1.9% |
-| 10% lightning damage | Emerald | +0.1% | +1.3% |
+| Tier | Bonus | On | Boss | Clear |
+|---|---|---|---|---|
+| 1 | 11% sword damage (prefix) | Ruby | +1.8% | +1.7% |
+| 1 | 10% attack damage (prefix) | Ruby, Emerald | +1.6% | +1.5% |
+| 1 | 15% critical damage bonus (suffix) | Any | +1.5% | +1.2% |
+| 1 | 10% melee damage (prefix) | Ruby | +1.5% | +1.2% |
+| 2 | 15% damage with hits against Rare and Unique enemies (prefix) | Emerald | +2.4% | 0 |
+| 2 | 3% attack speed (suffix) | Emerald | +0.8%, +3.5% in the first 6 seconds | +1.4% |
+| 2 | +2 maximum Rage (prefix) | Ruby | about +1.3% | about +1.3% (hand estimate, level 59) |
+| 3 | 10% physical damage (prefix) | Ruby | +1.4% | +0.1% |
+| 3 | 10% elemental or lightning damage (prefix) | Any / Emerald | +0.2% | +1.4% |
+| 3 | 10% ailment or bleeding magnitude (prefix) | Emerald / Ruby | +1.1 to 1.3% | 0 |
+| 3 | 5% area of effect (prefix) | Ruby | 0 | +1.1% |
+| 4 | Ailment magnitude with critical hits, bleeding duration or speed, shock, penetration, armour, evasion | | under 1% | under 1% |
 
-- **Look for a Ruby** with sword or attack damage, bleeding magnitude and critical damage. Don't pay for bleeding duration.
+- **Best full jewels:** Emerald with attack damage, damage against Rare and Unique, critical damage bonus and attack speed: +6.4% boss, +4.2% clear. Ruby with sword damage, attack damage and critical damage bonus: +4.9%, +4.5%.
+- **Same percent, which one:** swords and attack damage tie. Melee is a little behind, because Charged Slash's bolts are projectiles.
+- **Not scored:** Empowered Attacks (test 4 in `open-tests.md`), leech, Rage on hit, regeneration. PoB credits "ailments with critical hits" on every bleed, so its +1.6% is really about half that or less.
+- **A Sapphire's 6% of damage taken from mana before life** is +6% toughness, but RF is short of mana. Leave it.
 - Jewels don't roll life, attributes or plain resistances, and 15% armour or evasion adds under 1% toughness. Defence comes from gear.
 
 ## How it was chosen

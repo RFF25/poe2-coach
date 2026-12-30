@@ -61,6 +61,10 @@ end
 local groups=build.skillsTab.socketGroupList
 local config=build.configTab
 local input=config.configSets[config.activeConfigSetId].input
+-- PoB rates a bleed as the strongest of every hit that lands while it runs: about 22, so nearly always a critical hit.
+-- The big bleed comes from one Sword Slash after a parry, one hit from each sword. sequence.lua decides how often it is renewed.
+input.multiplierBleedsOnEnemy=2
+config:BuildModList()
 
 local function find(id)
   for i,g in ipairs(groups) do
