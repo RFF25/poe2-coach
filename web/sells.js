@@ -1,5 +1,5 @@
 'use strict';
-// Which spare yellows are worth listing, and what runes, alloys, essences, uncut gems and orbs sell for. The yellow numbers live only here; coach/selling.md has the routine around them.
+// Which spare yellows are worth listing, and what runes, alloys, essences, uncut gems, orbs, white tablets and low Waystones sell for. The yellow numbers live only here; coach/selling.md has the routine around them.
 // They are strong rolls for drops from item level 65 to 75, read from PoB 0.26.0's ModItem.lua.
 // What buyers want is the coach's judgement, so change a line when RF learns what sells.
 const Sells=(()=>{
@@ -25,7 +25,7 @@ const Sells=(()=>{
     {name:'Focus',who:'casters',need:'Weak demand, so be picky.',alone:[],two:['+1 to all spell levels','20%+ more spell damage','Cast speed 22%+','Spell critical hit chance 54%+']},
     {name:'Quiver',who:'bow builds',need:'Weak demand, so be picky.',alone:[],two:['Attack speed 14%+',added,'Critical hit chance for attacks 30%+']}
   ];
-  // Everything that sells on the Currency Exchange, in exalted each. A third value of 1 means it hardly trades (under 500 exalted a day).
+  // Everything that sells on the Currency Exchange, plus white tablets and Waystones, in exalted each. A third value of 1 means it hardly trades (under 500 exalted a day).
   // One day's averages from poe.ninja, so replace the whole list and the date together. RF sells runes, alloys and essences rather than using them.
   const priced={date:'2026-12-30',chaos:24,divine:350,groups:{
     'Runes':[
@@ -130,6 +130,15 @@ const Sells=(()=>{
       ['Greater Jeweller\'s Orb',1.7], ['Blacksmith\'s Whetstone',1.6], ['Artificer\'s Orb',1.1], ['Orb of Alchemy',1], ['Regal Orb',0.74],
       ['Greater Orb of Augmentation',0.36], ['Orb of Augmentation',0.28], ['Orb of Transmutation',0.26], ['Vaal Siphoner',0.21,1],
       ['Greater Orb of Transmutation',0.19], ['Lesser Jeweller\'s Orb',0.035,1], ['Scroll of Wisdom',0.017]
+    ],
+    // These two sell from the Merchant's Tab, so they are asking prices, not trades: poe.ninja for tablets, poe2way.com for Waystones (item level under 75).
+    'Tablets':[
+      ['White Abyss Tablet',100], ['White Ritual Tablet',100], ['White Irradiated Tablet',48], ['White Breach Tablet',38],
+      ['White Delirium Tablet',34], ['White Expedition Tablet',34], ['White Temple Tablet',17]
+    ],
+    'Waystones':[
+      ['White Waystone (Tier 1)',11], ['White Waystone (Tier 2)',10], ['White Waystone (Tier 3)',10], ['White Waystone (Tier 4)',8],
+      ['White Waystone (Tier 5)',9]
     ]
   }};
   priced.list=Object.entries(priced.groups).flatMap(([kind,rows])=>rows.map(([name,each,thin])=>({kind,name,each,thin:!!thin})));
@@ -148,7 +157,9 @@ const Sells=(()=>{
   function runeList(query,kind){
     const found=rows(query,kind);
     if(!found.length)return '<p class="need">Nothing by that name. Check it on the Currency Exchange, or ask the coach.</p>';
-    return (kind==='Uncut gems'?'<p class="need">Uncut gems can also raise your own skills. Check Next unlock on the Build tab before selling a support gem.</p>':'')+bands.map(([title,min],i)=>{
+    return (kind==='Uncut gems'?'<p class="need">Uncut gems can also raise your own skills. Check Next unlock on the Build tab before selling a support gem.</p>':'')+
+      (kind==='Tablets'?'<p class="need">Sell white ones white: blue and yellow ones ask less, so run those. These go in your Merchant’s Tab. Check a few of the same tablet and list just under the cheapest.</p>':'')+
+      (kind==='Waystones'?'<p class="need">Keep enough to run first. These go in your Merchant’s Tab, and the price is per map.</p>':'')+bands.map(([title,min],i)=>{
       const part=found.filter(r=>r.value>=min&&(!i||r.value<bands[i-1][1]));
       return part.length?'<section class="card runeBand"><h2>'+title+'</h2><ul>'+part.map(r=>'<li><span>'+safe(r.name)+(r.thin?' <small>hardly trades</small>':'')+'</span><b>'+num(r.value)+'</b><small>'+also(r.value)+'</small></li>').join('')+'</ul></section>':'';
     }).join('');
@@ -156,12 +167,12 @@ const Sells=(()=>{
   function runes(now=Date.now()){
     const days=Math.floor((now-Date.parse(priced.date))/864e5);
     return '<section class="card sellRule"><ol><li><b>Choosing a Runeshape reward?</b> Take the highest number.</li>'+
-      '<li><b>Selling:</b> check the top line of Available Trades on the Currency Exchange first. Ask for Chaos when it’s worth 1 Chaos or more; it costs less gold.</li></ol>'+
-      '<label for="runeFind">Find an item. For a stack, type it as “3x regal”.</label><input id="runeFind" type="search" autocomplete="off" placeholder="Rune, essence, uncut gem or orb"><div class="sellPick" id="runeKinds">'+
+      '<li><b>Selling:</b> check the top line of Available Trades on the Currency Exchange first. Ask for Chaos when it’s worth 1 Chaos or more; it costs less gold. Tablets and Waystones go in your Merchant’s Tab instead.</li></ol>'+
+      '<label for="runeFind">Find an item. For a stack, type it as “3x regal”.</label><input id="runeFind" type="search" autocomplete="off" placeholder="Rune, essence, gem, orb or tablet"><div class="sellPick" id="runeKinds">'+
         ['All',...Object.keys(priced.groups)].map((k,i)=>'<button data-kind="'+(i?k:'')+'" aria-pressed="'+!i+'">'+k+'</button>').join('')+'</div></section>'+
       (days>7?'<p class="need">These prices are '+days+' days old. Ask the coach to refresh them.</p>':'')+
       '<div id="runeList">'+runeList('')+'</div>'+
-      '<p class="limits">Exalted Orbs each: poe.ninja’s daily averages from '+priced.date+', when 1 Chaos was about '+priced.chaos+' and 1 Divine about '+priced.divine+'. “Hardly trades” means the price is a guess and it may not sell.</p>';
+      '<p class="limits">Exalted Orbs each: poe.ninja’s daily averages from '+priced.date+', when 1 Chaos was about '+priced.chaos+' and 1 Divine about '+priced.divine+'. “Hardly trades” means the price is a guess and it may not sell. Tablets and Waystones are asking prices, so expect a little less.</p>';
   }
   const html=()=>'<div class="labTitle"><h2>What sells</h2><div class="sellPick"><button id="sellYellows" aria-pressed="true">Yellow items</button><button id="sellRunes" aria-pressed="false">Runes, gems and more</button></div></div>'+
     '<div id="yellowPart">'+yellows()+'</div><div id="runePart" hidden>'+runes()+'</div>';

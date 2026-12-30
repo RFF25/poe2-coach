@@ -26,6 +26,7 @@ From guides for 1.0 (2026-12-30), unchecked in game. **More tablets than Wayston
 - **Sell white ones white.** Blue asks less than white for every type but Delirium, where the gap is small. Asking prices, poe.ninja 2026-12-30, in Chaos (about 24 exalted each), white / blue / yellow: Abyss 4.1 / 3.3 / 2.0, Ritual 4.1 / 2.0 / 1.0, Irradiated 2.0 / 0.8 / 0.4, Breach 1.6 / 1.0 / 0.4, Delirium 1.4 / 1.9 / 1.0, Expedition 1.4 / 0.4 / 0.04, Temple 0.7 / 0.3 / 0.2. White Overseer asks 14 on about 10 listings, so check it first; blue and yellow 0.4.
 - **Falling fast:** yellow ones lost 33 to 93% in a week. Sell soon, don't hoard.
 - **Yellow ones to price-check before running:** increased Rarity of Items Found; Ritual with a chance for favours to become Omens; Breach with Hiveblood.
+- **White Waystones too low to run sell** for about 8 to 11 exalted each (tiers 1 to 5, asking prices, one tracker, poe2way.com, 2026-12-30). Tier 6 to 8 ask less, 5 to 7, so selling low and buying a little higher costs about nothing. Combining three into one a tier up loses value. The prices RF uses for both are in the app's What sells tab.
 - **Make one blue** only when it's going to be run anyway.
 
 Sources: ninthskygames.com, cfnboost.com, dtgre.com and note.com/poe2note (tablets), poe.ninja; atlaspoe2.wiki/passive-tree, pathofexile2guide.com/atlas-tree, outputlag.com, metabot.gg.
