@@ -91,6 +91,8 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 ### M3: about level 82
 - **GLOBAL** (16): Attribute 64471, Readied Stance Damage 7094, Bleeding Duration 19129, **Coagulation** 9290, **Jewel Socket** 59740, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, 16234 and 51422, **Champion of Sarn** 43370, **Master of the Arena** 55483, **Jewel Socket** 20785, Readied Stance Damage 21507, **Inspiring Leader** 4661.
 - **The near jewel socket comes first** (added 2026-12-30). Three points with a middling Ruby (10% attack damage, 15% critical damage bonus, 10% bleeding magnitude) are +7.8% boss and +2.8% clear on the level 71 save (sim); without a Ruby, about +1% boss. The planner used to score an empty socket as nothing, so it never saw this one. It replaces three Attack Speed passives at the end of the plan: +3.5% boss, -2.9% clear at level 90, a tie. The gain is having it now.
+- **Bleeding duration is close to a trap here** (RF, 2026-12-30: packs die at once, and RF reapplies bleeds on bosses). Only the strongest bleed deals damage. That is Sword Slash from Blood Stance, after a parry or a spent Frenzy Charge: about 42,000 a second for 8.7 seconds, nine times Bloodied Blade's own (level 71 save, sim). So duration only pays when the next one comes later than that. Parrying every 7 to 9 seconds, 5% duration is +0.4% boss; one parry a fight, +1.8%; packs, 0. Bleeding Duration 19129 stays only as the toll to the socket, which is still +7.5% boss for three points without counting on it.
+- **Optional SET 1 swap:** Bleeding Duration 62194 for Bleeding Speed 63814, about +1.4% boss while RF keeps parrying every 7 to 9 seconds. It loses about 1.8% in a fight with one parry.
 - **Champion of Sarn is only a key** (RF asked, 2026-12-30). The game locks Master of the Arena until both Champions are taken (PoB tree data), and the jewel socket is behind it. Until that day the plan had Champion of Sarn in M4, so RF would have got stuck at Master of the Arena. Neither does anything here: only Sand Scour and Gladiator's Prowess enter Sand Stance, and RF uses neither.
 - **Why the branch still earns its points** (level 90, sim). Champion of Sarn, 21507, Master of the Arena and the socket are +11% boss and +6% clear for 4 points with a strong Ruby (20% attack damage, 15% critical damage bonus, 15% bleeding magnitude), about +7% and +4% with a middling one, and only +2% and +2% with no jewel. Other points nearby give about 1 to 1.5% toughness each and almost no damage. So have the Ruby before taking Champion of Sarn.
 - **Inspiring Leader** gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances. Attack Speed 14254 is the best use of its point then.
@@ -175,11 +177,11 @@ Sockets: 2491 is taken; 59740 and then 20785 come at M3. Mods that roll on Rubie
 | 10% bleeding magnitude | Ruby | +1.9% | 0 |
 | 10% sword damage, or 10% attack damage | Ruby | +1.4% | +1.5% |
 | +2 maximum Rage | Ruby | about +1.3% | about +1.3% (hand estimate, level 59) |
-| 7% bleeding duration | Ruby | +1.3% | 0 |
+| 7% bleeding duration | Ruby | 0 to +2.5% (see below) | 0 |
 | 3% attack speed | Emerald | +0.8% | +1.9% |
 | 10% lightning damage | Emerald | +0.1% | +1.3% |
 
-- **Look for a Ruby** with sword or attack damage, bleeding magnitude, critical damage and bleeding duration: about +7% boss damage.
+- **Look for a Ruby** with sword or attack damage, bleeding magnitude and critical damage. Don't pay for bleeding duration.
 - Jewels don't roll life, attributes or plain resistances, and 15% armour or evasion adds under 1% toughness. Defence comes from gear.
 
 ## How it was chosen

@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
+- **Don't chase bleeding duration** (RF's point, and the sim agrees when RF parries every 7 to 9 seconds). It's off the Ruby list. The passive to the near socket stays, as a toll. `endgame-plan.md`, M3.
 - **The near jewel socket 59740 is the next goal,** ahead of the Champions, in place of three Attack Speed passives at the end. RF doubted the passives were optimised. A full search found no other swap worth more than about 2%, so the rest of the plan stands. `endgame-plan.md`, M3.
 - **Battle Dance stays out** (RF asked). RF moves during Bloodied Blade and Charged Slash, which the planner now counts. It comes back if Sword Slash turns out to count as moving. `endgame-plan.md`, M4.
 - **Champion of Sarn moved ahead of Master of the Arena,** which stays locked without it. RF asked why it was on the path; the plan's order was wrong. The Next passive card now checks locks. The branch stays for its jewel socket. `endgame-plan.md`, M3.
