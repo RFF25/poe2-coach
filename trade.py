@@ -79,11 +79,10 @@ def least(row, aim=.5):
     return worn + max(0, row['fair']['sum'] - worn) * aim
 
 def weights(mods):
-    """(id, weight) for every mod, then the same mods from other sources while there is room, best mods first."""
+    """(id, weight) for every mod, best first. The explicit id also matches crafted and desecrated rolls, so adding
+    those ids counts the roll twice (seen in two of the site's own sums, 2026-12-30)."""
     mods = [m for m in mods if m.get('template') not in UNWANTED]
-    found = [(m['id'], m['weight']) for m in mods]
-    found += [(i, m['weight']) for m in mods for i in m.get('also', [])]
-    return found[:MOST]
+    return [(m['id'], m['weight']) for m in mods][:MOST]
 
 def plain(mods, aim=.5):
     """The best mod, plus any one of the others worth at least half as much. Aim 0.5 asks for three quarters of a fair roll."""

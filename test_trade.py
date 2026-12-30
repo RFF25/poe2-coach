@@ -52,7 +52,7 @@ class Links(unittest.TestCase):
         row = dict(ROW, mods=[{'id': 'explicit.stat_1', 'weight': 2, 'also': ['fractured.stat_1']}, {'id': 'explicit.stat_2', 'weight': 1}],
                    must=[dict(ROW['must'][0], any=['fractured.stat_2250533757'])])
         weights, must = trade.query(row, 5)['stats']
-        self.assertEqual([f['id'] for f in weights['filters']], ['explicit.stat_1', 'explicit.stat_2', 'fractured.stat_1'])
+        self.assertEqual([f['id'] for f in weights['filters']], ['explicit.stat_1', 'explicit.stat_2'])  # the site would count a second id again
         self.assertEqual((must['type'], must['value'], len(must['filters'])), ('count', {'min': 1}, 2))
 
     def test_mods_that_drain_mana_are_never_asked_for(self):
