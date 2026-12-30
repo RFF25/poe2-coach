@@ -47,6 +47,7 @@ Things the build leans on that nobody has checked in game, in order of how much 
   - **In the Thick of It** (35028): regenerate 2.5% of life a second while surrounded (5 enemies within 3 metres). 3 points in SET 3 through 11257 and 22556: about 67 life a second now, 135 at 2,000 life. In SET 1, SET 2 or GLOBAL it takes 5 points, through armour passives: about 50 now, 100 at 2,000 life.
   - One point each in SET 3: 39759 (10% increased rate) and 14926 (0.2% of life).
 - Look at set 3 again when better gear or a new idea comes up. The totem's two unrun tests (does it keep firing, and keep set 3's passives, after a swap) only matter if the crossbow comes back.
+- With Igniferis core, weigh anointing Inspiring Leader (about 11 exalted) and spending its points elsewhere, against Honed Blade (`build.md`, Gear). Battle Trance as an anoint costs about 60 Chaos (2026-12-30).
 - Weigh Battle Trance (+14 maximum Rage for 7 points, or +8 as an amulet anoint for none) against M3 and M4 points, now that Rage stays full, and worth more again with Berserk on (`build.md`, Passive rules and Spirit).
 - Find Intelligence on gear, or drop a blue support: the plan still needs 30, and RF doesn't want passives on it.
 - Find an answer to Bloodied Blade's mana cost with its level 90 supports (about 154 of 500). First candidates: Efficiency II (40% less, one socket), and mana on the belt and gloves. No weapon runes (RF). `build.md`, Mana.
