@@ -102,6 +102,8 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 
 ### Checked and left out (2026-12-30, level 71 save, sim)
 - **Battle Dance** 3608: 35% increased attack damage while moving, 3 points (27240, 58827). RF moves during Bloodied Blade and Charged Slash, so it is +0.7% boss and +4.6% clear at level 90 as GLOBAL points. In SET 2, in place of its three weakest passives, it is +2.4% clear: a tie. If Sword Slash counts as moving it is about +5.5% boss and +5.4% clear today, and it beats Unexpected Finesse a point (`open-tests.md`, 29).
+  - **The math** (level 72 save, 2026-12-30, sim): Charged Slash already has about 578% increased damage on the spin and 454% on the projectiles, so 35% more makes 678 into 713, or +5.4% clear. The two passives before it add no damage. Together the three lower the movement penalty by 1% (5% more, 3% and 3% less).
+  - **As a SET 2 swap** for Movement Speed 40341, Critical Damage 26319 and Critical Hit Damage 30990 (they're worth 2.4% clear): +2.9% clear, no boss change. Nothing else tried for those three points beats it; three Attack Speed passives come close (+2.7%). It breaks even if RF moves for about 45% of Charged Slash. **As GLOBAL points it loses** to the next three on the Champion route (+4.4% boss, +2.3% clear, +1% toughness). RF hasn't decided on the swap.
 - **Refunding freely** (44 points, bleed corrected): about -5% boss, +11% clear and +4% toughness against this plan at level 90. It gives up Spirit of Daresso, which the sim can't see. Not worth it.
 
 ### Links to keep
