@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
+- **RF: be greedy on the second jewel.** RF would rather pay 2 to 3 exalted for a great one than 1 for an average one. It needs three of the top bonuses. Buying one brings the near socket forward. `endgame-plan.md`, M3.
 - **The sim's boss bleed was 2.75 times too strong; fixed.** PoB rates a bleed as the strongest of about 22 hits, nearly always a critical one. RF's big bleed comes from one Sword Slash after a parry. Every boss number before this counted it that way, so bleed gains there are too high. Hits, packs and toughness weren't affected. `tools.md`.
 - **The near jewel socket is out of the plan again,** a few hours after it went in, because of that fix. The Champion of Theopolis route comes first and the three Attack Speed passives are back. A full search found nothing more than about 2% better. `endgame-plan.md`, M3.
 - **Don't chase bleeding duration** (RF's point, and the sim agrees). `endgame-plan.md`, M3.
