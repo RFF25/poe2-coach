@@ -26,6 +26,7 @@ It prints level, stats, attribute shortfalls, skills and supports, gear, passive
 - Boss is the Balanced plan's fight sim. Pack is one pack where Rending Dash, Blade Conduit, a Charged Slash cycle and each herald's hit all land once on a monster, so a skill counts for its real share.
 - One life a second counts as five extra life. That is a hand rule: the engine can't score healing. `healing.lua` works out the healing, and doubles it with Igniferis on. `trade.py` uses the same file but counts three, because regeneration on gear can't stop one big hit.
 - **It can't score** Intimidate, War Banner, Parry or Mortar Cannon. It leaves out supports with a catch the fight can't see (Hit and Run, Expanse, Concoct, Ambrosia and others, listed in `plan_search/engine.lua`).
+- **It scores movement speed, stance walking speed, slows on RF, stun and ailment thresholds, reach, life on kill, leech and aggravated bleeding at zero.** A passive that measures zero may still do something, so read its text before calling it the weakest one to drop (`endgame-plan.md`, passives the sim scores at zero).
 - It never offers to remove a support that measures zero, such as Rage I or Volt, because those do something the engine can't see.
 
 ## Score a gem, gear or passive change
