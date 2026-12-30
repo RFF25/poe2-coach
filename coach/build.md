@@ -224,7 +224,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
 
 **More bounces on Charged Slash** (RF's goal: one slash clears a screen or more; asked again 2026-12-29; level 62 save). It fires 5 bolts that each bounce 3 times, 4 with Volt fully charged, so up to 25 hits. A bounce reaches the nearest enemy within about 6 metres that hasn't been hit (poe2wiki). In order:
-1. **Quality: all Gemcutter's Prisms go here.** +0.1 bounces per 1% (PoB data), so +1 at 10% and +2 at 20%, with no damage lost.
+1. **Quality: done, at the 20% cap.** +0.1 bounces per 1% (PoB data), so +1 at 10% and +2 at 20%, with no damage lost.
 2. **Levinstone** (unique Topaz Ring, level 16): Lightning Skills Chain +1. In Wrath Eye's place, never Venopuncture's: -3% boss and clear, -13% toughness today (sim), and it loses 29% mana regeneration. Vengeance Touch covers the leech. Not checked: that the game counts Charged Slash's bolts as a Lightning Skill; the data tags them so.
 3. **Keep Volt:** 10 metres of moving fills it, for +1 bounce and 40% extra lightning damage. PoB scores it 0.
 4. **Bombardment** as the set 2 mastery: about half a bounce more per bolt, for Determination's Intimidate. A small step, so last of the free ones.
@@ -232,6 +232,13 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - Late chase: Dominus' Grasp, a lineage support, doubles the bounces.
 - Not Multishot II: +2 bolts, but 40% less damage and a slower spin.
 - **First find out which problem it is:** untouched enemies at the edge need bounces; hurt ones need damage. Test 10.
+
+**Gem quality** (PoB data; a Gemcutter's Prism adds 5%, RF saw it 2026-12-30). Charged Slash is at 20%. Order for the next prisms, all by hand because the sim ignores quality on the buffs:
+1. **Berserk to 20%:** Rage effect +0.5% per 1%, so full Rage goes from about 46% to 49% more attack damage: +2% on every attack, +1% at 10%. The life drain doesn't grow.
+2. **Herald of Blood:** explosions deal 19% of the dead enemy's Blood Loss at 20%, 17% at 10%, against 15%. Packs only, and small.
+3. **Rending Dash:** +0.2 metres of radius at 10%, +0.4 at 20%, on 1.2.
+- **Not worth it:** Bloodied Blade (20% more bleeding, but Sword Slash's bleed replaces it on bosses: +0.1% in the sim), Blade Conduit (20% faster cooldown on an occasional opener), War Banner (frees 3 Spirit, and nothing costs that little), Warmth (0.3 life a second before Igniferis). Intimidate gains nothing.
+- **Prisms don't work** on Sword Slash, Parry, Raise Shield or Blood of the Arena, because the weapon, shield and ascendancy grant them (guides, not tried).
 
 **Mana** (RF, 2026-12-23: runs short in packs, spamming Bloodied Blade into Charged Slash, since Igniferis and Venopuncture went on. Bosses are fine, because Sword Slash is free). PoB costs on the save of 2026-12-22 with both items, Retaliate II in Bloodied Blade, level 58:
 - **The loop:** 57 + 31 mana every 1.55 seconds, about 57 a second against 28 regenerated. 338 mana lasts about 12 seconds. The ring swap took about 6 a second of regeneration, and Viper Idol took 30 mana. Retaliate II added 7 a loop, and Momentum 19 a dash.
