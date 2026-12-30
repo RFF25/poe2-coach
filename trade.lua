@@ -17,9 +17,13 @@ return function(json,number,enemy)
 
     local now=calc(nil,false)
     local healed,life=healing(now),now.Life
-    local function item(lines)
-      return new('Item'):Item('Rarity: RARE\nStat Tester\n'..worn.baseName..'\nImplicits: 0\n'..table.concat(lines,'\n'))
-    end
+    -- RF puts the same runes and quality on whatever replaces the worn item, so every test item has them too.
+    -- Without this, a listing had to beat the worn item's mods and its runes, and searches came back empty.
+    local runes={}
+    for _,m in ipairs(worn.runeModLines or {}) do runes[#runes+1]='{enchant}{rune}'..m.line end
+    local top='Rarity: RARE\nStat Tester\n'..worn.baseName..'\nQuality: '..(worn.quality or 0)..'\nImplicits: '..#runes..'\n'
+    if #runes>0 then top=top..table.concat(runes,'\n')..'\n' end
+    local function item(lines) return new('Item'):Item(top..table.concat(lines,'\n')) end
     local function value(lines)
       local it=item(lines)
       local d,s=judge({repSlotName=slot,repItem=it},rageIn(it.explicitModLines)-rageIn(worn.explicitModLines)-rageIn(worn.implicitModLines))

@@ -4,6 +4,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
+## 2026-12-30
+- **Gear searches were too strict; fixed.** RF's body armour search came back empty. It made a new item beat the worn one's runes as well as its mods. Body Armour is still first (+33% toughness for a fair rare, level 71 save, sim). Ring 1 and boots follow, but Venopuncture stays. One attribute passive from Strength to Dexterity (105 and 71) lets RF wear every level 65 to 70 Strength and Dexterity body, which need 67 of each.
+
 ## 2026-12-29
 - **Atlas: boss Waystones first, extra rares last** (coach's advice, from guide sites, unchecked in game). The guides open with 75% more rares; with defence the weak side, that waits for clean maps. Order in `atlas.md`.
 - **Next gear to buy: Body Armour, not Ring 2** (coach's advice, level 68 save, sim, maps resistance penalty). The worn body is a level 37 piece. With 42 Spirit, 80 life, 25% cold and 25% lightning on the same base: +21% toughness and nothing lost. Ring 2 ranks higher in `trade.py`, but that doesn't count leech: without Wrath Eye it falls from 333 to 181 life a second, with -3% boss, for +16 to 23% toughness from a ring with three resistances. Levinstone there is now -9% toughness.
