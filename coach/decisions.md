@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
+- **RF: runes, alloys and Runeshape rewards are for selling, not using.** RF wants them judged on value alone, so What sells has a priced list of them (`web/sells.js`). Pick the reward worth the most.
 - **Not Enfolding Dawn as body armour** (coach's advice, level 71 save, sim). Against Runeforged Fate Veil with a Desert and a Glacial Rune: -27% toughness as found, -16% with the same two runes, -7% Runemastered with them, and no damage change. It gives 46 more Spirit, but the spare Spirit options are small and the skill slots are full.
 - **Forgemarks: sell them all, except one Crimson Iron for Empyrean Fang** (coach's advice; RF wants the low-level ones gone). Guides, unchecked in game: Upgrading marks stop at item level 35, basic ones at 64 ([PoExile](https://poexile.com/factions/guide/reforging/)), and [one guide](https://poe2crafting.com/guides/poe2-reforging-bench-forgemarks) says a new modifier stays on the same side (prefix or suffix). The Upgrading ones were renamed: Sanguar Resin (weapon), Thread (armour, belt), Oil (jewellery).
   - [poe.ninja](https://poe.ninja/poe2/economy/conquerorsofwraeclast/forgemarks-and-bloodmarks), 2026-12-30, each: Raw Bloodstone 5.9 Chaos, Sanguar Oil 2.2 Chaos, Resin 11 exalted, Vermilion Gold 7, Thread 2.4, Crimson Iron 1.1, Scarlet Hide 1.
