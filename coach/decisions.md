@@ -5,7 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
-- **Body Armour without Spirit is the better search** (coach's advice; RF hasn't chosen). Two searches asking for 40 Spirit came back empty, the second up to 5 exalted. Without Spirit, RF has 100, which exactly covers War Banner, Berserk and Vitality II. Out go Herald of Blood (about 1% pack) and Clarity I (mana regeneration 47 to 40 a second). In return: 70 life with 20% cold and 20% lightning is +16% toughness, 110 with 28% each +26% (level 71 save, sim, same base and runes). It also frees 10 Intelligence, two attribute passives.
+- **RF: Spirit on the body armour is a must.** The coach suggested armour without it, giving up Herald of Blood as "about 1% of a pack". RF doubted that number and was right: the sim skips the herald's 20% Bleeding magnitude (about +4% boss) and its Blood Loss explosions. Details in `build.md`, Spirit.
 - **Gear searches were too strict; fixed.** RF's body armour search came back empty. It made a new item beat the worn one's runes as well as its mods. Body Armour is still first (+33% toughness for a fair rare, level 71 save, sim). Ring 1 and boots follow, but Venopuncture stays. One attribute passive from Strength to Dexterity (105 and 71) lets RF wear every level 65 to 70 Strength and Dexterity body, which need 67 of each.
 
 ## 2026-12-29

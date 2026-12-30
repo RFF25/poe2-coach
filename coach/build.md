@@ -254,14 +254,18 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 | Spirit | On | Why |
 |---|---|---|
 | 30 | War Banner | Keep both supports. 25% more attack damage and 25% attack speed for 10 seconds |
-| 30 | Herald of Blood | Small, but nothing better fits that 30 |
+| 30 | **Herald of Blood** | 20% increased Bleeding magnitude in every fight: about +4% boss. Plus explosions in packs, see below |
 | 30 | **Berserk** (tier 14, red), which replaced Herald of Thunder | Level 14: Rage works 53% harder, so full Rage gives 45% more attack damage instead of 30%. That's about +11% on every attack, bosses and packs |
 | 40 | **Vitality II** (tier 4, red), socketed in Berserk | 2% of life a second, doubled by Igniferis: +59 a second at 1,477 life |
 | 10 | Clarity I in Blood of the Arena | 15% of mana regeneration, and mana is short |
 
+- **Herald of Blood is worth more than the sim says** (RF doubted the old 1%, 2026-12-30, and was right). PoB skips two of its lines (gem level 14, PoB data; level 71 save, area level 67):
+  - **20% increased Bleeding magnitude, always on.** Added by hand, Bloodied Blade's bleed goes from 2,316 to 2,702 a second: +4.4% boss, +4.9% over the first 6 seconds.
+  - **Each explosion also deals 15% of the dead enemy's Blood Loss.** With its own 411 damage, one explosion takes roughly 5% (hardly bled) to 20% (bled to death) of a normal monster's life from everything within 1.8 metres, and several can overlap. The old 1% counted one plain explosion.
+  - **It doesn't spread bleeding:** the explosion "cannot cause bleeding". In packs only Bloodied Blade bleeds; Charged Slash, Blade Conduit and Rending Dash have 0% chance (PoB). So hit the pack with Bloodied Blade first. Test 21 still matters.
 - **Berserk's price:** it takes 0.1% of life a second for each Rage while Rage isn't dropping (PoB data and poe2db). At 30 Rage that's 3%, 44 a second at 1,477 life. Healing in a fight is 162 a second before the drain and about 118 after it (level 62 save, by hand). Without either gem it would be about 103. So don't run Berserk without it. Test 28.
 - **It needs 103 Strength at gem level 14**, and RF has it. Nothing needs 65 Dexterity any more (52 is the most, level 62 save).
-- **Why Herald of Thunder goes:** one hit is about 2% of a pack (level 61 save, sim), it needs Shocked kills, and the main Shock source, Blade Conduit, is only an occasional opener. It does nothing on a boss without adds. Herald of Blood measures 1% but doesn't need Shock.
+- **Why Herald of Thunder goes:** one hit is about 2% of a pack (level 61 save, sim), it needs Shocked kills, and the main Shock source, Blade Conduit, is only an occasional opener. It does nothing on a boss without adds. Herald of Blood doesn't need Shock.
 - **More maximum Rage is worth more with Berserk on.** Battle Trance's +14 goes from about +11% to +15% at full Rage, by hand. Weigh it at the next plan revision.
 - **If Berserk's drain feels bad:** Vitality II sits inside it, so move that to one of Warmth's three open sockets first. Then take Berserk out and put Herald of Thunder back.
 - **Don't build Charged Slash around Herald of Thunder** (RF asked, 2026-12-29; it was big on RF's Huntress with Lightning Spear). Lightning Spear Shocks as it clears. From Ready Stance, Charged Slash can't, with or without Elemental Focus, and dropping that support costs about 10% of pack damage. The herald tops out near 5% of a pack.
@@ -329,7 +333,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Set 3 crossbow:** a Bombard base, for the extra grenade. The grenade scales with the crossbow's average hit, all damage types together, so that matters after the base; attack speed, crit, leech and life on hit don't.
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
-- **Body:** the worn one's +42 Spirit holds up Herald of Blood and Clarity I, the two weakest buffs. A tougher body without Spirit is worth losing both (`decisions.md`, 2026-12-30). Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
+- **Body: Spirit is a must** (RF, 2026-12-30). At least 40 keeps every buff. 30 to 39 works if Clarity I comes out. Never give up Herald of Blood for it. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
 - **Gloves: Vengeance Touch, Ornate Gauntlets** (RF bought them for 1 exalted, worn since 2026-12-29). Physical, fire and lightning damage, 24% fire, 29% cold, 9.41% leech, a Greater Storm Rune. Against Dire Mitts with a plain Storm Rune (level 62, sim, leech not counted): +5% boss, +6% clear, +13% toughness today, +16% at endgame.
   - **The next pair must not lose damage** (RF). For a search, use a weighted sum: physical 0.525, attack speed 0.45, lightning 0.40, cold 0.25, fire 0.24 per point of average damage, melee level 4.7. This pair is about 12.4. Physical with lightning is the best mix; physical alone costs clear.
   - `trade.py` doesn't hold damage by itself: its own glove link lets it drop.
