@@ -52,9 +52,20 @@ def waiting(log, extra=()):
         count = 0 if kind == 'passive' else count + (kind == 'level')
     return count
 
+@lru_cache(maxsize=1)
+def locks():
+    """node -> the passives the game wants first, wherever they sit. Master of the Arena needs both Champions."""
+    text = now.TREE.read_text(encoding='utf-8').replace('\r\n', '\n')
+    out = {}
+    for nid, body in re.findall(r'\n\t\t\[(\d+)\]=\{\n(.*?)\n\t\t\}', text, re.S):
+        lock = re.search(r'unlockConstraint=\{.*?nodes=\{(.*?)\}', body, re.S)
+        if lock:
+            out[int(nid)] = set(map(int, re.findall(r'\]=(\d+)', lock[1])))
+    return out
+
 def reachable(p, taken, near):
-    """A set's passive may lean on global ones and its own set, never on another set."""
-    return bool(near[p['node']] & ({n for n, s in taken.items() if s in (0, p['set'])} | {graph.START}))
+    """A set's passive may lean on global ones and its own set, never on another set. A locked one also waits for its keys."""
+    return locks().get(p['node'], set()) <= set(taken) and bool(near[p['node']] & ({n for n, s in taken.items() if s in (0, p['set'])} | {graph.START}))
 
 def open_now(plan, taken):
     """The planned passives still to take. One marked "until" a stage is only on loan, so it drops out when that stage begins."""

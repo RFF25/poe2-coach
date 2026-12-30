@@ -15,8 +15,8 @@
   },
   {
    "id": "M3",
-   "points": 39,
-   "label": "about level 75"
+   "points": 43,
+   "label": "about level 79"
   },
   {
    "id": "M4",
@@ -986,10 +986,28 @@
    "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
   },
   {
+   "node": 16234,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 51422,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
+   "node": 43370,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Champion of Sarn: does nothing without Sand Stance, which this build never enters. Master of the Arena stays locked until you have it, and the jewel socket is behind that."
+  },
+  {
    "node": 55483,
    "set": 0,
    "milestone": "M3",
-   "note": "Master of the Arena: When you have both Champion of Sarn and Champion of Theopolis become a Master of the Arena for 20 seconds instead. Only the way to the jewel socket. It does nothing without Sand Stance, which this build never enters."
+   "note": "Master of the Arena: locked until you have both Champion of Sarn and Champion of Theopolis. Only the way to the jewel socket. It does nothing without Sand Stance."
   },
   {
    "node": 20785,
@@ -998,28 +1016,22 @@
    "note": "Jewel Socket. Ruby: critical damage, bleeding magnitude, sword or attack damage."
   },
   {
+   "node": 21507,
+   "set": 0,
+   "milestone": "M3",
+   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
+  },
+  {
    "node": 4661,
    "set": 0,
    "milestone": "M3",
    "note": "Inspiring Leader: Banners also grant +25% to all Elemental Resistances for affected targets. Only works while War Banner stands, so it is mostly for bosses. Skip it if gear has capped your resistances."
   },
   {
-   "node": 16234,
-   "set": 0,
-   "milestone": "M4",
-   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
-  },
-  {
    "node": 56978,
    "set": 0,
    "milestone": "M4",
    "note": "Attribute: +5 to any Attribute. Opens the attack damage and accuracy line. Pick the attribute your gems are short of."
-  },
-  {
-   "node": 51422,
-   "set": 0,
-   "milestone": "M4",
-   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
   },
   {
    "node": 64665,
@@ -1044,18 +1056,6 @@
    "set": 0,
    "milestone": "M4",
    "note": "Unexpected Finesse: 20% increased Attack Damage; 30% increased Accuracy Rating while moving."
-  },
-  {
-   "node": 43370,
-   "set": 0,
-   "milestone": "M4",
-   "note": "Champion of Sarn: Gain Champion of Sarn for 8 seconds when you enter a Sand Stance. Only a way through. It does nothing without Sand Stance."
-  },
-  {
-   "node": 21507,
-   "set": 0,
-   "milestone": "M4",
-   "note": "Readied Stance Damage: 15% increased Damage if you have used a skill from Ready Stance Recently."
   },
   {
    "node": 97,

@@ -53,6 +53,13 @@ class PassiveTests(unittest.TestCase):
         self.assertEqual((cut['next'], cut['left']), (None, 5))
         self.assertIn('refunded', passive.lines(cut)[1])
 
+    @unittest.skipUnless(now.TREE.exists(), 'needs the passive tree data')
+    def test_a_locked_passive_waits_for_its_keys(self):
+        near = {55483: {40318}}
+        master = dict(node=55483, set=0)
+        self.assertFalse(passive.reachable(master, {40318: 0, 23537: 0}, near))
+        self.assertTrue(passive.reachable(master, {40318: 0, 23537: 0, 43370: 0}, near))
+
     def test_set_3_catches_up_for_free(self):
         plan = dict(PLAN, passives=PLAN['passives'] + [dict(node=7, set=3, milestone='M1'), dict(node=8, set=3, milestone='M1')])
         near = collections.defaultdict(set, {n: set(v) for n, v in NEAR.items()})

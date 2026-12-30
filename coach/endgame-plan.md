@@ -21,7 +21,7 @@ Against the passives RF has now. Level 90, a level 83 boss, fair level 90 gear a
 |---|---|---|---|---|---|
 | M1 | 16 | 60 | +30% | +24% | +11% |
 | M2 | 30 | 65 | +86% | +63% | +11% |
-| M3 | 39 | 75 | +105% | +71% | +15% |
+| M3 (as it was, before 4 points moved in from M4) | 39 | 75 | +105% | +71% | +15% |
 | **M4** | 55 | 90 | **+158%** | **+119%** | **+15%** |
 | Old plan at M4 | 54 | 90 | +67% | +89% | +13% |
 
@@ -88,13 +88,14 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 - **Not strike range** (RF asked, 2026-12-29): Sword Range 10783 and 9762 are +0.1 m each, with no damage. Unerring Impact 38888 is +0.3 m, two points past Melee Damage 53996.
 - SET 2's three are +4.0% clear on the level 66 save, and nothing clearly beats them.
 
-### M3: about level 75
-- **GLOBAL** (9): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, **Master of the Arena** 55483, **Jewel Socket** 20785, **Inspiring Leader** 4661.
-
-Inspiring Leader gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances. Master of the Arena is only the way to the jewel socket: it needs Sand Stance, which the build never enters.
+### M3: about level 79
+- **GLOBAL** (13): Attribute 64471, Readied Stance Damage 7094, Bleeding Damage 48811, **Champion of Theopolis** 23537, Bleeding Damage 38971, Readied Stance Damage 40318, 16234 and 51422, **Champion of Sarn** 43370, **Master of the Arena** 55483, **Jewel Socket** 20785, Readied Stance Damage 21507, **Inspiring Leader** 4661.
+- **Champion of Sarn is only a key** (RF asked, 2026-12-30). The game locks Master of the Arena until both Champions are taken (PoB tree data), and the jewel socket is behind it. Until that day the plan had Champion of Sarn in M4, so RF would have got stuck at Master of the Arena. Neither does anything here: only Sand Scour and Gladiator's Prowess enter Sand Stance, and RF uses neither.
+- **Why the branch still earns its points** (level 90, sim). Champion of Sarn, 21507, Master of the Arena and the socket are +11% boss and +6% clear for 4 points with a strong Ruby (20% attack damage, 15% critical damage bonus, 15% bleeding magnitude), about +7% and +4% with a middling one, and only +2% and +2% with no jewel. Other points nearby give about 1 to 1.5% toughness each and almost no damage. So have the Ruby before taking Champion of Sarn.
+- **Inspiring Leader** gives +25% to all elemental resistances while War Banner stands; the numbers assume 60% of a boss fight. RF says it is mostly down in packs, so skip it if gear has capped resistances.
 
 ### M4: about level 90
-- **GLOBAL** (12): Readied Stance Damage 16234, Attribute 56978, Readied Stance Damage 51422, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, **Champion of Sarn** 43370 (only a way through), Readied Stance Damage 21507, Attack Speed 97, 14254 and 52442.
+- **GLOBAL** (8): Attribute 56978, Attack Damage and Accuracy 64665, 51847 and 33974, **Unexpected Finesse** 31189, Attack Speed 97, 14254 and 52442.
 
 ### Links to keep
 - SET 2's pack line hangs on SET 2 14340 and 26786. Don't refund either.
