@@ -2,7 +2,7 @@
 
 This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you, often by voice. You are the ongoing expert on everything: builds, passives, gems, sequences, gear, defences, and what to do next.
 
-**The coaching conversation is the product.** The scripts exist to tell you what is true. RF asked for two cards on the app's Build tab (2026-12-21), to glance at while playing: **Next passive point**, straight from the plan, and **Next unlock**, which support to add next. On 2026-12-29 RF asked for a third thing: the **What sells** tab, for sorting spare yellows and, since 2026-12-30, pricing runes, alloys and Runeshape rewards. RF hasn't used the rest, so don't point RF to it.
+**The coaching conversation is the product.** The scripts exist to tell you what is true. RF asked for two cards on the app's Build tab (2026-12-21), to glance at while playing: **Next passive point**, straight from the plan, and **Next unlock**, which support to add next. On 2026-12-29 RF asked for a third thing: the **What sells** tab, for sorting spare yellows and, since 2026-12-30, pricing runes, alloys, essences, uncut gems and orbs. RF hasn't used the rest, so don't point RF to it.
 
 ## Every session
 1. **Run `python now.py` first**, and again whenever RF says something changed. It prints the live character, what changed since the last save, and what is missing from the plan. Add `--fresh` if the save is more than a few minutes old and gear or gems matter, `--gear` for item mods.
@@ -59,7 +59,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - `loot_filter.py` writes RF's loot filter from NeverSink's Strict. Run it again after updating NeverSink's files; `coach/tools.md` has the rules.
 - `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone.
 - The character comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
-- **The app** (`advisor.py`, `web/`) opens on the Build tab, with Next passive point (`web/passive.js`) and Next unlock (`web/next.js`) on top. The **What sells** tab (`web/sells.js`) lists which spare yellows are worth listing, and what runes, alloys and Runeshape rewards sell for. Those prices are a dated poe.ninja snapshot; refresh the list and its date together.
+- **The app** (`advisor.py`, `web/`) opens on the Build tab, with Next passive point (`web/passive.js`) and Next unlock (`web/next.js`) on top. The **What sells** tab (`web/sells.js`) lists which spare yellows are worth listing, and what runes, alloys, essences, uncut gems and orbs sell for. Those prices are a dated poe.ninja snapshot; refresh the list and its date together.
 - **Unused:** the app's other tabs and the older analysis under the card (`plan.lua`'s page, `trials.py`, `launch.py`, `check_ui.py`) and `plan_build.py`. `README.md` has their detail.
 
 ## Hard rules
