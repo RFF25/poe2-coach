@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-29
+- **Atlas: boss Waystones first, extra rares last** (coach's advice, from guide sites, unchecked in game). The guides open with 75% more rares; with defence the weak side, that waits for clean maps. Order in `atlas.md`.
 - **Next gear to buy: Body Armour, not Ring 2** (coach's advice, level 68 save, sim, maps resistance penalty). The worn body is a level 37 piece. With 42 Spirit, 80 life, 25% cold and 25% lightning on the same base: +21% toughness and nothing lost. Ring 2 ranks higher in `trade.py`, but that doesn't count leech: without Wrath Eye it falls from 333 to 181 life a second, with -3% boss, for +16 to 23% toughness from a ring with three resistances. Levinstone there is now -9% toughness.
 - **Critical Damage while Readied 38663 is the next GLOBAL point,** moved up from the end of the plan after RF asked whether 8% physical beats 20% crit damage. It doesn't: +1.2% boss against +3.1% (level 68 save, sim). `endgame-plan.md`, M2.
 - **RF asked for a cheat sheet tab, so the app has What sells.** RF doesn't want to learn what every item and class needs. It replaces the table in `selling.md`, with numbers raised for map drops. Filler yellows go to a vendor when gold is short, because ten disenchanted ones only make a Regal, about 1 exalted.
