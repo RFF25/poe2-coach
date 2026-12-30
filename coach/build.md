@@ -249,7 +249,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - No mana regeneration passives within 4 points of the tree.
 - Not Clarity II: no Spirit for it. Keep Wrath Eye's 29% mana regeneration.
 
-**Spirit** (RF socketed this on 2026-12-29). With Fate Veil on, RF has 154: 100 from the campaign and 54 from the armour. 140 is spent:
+**Spirit** (save of 2026-12-30 14:14). RF has 154: 100 from the campaign and 54 from Onslaught Carapace. 150 is spent:
 
 | Spirit | On | Why |
 |---|---|---|
@@ -257,7 +257,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 | 30 | **Herald of Blood** | 20% increased Bleeding magnitude in every fight: about +2% boss. Plus explosions in packs, see below |
 | 30 | **Berserk** (tier 14, red), which replaced Herald of Thunder | Level 14: Rage works 53% harder, so full Rage gives 45% more attack damage instead of 30%. That's about +11% on every attack, bosses and packs |
 | 40 | **Vitality II** (tier 4, red), socketed in Berserk | 2% of life a second, doubled by Igniferis: +59 a second at 1,477 life |
-| 10 | Clarity I in Blood of the Arena | 15% of mana regeneration, and mana is short |
+| 20 | **Vitality I** in Blood of the Arena, in place of Clarity I (2026-12-30) | +31 life a second with Igniferis, for 6.7 mana a second. It stacks with Vitality II, a different rank. **Put Clarity I back if packs run RF dry** |
 
 - **Herald of Blood is worth more than the sim says** (RF doubted the old 1%, 2026-12-30, and was right). PoB skips two of its lines (gem level 14, PoB data; level 71 save, area level 67):
   - **20% increased Bleeding magnitude, always on.** Added by hand, Bloodied Blade's bleed goes from 2,316 to 2,702 a second. That was +4.4% boss before the sim's bleed was corrected (2026-12-30), so about half that now.
@@ -269,7 +269,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - **More maximum Rage is worth more with Berserk on.** Battle Trance's +14 goes from about +11% to +15% at full Rage, by hand. Weigh it at the next plan revision.
 - **If Berserk's drain feels bad:** Vitality II sits inside it, so move that to one of Warmth's three open sockets first. Then take Berserk out and put Herald of Thunder back.
 - **Don't build Charged Slash around Herald of Thunder** (RF asked, 2026-12-29; it was big on RF's Huntress with Lightning Spear). Lightning Spear Shocks as it clears. From Ready Stance, Charged Slash can't, with or without Elemental Focus, and dropping that support costs about 10% of pack damage. The herald tops out near 5% of a pack.
-- **Best use of 10 to 14 spare Spirit** (2026-12-30, level 71, advice; RF hasn't done it yet): **Vitality I in place of Clarity I** in Blood of the Arena, 10 more Spirit. +31 life a second with Igniferis, for 6.7 mana a second (47 to 40). It stacks with Vitality II, a different rank. Go back if packs run RF dry. Next best: Clarity II for Clarity I (+4 mana a second), and Refraction II in War Banner for Magnified Area I (+4% toughness, only while the banner stands). Cannibalism I needs 15.
+- **Next best if Vitality I goes:** Clarity II (+4 mana a second over Clarity I), and Refraction II in War Banner (+4% toughness, only while the banner stands). Cannibalism I needs 15.
 - **Turned down:**
   - **Time of Need** (level 13: 262 life every 8.8 seconds, 30 a second, clears curses and elemental ailments): less healing per Spirit than Vitality II, and it needs about 29 Intelligence.
   - **Attrition:** 1% more a second on rares and bosses, too slow for how fast RF kills.
@@ -278,7 +278,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
   - **Deadly Herald** (20 Spirit): about +1% pack.
 - **"This support can't be socketed into this skill" can just mean not enough Spirit** (RF worked it out, 2026-12-21). A skill can hold several Spirit supports. Check the cost first.
 - **Each Spirit support works once per rank** across the whole character (GGG developer post, 2025-08-31).
-- If Fate Veil goes, so does 54 of this.
+- If Onslaught Carapace goes, so does 54 of this.
 
 **Untested idea for clear:** Eviscerate (tier 11).
 
@@ -334,7 +334,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
 - **Set 3 crossbow:** a Bombard base, for the extra grenade. The grenade scales with the crossbow's average hit, all damage types together, so that matters after the base; attack speed, crit, leech and life on hit don't.
   - Cooldown Recovery is weak here: Mortar Cannon already gives its grenade +200%, so 19% on the crossbow only speeds throws up by about 6%.
   - Rage Core (Bombard, average hit 82) beats Maelström Core (Construct, 97.5) by about 19 to 26% totem damage, if all the grenades land. That is only 1 to 2% of boss damage. Hand estimate, 2026-12-21.
-- **Body, just bought: Fate Veil, Glorious Plate** (RF, 2026-12-30, 1 Orb of Transmutation; needs 105 Strength, no Dexterity). 54 Spirit, 23% cold, 19% lightning, 30% of armour applies to elemental damage, no sockets, one open prefix. Against Chimeric Veil (level 71 save, sim): -4% toughness as bought, because Chimeric's two runes go; +11% with a Desert and a Glacial Rune; +12% with 20% quality too; +20% if an Exalted Orb also lands about 100 life. Fire resistance is the one that falls (69 to 49, or 63 with the rune). RF put both runes in the same day. **It has probably been Runeforged and renamed too** (RF no longer sees the name and reads less armour; not confirmed by a save yet). That happened to Blood Hide, which became Chimeric Veil with the same item ID and modifiers. Runeforged Glorious Plate trades 467 armour for 351 plus 203 Runic Ward, a second pool that takes damage once life runs out. With both runes that's +24% toughness over Chimeric Veil, not +11%.
+- **Body: Onslaught Carapace, Runeforged Glorious Plate** (save of 2026-12-30 14:14; bought that day as Fate Veil, and the Verisium Anvil renamed it, as it had turned Blood Hide into Chimeric Veil). 351 armour, 203 Runic Ward (a second pool that takes damage once life runs out), 54 Spirit, 23% cold, 19% lightning, 30% of armour applies to elemental damage, Greater Desert and Greater Glacial Runes. **+30% toughness over Chimeric Veil** (level 72, sim). One open prefix and 0% quality are left: about 100 life or 20% quality are the next gains. The game asked for 105 Strength before the anvil; PoB's data says 113, so `now.py` prints SHORT at 110. RF is wearing it, so ignore that unless the game shows it in red.
 - **Body: Spirit is a must** (RF, 2026-12-30). At least 40 keeps every buff. 30 to 39 works if Clarity I comes out. Never give up Herald of Blood for it. Titanrot Cataphract is a spare for physical bosses: their physical hits drop by about a third, but fire and cold hits hurt more and the 42 Spirit goes.
 - **Gloves: Vengeance Touch, Ornate Gauntlets** (RF bought them for 1 exalted, worn since 2026-12-29). Physical, fire and lightning damage, 24% fire, 29% cold, 9.41% leech, a Greater Storm Rune. Against Dire Mitts with a plain Storm Rune (level 62, sim, leech not counted): +5% boss, +6% clear, +13% toughness today, +16% at endgame.
   - **The next pair must not lose damage** (RF). For a search, use a weighted sum: physical 0.525, attack speed 0.45, lightning 0.40, cold 0.25, fire 0.24 per point of average damage, melee level 4.7. This pair is about 12.4. Physical with lightning is the best mix; physical alone costs clear.
@@ -344,7 +344,7 @@ RF compares drops better than the tool. Use this for what the build needs from e
   - **It has one open socket and no quality.** A Greater Storm Rune is the best fit: lightning is the lowest elemental resistance. See Runes.
   - **Rage II in Bloodied Blade now matters.** Wings of Caelyn made about 40% of RF's Rage. With Rage I alone (hand timeline): -1% on bosses and in back-to-back packs, up to about -18% in packs 4 to 6 seconds apart. With Rage II (level 4 uncut; Rage III much later, `endgame-plan.md`): nothing lost on bosses, 0 to 4% in most packs, up to 9% at 6 seconds. No Rage passives. Rage I was still in at 14:25.
   - **Dexterity is fine:** 52 is needed (level 62 save), and RF has more in every set.
-- **What Intelligence costs now** (save of 2026-12-30 11:28): 20 needed, 5 for each blue support: Magnified Area I, Magnified Area II, Elemental Focus, Clarity I. Deliberation replaced Elemental Penetration on Blade Conduit, so one of the attribute passives below can go to Dexterity. That makes 71, enough for a level 65 to 70 body armour (67), with no Strength lost. The level 90 plan wants it back for Elemental Penetration. Four attribute passives pay for it (2847, 8493, 48635, 54099). Each one back on Strength is 10 life, about +0.9% toughness. Dropping any one blue support frees one; Magnified Area I on War Banner is the cheapest. 20 Intelligence on a ring, amulet or helmet frees all four.
+- **What Intelligence costs now** (save of 2026-12-30 14:14): 15 needed, 5 for each blue support: two Magnified Area II and Elemental Focus. RF has 27, so two of the four attribute passives that pay for it (2847, 8493, 48635, 54099) could go back to Strength or Dexterity, 5 each. Each one on Strength is 10 life, about +0.9% toughness. Clarity I needs one of them back, and so does Elemental Penetration in the level 90 plan. 20 Intelligence on a ring, amulet or helmet frees all four.
 - **Three uniques RF found** (2026-12-23; scored on the level 57 save of 2026-12-22 13:40; none on in that save; RF has decided on Igniferis, not yet on the other two):
   - **Igniferis is core** (RF, 2026-12-23): plan around it until something build-altering replaces it. Don't suggest an amulet swap for a plain stat gain. What follows from that, by hand, not checked in game:
     - Healing a second is twice the regeneration: (30 flat + % of life) x increased rate x 2. About 60 now, 140 at 2,000 life with Vitality II. SET 3: about 108, or 169 on low life.

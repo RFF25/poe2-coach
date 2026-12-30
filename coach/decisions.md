@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
+- **Vitality I took Clarity I's place in Blood of the Arena** (RF, seen in the 14:14 save). Fate Veil came out of the Verisium Anvil as **Onslaught Carapace**: same item, +30% toughness over Chimeric Veil with two Greater runes.
 - **Gear check at level 72: the off-hand sword comes first** (sim; save of 12:15 with Runeforged Fate Veil added by hand). A Falchion with about 119% physical, 18 to 32 added physical and +2 melee levels is +16% boss, +10% clear. A good ring for Wrath Eye (90 life, 65% or more total resistance, added damage) is about +2% damage and +8% toughness, but costs 29% mana regeneration. Boots with 30% speed are +4 to 6% toughness, under RF's 10% bar. Keep Venopuncture: replacing it is about -4% boss.
 - **RF: runes, alloys and Runeshape rewards are for selling, not using.** RF wants them judged on value alone, so What sells has a priced list of them (`web/sells.js`). Pick the reward worth the most.
 - **Not Enfolding Dawn as body armour** (coach's advice, level 71 save, sim). Against Runeforged Fate Veil with a Desert and a Glacial Rune: -27% toughness as found, -16% with the same two runes, -7% Runemastered with them, and no damage change. It gives 46 more Spirit, but the spare Spirit options are small and the skill slots are full.

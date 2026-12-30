@@ -149,6 +149,7 @@ def main():
     CHAR.unlink(missing_ok=True)
     child=subprocess.Popen([str(PLANNER/'Path of Building-PoE2.exe')],cwd=PLANNER,
                            env={**os.environ,'ADVISOR_LIVE':'1','ADVISOR_CHARACTER':name})
+    saved=False
     try:
         while child.poll() is None:
             try:
@@ -157,11 +158,19 @@ def main():
                 if CHAR.exists():
                     receive(live,build,name)
                     write(STATUS,'Saved '+time.strftime('%Y-%m-%d %H:%M:%S'))
+                    saved=True
             except Exception as err:  # keep the planner's pulse going whatever one download did
                 write(STATUS,'Import failed · '+str(err)[:200])
             time.sleep(3)
     finally:
         write(PULSE,'0')
+    if not saved:  # PoB may have updated itself on opening, which removes our hook. The new login is still saved.
+        import headless_sync  # it imports this module
+        try:
+            headless_sync.sync(locked=True)
+            write(STATUS,'Saved '+time.strftime('%Y-%m-%d %H:%M:%S'))
+        except Exception as err:
+            write(STATUS,'Refresh failed · '+str(err)[:200])
 
 if __name__=='__main__':
     main()
