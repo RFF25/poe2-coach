@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
+- **Atlas: Shrines and magic packs next** (coach's advice): Scattered Relics, Seasonal Blessing, Eons of Contamination, then Divined Blessing. The old order sent RF around Fellow Outcasts, but that is the way to Eons of Domination, which RF now has. `atlas.md`.
 - **RF: Aggravation goes in the plan,** SET 1, for Attack Speed 49231, Bleeding Duration 62194, and Projectile Speed and Physical Damage 43843. About +9% boss (sim plus a hand-added rule). `endgame-plan.md`, M2.
 - **RF: running speed matters most in SET 2,** where RF crosses maps and clears trash. The coach's pick is Momentum there, for two crit passives and one area damage: +5.3% speed, -3.6% clear. RF hasn't decided. `endgame-plan.md`, Checked and left out.
 - **RF uses Gemcutter's Prisms instead of selling them.** Charged Slash reached 20%. RF then did Berserk and started Rending Dash.
