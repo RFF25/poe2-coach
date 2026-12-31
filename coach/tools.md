@@ -84,14 +84,14 @@ python build_file.py coach/endgame-plan.json "<BuildPlanner folder>/Mithrilborne
 - `plan_search/` has the scripts that chose, ordered and wrote the nodes. They use the app's own engine and need only `numpy`. Its README has the commands. It runs below normal priority with 4 workers, about 1.3 GB each; set `SEARCH_WORKERS=2` while RF plays if memory is short.
 
 ## The in-game build file
-The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - Exiles Advisor.build` when it starts, so RF has to restart the game to see a change. On this PC, Documents is inside OneDrive.
+The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - Exiles Advisor.build` when it starts **and again the moment the file is saved** (Client.txt, 2026-12-31: a `[BuildPlanner]` load in the same second as the write, twice). RF doesn't need to restart. On this PC, Documents is inside OneDrive.
 - It's JSON in GGG's experimental "Build" format, with `passives` and `skills` lists.
 - **`weapon_set` numbering, from RF's in-game test:** 0 is set 3 (blue), 1 is set 1 (red), 2 is set 2 (green). Leave it out for a global node.
 - Start every passive note with SET 1, SET 2, SET 3 or GLOBAL. RF wants the set named, without colour words.
 - Write supports as `{"id": "..."}` objects.
 - Leave out Sword Slash (a weapon attack) and meta gems such as Mortar Cannon.
 - Don't add a `description` field.
-- **Atlas passives** are in the same `passives` list, on trial (test 33). GGG's format never mentions the atlas, but the ids come from the same game table. The log's `[BuildPlanner]` lines say whether each file loaded.
+- **Atlas passives** are in the same `passives` list, on trial (test 33). GGG's format never mentions the atlas, but the ids come from the same game table. The file loads fine with them in. The log's `[BuildPlanner]` lines say whether each file loaded.
 - The other two `.build` files there are RF's downloads. Don't touch them.
 
 ## Craft to sell
