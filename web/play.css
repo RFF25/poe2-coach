@@ -16,7 +16,6 @@
 #play .hit small{margin-left:.4em}
 .hit meter::-webkit-meter-optimum-value{background:#6da596}
 .hit.weak meter::-webkit-meter-optimum-value{background:#f49989}
-.lootGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,29em),1fr));gap:1.15em;margin-bottom:1.15em;align-items:start}
 #play .loot table{width:100%;border-collapse:collapse;margin-top:.7em}
 .loot th,.loot td{text-align:left;vertical-align:top;padding:.6em .8em .6em 0;border-top:1px solid #ffffff14}
 .loot thead th{border:0;padding-top:0;font-size:.82em;font-weight:500;color:#a5b5bb}
@@ -31,4 +30,5 @@
 .loot dt{color:var(--gold)}.loot dd{margin:0}
 #play #survival{margin-top:1.15em}
 #play .limits{font-size:.82em;margin-top:1.1em}
-.loot tr.key{background:#6da5961f;box-shadow:-.6em 0 0 #6da5961f}
+.loot td ul{margin:.2em 0 0;padding-left:1.2em}
+#play .loot+.loot{margin-top:1.15em}

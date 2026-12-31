@@ -5,37 +5,27 @@ RF wants some return for spare items with almost no effort, not the best price (
 **[C]** = a current source says so. **[G]** = the coach's guess, not tested.
 
 ## The routine
-1. **Spare unique:** look it up in the **What sells** tab, Uniques. Not there: disenchant it, or keep it for the anvil (RF, 2026-12-30). There: in town or hideout, hold Shift+Alt and click it. The game's own market opens on that item. Read the first five instant buyout prices.
-2. **Spare yellow:** keep it only if it matches the **What sells** tab. Sell the rest to a vendor when gold is short, otherwise disenchant it.
-3. **Hideout, Ange, Manage Shop:** put the keepers in the Merchant's Tab at the prices below. The price box remembers the last price typed, so list all the 1 exalted items together.
-4. **Next session:** take the money from Ange's Earnings tab. Drop anything above 1 exalted that hasn't sold.
-5. **The session after:** disenchant what still hasn't sold.
+**RF, 2026-12-31: listing and reading take too long.** So only three kinds of drop get looked at, each has a fixed price, and nothing is repriced. This table is the app's Play tab (`web/play.js`); change both together. The first line that fits wins.
 
-## Pricing
-There is no single price for a whole Merchant's Tab, so each item gets its own **[C]**. The remembered price makes a flat price nearly as quick.
-
-- **Several of the five prices close together** are the real price. Ignore one odd cheap one **[C]**.
-- **Leveling yellows (about level 45 to 60): 1 exalted each.** RF looked at the market on 2026-12-23: most go for well under 5, and some under 2. The first version of this page said 5 then 2, which was a guess and too high. Even 1 exalted is about ten times what disenchanting gives.
-- **A yellow that beats the list easily** (three good stats, or one from each column): look at what similar ones ask. If there's no time, 3 exalted, then 1 next session **[G]**.
-- **Uniques:** list at the real price or just under. Under 2: disenchant, because that is worth about 1.5.
-- Sold within minutes: it was too cheap. Start higher on the next one like it **[G]**.
-- Looks like 1 Divine or more: stop and ask the coach first.
-- **Never sell a unique for 1 exalted.** Disenchanted it gives a Chance Shard, and ten make an Orb of Chance. That is about 1.5 exalted per unique.
-
-| Disenchant | Gives **[C]** | Worth (poe.ninja, 2026-12-23) |
-|---|---|---|
-| Unique | 1 Chance Shard, 10 make an Orb of Chance (14.9 exalted) | about 1.5 exalted |
-| Yellow | 1 Regal Shard, or 2 with six modifiers; 10 make a Regal (0.91 exalted) | about 0.1 exalted |
-
-**Salvage anything with quality instead** (2026-12-30), at the Salvage Bench. Two guides say it pays 1 orb for each 5% of quality, with a chance of one more for the remainder; a third disagrees, and RF hasn't checked. Whetstones (weapons), Armourer's Scraps (armour, shields) and Arcanist's Etchers (wands, staves, sceptres) were 1.6 to 1.9 exalted each (`web/sells.js`), so a 10% white is worth about 3 to 4 exalted, some 30 times a yellow's shard. Colour doesn't matter, and it needn't be identified. A socket gives 1 Artificer's Shard, about 0.1 exalted.
-
-| White or blue gear RF still sees | Do |
+| Drop | Do |
 |---|---|
-| 5% quality or more | Salvage |
-| Extra sockets, or 21% quality or more | Price-check it first. Salvage if it's cheap |
-| White Heavy or Utility Belt | List it, or use a spare Orb of Chance on it |
-| A blue with nothing special | Disenchant: 1 Transmutation Shard, about 0.03 exalted. Not worth picking up |
-| A plain white | Can't be disenchanted. Leave it |
+| White Heavy Belt or Utility Belt | List for 8 Chaos |
+| Yellow with teal text | Identify. List for 3 exalted **[G]** if it has any one of: +2 skill levels (+3 on a weapon), 30% movement speed, 135% physical damage, 43 Spirit |
+| Unique with any beam except brown | Look it up in the app's Uniques list. 1 Chaos (20 exalted) or more: list a little under that. Six are worth keeping for the anvil |
+| 5% quality or more, or extra sockets, any colour | Salvage, unread |
+| Every other yellow and unique | Disenchant, unread |
+| Every other white and blue | Leave it |
+
+- **Once a week:** take the money from Ange's Earnings tab, and disenchant what hasn't sold.
+- **Looks like 1 Divine or more:** stop and ask the coach first.
+- **What this gives up:** ordinary yellows that would sell for about 1 exalted, and uniques asking 5 to 19. RF's time is worth more.
+
+## Where the values come from
+- **White belts:** over 30 trade chat ads on 2026-12-29 to 31 asked 13 to 25 Divine for 20 to 30 belts, so roughly 0.4 to 0.9 Divine each. People gamble Orbs of Chance on them for Headhunter and Mageblood. These are bulk asking prices, not sales, so 8 Chaos (half a Divine) is a starting guess. Correct it once RF has sold one. Never use an Orb of Chance on one: it costs about 10 exalted, and it destroys a belt worth far more.
+- **Leveling yellows:** RF looked at the market on 2026-12-23. Most went for well under 5 exalted, and some under 2.
+- **Disenchanting:** a unique gives 1 Chance Shard, a yellow 1 Regal Shard (2 with six modifiers), and ten shards make the orb **[C]**. Prices are in `web/sells.js`: on 2026-12-30 that was about 1 exalted for a unique and 0.07 for a yellow.
+
+- **Salvaging quality:** two guides say it pays 1 orb for each 5% of quality, with a chance of one more for the remainder; a third disagrees, and RF hasn't checked. Whetstones (weapons), Armourer's Scraps (armour, shields) and Arcanist's Etchers (wands, staves, sceptres) were 1.6 to 1.9 exalted each (`web/sells.js`), so a 10% white is worth about 3 to 4 exalted, some 50 times a yellow's shard. Colour doesn't matter, and it needn't be identified. A socket gives 1 Artificer's Shard, about 0.1 exalted.
 
 **Before disenchanting a low-level unique weapon or armour, check its upgraded version.** Uniques that normally drop below level 55 can have their base upgraded to Runeforged or Runemastered at the Verisium Anvil (unlocked in Act 3) **[C]**, by search summary. The upgraded one can be worth far more: on poe.ninja, 2026-12-29, Double Vision asked about 0.2 exalted plain (10,000 listed), 48 Runeforged (40 listed) and 96 Runemastered (70 listed). The upgrade's cost isn't known yet, so compare it with the price first; few listings also means a slow or uncertain sale. The same day an Orb of Chance was about 12 exalted, so a disenchanted unique was about 1.2.
 
@@ -45,21 +35,19 @@ There is no single price for a whole Merchant's Tab, so each item gets its own *
 
 Sell the finished orbs on Ange's Currency Exchange. It needs no paid tab. These are today's numbers, and exalts lose value. Keep a unique's bottom price above a tenth of an Orb of Chance.
 
-## Uniques: the beam already sorts them
-From RF's loaded filter (NeverSink 1.0.1a). It goes by base type, so it is a hint, not a price.
-- **Red beam:** usually valuable. Always check.
-- **Blue or purple beam:** the base has both cheap and expensive uniques, or this one has something extra. Always check.
-- **Brown beam:** usually cheap. Check if there's time, or disenchant.
-- Beam forgotten: RF can say the item's name and base, and the coach looks it up in the filter file.
+## Uniques: the beam sorts them
+`loot_filter.py` reads the app's Uniques list, so refresh the filter after refreshing that list. It goes by base type, so a bright beam is a reason to look, not a price.
+- **Brown beam:** no unique on that base asks 1 Chaos. Disenchant it.
+- **Any other beam:** look it up. Pink means NeverSink doesn't know the base.
 
 **The Uniques list in the app** (`web/sells.js`, RF, 2026-12-30) holds every plain unique asking 5 exalted or more, upgraded versions left out. To refresh it, read `https://poe.ninja/poe2/api/economy/stash/current/item/overview?league=Conquerors%20of%20Wraeclast&type=UniqueWeapons` and the same for Armours, Accessories, Flasks, Charms, Jewels, SanctumRelics and Tablets; `primaryValue` times `core.rates.exalted` is the price.
 
 ## Yellows: what to look for
 **The list is the app's What sells tab**, and its numbers live in `web/sells.js`. It covers drops from item level 65 to 75. The values are strong rolls from PoB's mod data. What buyers want is the coach's judgement **[G]**: two guides read on 2026-12-29 gave no numbers by item type. Fix the list as RF learns what sells, and raise it when the maps drop item level 75 and up.
 
-- **Teal text on the ground** before identifying: the game rates its modifiers high. Identify those first. A yellow that misses the list still goes.
+- **Teal text on the ground** before identifying: the game rates its modifiers high (tier 3 or better). Only these get read. The quick check in the table above is the "any one of these" half of the list; the cards are for a second look.
 
-Everything else goes to a vendor or gets disenchanted. The buyer also pays gold, sometimes thousands (one guide shows 16,054 on boots priced at 15 exalted), so filler yellows sell badly even when cheap.
+The buyer also pays gold, sometimes thousands (one guide shows 16,054 on boots priced at 15 exalted), so filler yellows sell badly even when cheap.
 
 ## How selling works **[C]**
 - **Needs:** Ange in the hideout (Act 4, the Hostile Takeover quest) and one Merchant's Tab. Not in Solo Self-Found.
@@ -78,7 +66,7 @@ RF converted an old Premium tab for free on 2026-12-23. Two of the three old tab
 
 ## Not known yet
 - The log shows RF in a Shoreline Hideout on 2026-12-23, the one that quest unlocks, so Ange is probably ready.
-- Whether leveling yellows sell at 1. Adjust after the first week.
+- Whether single white belts sell at 8 Chaos, and quick-check yellows at 3 exalted.
 
 ## Sources
 - GGG, Asynchronous Trade FAQ, 2025-08-25: `pathofexile.com/forum/view-thread/3828185`. Tab price, conversion, buyer's gold, Earnings, cooldown. Old, but the guides below still agree.

@@ -108,17 +108,18 @@ RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` 
   - White and blue: only one-hand swords from Cutlass (level 45) up, plus anything with 10% quality or more, for salvage (`selling.md`).
   - Yellow: all of it. RF disenchants the ones they don't wear for materials (RF, 2026-12-23).
   - Always shown: uniques, currency, gems, flasks, charms, jewels, bases with extra sockets or quality and special jewellery bases.
-  - **White Heavy Belts and Utility Belts show too,** with a sound and a red beam (NeverSink's rule; RF met one on 2026-12-23). They aren't for wearing: an Orb of Chance turns a white item into a unique of its type or destroys it, and these can become Headhunter and Mageblood. The odds are tiny: one guide says 0.05 to 0.1% for Headhunter. Advice to RF: use a spare Orb of Chance or sell the belt, never buy orbs for it, and put no other currency on it.
+  - **White Heavy Belts and Utility Belts show too,** with a sound and a red beam (NeverSink's rule; RF met one on 2026-12-23). They aren't for wearing: an Orb of Chance turns a white item into a unique of its type or destroys it, and these can become Headhunter and Mageblood. The odds are tiny: one guide says 0.05 to 0.1% for Headhunter. **Sell the belt instead** (`selling.md`), and put no currency on it.
   - What it costs: fewer white and blue items to sell or salvage, so less gold and fewer Artificer's shards.
 - **White and blue gear in maps** (area level 65 and up; RF, 2026-12-30: too many blues). NeverSink's Strict shows it on every good base and nearly all jewellery, for crafting, which RF doesn't do. So it's hidden, except:
   - one-hand swords on good bases, anything with 10% quality or more (salvage), extra sockets, and white Heavy and Utility Belts;
-  - blue gear with modifier tier 5, and anything of item level 82 and up, which NeverSink sorts.
+  - anything of item level 82 and up, which NeverSink sorts. Blue gear with modifier tier 5 is hidden too since 2026-12-31.
   - Blue jewels, charms and flasks are untouched. Charms are the next to hide if RF still sees too many.
 - **Yellows in maps** (RF, 2026-12-30: too many, but don't cut them all; RF suggested hiding the large ones). Every ordinary yellow pays the same one Regal Shard, whatever its size.
   - **Shown:** rings, amulets, belts, helmets, gloves, boots and one-hand swords.
   - **Hidden:** anything 3 or more squares tall: body armour, most shields, quivers and every other weapon.
   - **Tall ones that still show:** modifier tier 3 or better (teal text), 10% or more quality, uniques, and from area level 75 NeverSink's better bases.
   - NeverSink's Strict shows every yellow of item level 65 to 69, then hides more of the weak bases as the level rises. So this trims most in the first maps. Still too many: raise the filter to small yellows only on good bases (drop `yellow()`), then hide helmets.
+- **Uniques** (2026-12-31): a brown beam means disenchant, any other beam means look it up. The script gives a blue beam to every base with a unique asking 1 Chaos or more in `web/sells.js`, plus the anvil keepers. Run it again after refreshing that list.
 - **To change what shows,** edit the lists at the top of `loot_filter.py`, run it, and have RF reselect the filter. Never edit NeverSink's files. `test_loot_filter.py` runs items through the rules.
 - **It doesn't update itself.** A patch that renames an item makes the game reject the whole filter. The cure is the newest release from NeverSink's GitHub, then `python loot_filter.py`, then reselecting it in game. Patch 1.0.0c did this with the Crimson currencies.
 - **Keep 3-STRICT** (sample drops run through each file, 2026-12-21). In the campaign it shows the same gear and currency as the softer ones, including blue swords for essences. It hides only trial keys under item level 45. `4-VERY-STRICT` and up hide blue swords, small gold piles and later low currency.

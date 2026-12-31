@@ -9,6 +9,8 @@ goes in front of NeverSink's crafting bases, which show white and blue gear on e
 Yellow gear always shows in the campaign. In maps, anything 3 or more squares tall is hidden unless it's a one-hand sword, has 10%
 quality, or the game rates its modifiers tier 3 or better. That rule goes in front of NeverSink's list of yellow gear, because below
 item level 70 the list shows every yellow. From area level 75 the good tall bases come back. Small yellows always show.
+Uniques: NeverSink gives cheap bases a brown beam. Any base with a unique worth looking up gets a blue beam instead, from the app's own
+Uniques list, so a brown beam always means disenchant. Run this again after that list is refreshed.
 """
 import re, sys
 from pathlib import Path
@@ -16,11 +18,13 @@ from pathlib import Path
 FOLDER = Path.home() / 'OneDrive/Documents/My Games/Path of Exile 2'
 SOURCE = "NeverSink's filter 2 - 3-STRICT.filter"
 OUT = 'Mithrilborne - Strict trimmed.filter'
+SELLS = Path(__file__).with_name('web') / 'sells.js'
 # Each section's own heading, not its line in the contents list.
 LEVELING = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Leveling - Salvagable')
 MAP_GEAR = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] High Unidentified Mod Tier')
 RARE_LIST = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Endgame - Rare - Jewellery')
 RARE_HIDER = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Hide Layer 2 - Rare Gear')
+CHEAP_UNIQUES = re.compile(r'(?m)^#-+\n#\s+\[\d+\] Low tier exceptions')
 
 TALL = 3  # squares. Rings, amulets, belts, helmets, gloves and boots are all 1 or 2 tall.
 SWORD_LEVEL = 45  # Cutlass. Lower bases do too little damage to craft on.
@@ -51,8 +55,8 @@ def rules():
 
 
 def map_rules():
-    # Modifier tier 5 stays, like NeverSink's own optional rules. From item level 82 the bases are worth crafting on, so leave them to NeverSink.
-    maps = dict(area=('AreaLevel >= 65', 'ItemLevel <= 81', 'UnidentifiedItemTier <= 4'))
+    # From item level 82 the bases are worth crafting on, so leave them to NeverSink.
+    maps = dict(area=('AreaLevel >= 65', 'ItemLevel <= 81'))
     return '\n'.join([
         '\n\t'.join(['Show # Mithrilborne: anything the game marks as always shown', 'AlwaysShow True', 'Rarity Normal Magic', 'SetFontSize 40',
                      'SetTextColor 0 240 190 255', 'PlayAlertSound 3 300', 'PlayEffect Blue Temp']) + '\n',
@@ -77,6 +81,27 @@ def yellow():
     return show('small yellow gear, for RF to sell or disenchant', small, f'Height < {TALL}') + '\n' + show('yellow swords', ['One Hand Swords'])
 
 
+def lookup_bases(text):
+    """Bases with a unique that sells for a Chaos or more, or is worth keeping for the anvil."""
+    js = SELLS.read_text(encoding='utf-8')
+    chaos = int(re.search(r'chaos:(\d+)', js)[1])
+    word = r"'((?:[^'\\]|\\.)*)'"
+    part = js[js.index('const uniques='):]
+    sold = [b for _, b, each in re.findall(rf'\[{word},{word},([\d.]+)\]', part) if float(each) >= chaos]
+    kept = [b for _, b in re.findall(rf'\[{word},{word}\]', part)]
+    bases = {b.replace("\\'", "'") for b in sold + kept}
+    known = set(re.findall(r'"([^"]+)"', text))  # A base the game doesn't know makes it reject the whole filter.
+    if bases - known:
+        print("Not in NeverSink's file, so these keep its pink beam: " + ', '.join(sorted(bases - known)))
+    return sorted(bases & known)
+
+
+def uniques(text):
+    return '\n\t'.join(['Show # Mithrilborne: uniques worth looking up', 'Rarity Unique', 'BaseType == ' + ' '.join(f'"{b}"' for b in lookup_bases(text)),
+                        'SetFontSize 42', 'SetTextColor 0 0 0 255', 'SetBorderColor 0 0 0 255', 'SetBackgroundColor 188 96 37 255',
+                        'PlayAlertSound 3 300', 'PlayEffect Blue', 'MinimapIcon 1 Blue Star']) + '\n'
+
+
 def insert(text, mark, new):
     found = [m.start() for m in mark.finditer(text)]
     if len(found) != 1:
@@ -85,7 +110,7 @@ def insert(text, mark, new):
 
 
 def trim(text):
-    for mark, new in ((LEVELING, rules()), (MAP_GEAR, map_rules()), (RARE_LIST, tall()), (RARE_HIDER, yellow())):
+    for mark, new in ((LEVELING, rules()), (MAP_GEAR, map_rules()), (RARE_LIST, tall()), (RARE_HIDER, yellow()), (CHEAP_UNIQUES, uniques(text))):
         text = insert(text, mark, new)
     return re.sub(r'(?m)^# TYPE:.*$', lambda m: m[0] + ' + Mithrilborne (loot_filter.py)', text, count=1)
 

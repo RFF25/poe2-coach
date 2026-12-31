@@ -60,7 +60,7 @@ This repo is RF's personal Path of Exile 2 coach. RF plays while talking to you,
 - `build_file.py` turns `coach/endgame-plan.json` into the in-game build file and a PoB build with one tree per milestone.
 - The character comes from `ADVISOR_CHARACTER`, then `.advisor/character.txt`, then the newest planner save (`settings.py`).
 - **The app** (`advisor.py`, `web/`) opens on the Build tab, with Next passive point (`web/passive.js`) and Next unlock (`web/next.js`) on top. The **What sells** tab (`web/sells.js`) lists which spare yellows are worth listing, which uniques ask 5 exalted or more as they drop, and what runes, alloys, essences, uncut gems, orbs, white tablets and low Waystones sell for. Those prices are a dated poe.ninja snapshot; refresh the list and its date together.
-  The **Play** tab (`web/play.js`) is the loot table: list, price-check, salvage, disenchant or leave. Its rules match `coach/selling.md`, so change both together; its values come from the What sells prices.
+  The **Play** tab (`web/play.js`) is the loot table: six lines, short on purpose, because RF finds reading and listing drops too slow. Its rules match `coach/selling.md`, so change both together; its values come from the What sells prices.
 - **Unused:** the app's other tabs and the older analysis under the card (`plan.lua`'s page, `trials.py`, `launch.py`, `check_ui.py`) and `plan_build.py`. `README.md` has their detail.
 
 ## Hard rules

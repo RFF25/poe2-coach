@@ -200,6 +200,8 @@ const Sells=(()=>{
       ['Shattered Moon','Frigid Wand',5], ['Snakebite','Spined Bracers',5], ['The Last Lament','Desolate Crossbow',5], ['The Lethal Draw','Sacral Quiver',5],
       ['The Watcher in the Dark','Rotwood Oar',5], ['Voltaxic Rift','Fanatic Bow',5], ['Windscream','Feathered Sandals',5]
     ].map(([name,base,each])=>({name,base,each}))};
+  // Cheap as they drop, but asking 35 exalted or more once upgraded at the Verisium Anvil (poe.ninja, 2026-12-29 and 30).
+  uniques.keep=[['Thunderstep','Studded Boots'],['Widowhail','Crude Bow'],['Double Vision','Dyad Crossbow'],['Jarngreipr','Ringmail Gauntlets'],['Doedre\'s Tenure','Stitched Gloves'],['Enfolding Dawn','Pilgrim Vestments']];
   const list=(title,lines)=>lines.length?'<h3>'+title+'</h3><ul>'+lines.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul>':'';
   const card=i=>'<section class="card sellItem"><h2>'+safe(i.name)+'</h2><small>For '+safe(i.who)+'</small>'+(i.need?'<p class="need">'+safe(i.need)+'</p>':'')+
     list('List it with any one of these',i.alone)+list(i.alone.length?'Or with two of these':'List it with two of these',i.two)+'</section>';
@@ -225,7 +227,7 @@ const Sells=(()=>{
   function uniqueList(query){
     const words=String(query||'').replaceAll('’',"'").toLowerCase().split(/\s+/).filter(Boolean);
     const found=uniques.list.filter(u=>words.every(w=>(u.name+' '+u.base).toLowerCase().includes(w)));
-    if(!found.length)return '<p class="need">Not on the list, so don’t sell it as it is: disenchant it, or keep it for the anvil.</p>';
+    if(!found.length)return '<p class="need">Not on the list, so disenchant it.</p>';
     return bands.slice(0,3).map(([title,min],i)=>{
       const part=found.filter(u=>u.each>=min&&(!i||u.each<bands[i-1][1]));
       const also=u=>u.each>=uniques.divine?num(u.each/uniques.divine)+' Divine':'';
@@ -234,12 +236,14 @@ const Sells=(()=>{
   }
   function uniquePart(now=Date.now()){
     const days=Math.floor((now-Date.parse(uniques.date))/864e5);
-    return '<section class="card sellRule"><ol><li><b>On the list:</b> Shift+Alt+click it in town and price it against what similar rolls ask.</li>'+
-      '<li><b>Not on the list:</b> disenchant it, or keep it for the anvil.</li></ol>'+
+    return '<section class="card sellRule"><ol><li><b>'+priced.chaos+' exalted or more:</b> list it a little under the price shown.</li>'+
+      '<li><b>A Divine or more:</b> ask the coach first, because the roll matters.</li>'+
+      '<li><b>Less than that, or not on the list:</b> disenchant it. Listing it isn’t worth the time.</li>'+
+      '<li><b>Keep for the anvil:</b> '+uniques.keep.map(k=>safe(k[0])).join(', ')+'.</li></ol>'+
       '<label for="uniqueFind">Find a unique by name or base.</label><input id="uniqueFind" type="search" autocomplete="off" placeholder="Name or base"></section>'+
       (days>7?'<p class="need">These prices are '+days+' days old. Ask the coach to refresh them.</p>':'')+
       '<div id="uniqueList">'+uniqueList('')+'</div>'+
-      '<p class="limits">Exalted Orbs, from poe.ninja’s asking prices on '+uniques.date+', when 1 Divine was about '+uniques.divine+'. Only uniques asking '+uniques.least+' or more as they drop. One price covers every roll, so a poor roll sells for less and a top roll for more. Anything worth a Divine or more: ask the coach before listing.</p>';
+      '<p class="limits">Exalted Orbs, from poe.ninja’s asking prices on '+uniques.date+', when 1 Divine was about '+uniques.divine+'. Only uniques asking '+uniques.least+' or more as they drop. One price covers every roll, so a poor roll sells for less and a top roll for more.</p>';
   }
   function runes(now=Date.now()){
     const days=Math.floor((now-Date.parse(priced.date))/864e5);
@@ -260,10 +264,10 @@ const Sells=(()=>{
   const html=()=>'<div class="labTitle"><h2>What sells</h2><div class="sellPick"><button id="sellYellows" aria-pressed="true">Yellow items</button><button id="sellRunes" aria-pressed="false">Runes, gems and more</button><button id="sellUniques" aria-pressed="false">Uniques</button></div></div>'+
     '<div id="yellowPart">'+yellows()+'</div><div id="runePart" hidden>'+runes()+'</div><div id="uniquePart" hidden>'+uniquePart()+'</div>';
   const yellows=()=>
-    '<section class="card sellRule"><ol><li><b>Find the item type below.</b> Ignore every stat that isn’t on its card.</li>'+
-    '<li><b>It matches:</b> list it at Ange for 1 exalted. If it beats the card easily, ask 3, then 1 next session.</li>'+
-    '<li><b>It doesn’t match:</b> sell it to a vendor if you need gold. Otherwise disenchant it.</li></ol>'+
-    '<p>Looks like a Divine or more? Ask the coach first. Uniques have their own list; rare jewels aren’t covered.</p></section>'+
+    '<section class="card sellRule"><ol><li><b>Short on time?</b> Use the quick check on the Play tab instead. It’s enough.</li>'+
+    '<li><b>This is the full version,</b> for a yellow with teal text that you want a second look at. Disenchant the rest unread.</li>'+
+    '<li><b>It matches its card:</b> list it for 3 exalted. It doesn’t: disenchant it.</li></ol>'+
+    '<p>Looks like a Divine or more? Ask the coach first. Rare jewels aren’t covered.</p></section>'+
     '<div class="sellGrid">'+items.map(card).join('')+'</div>'+
     '<p class="limits">The numbers are strong rolls for drops from item level 65 to 75, from Path of Building 0.26.0’s game data. Which stats buyers pay for is the coach’s judgement, not sales data. Tell the coach what sells and what sits.</p>';
   function show(){const box=document.getElementById('sells');if(!box.children.length){box.innerHTML=html();wire()}}

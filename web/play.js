@@ -11,36 +11,29 @@ const PlayMode=(()=>{
     return num(Math.min(...v))+' to '+num(Math.max(...v))+' exalted for each 5%';
   };
   const go=(part,label)=>'<button class="goSells" data-part="'+part+'">'+label+'</button>';
-  // [what it is, what to do, why or how, worth, 'key' to highlight it]. The first line that fits wins, so order matters.
-  const tables=()=>[
-    ['White and blue gear',[
-      ['White Heavy or Utility Belt','List','Or use a spare Orb of Chance on it. Red beam.','Price-check first'],
-      ['Extra sockets, or 21%+ quality','Price-check','List it. If it’s cheap, salvage it.','Varies'],
-      ['5%+ quality','Salvage','The main reason to pick up white and blue gear. No need to identify it.',quality(),'key'],
-      ['Blue with teal text','Price-check','Identify it first.','Varies'],
-      ['Any other blue','Leave','Disenchanting isn’t worth the bag space.',shard('Orb of Transmutation')],
-      ['Any other white','Leave','It can’t be disenchanted.','A little gold'],
-    ]],
-    ['Yellows and uniques',[
-      ['Yellow that matches its card','List','Teal text first. '+go('Yellow','Yellow cards'),'1 exalted or more'],
-      ['Any other yellow with 5%+ quality','Salvage','',quality()],
-      ['Any other yellow','Disenchant','Or sell it to a vendor if you need gold.',shard('Regal Orb')],
-      ['Unique on the list','Price-check','Then list it. '+go('Unique','Uniques list'),S.uniques.least+' exalted or more'],
-      ['Any other unique','Disenchant','Or keep it for the anvil.',shard('Orb of Chance')],
-    ]],
+  // RF, 2026-12-31: reading and listing take too long. So only these three kinds of drop get looked at, and each has a fixed price.
+  // The belt price is from trade chat ads that night, 15 to 25 Divine for 20 to 30 belts.
+  const looks=['+2 or more skill levels (+3 on a weapon)','30% movement speed','135% or more physical damage','43 or more Spirit'];
+  // [what it is, what to do, why or how, worth]. The first line that fits wins, so order matters.
+  const rows=()=>[
+    ['White Heavy Belt or Utility Belt','List for 8 Chaos','Bought for Orb of Chance gambling. Red beam.','8 Chaos'],
+    ['Yellow with teal text','Identify, quick look','List for 3 exalted if it has any one of these: <ul>'+looks.map(l=>'<li>'+l+'</li>').join('')+'</ul>','3 exalted or more'],
+    ['Unique with any beam except brown','Look it up','List it if it’s worth '+S.priced.chaos+' exalted or more. '+go('Unique','Uniques list'),S.priced.chaos+' exalted or more'],
+    ['5%+ quality or extra sockets, any colour','Salvage','Don’t read it or identify it.',quality()],
+    ['Every other yellow and unique','Disenchant','Don’t read it.',shard('Regal Orb')+', or '+shard('Orb of Chance')+' for a unique'],
+    ['Every other white and blue','Leave','','Nearly nothing'],
   ];
-  const kind=act=>act==='Leave'?'leave':act==='List'||act==='Price-check'?'sell':'break';
-  const table=([title,rows])=>'<section class="card loot"><h2>'+title+'</h2><table><thead><tr><th>What it is</th><th>Do this</th><th>Worth about</th></tr></thead><tbody>'+
-    rows.map(([what,act,how,worth,key=''])=>'<tr class="'+kind(act)+' '+key+'"><th scope="row">'+what+'</th><td><b>'+act+'</b>'+(how?'<small>'+how+'</small>':'')+'</td><td>'+worth+'</td></tr>').join('')+'</tbody></table></section>';
+  const kind=act=>act==='Leave'?'leave':/^(Salvage|Disenchant)$/.test(act)?'break':'sell';
   const html=()=>'<div class="labTitle"><h2>What to do with loot</h2><span class="mode">First line that fits wins</span></div>'+
-    '<div class="lootGrid">'+tables().map(table).join('')+'</div>'+
-    '<section class="card loot"><h2>How</h2><dl>'+
-      '<dt>Price-check</dt><dd>Hold Shift+Alt and click it, in town or your hideout.</dd>'+
-      '<dt>List</dt><dd>Put it in your Merchant’s Tab, through Ange.</dd>'+
-      '<dt>Salvage</dt><dd>Use the Salvage Bench. Sell the orbs on Ange’s Currency Exchange.</dd>'+
-      '<dt>Disenchant</dt><dd>Use a vendor in town. Ten shards make one orb.</dd></dl></section>'+
+    '<section class="card loot"><table><thead><tr><th>What it is</th><th>Do this</th><th>Worth about</th></tr></thead><tbody>'+
+    rows().map(([what,act,how,worth])=>'<tr class="'+kind(act)+'"><th scope="row">'+what+'</th><td><b>'+act+'</b>'+(how?'<small>'+how+'</small>':'')+'</td><td>'+worth+'</td></tr>').join('')+'</tbody></table>'+
+    '<p><b>List once and forget it.</b> Don’t lower prices. If it’s still there next week, disenchant it.</p></section>'+
+    '<section class="card loot"><h2>Where</h2><dl>'+
+      '<dt>List</dt><dd>Ange, Manage Shop, then your Merchant’s Tab.</dd>'+
+      '<dt>Salvage</dt><dd>The Salvage Bench. Sell the orbs on Ange’s Currency Exchange.</dd>'+
+      '<dt>Disenchant</dt><dd>A vendor in town. Ten shards make one orb.</dd></dl></section>'+
     '<section class="card" id="survival"></section>'+
-    '<p class="limits">Values are poe.ninja’s averages from '+S.priced.date+'. One orb for each 5% of quality comes from guides and isn’t checked in game yet.</p>';
+    '<p class="limits">Orb values are poe.ninja’s averages from '+S.priced.date+'. The belt price comes from trade chat ads on 2026-12-31, and 3 exalted is the coach’s guess. One orb for each 5% of quality comes from guides and isn’t checked in game yet.</p>';
   function render(){
     const root=$('play');
     if(!root.children.length){ // The journal redraws every few seconds, and this page doesn't change.
@@ -52,6 +45,6 @@ const PlayMode=(()=>{
     }
     Survival.mount();
   }
-  return {render,html,tables};
+  return {render,html,rows};
 })();
 if(typeof module!=='undefined')module.exports=PlayMode;

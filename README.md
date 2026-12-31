@@ -13,7 +13,7 @@ Double-click **Start Advisor.cmd** on Windows. It starts a loopback server and o
 
 ## Play mode
 
-A table of what to do with each kind of drop: list it, price-check it, salvage it, disenchant it or leave it. The first line that fits wins. The rules match `coach/selling.md`, and the values come from the price list behind the What sells tab, so they change when that list is refreshed. It shows no session history, because RF asked for what to do and not a recap. Activity from the game log is still on the Insights and Journal tabs.
+A six-line table of what to do with each kind of drop: list it, look it up, salvage it, disenchant it or leave it. The first line that fits wins. The rules match `coach/selling.md`, and the values come from the price list behind the What sells tab, so they change when that list is refreshed. It shows no session history, because RF asked for what to do and not a recap. Activity from the game log is still on the Insights and Journal tabs.
 
 **Survival check** reads the newest PoB save named after the pinned character. It shows the biggest single hit of each damage type that character survives at full health, names the weakest (chaos is listed but never leads the advice) and picks the first worn piece to replace: empty slots, then pieces with no life or resistance, then the lowest item level. Uniques are never called outdated. It warns when the save is from an earlier level. Flasks, dodging and boss mechanics are not modelled.
 

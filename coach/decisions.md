@@ -5,6 +5,8 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-31
+- **Loot rules cut to six lines, with fixed prices and no repricing** (RF: listing takes too long). Only white belts, teal-text yellows and uniques without a brown beam get looked at. This drops the 1 exalted yellows and the uniques asking 5 to 19. The filter now sorts uniques by beam, and hides the last blue gear. `selling.md`.
+- **White Heavy and Utility Belts are for selling, not for Orbs of Chance.** Trade chat asks roughly 0.4 to 0.9 Divine each in bulk. The old advice, a spare Orb of Chance, would have thrown that away.
 - **The Play tab is now the loot table, and the session recap is gone from it.** RF wants the app to say what to do while playing, not what has been happening. `web/play.js`.
 
 ## 2026-12-30

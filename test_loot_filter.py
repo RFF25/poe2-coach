@@ -108,6 +108,19 @@ class LootFilter(unittest.TestCase):
         self.assertFalse(shown(self.new, item('Body Armours', 'Rare', AreaLevel=68, ItemLevel=68, **great)))
         self.assertTrue(shown(self.new, item('Body Armours', 'Rare', AreaLevel=78, ItemLevel=78, **great)))
 
+    def test_the_beam_says_which_uniques_to_look_up(self):
+        def beam(filter_blocks, base, cls):
+            drop = item(cls, 'Unique', BaseType=base, AreaLevel=68, ItemLevel=68)
+            for _, lines in filter_blocks:
+                if all(matches(x, drop) for x in lines if x != 'Continue' and not STYLE.match(x)) and 'Continue' not in lines:
+                    return next((x.split()[1] for x in lines if x.startswith('PlayEffect')), None)
+        for base, cls in (('Wide Belt', 'Belts'), ('Prismatic Ring', 'Rings'), ('Silk Robe', 'Body Armours')):
+            self.assertEqual(beam(self.old, base, cls), 'Brown', base)
+            self.assertEqual(beam(self.new, base, cls), 'Blue', base)
+        self.assertEqual(beam(self.new, 'Winged Dagger', 'Daggers'), 'Pink')  # NeverSink doesn't know it, so it isn't brown either
+        self.assertEqual(beam(self.new, 'Shrouded Vest', 'Body Armours'), 'Brown')  # asks 5
+        self.assertEqual(beam(self.new, 'Heavy Belt', 'Belts'), 'Blue')
+
     def test_the_rest_is_untouched(self):
         for c in ('Stackable Currency', 'Life Flasks', 'Charms', 'Jewels', 'Support Gems', 'Waystones'):
             for r in ('Normal', 'Magic', 'Rare'):
@@ -125,7 +138,7 @@ class LootFilter(unittest.TestCase):
                     self.assertTrue(shown(self.old, item(c, r, **at)), (c, r))
                     self.assertFalse(shown(self.new, item(c, r, **at)), (c, r))
             self.assertFalse(shown(self.new, item(c, 'Magic', UnidentifiedItemTier=4, **at)), c)
-            self.assertTrue(shown(self.new, item(c, 'Magic', UnidentifiedItemTier=5, **at)), c)
+            self.assertFalse(shown(self.new, item(c, 'Magic', UnidentifiedItemTier=5, **at)), c)
             self.assertTrue(shown(self.new, item(c, 'Unique', **at)), c)
             self.assertTrue(shown(self.new, item(c, 'Magic', AlwaysShow=1, **at)), c)
         self.assertTrue(shown(self.new, item('Belts', 'Normal', BaseType='Heavy Belt', AreaLevel=68, ItemLevel=68)))
