@@ -91,6 +91,7 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 - Write supports as `{"id": "..."}` objects.
 - Leave out Sword Slash (a weapon attack) and meta gems such as Mortar Cannon.
 - Don't add a `description` field.
+- **Atlas passives** are in the same `passives` list, on trial (test 33). GGG's format never mentions the atlas, but the ids come from the same game table. The log's `[BuildPlanner]` lines say whether each file loaded.
 - The other two `.build` files there are RF's downloads. Don't touch them.
 
 ## Craft to sell

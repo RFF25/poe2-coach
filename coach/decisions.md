@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-31
+- **The atlas order goes in the in-game build file, on trial** (RF asked whether the game can show it like the passive tree). GGG's format doesn't say; no guide or planner site read settles it. `open-tests.md`, 33. The file's gem list was also behind and now matches `endgame-plan.md`, with Sandblast added.
 - **Open sockets on the utility skills: Shattering Parry, Bounty, Glorious Carnage, Reprieve** (coach's advice, after RF asked for more than a damage ranking). Shattering Parry reopens the old "armour break isn't worth it" call: that counted only the armour removed (+1% boss), not the 25% more physical damage that comes with it (+18%). `build.md`, Open sockets on the utility skills.
 - **Plain yellows, and white and blue swords, are hidden in maps** (RF). Teal text means read it, a gold border means salvage it, and nothing else shows. This replaces the 2026-12-30 rule that kept small yellows for their shards. `tools.md`.
 - **The filter was too strict on quality: the line is now 5%, not 10%.** It hid gear that salvages for 1.6 to 2 exalted while showing yellows worth 0.07. `tools.md`.

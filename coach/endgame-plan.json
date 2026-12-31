@@ -1145,23 +1145,27 @@
     "Metadata/Items/Gems/SupportGemRageThree",
     "Metadata/Items/Gems/SupportGemOpenWound"
    ],
-   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Rage III, Open Wound. Use Rage II until a level 5 uncut support is spare; Heft and Close Combat II come first.\nSword Slash (a weapon skill, so the format cannot list it): now Brutality II, Heavy Swing, Close Combat I. At level 64 its fourth socket opens by itself: add Retaliate II, and swap Close Combat I for Heft. Fifth socket: Close Combat II. Until then Bloodied Blade's open socket holds Efficiency II, for mana. If your stun bar is usually empty when the first Sword Slash after a parry lands (test 22), use Close Combat II in the fourth and Chaos Attunement in the fifth instead.\nNot solved: with these supports at level 90 it costs about 154 of 500 mana."
+   "note": "Unbound. Boss: Blade Conduit, Parry, Intimidate, Bloodied Blade, Sword Slash; then loop Bloodied Blade into Sword Slash. Supports in socket order: Brutality II, Heft, Close Combat II, Rage III, Open Wound.\nSword Slash (a weapon skill, so the format cannot list it): Heft, Brutality II, Heavy Swing, Close Combat II. Fifth socket: Retaliate II.\nNot solved: with these supports at level 90 it costs about 154 of 500 mana."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemParrySword",
    "supports": [
-    "Metadata/Items/Gem/SupportGemSteadfast",
-    "Metadata/Items/Gems/SupportGemBrutality"
+    "Metadata/Items/Gem/SupportGemSteadfastTwo",
+    "Metadata/Items/Gems/SupportGemShatteringParry",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo",
+    "Metadata/Items/Gem/SupportGemRetaliateTwo"
    ],
-   "note": "Set 1. Never set 3: it holds the shield, which grants Raise Shield instead. When nearly dead: hold Raise Shield, drink the life flask, then use any set 1 or 2 skill to get back. Parry's supports unchanged (not simmed)."
+   "note": "Set 1. Never set 3: it holds the shield, which grants Raise Shield instead. When nearly dead: hold Raise Shield, drink the life flask, then use any set 1 or 2 skill to get back. Supports: Steadfast II, Shattering Parry (breaks a boss's armour, so your hits do 25% more physical damage for 15 seconds), Prolonged Duration II, Retaliate II. If the tooltip's Parried time doesn't grow with Prolonged Duration II, use Brutality I there."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemIntimidate",
    "supports": [
     "Metadata/Items/Gem/SupportGemRagingCry",
-    "Metadata/Items/Gem/SupportGemTireless"
+    "Metadata/Items/Gem/SupportGemTireless",
+    "Metadata/Items/Gems/SupportGemIngenuityTwo",
+    "Metadata/Items/Gems/SupportGemReprieve"
    ],
-   "note": "Set 1. Right after the parry, so it empowers Bloodied Blade and Sword Slash. If Parried runs out first, use it before the parry. Then on cooldown."
+   "note": "Set 1. Right after the parry, so it empowers Bloodied Blade and Sword Slash. If Parried runs out first, use it before the parry. Then on cooldown. Supports in order: Raging Cry, Tireless, Cooldown Recovery II, Reprieve."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemChargedSlash",
@@ -1189,19 +1193,30 @@
    "id": "Metadata/Items/Gems/SkillGemRendingDash",
    "supports": [
     "Metadata/Items/Gems/SupportGemBrutalityTwo",
-    "Metadata/Items/Gems/SupportGemIngenuity",
+    "Metadata/Items/Gems/SupportGemIngenuityTwo",
     "Metadata/Items/Gems/SupportGemHeavySwing",
     "Metadata/Items/Gems/SupportGemMomentum"
    ],
-   "note": "Unbound. Supports in order: Brutality II, Cooldown Recovery I, Heavy Swing, Momentum. For culling, Frenzy Charges and moving, not for damage. Cull the Hordes is a set 1 passive, so cull from set 1."
+   "note": "Unbound. Supports in order: Brutality II, Cooldown Recovery II, Heavy Swing, Momentum. For culling, Frenzy Charges and moving, not for damage. Cull the Hordes is a set 1 passive, so cull from set 1."
+  },
+  {
+   "id": "Metadata/Items/Gems/SkillGemSandblast",
+   "supports": [
+    "Metadata/Items/Gems/SupportGemHeavySwing",
+    "Metadata/Items/Gems/SupportGemHourglass",
+    "Metadata/Items/Gems/SupportGemBrutalityTwo",
+    "Metadata/Items/Gem/SupportGemHeft"
+   ],
+   "note": "On trial. Sets 1 and 2. Attack hits fill it. Cast it when full and keep moving: a sand disk circles you. Supports in order: Heavy Swing, Hourglass, Brutality II, Heft."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemWarBanner",
    "supports": [
-    "Metadata/Items/Gems/SupportGemMagnifiedEffect",
-    "Metadata/Items/Gems/SupportGemPersistence"
+    "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
+    "Metadata/Items/Gems/SupportGemPersistenceTwo",
+    "Metadata/Items/Gems/SupportGemGloriousCarnage"
    ],
-   "note": "All three sets. Bound to set 3 alone it builds no Glory."
+   "note": "All three sets. Bound to set 3 alone it builds no Glory. Supports: Magnified Area II, Prolonged Duration II, Glorious Carnage."
   },
   {
    "id": "Metadata/Items/Gem/SkillGemBerserk",
@@ -1214,16 +1229,17 @@
    "id": "Metadata/Items/Gem/SkillGemHeraldOfBlood",
    "supports": [
     "Metadata/Items/Gems/SupportGemMagnifiedEffectTwo",
-    "Metadata/Items/Gems/SupportGemLightningInfusion"
+    "Metadata/Items/Gems/SupportGemLightningInfusion",
+    "Metadata/Items/Gems/SupportGemBounty"
    ],
-   "note": "All three sets."
+   "note": "All three sets. Supports: Magnified Area II, Lightning Attunement, Bounty."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemAscendancyBloodOfTheArena",
    "supports": [
-    "Metadata/Items/Gems/SupportGemClarity"
+    "Metadata/Items/Gems/SupportGemVitality"
    ],
-   "note": "All sets. Granted by Pit Fighter."
+   "note": "All sets. Granted by Pit Fighter. Vitality I. If packs run you dry of mana, put Clarity I back."
   }
  ],
  "pob_notes": "Mithrilborne endgame plan: Balanced (Exile's Advisor, 2026-12-21). Full write-up: coach/endgame-plan.md in the repo.\n\nTREE SETS: Now, then M1 to M4. Each milestone adds to the one before. M4 is the level 90 target: 84 global points, 30 in each weapon set.\nSet 1: bosses (Sword Slash, Bloodied Blade, Parry). Set 2: packs (Charged Slash). Set 3, for now: one sword and a tower shield, an emergency button. Hold Raise Shield, drink the life flask, go back to the swords.\n\nBlood Stance counts as Ready Stance (the game's own keyword text), so the 'while Readied' passives work on bosses too.\n\nNOT SOLVED: Bloodied Blade costs about 154 of 500 mana with its level 90 gems.\n\nASCENDANCY (4 points left): trial 3 = Attack Damage (27144) + Traditions of Combat (34566, choose Karui). Trial 4 = Karui Artefacts (49874) + Attack Speed (42459). Set 3 mastery: Consideration (free).\n\nJEWEL SOCKET 20785: a Ruby with critical damage, bleeding magnitude, sword damage or attack damage.\n\nConfig: boss, enemy Bleeding on, and both \"Are you Readied?\" and \"Used a Skill from Ready Stance Recently?\" on.\n",
@@ -1342,6 +1358,63 @@
      "note": "NOT A SKILL YOU CAST. It goes inside Mortar Cannon (one skill slot, bound to set 3, needs the crossbow). Place the totem as you walk into a boss, swap back to swords."
     }
    ]
+  }
+ ],
+ "atlas": [
+  {
+   "id": "WhiteRogueExilesSmall",
+   "name": "Fellow Outcasts",
+   "note": "More Rogue Exiles. The way to Eons of Domination."
+  },
+  {
+   "id": "WhiteRogueExilesNotable",
+   "name": "Dressed in Fineries",
+   "note": "The way to Eons of Domination."
+  },
+  {
+   "id": "WhiteGenericNotable3_",
+   "name": "Eons of Domination",
+   "note": "10% more Waystones and 20% more rarity from map bosses."
+  },
+  {
+   "id": "WhiteShrinesSmall",
+   "name": "Scattered Relics",
+   "note": "Four times the Shrines."
+  },
+  {
+   "id": "WhiteShrinesNotable",
+   "name": "Seasonal Blessing",
+   "note": "Shrine buffs 50% stronger and longer."
+  },
+  {
+   "id": "WhiteGenericNotable1",
+   "name": "Eons of Contamination",
+   "note": "110% more magic monsters, 10% more Waystones from map bosses."
+  },
+  {
+   "id": "WhiteRogueExilesMultichoice",
+   "name": "Well-equipped Opponents",
+   "note": "Choose Strength: Rogue Exiles wear and drop more of the gear you use. No extra danger."
+  },
+  {
+   "id": "WhiteShrinesMultichoice_",
+   "name": "Divined Blessing",
+   "note": "Choose Enlightening Shrines: 15% more experience from the monsters around them."
+  },
+  {
+   "id": "WhiteEssencesSmall",
+   "name": "Edict's Aftermath",
+   "note": "Wait until about five maps in a row go by with no death. The way to Eons of Escalation."
+  },
+  {
+   "id": "WhiteEssencesNotable",
+   "name": "Multi-Dimensional Lattice",
+   "note": "The way to Eons of Escalation."
+  },
+  {
+   "id": "WhiteGenericNotable2",
+   "name": "Eons of Escalation",
+   "note": "75% more rares, one of them doubled, 10% more Waystones from map bosses. The best loot and the most danger."
   }
  ]
 }

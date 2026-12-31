@@ -2,8 +2,11 @@
 import collections
 from datetime import datetime
 import json
+from pathlib import Path
+import tempfile
 import unittest
 from xml.etree import ElementTree as ET
+import build_file
 import now
 import passive
 
@@ -102,6 +105,14 @@ class PassiveTests(unittest.TestCase):
             self.assertEqual((a['next']['node'], a['next']['set']), (p['node'], now.SETS[p['set']]))
             taken[p['node']] = p['set']
         self.assertIsNone(passive.answer(plan, taken, near, info)['next'])
+
+    def test_the_build_file_carries_the_atlas_order_after_the_passives(self):
+        plan = dict(PLAN, name='n', ascendancy='Duelist1', skills=[],
+                    atlas=[dict(id='WhiteShrinesSmall', name='Scattered Relics', note='More Shrines.')])
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = build_file.write_build(plan, {n: (f's{n}', f'Node {n}') for n in range(1, 7)}, Path(tmp)/'x.build')
+        self.assertEqual(len(doc['passives']), len(PLAN['passives']) + 1)
+        self.assertEqual(doc['passives'][-1], dict(id='WhiteShrinesSmall', additional_text='ATLAS 1. Scattered Relics. More Shrines.'))
 
 if __name__ == '__main__':
     unittest.main()

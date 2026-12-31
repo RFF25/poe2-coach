@@ -10,14 +10,17 @@ The atlas tree changes the maps, never the character. Written 2026-12-29 at leve
 - Each league mechanic (Breach, Ritual, Delirium, Abyss and so on) has its own tree with its own points. Spending there takes nothing from the core tree. A pinnacle boss kill gives 3 points in its own tree, again only to whoever opened it.
 
 ## Order for this build
-Links and effects from atlaspoe2.wiki/passive-tree (read 2026-12-30). Every branch leaves from Start, so each is separate. One point a node.
+**The order also goes in the in-game build file** (the `atlas` list in `endgame-plan.json`), to see whether the game marks it on the atlas tree: test 33. Change both together.
+
+Links and effects from atlaspoe2.wiki/passive-tree (read 2026-12-30), checked against the game's data (repoe-fork.github.io, `poe2/passive_skill_trees/Atlas.json`, 2026-12-31). Every branch leaves from Start, so each is separate. One point a node.
 1. **Eons of Domination**, through Fellow Outcasts and Dressed in Fineries: 10% more Waystones from map bosses, 20% more boss rarity, Overseer tablets. **RF took these three on 2026-12-29 and 30.** The other way in is Serle's Legacy and Energised Runes. Stop there: the nodes past it add rares, Rogue Exiles or Summoning Circles, and lead to Mutating Monsters.
-2. **Scattered Relics** (four times the Shrines), **Seasonal Blessing** (Shrine buffs 50% stronger and longer), **Eons of Contamination** (110% more magic monsters, 10% more Waystones from map bosses). Three points. Shrines make RF stronger, and magic packs are what Charged Slash clears. The other way in, Treasured Caches, puts an extra pack on every strongbox.
-3. **Divined Blessing**, one point past Seasonal Blessing, choosing Enlightening Shrines: more of them, and 15% more experience from the monsters around them.
+2. **Scattered Relics** (four times the Shrines), **Seasonal Blessing** (Shrine buffs 50% stronger and longer), **Eons of Contamination** (110% more magic monsters, 10% more Waystones from map bosses). Three points. **RF took these three on 2026-12-30 and 31.** Shrines make RF stronger, and magic packs are what Charged Slash clears. The other way in, Treasured Caches, puts an extra pack on every strongbox.
+3. **Next: Divined Blessing**, one point past Seasonal Blessing, choosing Enlightening Shrines: more of them, and 15% more experience from the monsters around them.
 4. **Edict's Aftermath**, **Multi-Dimensional Lattice**, **Eons of Escalation**: 75% more rares, one of them duplicated, 10% more Waystones from map bosses. The best loot and the most dangerous, so take it once maps are clean: about five in a row with no death. This way in adds Essence monsters, which RF can leave alone; the other, Delwyn's Tracking, adds spirits that can possess map bosses.
 
 ## Leave until defences are better
-- Blood on the Stones (tougher Summoning Circles), Treasured Caches, and Well-equipped Opponents (Rogue Exiles).
+- Blood on the Stones (tougher Summoning Circles) and Treasured Caches.
+- Well-equipped Opponents was on this list, and RF took it on 2026-12-31. It's harmless: it only changes what Rogue Exiles wear and drop, not how many there are. Choose Strength.
 - After a Gateway, in level 70+ areas: Adaptive Biology, Mutating Monsters and Nemesis Rising all give rares more modifiers. On The Journey Ahead, choose rarity, not monster effectiveness.
 
 ## Tablets

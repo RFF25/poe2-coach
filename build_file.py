@@ -10,6 +10,8 @@ The plan JSON (see coach/endgame-plan.json) holds:
               until: a milestone. The passive is on loan and is refunded when that one starts; it may be listed again after that.
   ascendancy_nodes: [{node, note, set?, milestone?}]
   skills:     [{id, supports: [gem ids], note}]   gem ids are the game's metadata paths
+  atlas:      [{id, name, note}]          in order. id is the game's own passive id, as Client.txt logs it.
+              They go in the same passives list. GGG's format doesn't mention the atlas, so this is a test (open-tests.md, 33).
 
 In the .build file every passive note starts with GLOBAL or SET 1/2/3, then the milestone.
 The game's weapon_set index is 0 for set III, 1 for set I and 2 for set II (RF's test, 2026-12-21).
@@ -68,6 +70,8 @@ def write_build(plan, tree, out):
             entry['weapon_set'] = GAME_SET[p['set']]
         entry['additional_text'] = note_text(LABEL[p['set']], p.get('milestone'), p.get('note', ''), ms_label)
         passives.append(entry)
+    for i, p in enumerate(plan.get('atlas', []), 1):
+        passives.append({'id': p['id'], 'additional_text': f"ATLAS {i}. {p['name']}. {p['note']}"})
     skills = []
     for s in plan['skills']:
         e = {'id': s['id']}
@@ -152,7 +156,7 @@ def main():
     doc = write_build(plan, tree, a.out)
     counts = {}
     for p in doc['passives']:
-        k = p.get('weapon_set', 'global')
+        k = 'atlas' if p.get('additional_text', '').startswith('ATLAS ') else p.get('weapon_set', 'global')
         counts[k] = counts.get(k, 0) + 1
     print('passives by weapon_set:', counts, '| skills:', len(doc['skills']))
     if a.pob:
