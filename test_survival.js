@@ -1,7 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
 const S=require('./web/survival.js');
-const P=require('./web/play.js');
 const type=(name,hit,resist)=>({name,hit,resist});
 const gear=(slot,found,protects,extra={})=>({slot,name:slot+' item',rarity:'RARE',found,protects,speed:false,empty:0,...extra});
 const report=(types,g)=>({level:23,types,gear:g});
@@ -16,7 +15,4 @@ a=S.advise(report([type('Physical',100),type('Fire',428,40)],[gear('Belt',20,tru
 assert.match(a.next,/No worn piece stands out.*armour or evasion/);
 assert.match(S.enemy({enemy:{kind:'Boss',level:23,penalty:-10},scene:{area:'Gates',level:23}}),/^Boss · Level 23 \(Gates\) · -10%/);
 assert.doesNotMatch(S.enemy({enemy:{kind:'Pinnacle',level:82,penalty:-60},scene:{area:'Gates',level:23}}),/Gates/);
-const hit=(code,name)=>({area:{code,name}});
-assert.deepEqual(P.deadliest([hit('a','A'),hit('b','B'),hit('b','B'),{area:null}]),{name:'B',n:2});
-assert.equal(P.deadliest([]),undefined);
-console.log('Weakest defence, upgrade order, enemy label and deadliest area passed.');
+console.log('Weakest defence, upgrade order and enemy label passed.');

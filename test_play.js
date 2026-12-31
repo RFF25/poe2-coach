@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const P=require('./web/play.js'),S=require('./web/sells.js');
+const html=P.html(),[plain,rare]=P.tables();
+assert.doesNotMatch(html,/undefined|NaN|recap/i);
+const at=(t,what)=>t[1].findIndex(r=>r[0].startsWith(what));
+assert.ok(at(plain,'Extra sockets')<at(plain,'5%+ quality'),'the first line that fits wins');
+assert.ok(at(plain,'5%+ quality')<at(plain,'Any other blue'));
+assert.ok(at(rare,'Yellow that matches')<at(rare,'Any other yellow with'));
+assert.ok(at(rare,'Any other yellow with')<rare[1].findIndex(r=>r[0]==='Any other yellow'));
+const scrap=S.priced.list.find(r=>r.name==='Armourer\'s Scrap').each;
+assert.ok(plain[1][at(plain,'5%+ quality')][3].includes(String(Math.round(scrap*10)/10)),'values follow the What sells prices');
+for(const [,rows] of P.tables())for(const [what,act,,worth] of rows)assert.ok(what&&worth&&['List','Price-check','Salvage','Disenchant','Leave'].includes(act),what);
+for(const part of ['Yellow','Unique'])assert.ok(S.html().includes('id="sell'+part+'s"'),'the link has somewhere to go');
+console.log('Play tab passed.');

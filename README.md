@@ -5,7 +5,7 @@ A coach that knows the live character. Open a Claude Code session in this folder
 1. Before playing, double-click **Start Headless Sync.cmd**. It refreshes the character every 15 minutes while the game runs.
 2. `python now.py` prints the character right now: stats, gems, gear, passives by weapon set, and what is missing from the plan. `--fresh` downloads the character first, `--gear` adds item mods.
 
-Everything below is reference for the older dashboard and the engine setup. From the dashboard, RF uses the **Next passive point** and **Next unlock** cards on the Build tab, which is where it opens. The **What sells** tab lists which spare yellows are worth listing, and what runes, alloys, essences, uncut gems and orbs sell for.
+Everything below is reference for the older dashboard and the engine setup. From the dashboard, RF uses the **Next passive point** and **Next unlock** cards on the Build tab, which is where it opens. The **What sells** tab lists which spare yellows are worth listing, and what runes, alloys, essences, uncut gems and orbs sell for. The **Play** tab says what to do with each kind of drop.
 
 # Exile’s Advisor (the dashboard)
 
@@ -13,7 +13,7 @@ Double-click **Start Advisor.cmd** on Windows. It starts a loopback server and o
 
 ## Play mode
 
-The default view needs no setup. It reads Client.txt every two seconds while open. It backfills missed entries on restart and tracks area visits, session time including idle time, level changes, deaths, and passive allocations and refunds. Levels and deaths use the pinned character. Passive changes and areas are client-wide. The app filters consecutive repeated allocations. It compares session counts with up to five previous sessions with named events and flags repeated deaths within ten minutes. Advice is a suggestion to test, not a diagnosis.
+A table of what to do with each kind of drop: list it, price-check it, salvage it, disenchant it or leave it. The first line that fits wins. The rules match `coach/selling.md`, and the values come from the price list behind the What sells tab, so they change when that list is refreshed. It shows no session history, because RF asked for what to do and not a recap. Activity from the game log is still on the Insights and Journal tabs.
 
 **Survival check** reads the newest PoB save named after the pinned character. It shows the biggest single hit of each damage type that character survives at full health, names the weakest (chaos is listed but never leads the advice) and picks the first worn piece to replace: empty slots, then pieces with no life or resistance, then the lowest item level. Uniques are never called outdated. It warns when the save is from an earlier level. Flasks, dodging and boss mechanics are not modelled.
 

@@ -4,6 +4,9 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
+## 2026-12-31
+- **The Play tab is now the loot table, and the session recap is gone from it.** RF wants the app to say what to do while playing, not what has been happening. `web/play.js`.
+
 ## 2026-12-30
 - **Gear with quality gets salvaged, not disenchanted,** and the filter shows it at 10% or more on any armour, weapon or caster gear. The first map version hid quality armour, which was a mistake: scraps sell for about 1.9 exalted. `selling.md`.
 - **Loot filter: white and blue gear is hidden in maps too** (RF: too many blues). NeverSink was showing it as crafting bases. Swords, whetstone weapons, jewels, charms and flasks stay. `tools.md`, The loot filter.
