@@ -110,7 +110,10 @@ RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` 
   - Always shown: uniques, currency, gems, flasks, charms, jewels, bases with extra sockets or quality and special jewellery bases.
   - **White Heavy Belts and Utility Belts show too,** with a sound and a red beam (NeverSink's rule; RF met one on 2026-12-23). They aren't for wearing: an Orb of Chance turns a white item into a unique of its type or destroys it, and these can become Headhunter and Mageblood. The odds are tiny: one guide says 0.05 to 0.1% for Headhunter. Advice to RF: use a spare Orb of Chance or sell the belt, never buy orbs for it, and put no other currency on it.
   - What it costs: fewer white and blue items to sell or salvage, so less gold and fewer Artificer's shards.
-- **In maps** (area level 65 and up) white and blue gear follows NeverSink's Strict, which hides ordinary pieces, swords included.
+- **White and blue gear in maps** (area level 65 and up; RF, 2026-12-30: too many blues). NeverSink's Strict shows it on every good base and nearly all jewellery, for crafting, which RF doesn't do. So it's hidden, except:
+  - one-hand swords on good bases, weapons with 10% quality or more, extra sockets or very high quality, and white Heavy and Utility Belts;
+  - blue gear with modifier tier 5, and anything of item level 82 and up, which NeverSink sorts.
+  - Blue jewels, charms and flasks are untouched. Charms are the next to hide if RF still sees too many.
 - **Yellows in maps** (RF, 2026-12-30: too many, but don't cut them all; RF suggested hiding the large ones). Every ordinary yellow pays the same one Regal Shard, whatever its size.
   - **Shown:** rings, amulets, belts, helmets, gloves, boots and one-hand swords.
   - **Hidden:** anything 3 or more squares tall: body armour, most shields, quivers and every other weapon.

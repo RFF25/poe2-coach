@@ -114,8 +114,27 @@ class LootFilter(unittest.TestCase):
                 self.assertEqual(shown(self.old, item(c, r)), shown(self.new, item(c, r)), c)
         for c in L.JEWELLERY + L.ARMOUR + L.WEAPONS:
             self.check(True, c, 'Unique')
+
+    def test_white_and_blue_gear_is_hidden_in_maps(self):
+        bases = {'Rings': 'Amethyst Ring', 'Amulets': 'Gold Amulet', 'Belts': 'Heavy Belt', 'Body Armours': 'Soldier Cuirass', 'Boots': 'Drakeskin Boots',
+                 'Helmets': 'Imperial Greathelm', 'Gloves': 'Blacksteel Gauntlets', 'Wands': 'Galvanic Wand', 'Bows': 'Gemini Bow'}
+        for c, base in bases.items():
+            at = dict(BaseType=base, AreaLevel=68, ItemLevel=68)
             for r in ('Normal', 'Magic'):
-                self.assertEqual(shown(self.old, item(c, r, AreaLevel=70, ItemLevel=70)), shown(self.new, item(c, r, AreaLevel=70, ItemLevel=70)))
+                if (c, r) != ('Belts', 'Normal'):  # the Orb of Chance belts
+                    self.assertTrue(shown(self.old, item(c, r, **at)), (c, r))
+                    self.assertFalse(shown(self.new, item(c, r, **at)), (c, r))
+            self.assertFalse(shown(self.new, item(c, 'Magic', UnidentifiedItemTier=4, **at)), c)
+            self.assertTrue(shown(self.new, item(c, 'Magic', UnidentifiedItemTier=5, **at)), c)
+            self.assertTrue(shown(self.new, item(c, 'Unique', **at)), c)
+            self.assertTrue(shown(self.new, item(c, 'Magic', AlwaysShow=1, **at)), c)
+        self.assertTrue(shown(self.new, item('Belts', 'Normal', BaseType='Heavy Belt', AreaLevel=68, ItemLevel=68)))
+        self.assertTrue(shown(self.new, item('Bows', 'Magic', AreaLevel=68, ItemLevel=68, Quality=12)))
+        self.assertTrue(shown(self.new, item('Boots', 'Normal', AreaLevel=68, ItemLevel=68, Sockets=2)))
+        for r in ('Normal', 'Magic'):
+            self.assertTrue(shown(self.new, item('One Hand Swords', r, BaseType='Dark Blade', AreaLevel=68, ItemLevel=68)))
+            for c in ('Jewels', 'Charms', 'Life Flasks', 'Mana Flasks'):
+                self.assertEqual(shown(self.old, item(c, r, AreaLevel=68, ItemLevel=68)), shown(self.new, item(c, r, AreaLevel=68, ItemLevel=68)))
 
 
 if __name__ == '__main__':
