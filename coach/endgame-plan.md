@@ -118,7 +118,7 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
     | Both | those, and Lightning Damage 48833, 44345, 64352 | +9.0% | -7.5% |
     | Blur 35987 (four attributes first) | those three, 48833, 44345 | +2.8% | -6.2% |
 
-    **Momentum is the coach's pick; waiting on RF.** It saves time once RF spends more than about 40% of a map running. Keep Movement Speed 40341 and 62051 (about 2% each after a kill, for one point) and Adrenaline Rush 17340. A body armour with no speed penalty would make Momentum useless.
+    **RF turned Momentum down** (2026-12-30): three points is too much for 5% speed and weaker slows, which are rare. So SET 2 stays as it is; the others here are worse value. Keep Movement Speed 40341 and 62051 (about 2% each after a kill, for one point) and Adrenaline Rush 17340. A body armour with no speed penalty would make Momentum useless.
   - **Natural Immunity** 934 (9825), 2 points: 23% harder to stun, 29% harder to freeze, shock or ignite.
   - Small: Unerring Impact 38888 (+0.3 m reach, 2 points), Life on Kill 65523 (1% life a kill, 2 points), Life Leech 21468 (8% more leech, 1 point).
 - **Refunding freely** (44 points, bleed corrected): about -5% boss, +11% clear and +4% toughness against this plan at level 90. It gives up Spirit of Daresso, which the sim can't see. Not worth it.

@@ -7,7 +7,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 ## 2026-12-30
 - **Atlas: Shrines and magic packs next** (coach's advice): Scattered Relics, Seasonal Blessing, Eons of Contamination, then Divined Blessing. The old order sent RF around Fellow Outcasts, but that is the way to Eons of Domination, which RF now has. `atlas.md`.
 - **RF: Aggravation goes in the plan,** SET 1, for Attack Speed 49231, Bleeding Duration 62194, and Projectile Speed and Physical Damage 43843. About +9% boss (sim plus a hand-added rule). `endgame-plan.md`, M2.
-- **RF: running speed matters most in SET 2,** where RF crosses maps and clears trash. The coach's pick is Momentum there, for two crit passives and one area damage: +5.3% speed, -3.6% clear. RF hasn't decided. `endgame-plan.md`, Checked and left out.
+- **RF: running speed matters most in SET 2,** where RF crosses maps and clears trash. But RF turned down Momentum there (+5.3% speed, -3.6% clear): too little for three points, and slows are rare. Speed has to be cheaper than that, about 2% a point. `endgame-plan.md`, Checked and left out.
 - **RF uses Gemcutter's Prisms instead of selling them.** Charged Slash reached 20%. RF then did Berserk and started Rending Dash.
 - **Passives the sim scores at zero, listed** (RF asked, after catching movement speed). The find is Aggravation. Momentum is the best running speed. The Battle Dance swap was oversold: it drops 2% running speed. `endgame-plan.md`, Checked and left out.
 - **RF: white tablets go in the What sells tab.** Low white Waystones were added with them, because RF asked whether they sell. poe2way.com's prices for white Abyss, Ritual, Breach and Temple tablets match poe.ninja's, so its Waystone prices are probably fair.
