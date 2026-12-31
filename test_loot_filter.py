@@ -81,16 +81,32 @@ class LootFilter(unittest.TestCase):
             self.check(False, 'Belts', 'Magic', BaseType=base)
         self.check(False, 'Belts', 'Normal', BaseType='Wide Belt')
 
-    def test_every_yellow_shows(self):
+    def test_every_yellow_shows_in_the_campaign(self):
         for c in L.JEWELLERY + L.CASTER + L.SHIELDS + L.WEAPONS + ['One Hand Swords', 'Quivers']:
             self.check(True, c, 'Rare')
         for c in L.ARMOUR:
             for kind in ('BaseArmour', 'BaseEvasion', 'BaseEnergyShield'):
                 self.check(True, c, 'Rare', **{kind: 90})
             self.check(True, c, 'Rare', BaseArmour=90, BaseEnergyShield=30)
-        for c in L.JEWELLERY + L.CASTER + L.SHIELDS + L.WEAPONS + L.ARMOUR + ['One Hand Swords', 'Quivers']:
-            for level in (65, 75, 82):
-                self.assertTrue(shown(self.new, item(c, 'Rare', AreaLevel=level, ItemLevel=level)), (c, level))
+
+    def test_small_yellows_show_in_maps_and_tall_ones_do_not(self):
+        big = L.CASTER + L.SHIELDS + L.WEAPONS + ['Body Armours', 'Quivers']
+        for level in (65, 68, 72, 74, 75, 82):
+            at = dict(AreaLevel=level, ItemLevel=level)
+            for c in L.JEWELLERY + ['Boots', 'Gloves', 'Helmets', 'Bucklers']:
+                self.assertTrue(shown(self.new, item(c, 'Rare', **at)), (c, level))
+            self.assertTrue(shown(self.new, item('One Hand Swords', 'Rare', Height=3, **at)), level)
+            for c in big:
+                self.assertFalse(shown(self.new, item(c, 'Rare', Height=3, **at)), (c, level))
+        for c in big:
+            at = dict(AreaLevel=68, ItemLevel=68, Height=3)
+            self.assertTrue(shown(self.old, item(c, 'Rare', **at)), c)
+            self.assertTrue(shown(self.new, item(c, 'Unique', **at)), c)
+            self.assertTrue(shown(self.new, item(c, 'Rare', UnidentifiedItemTier=3, **at)), c)
+        self.assertTrue(shown(self.new, item('Bows', 'Rare', AreaLevel=68, ItemLevel=68, Height=4, Quality=12)))
+        great = dict(BaseType='Soldier Cuirass', Height=3)
+        self.assertFalse(shown(self.new, item('Body Armours', 'Rare', AreaLevel=68, ItemLevel=68, **great)))
+        self.assertTrue(shown(self.new, item('Body Armours', 'Rare', AreaLevel=78, ItemLevel=78, **great)))
 
     def test_the_rest_is_untouched(self):
         for c in ('Stackable Currency', 'Life Flasks', 'Charms', 'Jewels', 'Support Gems', 'Waystones'):

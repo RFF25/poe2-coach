@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-30
+- **Loot filter: tall yellows are hidden in maps** (RF's idea: too many yellows, but not none). One-hand swords, high modifier tiers and quality stay. `tools.md`, The loot filter.
 - **Atlas: Shrines and magic packs next** (coach's advice): Scattered Relics, Seasonal Blessing, Eons of Contamination, then Divined Blessing. The old order sent RF around Fellow Outcasts, but that is the way to Eons of Domination, which RF now has. `atlas.md`.
 - **RF: Aggravation goes in the plan,** SET 1, for Attack Speed 49231, Bleeding Duration 62194, and Projectile Speed and Physical Damage 43843. About +9% boss (sim plus a hand-added rule). `endgame-plan.md`, M2.
 - **RF: running speed matters most in SET 2,** where RF crosses maps and clears trash. But RF turned down Momentum there (+5.3% speed, -3.6% clear): too little for three points, and slows are rare. `endgame-plan.md`, Checked and left out.
