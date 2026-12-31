@@ -23,6 +23,8 @@ assert.equal(S.rows('','Tablets').length,7);
 assert.match(S.runeList('','Tablets'),/Merchant’s Tab/);
 assert.equal(S.rows('waystone tier 1')[0].name,'White Waystone (Tier 1)');
 assert.match(S.runeList('zzz'),/Nothing by that name/);
+assert.match(S.runes(),new RegExp('<b>'+S.priced.chaos+' exalted or more</b> \\(1 Chaos\\)'));
+assert.equal(S.rows('chaos orb').find(r=>r.name==='Chaos Orb').value,S.priced.chaos,'the rule and the list use one Chaos price');
 const day=Date.parse(S.priced.date);
 assert.doesNotMatch(S.runes(day+7*864e5),/days old/);
 assert.match(S.runes(day+8*864e5),/8 days old/);

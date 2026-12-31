@@ -27,109 +27,118 @@ const Sells=(()=>{
   ];
   // Everything that sells on the Currency Exchange, plus white tablets and Waystones, in exalted each. A third value of 1 means it hardly trades (under 500 exalted a day).
   // One day's averages from poe.ninja, so replace the whole list and the date together. RF sells runes, alloys and essences rather than using them.
-  const priced={date:'2026-12-30',chaos:24,divine:350,groups:{
+  const priced={date:'2026-12-30',chaos:20,divine:320,small:5,groups:{
     'Runes':[
-      ['Aldur\'s Legacy',89000], ['Emergent Protection',6000], ['Emergent Vigour',5300], ['Emergent Possibility',2700],
-      ['Greater Rune of Alacrity',1600], ['Perfect Stone Rune',990], ['Perfect Charging Rune',940], ['Perfect Inspiration Rune',820],
-      ['Perfect Iron Rune',720], ['Perfect Ward Rune',700], ['Perfect Body Rune',640], ['Perfect Mind Rune',640], ['Perfect Storm Rune',630],
-      ['Perfect Robust Rune',630], ['Perfect Adept Rune',620], ['Perfect Rebirth Rune',620], ['Perfect Resolve Rune',620],
-      ['Perfect Desert Rune',610], ['Perfect Glacial Rune',610], ['Astrid\'s Creativity',540], ['Greater Rune of Leadership',430],
-      ['Lesser Charging Rune',350,1], ['Cadigan\'s Epiphany',240], ['Serle\'s Triumph',230], ['Masterwork Rune',200], ['Kolr\'s Hunt',170],
-      ['Uhtred\'s Sidereus',170], ['Katla\'s Gloom',150], ['Charging Rune',120,1], ['Warding Rune of Desperation',88,1], ['Rune of Renown',79],
-      ['Greater Rune of Nobility',75], ['Rune of Foundations',74], ['Vorana\'s Carnage',69], ['Greater Rune of Tithing',68],
-      ['Hedgewitch Assandra\'s Rune of Wisdom',53], ['Farrul\'s Rune of the Chase',51], ['Medved\'s Tending',41], ['Ancient Rune of Detonation',28,1],
-      ['Iron Rune',27], ['Ancient Rune of the Titan',24,1], ['Warding Rune of Salvaging',24,1], ['Countess Seske\'s Rune of Archery',23],
-      ['Rune of Liberation',21], ['Rune of Reach',19], ['Rune of the Hunt',19], ['Saqawal\'s Rune of the Sky',16],
-      ['Craiceann\'s Rune of Warding',15], ['Lesser Body Rune',15], ['Betrayal of Aldur',12], ['Fenumus\' Rune of Agony',12],
-      ['Warding Rune of Obsession',12,1], ['Lesser Robust Rune',12], ['Body Rune',11], ['Courtesan Mannan\'s Rune of Cruelty',11],
-      ['Rune of Vital Flame',11,1], ['Warding Rune of Nourishment',11,1], ['Warding Rune of Heart',9.7], ['Thrud\'s Might',9.4,1],
-      ['Rune of the Blossom',9], ['Lesser Iron Rune',9], ['Farrul\'s Rune of the Hunt',8.9], ['Ancient Rune of Witchcraft',8.8],
-      ['Saqawal\'s Rune of Erosion',8.8], ['The Greatwolf\'s Rune of Willpower',8.8], ['Rune of Accumulation',8.8],
-      ['Warding Rune of Armature',7.7,1], ['Emergent Instinct',7.5,1], ['Warding Rune of Annihilation',7.5,1], ['Robust Rune',7.1],
-      ['Warding Rune of Disintegration',6.4,1], ['Rune of Vitality',6.3,1], ['Passion of Aldur',6.1,1], ['Ancient Rune of Prowess',5.8,1],
-      ['Warding Rune of Reinforcement',5.8], ['Desert Rune',5.8,1], ['Fenumus\' Rune of Draining',5.7], ['Greater Robust Rune',5.7],
-      ['Lesser Adept Rune',5.7,1], ['Fenumus\' Rune of Spinning',5.6], ['Resolve Rune',5.4,1], ['Breath of Aldur',5.3,1], ['Storm Rune',5.1],
-      ['Glacial Rune',4.9], ['Ancient Rune of Shattering',4.8,1], ['Adept Rune',4.7,1], ['Lesser Glacial Rune',4.6],
-      ['Saqawal\'s Rune of Memory',4.6,1], ['The Greatwolf\'s Rune of Claws',4.5], ['Warding Rune of Bodyguards',4.2,1], ['Greater Ward Rune',4.1,1],
-      ['Ancient Rune of Splinters',4,1], ['Lesser Ward Rune',4,1], ['Greater Body Rune',3.9], ['Lesser Resolve Rune',3.8,1],
-      ['Thane Grannell\'s Rune of Mastery',3.8,1], ['Warding Rune of Glancing',3.8,1], ['Ancient Rune of Retaliation',3.6,1],
-      ['Ancient Rune of the Horde',3.4,1], ['Ward Rune',3.2,1], ['Greater Iron Rune',3.2], ['Rebirth Rune',3.2,1],
-      ['Thane Girt\'s Rune of Wildness',3,1], ['Ancient Rune of Mechanism',2.7,1], ['Rune of the Prism',2.7,1], ['Warding Rune of Equinox',2.4,1],
-      ['Ancient Rune of Discovery',2,1], ['Ancient Rune of Extraction',2,1], ['Lesser Storm Rune',2], ['Ire of Aldur',1.9,1], ['Mind Rune',1.9,1],
-      ['Thane Myrk\'s Rune of Summer',1.9,1], ['Inspiration Rune',1.8,1], ['Rune of Consistency',1.8,1], ['Thane Leld\'s Rune of Spring',1.7,1],
-      ['Greater Charging Rune',1.7,1], ['Ancient Rune of Dueling',1.6,1], ['Lesser Rebirth Rune',1.6,1], ['Farrul\'s Rune of Grace',1.6,1],
-      ['Lady Hestra\'s Rune of Winter',1.6,1], ['Rune of Culmination',1.5,1], ['Craiceann\'s Rune of Recovery',1.3,1], ['Greater Adept Rune',1.3,1],
-      ['Ancient Rune of Decay',1.2,1], ['Lesser Desert Rune',1.2,1], ['Greater Resolve Rune',1.1,1], ['Ancient Rune of Animosity',1,1],
-      ['Ancient Rune of Blades',1,1], ['Warding Rune of Hollowing',1,1], ['Warding Rune of Stability',1,1], ['Warding Rune of Protection',0.96,1],
-      ['Warding Rune of Symbiosis',0.92,1], ['Warding Rune of Courage',0.91,1], ['Rune of Confrontation',0.89,1], ['Greater Storm Rune',0.83],
-      ['Greater Rebirth Rune',0.82,1], ['Lesser Inspiration Rune',0.75,1], ['Greater Mind Rune',0.66,1], ['Greater Desert Rune',0.61],
-      ['Greater Glacial Rune',0.59], ['Stone Rune',0.58,1], ['Ancient Rune of Control',0.5,1], ['Lesser Stone Rune',0.37,1],
-      ['Lesser Mind Rune',0.25,1], ['Greater Inspiration Rune',0.23,1], ['Greater Stone Rune',0.18,1]
+      ['Aldur\'s Legacy',100000], ['Emergent Vigour',4800], ['Emergent Protection',4400], ['Emergent Possibility',2900],
+      ['Greater Rune of Alacrity',1600], ['Perfect Charging Rune',840], ['Perfect Ward Rune',840], ['Perfect Adept Rune',830],
+      ['Perfect Inspiration Rune',820], ['Perfect Rebirth Rune',810], ['Perfect Resolve Rune',810], ['Perfect Stone Rune',790],
+      ['Perfect Desert Rune',780], ['Perfect Mind Rune',740], ['Perfect Storm Rune',740], ['Perfect Robust Rune',710],
+      ['Perfect Body Rune',650], ['Perfect Glacial Rune',640], ['Perfect Iron Rune',630], ['Astrid\'s Creativity',510],
+      ['Greater Rune of Leadership',350], ['Serle\'s Triumph',260], ['Cadigan\'s Epiphany',220], ['Uhtred\'s Sidereus',200],
+      ['Masterwork Rune',190], ['Kolr\'s Hunt',190], ['Katla\'s Gloom',140], ['Vorana\'s Carnage',78], ['Rune of Renown',74],
+      ['Farrul\'s Rune of the Chase',74], ['Greater Rune of Nobility',71], ['Rune of Foundations',71], ['Greater Rune of Tithing',59],
+      ['Hedgewitch Assandra\'s Rune of Wisdom',45], ['Medved\'s Tending',33], ['Iron Rune',27], ['Countess Seske\'s Rune of Archery',21],
+      ['Lesser Charging Rune',20,1], ['Charging Rune',20,1], ['Rune of Liberation',20], ['Thrud\'s Might',19,1],
+      ['Saqawal\'s Rune of the Sky',19], ['Rune of the Hunt',19], ['Body Rune',17], ['The Greatwolf\'s Rune of Willpower',17],
+      ['Craiceann\'s Rune of Warding',16], ['Rune of Reach',15], ['Lesser Robust Rune',15], ['Lesser Body Rune',14],
+      ['Betrayal of Aldur',14], ['Courtesan Mannan\'s Rune of Cruelty',13], ['Fenumus\' Rune of Agony',13], ['Rune of the Blossom',11],
+      ['Warding Rune of Heart',11], ['Farrul\'s Rune of the Hunt',10], ['Rune of Accumulation',10], ['Ancient Rune of Witchcraft',10],
+      ['Saqawal\'s Rune of Erosion',9.9], ['Passion of Aldur',8.9], ['Fenumus\' Rune of Spinning',8.8], ['Emergent Instinct',8.8,1],
+      ['Lesser Iron Rune',8.7], ['Robust Rune',8.7], ['Ancient Rune of Retaliation',7.8,1], ['Warding Rune of Bodyguards',7,1],
+      ['Fenumus\' Rune of Draining',6.9], ['Ancient Rune of Splinters',6.9,1], ['Warding Rune of Annihilation',6.7,1],
+      ['Breath of Aldur',6.5,1], ['Warding Rune of Armature',6.3,1], ['The Greatwolf\'s Rune of Claws',6.3],
+      ['Warding Rune of Equinox',6.2,1], ['Greater Ward Rune',6.1,1], ['Ward Rune',5.8,1], ['Rune of Vitality',5.8,1], ['Storm Rune',5.7],
+      ['Warding Rune of Courage',5.5,1], ['Inspiration Rune',5.5,1], ['Lesser Ward Rune',5.4,1], ['Resolve Rune',5.4,1],
+      ['Warding Rune of Disintegration',5.1,1], ['Adept Rune',5.1,1], ['Desert Rune',5,1], ['Thane Grannell\'s Rune of Mastery',4.9],
+      ['Warding Rune of Reinforcement',4.9], ['Lesser Adept Rune',4.9,1], ['Lesser Resolve Rune',4.9,1], ['Rune of the Prism',4.9,1],
+      ['Rebirth Rune',4.5,1], ['Glacial Rune',4.4], ['Saqawal\'s Rune of Memory',4.2,1], ['Greater Robust Rune',4.2],
+      ['Lesser Glacial Rune',4], ['Greater Iron Rune',3.9], ['Rune of Consistency',3.9,1], ['Ancient Rune of Shattering',3.9,1],
+      ['Ancient Rune of Extraction',3.4,1], ['Ancient Rune of Discovery',3.4,1], ['Ancient Rune of the Horde',3.3,1],
+      ['Thane Girt\'s Rune of Wildness',3.3,1], ['Greater Body Rune',3.1], ['Warding Rune of Nourishment',3,1], ['Ire of Aldur',3,1],
+      ['Rune of Culmination',2.9,1], ['Warding Rune of Stability',2.9,1], ['Ancient Rune of Mechanism',2.8,1],
+      ['Greater Charging Rune',2.7,1], ['Warding Rune of Glancing',2.4,1], ['Lesser Desert Rune',2,1], ['Lesser Storm Rune',2],
+      ['Lady Hestra\'s Rune of Winter',2,1], ['Ancient Rune of Blades',1.9,1], ['Ancient Rune of the Titan',1.8,1],
+      ['Farrul\'s Rune of Grace',1.7,1], ['Ancient Rune of Dueling',1.5,1], ['Craiceann\'s Rune of Recovery',1.4,1],
+      ['Thane Leld\'s Rune of Spring',1.4,1], ['Thane Myrk\'s Rune of Summer',1.2,1], ['Lesser Rebirth Rune',1.1,1],
+      ['Warding Rune of Salvaging',1.1,1], ['Ancient Rune of Detonation',1,1], ['Lesser Inspiration Rune',1,1],
+      ['Warding Rune of Obsession',1,1], ['Rune of Confrontation',1,1], ['Greater Adept Rune',0.97,1], ['Warding Rune of Hollowing',0.93,1],
+      ['Warding Rune of Protection',0.91,1], ['Greater Resolve Rune',0.9,1], ['Ancient Rune of Animosity',0.87,1],
+      ['Warding Rune of Symbiosis',0.87,1], ['Rune of Vital Flame',0.75,1], ['Mind Rune',0.75,1], ['Ancient Rune of Decay',0.74,1],
+      ['Stone Rune',0.73,1], ['Warding Rune of Desperation',0.67,1], ['Greater Storm Rune',0.59], ['Ancient Rune of Control',0.5,1],
+      ['Lesser Stone Rune',0.5,1], ['Greater Desert Rune',0.47], ['Greater Glacial Rune',0.47], ['Greater Rebirth Rune',0.45,1],
+      ['Ancient Rune of Prowess',0.4,1], ['Greater Mind Rune',0.33,1], ['Lesser Mind Rune',0.19,1], ['Greater Inspiration Rune',0.15,1],
+      ['Greater Stone Rune',0.061,1]
     ],
     'Alloys':[
-      ['Celestial Alloy',290], ['Transcendent Alloy',91], ['Warding Starlit Ore',72], ['Sovereign Alloy',63], ['The Runebinder\'s Alloy',62],
-      ['The Runefather\'s Alloy',47], ['Olroth\'s Crest of the Sun',34], ['Prismatic Alloy',22], ['Liquid Verisium',21], ['Runic Alloy',20],
-      ['Protective Alloy',17], ['Mystic Alloy',17], ['Adaptive Alloy',11], ['Expansive Alloy',7.6], ['Cyclonic Alloy',7.6], ['Swift Alloy',5.5],
-      ['Revered Starlit Ore',4.2,1], ['Veridical Starlit Ore',4.2,1], ['Venerable Starlit Ore',2.4,1], ['Uhtred\'s Crest of the Chalice',2.2],
-      ['Exceptional Verisium',1.8], ['Vorana\'s Crest of the Scythe',0.38,1], ['Medved\'s Crest of the Circle',0.26,1], ['Verisium',0.023]
+      ['Celestial Alloy',280], ['Transcendent Alloy',120], ['Warding Starlit Ore',62], ['Sovereign Alloy',54],
+      ['The Runebinder\'s Alloy',52], ['The Runefather\'s Alloy',46], ['Protective Alloy',31], ['Adaptive Alloy',27],
+      ['Olroth\'s Crest of the Sun',25], ['Prismatic Alloy',21], ['Runic Alloy',19], ['Liquid Verisium',19], ['Mystic Alloy',13],
+      ['Swift Alloy',9], ['Cyclonic Alloy',8], ['Expansive Alloy',7.5], ['Revered Starlit Ore',6.1,1],
+      ['Uhtred\'s Crest of the Chalice',3.3], ['Veridical Starlit Ore',1.8,1], ['Exceptional Verisium',1.6], ['Venerable Starlit Ore',1.3,1],
+      ['Vorana\'s Crest of the Scythe',0.54,1], ['Medved\'s Crest of the Circle',0.24,1], ['Verisium',0.021]
     ],
     'Flux':[
-      ['Perfect Flux',12000], ['Void Flux',48], ['Blazing Flux',31], ['Chilling Flux',31], ['Crackling Flux',25], ['Thaumaturgic Flux (Level 20)',16],
-      ['Expedition Logbook',16], ['Thaumaturgic Flux (Level 13)',3.6,1], ['Thaumaturgic Flux (Level 15)',3.2,1], ['Thaumaturgic Flux (Level 19)',2,1],
-      ['Thaumaturgic Flux (Level 17)',1.8,1], ['Thaumaturgic Flux (Level 18)',0.93,1], ['Thaumaturgic Flux (Level 16)',0.83,1]
+      ['Perfect Flux',12000], ['Void Flux',36], ['Chilling Flux',26], ['Blazing Flux',26], ['Crackling Flux',23],
+      ['Thaumaturgic Flux (Level 20)',15,1], ['Expedition Logbook',13], ['Thaumaturgic Flux (Level 15)',5.9,1],
+      ['Thaumaturgic Flux (Level 19)',3.8,1], ['Thaumaturgic Flux (Level 13)',3.6,1], ['Thaumaturgic Flux (Level 17)',2,1],
+      ['Thaumaturgic Flux (Level 18)',1,1], ['Thaumaturgic Flux (Level 16)',0.88,1]
     ],
     'Essences':[
-      ['Essence of Horror',430], ['Bloodbound Essence',320], ['Essence of Hysteria',220], ['Essence of the Sanguar',75,1], ['Essence of Opulence',68],
-      ['Essence of the Breach',51], ['Perfect Essence of Battle',38], ['Perfect Essence of Haste',35], ['Essence of Insanity',33],
-      ['Perfect Essence of Opulence',31], ['Essence of Abrasion',29], ['Perfect Essence of Command',24], ['Greater Essence of Opulence',22],
-      ['Lesser Essence of Ruin',22,1], ['Lesser Essence of Opulence',16,1], ['Essence of Haste',16,1], ['Lesser Essence of Abrasion',15],
-      ['Essence of the Abyss',14], ['Essence of Delirium',10], ['Greater Essence of Haste',10], ['Essence of Seeking',9.9,1],
-      ['Perfect Essence of Enhancement',9.6], ['Essence of the Body',8.9], ['Essence of Command',8.4,1], ['Lesser Essence of Alacrity',8.3,1],
-      ['Lesser Essence of Haste',8.3,1], ['Lesser Essence of Grounding',7.2,1], ['Perfect Essence of Grounding',5.4],
-      ['Perfect Essence of Electricity',5.2], ['Lesser Essence of Electricity',5.1,1], ['Perfect Essence of Abrasion',4.8],
-      ['Perfect Essence of Ice',4.8], ['Essence of Ruin',4.5,1], ['Perfect Essence of Flames',4.5], ['Perfect Essence of the Mind',4.5],
-      ['Greater Essence of Ruin',4.3], ['Lesser Essence of Command',4.1,1], ['Perfect Essence of the Infinite',3.9],
-      ['Essence of the Infinite',3.6,1], ['Essence of Insulation',3.5,1], ['Lesser Essence of Seeking',3.5,1], ['Essence of Enhancement',3.2,1],
-      ['Essence of Thawing',2.7,1], ['Lesser Essence of Ice',2.1,1], ['Lesser Essence of the Body',1.9,1], ['Lesser Essence of Thawing',1.8,1],
-      ['Essence of Electricity',1.7,1], ['Lesser Essence of Sorcery',1.7,1], ['Perfect Essence of Seeking',1.7,1], ['Essence of Flames',1.6,1],
-      ['Greater Essence of Command',1.6], ['Essence of Ice',1.6,1], ['Greater Essence of Abrasion',1.5], ['Perfect Essence of Sorcery',1.4,1],
-      ['Essence of Sorcery',1.3,1], ['Essence of Grounding',1.3,1], ['Greater Essence of Seeking',1.3], ['Perfect Essence of Alacrity',1.2,1],
-      ['Perfect Essence of Ruin',1.2,1], ['Essence of Alacrity',1.1,1], ['Essence of Battle',1,1], ['Lesser Essence of Battle',1,1],
-      ['Perfect Essence of Thawing',0.99,1], ['Greater Essence of Grounding',0.97], ['Essence of the Mind',0.97,1],
-      ['Greater Essence of Insulation',0.96], ['Lesser Essence of Flames',0.92,1], ['Lesser Essence of Insulation',0.89,1],
-      ['Greater Essence of Thawing',0.88], ['Perfect Essence of the Body',0.8,1], ['Lesser Essence of the Infinite',0.8,1],
-      ['Lesser Essence of Enhancement',0.74,1], ['Greater Essence of Enhancement',0.58,1], ['Greater Essence of Electricity',0.41,1],
-      ['Perfect Essence of Insulation',0.4,1], ['Greater Essence of Sorcery',0.38,1], ['Lesser Essence of the Mind',0.37,1],
-      ['Greater Essence of the Infinite',0.37,1], ['Greater Essence of the Body',0.35,1], ['Greater Essence of Alacrity',0.22,1],
-      ['Greater Essence of Flames',0.18,1], ['Greater Essence of Ice',0.17,1], ['Greater Essence of the Mind',0.082,1],
-      ['Greater Essence of Battle',0.063,1]
+      ['Essence of Horror',380], ['Bloodbound Essence',240], ['Essence of Hysteria',190], ['Essence of the Infinite',170],
+      ['Essence of Opulence',55], ['Essence of the Sanguar',49,1], ['Essence of the Breach',44], ['Essence of Insanity',42],
+      ['Lesser Essence of Alacrity',41,1], ['Perfect Essence of Haste',36], ['Perfect Essence of Battle',36], ['Essence of Abrasion',27],
+      ['Greater Essence of Opulence',24], ['Essence of Delirium',19], ['Essence of Battle',18,1], ['Lesser Essence of Abrasion',16],
+      ['Essence of Ice',16,1], ['Lesser Essence of Haste',14,1], ['Perfect Essence of Opulence',13], ['Essence of the Abyss',11],
+      ['Lesser Essence of Opulence',11,1], ['Perfect Essence of Command',10], ['Essence of Flames',10,1], ['Greater Essence of Haste',9.9],
+      ['Essence of Haste',8.6,1], ['Perfect Essence of Enhancement',8.5], ['Lesser Essence of the Infinite',8.3,1],
+      ['Essence of the Body',8.1], ['Perfect Essence of Grounding',7.7], ['Lesser Essence of Ruin',7.4,1],
+      ['Perfect Essence of the Infinite',5.9], ['Essence of Command',5.7,1], ['Lesser Essence of Grounding',5.2,1],
+      ['Greater Essence of Ruin',4.9], ['Perfect Essence of Abrasion',4.4], ['Essence of Enhancement',4.1,1], ['Essence of Ruin',3.9,1],
+      ['Perfect Essence of Flames',3.8], ['Perfect Essence of Ice',3.7], ['Perfect Essence of Electricity',3.3],
+      ['Perfect Essence of the Mind',3.2], ['Lesser Essence of Command',3.1,1], ['Essence of Seeking',2.8,1], ['Essence of Thawing',2.5,1],
+      ['Essence of Sorcery',2.4,1], ['Lesser Essence of the Body',2.4,1], ['Lesser Essence of Electricity',2.3,1],
+      ['Essence of Insulation',2.3,1], ['Essence of Grounding',2.2,1], ['Perfect Essence of Seeking',2.1,1], ['Perfect Essence of Ruin',2,1],
+      ['Lesser Essence of Sorcery',1.9,1], ['Essence of Alacrity',1.7,1], ['Essence of Electricity',1.7,1],
+      ['Greater Essence of Abrasion',1.7], ['Greater Essence of Seeking',1.4,1], ['Lesser Essence of Enhancement',1.4,1],
+      ['Greater Essence of Insulation',1.3], ['Lesser Essence of Thawing',1.3,1], ['Greater Essence of Command',1.1,1],
+      ['Greater Essence of Grounding',1.1], ['Perfect Essence of Alacrity',1.1,1], ['Lesser Essence of Seeking',1,1],
+      ['Lesser Essence of Battle',1,1], ['Perfect Essence of Sorcery',0.98,1], ['Greater Essence of Thawing',0.95],
+      ['Essence of the Mind',0.94,1], ['Perfect Essence of Insulation',0.9,1], ['Lesser Essence of Ice',0.87,1],
+      ['Perfect Essence of Thawing',0.87,1], ['Lesser Essence of Flames',0.85,1], ['Greater Essence of the Infinite',0.82,1],
+      ['Greater Essence of Enhancement',0.79], ['Perfect Essence of the Body',0.77,1], ['Greater Essence of Sorcery',0.59,1],
+      ['Greater Essence of Electricity',0.55,1], ['Lesser Essence of Insulation',0.54,1], ['Lesser Essence of the Mind',0.45,1],
+      ['Greater Essence of the Body',0.32,1], ['Greater Essence of Ice',0.25,1], ['Greater Essence of Alacrity',0.22,1],
+      ['Greater Essence of Flames',0.19,1], ['Greater Essence of Battle',0.16,1], ['Greater Essence of the Mind',0.11,1]
     ],
     'Uncut gems':[
-      ['Uncut Skill Gem (Level 20)',1200], ['Uncut Spirit Gem (Level 20)',1200], ['Uncut Spirit Gem (Level 8)',420],
-      ['Uncut Spirit Gem (Level 9)',140], ['Uncut Spirit Gem (Level 16)',120], ['Uncut Spirit Gem (Level 15)',94], ['Uncut Spirit Gem (Level 14)',73],
-      ['Uncut Spirit Gem (Level 4)',63], ['Uncut Spirit Gem (Level 19)',57], ['Uncut Spirit Gem (Level 18)',13], ['Uncut Spirit Gem (Level 11)',13],
-      ['Uncut Spirit Gem (Level 7)',12], ['Uncut Skill Gem (Level 7)',11], ['Uncut Skill Gem (Level 1)',11], ['Uncut Spirit Gem (Level 17)',11],
-      ['Uncut Skill Gem (Level 19)',10], ['Uncut Spirit Gem (Level 5)',8.4], ['Uncut Spirit Gem (Level 13)',6.6], ['Uncut Spirit Gem (Level 10)',6.2],
-      ['Uncut Support Gem (Level 5)',5.8], ['Uncut Skill Gem (Level 8)',5.1], ['Uncut Spirit Gem (Level 12)',4.6], ['Uncut Skill Gem (Level 5)',4.3],
-      ['Uncut Support Gem (Level 4)',4], ['Uncut Support Gem (Level 3)',3.8], ['Uncut Spirit Gem (Level 6)',3.7], ['Uncut Skill Gem (Level 11)',2.6],
-      ['Uncut Skill Gem (Level 2)',1.8,1], ['Uncut Skill Gem (Level 3)',1.4,1], ['Uncut Skill Gem (Level 16)',1.2],
-      ['Uncut Skill Gem (Level 4)',1.1,1], ['Uncut Skill Gem (Level 9)',0.88,1], ['Uncut Skill Gem (Level 10)',0.78,1],
-      ['Uncut Skill Gem (Level 6)',0.74,1], ['Uncut Support Gem (Level 2)',0.74,1], ['Uncut Skill Gem (Level 15)',0.55,1],
-      ['Uncut Skill Gem (Level 14)',0.41,1], ['Uncut Skill Gem (Level 13)',0.4,1], ['Uncut Skill Gem (Level 12)',0.36,1],
-      ['Uncut Support Gem (Level 1)',0.21,1], ['Uncut Skill Gem (Level 17)',0.18,1], ['Uncut Skill Gem (Level 18)',0.11]
+      ['Uncut Spirit Gem (Level 20)',1400], ['Uncut Skill Gem (Level 20)',1200], ['Uncut Spirit Gem (Level 8)',380],
+      ['Uncut Spirit Gem (Level 9)',100], ['Uncut Spirit Gem (Level 16)',78], ['Uncut Spirit Gem (Level 14)',72],
+      ['Uncut Spirit Gem (Level 15)',71], ['Uncut Spirit Gem (Level 19)',59], ['Uncut Spirit Gem (Level 4)',33],
+      ['Uncut Skill Gem (Level 19)',14], ['Uncut Skill Gem (Level 1)',14], ['Uncut Spirit Gem (Level 11)',13],
+      ['Uncut Spirit Gem (Level 7)',11], ['Uncut Skill Gem (Level 7)',10], ['Uncut Spirit Gem (Level 18)',9.6],
+      ['Uncut Spirit Gem (Level 5)',9.4], ['Uncut Spirit Gem (Level 17)',9.2], ['Uncut Support Gem (Level 5)',6.2],
+      ['Uncut Spirit Gem (Level 13)',6.2], ['Uncut Skill Gem (Level 5)',5.3], ['Uncut Spirit Gem (Level 10)',5],
+      ['Uncut Support Gem (Level 4)',4.5], ['Uncut Skill Gem (Level 11)',4.3], ['Uncut Spirit Gem (Level 12)',4.2],
+      ['Uncut Spirit Gem (Level 6)',4.1,1], ['Uncut Support Gem (Level 3)',4], ['Uncut Skill Gem (Level 8)',3.6],
+      ['Uncut Skill Gem (Level 2)',1.9,1], ['Uncut Skill Gem (Level 4)',1.7,1], ['Uncut Skill Gem (Level 3)',1.4,1],
+      ['Uncut Skill Gem (Level 16)',1.3], ['Uncut Skill Gem (Level 13)',0.9], ['Uncut Skill Gem (Level 9)',0.9,1],
+      ['Uncut Support Gem (Level 2)',0.88,1], ['Uncut Skill Gem (Level 10)',0.87,1], ['Uncut Skill Gem (Level 6)',0.75,1],
+      ['Uncut Skill Gem (Level 14)',0.64,1], ['Uncut Skill Gem (Level 12)',0.61,1], ['Uncut Skill Gem (Level 15)',0.58,1],
+      ['Uncut Support Gem (Level 1)',0.24,1], ['Uncut Skill Gem (Level 17)',0.2,1], ['Uncut Skill Gem (Level 18)',0.13,1]
     ],
     'Orbs':[
-      ['Mirror of Kalandra',1300000], ['Hinekora\'s Lock',270000], ['Fracturing Orb',1300], ['Perfect Chaos Orb',1300], ['Orb of Extraction',950],
-      ['Perfect Exalted Orb',920], ['Vaal Catalysing Infuser',800], ['Architect\'s Orb',740], ['Vaal Cultivation Orb',490],
-      ['Vaal Blacksmith\'s Infuser',370], ['Divine Orb',350], ['Core Destabiliser',340], ['Orb of Annulment',160], ['Crystallised Corruption',160],
-      ['Kamasa\'s Orb of Sacrifice',120], ['Perfect Jeweller\'s Orb',100], ['Cryptic Key',73], ['Greater Chaos Orb',73],
-      ['Perfect Orb of Augmentation',59], ['Ancient Infuser',57], ['Vaal Armourer\'s Infuser',52], ['Kopec\'s Orb of Sacrifice',35], ['Chaos Orb',24],
-      ['Perfect Regal Orb',19], ['Perfect Orb of Transmutation',14], ['Yaomac\'s Orb of Sacrifice',11], ['Orb of Chance',7.9],
-      ['Yugul\'s Orb of Sacrifice',4.6,1], ['Gemcutter\'s Prism',4], ['Vaal Orb',4], ['Greater Exalted Orb',3.7], ['Glassblower\'s Bauble',2.6],
-      ['Greater Regal Orb',2.1], ['Vaal Arcanist\'s Infuser',2], ['Arcanist\'s Etcher',1.9], ['Armourer\'s Scrap',1.9],
-      ['Greater Jeweller\'s Orb',1.7], ['Blacksmith\'s Whetstone',1.6], ['Artificer\'s Orb',1.1], ['Orb of Alchemy',1], ['Regal Orb',0.74],
-      ['Greater Orb of Augmentation',0.36], ['Orb of Augmentation',0.28], ['Orb of Transmutation',0.26], ['Vaal Siphoner',0.21,1],
-      ['Greater Orb of Transmutation',0.19], ['Lesser Jeweller\'s Orb',0.035,1], ['Scroll of Wisdom',0.017]
+      ['Mirror of Kalandra',1200000], ['Hinekora\'s Lock',250000], ['Fracturing Orb',1200], ['Perfect Chaos Orb',1100],
+      ['Orb of Extraction',960], ['Perfect Exalted Orb',880], ['Architect\'s Orb',750], ['Vaal Catalysing Infuser',740],
+      ['Vaal Cultivation Orb',430], ['Vaal Blacksmith\'s Infuser',350], ['Core Destabiliser',350], ['Divine Orb',320],
+      ['Crystallised Corruption',150], ['Orb of Annulment',140], ['Kamasa\'s Orb of Sacrifice',110], ['Perfect Jeweller\'s Orb',95],
+      ['Perfect Orb of Augmentation',72], ['Cryptic Key',70], ['Greater Chaos Orb',59], ['Ancient Infuser',48],
+      ['Vaal Armourer\'s Infuser',48], ['Kopec\'s Orb of Sacrifice',35], ['Chaos Orb',20], ['Perfect Regal Orb',17],
+      ['Perfect Orb of Transmutation',14], ['Yaomac\'s Orb of Sacrifice',10,1], ['Orb of Chance',9.8], ['Greater Exalted Orb',4],
+      ['Yugul\'s Orb of Sacrifice',3.9,1], ['Vaal Orb',3.7], ['Gemcutter\'s Prism',3.6], ['Glassblower\'s Bauble',2.6],
+      ['Greater Regal Orb',2.3], ['Armourer\'s Scrap',2], ['Greater Jeweller\'s Orb',1.9], ['Vaal Siphoner',1.7,1],
+      ['Arcanist\'s Etcher',1.6], ['Blacksmith\'s Whetstone',1.6], ['Orb of Alchemy',1.4], ['Artificer\'s Orb',0.98], ['Regal Orb',0.71],
+      ['Vaal Arcanist\'s Infuser',0.54,1], ['Greater Orb of Augmentation',0.33], ['Orb of Transmutation',0.24], ['Orb of Augmentation',0.23],
+      ['Greater Orb of Transmutation',0.2], ['Lesser Jeweller\'s Orb',0.055,1], ['Scroll of Wisdom',0.0087]
     ],
     // These two sell from the Merchant's Tab, so they are asking prices, not trades: poe.ninja for tablets, poe2way.com for Waystones (item level under 75).
     'Tablets':[
@@ -196,7 +205,7 @@ const Sells=(()=>{
     list('List it with any one of these',i.alone)+list(i.alone.length?'Or with two of these':'List it with two of these',i.two)+'</section>';
   const num=v=>v>=100?Math.round(v).toLocaleString('en-US'):String(+v.toPrecision(2));
   const also=v=>v>=priced.divine?num(v/priced.divine)+' Divine':v>=priced.chaos?num(v/priced.chaos)+' Chaos':'';
-  const bands=[['Worth 100 or more',100],['Worth 20 to 99',20],['Worth 5 to 19',5],['Under 5: only if nothing better is offered',0]];
+  const bands=[['Worth 100 or more',100],['Worth 20 to 99',20],['Worth 5 to 19',5],['Under 5: let it pile up',0]];
   // "3x regal" finds Regal Orbs and prices three of them.
   function rows(query,kind){
     const m=/^\s*(?:(\d+)\s*x\s+)?(.*?)\s*$/i.exec(String(query||'').replaceAll('’',"'")),count=Number(m[1])||1,words=m[2].toLowerCase().split(/\s+/).filter(Boolean);
@@ -235,7 +244,13 @@ const Sells=(()=>{
   function runes(now=Date.now()){
     const days=Math.floor((now-Date.parse(priced.date))/864e5);
     return '<section class="card sellRule"><ol><li><b>Choosing a Runeshape reward?</b> Take the highest number.</li>'+
-      '<li><b>Selling:</b> check the top line of Available Trades on the Currency Exchange first. Ask for Chaos when it’s worth 1 Chaos or more; it costs less gold. Tablets and Waystones go in your Merchant’s Tab instead.</li></ol>'+
+      '<li><b>Selling:</b> check the top line of Available Trades on the Currency Exchange first. Tablets and Waystones go in your Merchant’s Tab instead.</li></ol>'+
+      '<h3>Chaos or Exalted?</h3><ul>'+
+        '<li><b>'+priced.chaos+' exalted or more</b> (1 Chaos): ask for Chaos. It costs less gold.</li>'+
+        '<li><b>A few of the same item</b> that reach '+priced.chaos+' together: sell them together for Chaos.</li>'+
+        '<li><b>'+priced.small+' to '+(priced.chaos-1)+' exalted:</b> ask for Exalted.</li>'+
+        '<li><b>Under '+priced.small+':</b> let it pile up until the stack is worth selling.</li>'+
+        '<li><b>Once a week:</b> keep enough Exalted for your next gear upgrade and swap the rest to Chaos.</li></ul>'+
       '<label for="runeFind">Find an item. For a stack, type it as “3x regal”.</label><input id="runeFind" type="search" autocomplete="off" placeholder="Rune, essence, gem, orb or tablet"><div class="sellPick" id="runeKinds">'+
         ['All',...Object.keys(priced.groups)].map((k,i)=>'<button data-kind="'+(i?k:'')+'" aria-pressed="'+!i+'">'+k+'</button>').join('')+'</div></section>'+
       (days>7?'<p class="need">These prices are '+days+' days old. Ask the coach to refresh them.</p>':'')+
