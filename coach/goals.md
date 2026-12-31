@@ -32,7 +32,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 - **RF is better than the tool at comparing gear.** Spend effort on skills, passives, sequences and combination maths, which can't be done in your head and which the game has no combat log for. RF still asks gear questions, and those deserve real answers.
 - RF catches real errors by asking "why". Check the mechanism again before defending a number.
 - **Socketed supports can be placeholders** (RF, 2026-12-23). RF fills a socket with whatever is to hand until something better comes. Don't treat what's in the save as chosen or irreplaceable. The keepers are the supports in the level 90 list (`endgame-plan.md`, Gems); anything else is free to replace, with no need to defend it. `unlock.py` already tries a swap against every socket.
-- **Skill slots are the constraint, not skill gems** (RF, 2026-12-21). One is open (RF, 2026-12-31), and Echoing Strikes is the advice for it (`build.md`, Using Frenzy Charges). Sockets, Spirit and attributes are also tight.
+- **Skill slots are the constraint, not skill gems** (RF, 2026-12-21). One is open (RF, 2026-12-31). **What RF wants in it:** a buff, a long-cooldown hit bigger than the core skills, something that replaces a core skill in one specific case, or a long boss debuff. Nothing that competes with Charged Slash. The advice is Sandblast (`build.md`, The open skill slot). Sockets, Spirit and attributes are also tight.
 - RF isn't following a guide (2026-12-19). The two other builds in the BuildPlanner folder are references.
 
 ## Finding gear and trading (RF, 2026-12-21)

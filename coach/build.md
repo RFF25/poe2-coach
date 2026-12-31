@@ -20,7 +20,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Bloodied Blade, Blade Conduit, Rending Dash | **Sets 1 and 2** | Used in both sequences, so they fire from the sword set in hand. Not set 3: there they would fire with the shield in hand instead of taking you back. Rending Dash culls, and Cull the Hordes is a set 1 passive |
 | Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs it's rarely needed: set 2's Determination Intimidates on a kill |
 | Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
-| Free skill slot (Mortar Cannon's, which RF dropped) | Sets 1 and 2 for Echoing Strikes; all three for Time of Need | See "Using Frenzy Charges" and "The freed skill slot" |
+| Open skill slot: Sandblast | Sets 1 and 2 | See "The open skill slot" |
 | War Banner, Herald of Blood, Berserk, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
 
 The character import doesn't show bindings. Ask RF; don't infer them from the save. RF gave Sword Slash and Charged Slash's on 2026-12-21; the rest are the advice.
@@ -72,11 +72,11 @@ Rules:
 ## Using Frenzy Charges
 RF asked how to get more from them (2026-12-21). A charge does nothing by itself; you hold up to 3 for 15 seconds. Rending Dash is the only source today: 1 per normal or magic kill, 2 per rare, 3 per unique. So packs supply them steadily and a lone boss doesn't. Bloodied Blade spends one per use.
 
-- **To try in the free skill slot: Echoing Strikes** (tier 9 skill gem, no Spirit). It spends every charge, and the next Strike gets one afterimage plus one per charge, each repeating it in another place at full damage (PoB data). Charged Slash is a Strike. By hand on PoB hits, that Charged Slash is worth 1.6 times its damage per second with 1 charge and 2.5 times with 3 if the copies overlap; spread out, it's reach. Costs 0.8 seconds, 45 mana and a 10.8 second cooldown at gem level 11. See test 15.
+- **Echoing Strikes, for reference** (tier 9 skill gem, no Spirit). It spends every charge, and the next Strike gets one afterimage plus one per charge, each repeating it in another place at full damage (PoB data). Charged Slash is a Strike. By hand on PoB hits, that Charged Slash is worth 1.6 times its damage per second with 1 charge and 2.5 times with 3 if the copies overlap; spread out, it's reach. Costs 0.8 seconds, 45 mana and a 10.8 second cooldown at gem level 11.
   - **Order with it:** Blade Conduit, hold Bloodied Blade, Rending Dash, Echoing Strikes, Charged Slash. Bloodied Blade goes before the dash so it doesn't eat the new charges. On cooldown, use the normal sequence.
   - Rending Dash and Echoing Strikes both keep Ready Stance (PoB data), so that order works on paper. Bloodied Blade eats a charge if it comes after the dash.
-  - **Still the pick for the slot at level 75** (RF asked, 2026-12-31). At gem level 15: 10 second cooldown, 58 mana. One Charged Slash becomes 3 with one charge, 5 with three, for 0.8 seconds. Patch 1.0.1 fixed it wasting its use on skills it can't echo (poe2db). First support: Cooldown Recovery II, about 7 seconds. poe2db doesn't say whether the bolts repeat.
-  - **Slicing Winds is second** (tier 7, 49 mana, no Spirit). Spends every charge; 6 seconds each. While up, by hand on PoB hits: +3% from added physical, a 4 metre wave on every sword attack worth 4 to 7% on a boss and less in packs, and Wind Blades that take 2 seconds to go off unless Rending Dash sets them off. A lone boss gives no charges to keep it up.
+  - **RF turned it down for the slot** (2026-12-31): it competes with Charged Slash. At gem level 15: 10 second cooldown, 58 mana; one Charged Slash becomes 3 with one charge, 5 with three.
+  - **Slicing Winds** (tier 7, 49 mana, no Spirit). Spends every charge; 6 seconds each. While up, by hand on PoB hits: +3% from added physical, a 4 metre wave on every sword attack worth 4 to 7% on a boss and less in packs, and Wind Blades that take 2 seconds to go off unless Rending Dash sets them off. A lone boss gives no charges to keep it up.
   - **Not Shock and Awe** (tier 13), though it suits lightning: +4% boss and +7% clear plus chaining bolts for 10 seconds, but it needs 10 Shocks first. Charged Slash from Ready Stance never Shocks. Not checked: whether Blade Conduit's Shocked Ground counts.
   - **Not Infernal Cry:** 44% extra fire, but only one attack per 10 enemy power, and Bloodied Blade would use some of them.
 - **Bosses:** walk in with a charge and use the Frenzy opener above. Don't plan on refilling.
@@ -147,7 +147,16 @@ Three ideas have been measured. They are reference data, not a shortlist (level 
 
 The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% fire and cold resistance. A crest or tower shield grants Raise Shield; a targe or buckler grants Parry instead.
 
-**The freed skill slot:** Mortar Cannon's, still open. Once Act 5's Spirit is spent as below, nothing worth a slot is left to pay for.
+**The open skill slot: Sandblast** (coach's advice, 2026-12-31, for RF's rule in `goals.md`; not tested in game). Tier 13, no Spirit, 62 Strength and 62 Dexterity at gem level 15, 40 mana.
+- Attack hits build its Glory. At 100, cast it (you can walk) and a sand disk circles you for 10 seconds, hitting everything within 3 metres every 0.15 seconds. Casting it again while it's up extends it (PaceStat).
+- **PoB hits, timing by hand, level 75 save.** With Brutality II and Heavy Swing: about 5,400 a second to each enemy in set 2, a third on top of Bloodied Blade into Charged Slash (about 16,000), and it keeps going while RF runs, dashes or holds Bloodied Blade. On a boss about 6,800 a second, +12%. With no supports, about 20% and 6.5%. The data says disks use both swords; if each hits in full, double all of it.
+- **Glory:** a hit gives the monster's power, halved on uniques. That's 1 for a normal monster and about 10 for a boss, so roughly 10 hits on a boss. A pack takes many more.
+- **Supports:** Brutality II, then Heavy Swing: its slower attacks don't slow the disk. Then Heft (30% more maximum physical). Sandstorm (30% of physical as extra lightning) can't go with Brutality and PoB doesn't score it.
+- **Bind it to** set 2 for packs and set 1 for bosses. Which set's passives the disk uses isn't known.
+- **Runner-up: Skewer** (tier 7, 81 mana), once a boss. Its hit is about as good as the same time in the loop, and it adds a Weakness for each sword: 8% of the boss's life each, or 16% if Heavy Stunned, where hits do 20% more (poe2wiki). About +3% over the fight.
+- **Can't use:** every mark (113 Dexterity at gem level 15) and every curse (113 Intelligence). **Gladiator's Prowess** only beats Bloodied Blade a little after a parry. **Rain of Steel** needs Heavy Stuns to fill.
+
+**Before that:** Mortar Cannon's slot was left open. Once Act 5's Spirit is spent as below, nothing worth a slot is left to pay for.
 
 **Raise Shield's supports** (PoB data, 2026-12-21). Blocking too much damage while it's raised can Heavy Stun RF, which is the way the button fails.
 1. **Steadfast II** (tier 3): 50% more Stun Threshold and double the Ailment Threshold while holding it. Steadfast I (tier 1) has only the stun part.
