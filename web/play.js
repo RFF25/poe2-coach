@@ -7,7 +7,7 @@ const PlayMode=(()=>{
   const num=v=>v>=.095?String(Math.round(v*10)/10):v.toFixed(2);
   const shard=name=>num(each(name)/10)+' exalted'; // ten shards make one orb
   const quality=()=>{
-    const v=['Blacksmith\'s Whetstone','Armourer\'s Scrap','Arcanist\'s Etcher'].map(each);
+    const v=['Blacksmith\'s Whetstone','Armourer\'s Scrap','Arcanist\'s Etcher','Glassblower\'s Bauble'].map(each);
     return num(Math.min(...v))+' to '+num(Math.max(...v))+' exalted for each 5%';
   };
   const go=(part,label)=>'<button class="goSells" data-part="'+part+'">'+label+'</button>';
@@ -19,7 +19,7 @@ const PlayMode=(()=>{
     ['White Heavy Belt or Utility Belt','List for 8 Chaos','Bought for Orb of Chance gambling. Red beam.','8 Chaos'],
     ['Yellow with teal text','Identify, quick look','List for 3 exalted if it has any one of these: <ul>'+looks.map(l=>'<li>'+l+'</li>').join('')+'</ul>','3 exalted or more'],
     ['Unique with any beam except brown','Look it up','List it if it’s worth '+S.priced.chaos+' exalted or more. '+go('Unique','Uniques list'),S.priced.chaos+' exalted or more'],
-    ['5%+ quality or extra sockets, any colour','Salvage','Don’t read it or identify it.',quality()],
+    ['Gear, flask or charm with 5%+ quality, or extra sockets','Salvage','Don’t read it or identify it. White and blue ones have a gold border.',quality()],
     ['Every other yellow and unique','Disenchant','Don’t read it.',shard('Regal Orb')+', or '+shard('Orb of Chance')+' for a unique'],
     ['Every other white and blue','Leave','','Nearly nothing'],
   ];
@@ -33,7 +33,7 @@ const PlayMode=(()=>{
       '<dt>Salvage</dt><dd>The Salvage Bench. Sell the orbs on Ange’s Currency Exchange.</dd>'+
       '<dt>Disenchant</dt><dd>A vendor in town. Ten shards make one orb.</dd></dl></section>'+
     '<section class="card" id="survival"></section>'+
-    '<p class="limits">Orb values are poe.ninja’s averages from '+S.priced.date+'. The belt price comes from trade chat ads on 2026-12-31, and 3 exalted is the coach’s guess. One orb for each 5% of quality comes from guides and isn’t checked in game yet.</p>';
+    '<p class="limits">Orb values are poe.ninja’s averages from '+S.priced.date+'. The belt price comes from trade chat ads on 2026-12-31, and 3 exalted is the coach’s guess. One orb for each 5% of quality comes from guides and the loot filter’s own notes, and isn’t checked in game yet.</p>';
   function render(){
     const root=$('play');
     if(!root.children.length){ // The journal redraws every few seconds, and this page doesn't change.

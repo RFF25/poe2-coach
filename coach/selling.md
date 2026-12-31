@@ -12,7 +12,7 @@ RF wants some return for spare items with almost no effort, not the best price (
 | White Heavy Belt or Utility Belt | List for 8 Chaos |
 | Yellow with teal text | Identify. List for 3 exalted **[G]** if it has any one of: +2 skill levels (+3 on a weapon), 30% movement speed, 135% physical damage, 43 Spirit |
 | Unique with any beam except brown | Look it up in the app's Uniques list. 1 Chaos (20 exalted) or more: list a little under that. Six are worth keeping for the anvil |
-| 5% quality or more, or extra sockets, any colour | Salvage, unread |
+| Gear, flask or charm with 5% quality or more, or extra sockets | Salvage, unread. White and blue ones have a gold border |
 | Every other yellow and unique | Disenchant, unread |
 | Every other white and blue | Leave it |
 
@@ -25,7 +25,7 @@ RF wants some return for spare items with almost no effort, not the best price (
 - **Leveling yellows:** RF looked at the market on 2026-12-23. Most went for well under 5 exalted, and some under 2.
 - **Disenchanting:** a unique gives 1 Chance Shard, a yellow 1 Regal Shard (2 with six modifiers), and ten shards make the orb **[C]**. Prices are in `web/sells.js`: on 2026-12-30 that was about 1 exalted for a unique and 0.07 for a yellow.
 
-- **Salvaging quality:** two guides say it pays 1 orb for each 5% of quality, with a chance of one more for the remainder; a third disagrees, and RF hasn't checked. Whetstones (weapons), Armourer's Scraps (armour, shields) and Arcanist's Etchers (wands, staves, sceptres) were 1.6 to 1.9 exalted each (`web/sells.js`), so a 10% white is worth about 3 to 4 exalted, some 50 times a yellow's shard. Colour doesn't matter, and it needn't be identified. A socket gives 1 Artificer's Shard, about 0.1 exalted.
+- **Salvaging quality:** two guides say it pays 1 orb for each 5% of quality, with a chance of one more for the remainder; a third disagrees, and RF hasn't checked. NeverSink's filter backs the two: it labels 10% and up "Double Quality Currencies" and less than 10% "Single". Flasks and charms give Glassblower's Baubles (2.6 exalted, 2026-12-30). Whetstones (weapons), Armourer's Scraps (armour, shields) and Arcanist's Etchers (wands, staves, sceptres) were 1.6 to 1.9 exalted each (`web/sells.js`), so a 10% white is worth about 3 to 4 exalted, some 50 times a yellow's shard. Colour doesn't matter, and it needn't be identified. A socket gives 1 Artificer's Shard, about 0.1 exalted.
 
 **Before disenchanting a low-level unique weapon or armour, check its upgraded version.** Uniques that normally drop below level 55 can have their base upgraded to Runeforged or Runemastered at the Verisium Anvil (unlocked in Act 3) **[C]**, by search summary. The upgraded one can be worth far more: on poe.ninja, 2026-12-29, Double Vision asked about 0.2 exalted plain (10,000 listed), 48 Runeforged (40 listed) and 96 Runemastered (70 listed). The upgrade's cost isn't known yet, so compare it with the price first; few listings also means a slow or uncertain sale. The same day an Orb of Chance was about 12 exalted, so a disenchanted unique was about 1.2.
 

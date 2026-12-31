@@ -121,6 +121,15 @@ class LootFilter(unittest.TestCase):
         self.assertEqual(beam(self.new, 'Shrouded Vest', 'Body Armours'), 'Brown')  # asks 5
         self.assertEqual(beam(self.new, 'Heavy Belt', 'Belts'), 'Blue')
 
+    def test_everything_worth_salvaging_shows(self):
+        for level in (60, 68, 76):
+            for c in L.WEAPONS + L.CASTER + L.SHIELDS + L.ARMOUR + ['One Hand Swords', 'Life Flasks', 'Mana Flasks', 'Charms']:
+                for r in ('Normal', 'Magic', 'Rare'):
+                    if r == 'Rare' and c in ('Life Flasks', 'Mana Flasks', 'Charms'):
+                        continue  # these are never yellow
+                    self.assertTrue(shown(self.new, item(c, r, AreaLevel=level, ItemLevel=level, Height=3, Quality=5)), (c, r, level))
+        self.assertFalse(shown(self.new, item('Boots', 'Normal', AreaLevel=68, ItemLevel=68, Quality=4)))
+
     def test_the_rest_is_untouched(self):
         for c in ('Stackable Currency', 'Life Flasks', 'Charms', 'Jewels', 'Support Gems', 'Waystones'):
             for r in ('Normal', 'Magic', 'Rare'):
