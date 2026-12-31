@@ -19,6 +19,7 @@ Principles come from RF. How the build meets them today is a choice, and can cha
 ## Play preferences
 - **Bosses die fast.** Effects that ramp up over a fight, such as Attrition, are poor picks.
 - **Clear:** RF wants a full screen clear from one ability, Charged Slash. The complaint is reach, not damage: bolts should bounce more and further.
+- **Running speed counts, most of all in SET 2** (RF, 2026-12-30). That's the set RF crosses maps and clears trash in. The sim scores it at zero, so weigh it by hand.
 - For set 3, RF has leaned toward a boss setup or burst over more trash clear.
 - Spear animations feel too slow.
 - RF parries well and builds the boss sequence around the parry.

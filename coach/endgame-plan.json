@@ -11,7 +11,8 @@
   {
    "id": "M2",
    "points": 30,
-   "label": "about level 65"
+   "label": "about level 65",
+   "before": "refund three SET 1 passives: Attack Speed 49231, Bleeding Duration 62194, and Projectile Speed and Physical Damage 43843."
   },
   {
    "id": "M3",
@@ -890,22 +891,22 @@
    "note": "Lightning Damage: 10% increased Lightning Damage."
   },
   {
-   "node": 62194,
+   "node": 13425,
    "set": 1,
    "milestone": "M2",
-   "note": "Bleeding Duration: 5% increased Bleeding Duration."
+   "note": "Bleeding Duration: 5% increased Bleeding Duration. The first step past Bleeding Damage to Aggravation."
   },
   {
-   "node": 49231,
+   "node": 315,
    "set": 1,
    "milestone": "M2",
-   "note": "Attack Speed: 3% increased Attack Speed. The one beside your SET 1 Attribute."
+   "note": "Bleeding Duration: 5% increased Bleeding Duration. The second step to Aggravation."
   },
   {
-   "node": 43843,
+   "node": 6655,
    "set": 1,
    "milestone": "M2",
-   "note": "Projectile Speed and Physical Damage: 8% increased Physical Damage; 5% increased Projectile Speed. The physical damage is what counts."
+   "note": "Aggravation: Attack Hits Aggravate any Bleeding older than 4 seconds, so it deals double damage. The second half of the big Sword Slash bleed on bosses."
   },
   {
    "node": 48833,

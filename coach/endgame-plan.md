@@ -65,11 +65,12 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 - **SET 3** (8, free): Life Flask Recovery 48589, **Heavy Drinker** 15617; Armour applies to Elemental Damage 61657, 17750 and 658; Armour and Evasion 36170, **Backup Plan** 53853, Armour and Evasion 14394.
 
 **The last weapon set points** (moved here from M4 on 2026-12-29, because RF's quest points arrived by level 66). They fill all three sets at 30, and every point after them is GLOBAL.
-- **SET 1** (3): Bleeding Duration 62194, Attack Speed 49231, Projectile Speed and Physical Damage 43843.
+- **SET 1** (3): Bleeding Duration 13425 and 315, **Aggravation** 6655 (RF, 2026-12-30). RF first took Bleeding Duration 62194, Attack Speed 49231, and Projectile Speed and Physical Damage 43843, so refund those three.
+  - **Why Aggravation:** attack hits aggravate a bleed older than 4 seconds, and an aggravated bleed deals 100% more (poe2db, PoB). RF's big bleed lasts about 8 seconds, so its second half doubles. With the refund counted: **+9% boss** at level 73 and at 90, opening -1% now and +3% at 90. Hand-added to a scratch copy of `sequence.lua`, on a boss that stands still. A moving boss already takes the 100%, so the real gain is smaller. Untested in game. SET 1 only, because it needs a long bleed on a boss.
 - **SET 2** (3): Lightning Damage 48833, Critical Damage 26319, Critical Hit Damage 30990.
 - **SET 3** (4, free): **Knight of Tarcus** 1861, Armour applies to Elemental Damage 65324, **Knight of Izaro** 9863, Armour and Evasion 49280.
 
-**Why not Smoke Inhalation** (RF, 2026-12-29: not worth two points, since the Fire Damage node before it does nothing). Every one and two point option next to SET 1 was scored. Against leaving the two points empty (sim):
+**Before Aggravation: why not Smoke Inhalation** (RF, 2026-12-29: not worth two points, since the Fire Damage node before it does nothing). Every one and two point option next to SET 1 was scored. Against leaving the two points empty (sim):
 
 | Pair | Boss now | Opening now | Boss at 90 | Opening at 90 |
 |---|---|---|---|---|
@@ -103,12 +104,21 @@ Saqawal's pair comes first because defence is the weak side. By damage per point
 ### Checked and left out (2026-12-30, level 71 save, sim)
 - **Battle Dance** 3608: 35% increased attack damage while moving, 3 points (27240, 58827). RF moves during Bloodied Blade and Charged Slash, so it is +0.7% boss and +4.6% clear at level 90 as GLOBAL points. In SET 2, in place of its three weakest passives, it is +2.4% clear: a tie. If Sword Slash counts as moving it is about +5.5% boss and +5.4% clear today, and it beats Unexpected Finesse a point (`open-tests.md`, 29).
   - **The math** (level 72 save, 2026-12-30, sim): Charged Slash already has about 578% increased damage on the spin and 454% on the projectiles, so 35% more makes 678 into 713, or +5.4% clear. The two passives before it add no damage. Together the three lower the movement penalty by 1% (5% more, 3% and 3% less).
-  - **As a SET 2 swap** for Movement Speed 40341, Critical Damage 26319 and Critical Hit Damage 30990 (they're worth 2.4% clear): +2.9% clear, no boss change. Nothing else tried for those three points beats it; three Attack Speed passives come close (+2.7%). **It also costs 2% running speed after a kill**, which the sim scored at zero, so it's closer to a tie than it looks. It breaks even if RF moves for about 45% of Charged Slash. **As GLOBAL points it loses** to the next three on the Champion route (+4.4% boss, +2.3% clear, +1% toughness). RF hasn't decided on the swap.
+  - **As a SET 2 swap** for Movement Speed 40341, Critical Damage 26319 and Critical Hit Damage 30990 (they're worth 2.4% clear): +2.9% clear, no boss change. Nothing else tried for those three points beats it; three Attack Speed passives come close (+2.7%). **It also costs 2% running speed after a kill**, which RF values more than the damage, so leave it out. It breaks even if RF moves for about 45% of Charged Slash. **As GLOBAL points it loses** to the next three on the Champion route (+4.4% boss, +2.3% clear, +1% toughness).
 - **Passives the sim scores at zero** (RF asked, 2026-12-30; level 73 save, all 376 within 3 points). 247 score zero. Most really do nothing here (accuracy: RF never misses; crossbow, grenade, companion, banner, two-handed). These do something:
-  - **Aggravation** 6655, SET 1, 3 points past Bleeding Damage 65322 (13425, 315). Attack hits aggravate a bleed older than 4 seconds, and an aggravated bleed deals 100% more (poe2db, PoB). RF's big bleed lasts about 8 seconds, so the second half doubles. In place of Attack Speed 49231, Bleeding Duration 62194 and 43843: **+9% boss** now and at level 90, opening about level. Hand-added to `sequence.lua` in a scratch copy, on a boss that stands still. A moving boss already takes the 100%, so the real gain is smaller. **Not in the plan yet: waiting on RF.** Keep Cull the Hordes 36341, which also scores zero.
+  - **Aggravation** 6655: in the plan since 2026-12-30 (M2, SET 1). Keep Cull the Hordes 36341, which also scores zero.
   - **Running speed.** Today 126% of base, 136% in set 2 after a kill. **Momentum** 44765 (11066, 26663): +5% faster everywhere, because the body armour's base slows RF by 5%, and slows on RF are 21% weaker. **Light on your Feet** 55131 (32564, 37519): +4%, and no Hinder or Maim. **Tactical Retreat** 17825 (28175, 46931): +7% and about +4% damage, only with 5 enemies within 3 metres. Each is 3 points from GLOBAL.
   - **Walking in Ready Stance.** The stance halves speed. **Ready to Strike** 52308 (29675, 38737) makes that 72% instead of 50%, so 45% faster while holding Bloodied Blade. The first point alone is 10% faster.
-  - **Momentum in SET 2** in place of Critical Damage 26319, Critical Hit Damage 30990 and Area Damage 59480 costs 3.6% clear and speeds up set 2 only.
+  - **Movement matters most in SET 2** (RF, 2026-12-30: that's where RF crosses the map and clears trash). SET 2 swaps, measured at level 73 with the after-kill speed on; level 90 is within half a percent:
+
+    | In | Out | Running speed in set 2 | Clear |
+    |---|---|---|---|
+    | **Momentum** 44765 (11066, 26663) | Critical Damage 26319, Critical Hit Damage 30990, Area Damage 59480 | +5.3% | -3.6% |
+    | Light on your Feet 55131 (32564, 37519) | the same three | +3.5% | -3.6% |
+    | Both | those, and Lightning Damage 48833, 44345, 64352 | +9.0% | -7.5% |
+    | Blur 35987 (four attributes first) | those three, 48833, 44345 | +2.8% | -6.2% |
+
+    **Momentum is the coach's pick; waiting on RF.** It saves time once RF spends more than about 40% of a map running. Keep Movement Speed 40341 and 62051 (about 2% each after a kill, for one point) and Adrenaline Rush 17340. A body armour with no speed penalty would make Momentum useless.
   - **Natural Immunity** 934 (9825), 2 points: 23% harder to stun, 29% harder to freeze, shock or ignite.
   - Small: Unerring Impact 38888 (+0.3 m reach, 2 points), Life on Kill 65523 (1% life a kill, 2 points), Life Leech 21468 (8% more leech, 1 point).
 - **Refunding freely** (44 points, bleed corrected): about -5% boss, +11% clear and +4% toughness against this plan at level 90. It gives up Spirit of Daresso, which the sim can't see. Not worth it.
@@ -214,6 +224,6 @@ Sockets: 2491 is taken; 20785 comes at M3. A rare jewel has up to two prefixes a
 ## Not verified
 - Whether set 3's flask passives count behind the shield.
 - Milestone levels depend on when quest points arrive.
-- **The cap of 30 per set.** PoB warns that SET 1 and SET 2 are one over, because it adds the free mastery to that count, though its point total treats the mastery as free. If the game does stop at 29, leave out Bleeding Duration 62194 (SET 1) and Critical Hit Damage 30990 (SET 2), and spend the point on GLOBAL.
+- **The cap of 30 per set.** PoB warns that SET 1 and SET 2 are one over, because it adds the free mastery to that count, though its point total treats the mastery as free. The level 73 save holds 30 in each set plus the mastery, so the game allows it.
 - The level 90 gear is an assumption: +560 life, about 800 armour and evasion, better swords. Re-run the search when real gear changes a lot.
 - Consideration and the Karui choice aren't in PoB's tree export. Pick them by hand in the planner.
