@@ -147,11 +147,22 @@ Three ideas have been measured. They are reference data, not a shortlist (level 
 The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% fire and cold resistance. A crest or tower shield grants Raise Shield; a targe or buckler grants Parry instead.
 
 **The open skill slot: Sandblast** (coach's advice, 2026-12-31, for RF's rule in `goals.md`; not tested in game). Tier 13, no Spirit, 62 Strength and 62 Dexterity at gem level 15, 40 mana.
-- Attack hits build its Glory. At 100, cast it (you can walk) and a sand disk circles you for 10 seconds, hitting everything within 3 metres every 0.15 seconds. Casting it again while it's up extends it (PaceStat).
-- **PoB hits, timing by hand, level 75 save.** With Brutality II and Heavy Swing: about 5,400 a second to each enemy in set 2, a third on top of Bloodied Blade into Charged Slash (about 16,000), and it keeps going while RF runs, dashes or holds Bloodied Blade. On a boss about 6,800 a second, +12%. With no supports, about 20% and 6.5%. The data says disks use both swords; if each hits in full, double all of it.
-- **Glory:** a hit gives the monster's power, halved on uniques. That's 1 for a normal monster and about 10 for a boss, so roughly 10 hits on a boss. A pack takes many more.
-- **Supports:** Brutality II, then Heavy Swing: its slower attacks don't slow the disk. Then Heft (30% more maximum physical). Sandstorm (30% of physical as extra lightning) can't go with Brutality and PoB doesn't score it.
-- **Bind it to** set 2 for packs and set 1 for bosses. Which set's passives the disk uses isn't known.
+- Attack hits build its Glory. At 100, cast it (you can walk) and a sand disk circles you, hitting everything within 3 metres every 0.15 seconds. It lasts 10 seconds from set 1 and 13 from set 2, whose passives lengthen it.
+- **It doesn't compete with War Banner** (metabot.gg, poe2db). Each skill has its own Glory bar and one hit fills both, at the same rate. If RF ever has to pick on a boss, War Banner wins (RF, 2026-12-31).
+- **Glory rules:** each skill gains at most once every 0.5 seconds per monster, and Sandblast gains none while its disk is out. A hit gives the monster's power (normal 1 to 3, magic 2 to 6, rare 5 to 15), and 10 for a boss. So a boss takes at least 5 seconds of steady hitting, and a map takes a few packs.
+- **Supports, in order: Heavy Swing, Hourglass, Brutality II, Heft** (every support that fits was scored, 2026-12-31). Hourglass (tier 1 blue) is 30% more damage for a 10 second cooldown, which runs while the disk is out, so it costs nothing. Heavy Swing's slower attacks don't slow the disk. Skip Concentrated Area (radius 3.5 to 2.4 metres) and Sandstorm (PoB doesn't score it).
+- **PoB hits, timing by hand, level 75 save, while the disk is up:**
+
+  | Supports | Packs, each enemy near you (core about 16,000 a second) | Boss (core about 58,000) |
+  |---|---|---|
+  | Heavy Swing, Hourglass | 5,000, +31% | 6,000, +10% |
+  | and Brutality II | 6,400, +40% | 8,100, +14% |
+  | and Heft | 7,800, +49% | 10,200, +17% |
+
+  On a boss it's up about two thirds of the time, so +7% to +12% over the fight. The data says disks use both swords; if each hits in full, double all of it.
+- **Bind it to** sets 1 and 2. Total damage is about the same from either.
+- **Quality:** 20% adds 3 seconds. Only once it has earned the slot.
+- **Passives: change nothing.** Within 3 points the best is about 2% of the disk's damage a point. The plan's next Readied Stance Damage points add about 3% each to it anyway.
 - **What feeds it:** nothing sand-specific. The numbers above use only what's worn and allocated: physical and attack damage, SET 2's area, Rage. RF doesn't want to rework into sand (2026-12-31), so no sand passives.
 - **Second: Shock and Awe** (tier 13, no Spirit, 62 Strength and Dexterity, 49 mana). For 10 seconds attacks gain 2 to 33 lightning damage, and each melee hit sends out a bolt that chains 3 times, up to about 10 a second. It keeps Ready Stance, and SET 2's lightning passives already feed it.
   - **While up** (PoB hits, triggers by hand): +24 to 32% to a pack of ten, with more reach than Sandblast; about +14% on a boss. About a tie with Sandblast.
