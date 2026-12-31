@@ -77,7 +77,6 @@ RF asked how to get more from them (2026-12-21). A charge does nothing by itself
   - Rending Dash and Echoing Strikes both keep Ready Stance (PoB data), so that order works on paper. Bloodied Blade eats a charge if it comes after the dash.
   - **RF turned it down for the slot** (2026-12-31): it competes with Charged Slash. At gem level 15: 10 second cooldown, 58 mana; one Charged Slash becomes 3 with one charge, 5 with three.
   - **Slicing Winds** (tier 7, 49 mana, no Spirit). Spends every charge; 6 seconds each. While up, by hand on PoB hits: +3% from added physical, a 4 metre wave on every sword attack worth 4 to 7% on a boss and less in packs, and Wind Blades that take 2 seconds to go off unless Rending Dash sets them off. A lone boss gives no charges to keep it up.
-  - **Not Shock and Awe** (tier 13), though it suits lightning: +4% boss and +7% clear plus chaining bolts for 10 seconds, but it needs 10 Shocks first. Charged Slash from Ready Stance never Shocks. Not checked: whether Blade Conduit's Shocked Ground counts.
   - **Not Infernal Cry:** 44% extra fire, but only one attack per 10 enemy power, and Bloodied Blade would use some of them.
 - **Bosses:** walk in with a charge and use the Frenzy opener above. Don't plan on refilling.
 - **Eviscerate** (tier 11): three charges before the first parry are +30% over 10 seconds and +14% over 20, if both swords hit. It does nothing without charges, and it's the popular Master at Arms skill, so it's RF's call.
@@ -153,7 +152,13 @@ The shield numbers assume a rare tower shield with 60% armour, 70 life and 25% f
 - **Glory:** a hit gives the monster's power, halved on uniques. That's 1 for a normal monster and about 10 for a boss, so roughly 10 hits on a boss. A pack takes many more.
 - **Supports:** Brutality II, then Heavy Swing: its slower attacks don't slow the disk. Then Heft (30% more maximum physical). Sandstorm (30% of physical as extra lightning) can't go with Brutality and PoB doesn't score it.
 - **Bind it to** set 2 for packs and set 1 for bosses. Which set's passives the disk uses isn't known.
-- **Runner-up: Skewer** (tier 7, 81 mana), once a boss. Its hit is about as good as the same time in the loop, and it adds a Weakness for each sword: 8% of the boss's life each, or 16% if Heavy Stunned, where hits do 20% more (poe2wiki). About +3% over the fight.
+- **What feeds it:** nothing sand-specific. The numbers above use only what's worn and allocated: physical and attack damage, SET 2's area, Rage. RF doesn't want to rework into sand (2026-12-31), so no sand passives.
+- **Second: Shock and Awe** (tier 13, no Spirit, 62 Strength and Dexterity, 49 mana). For 10 seconds attacks gain 2 to 33 lightning damage, and each melee hit sends out a bolt that chains 3 times, up to about 10 a second. It keeps Ready Stance, and SET 2's lightning passives already feed it.
+  - **While up** (PoB hits, triggers by hand): +24 to 32% to a pack of ten, with more reach than Sandblast; about +14% on a boss. About a tie with Sandblast.
+  - **Filling it is the problem:** 50 Glory at 5 a Shock, and its own bolts can't Shock. Blade Conduit Shocks about 12% of the time per hit in SET 2 (Innervate halves it), so a pack of ten gives about 12 Glory. Charged Slash from Ready Stance never Shocks, and Elemental Focus stops it otherwise. Sword Slash 1 to 2%. A lone boss would hardly ever fill it.
+  - **Glorious Carnage** (tier 1 red support) adds 1 Glory a kill, so about 40 to 50 kills fill it. Guides that keep it up on bosses are Knights using Lead the Crusade, which RF can't take.
+  - **It moves to first if Shocked Ground counts as Shocking.** Then one Blade Conduit in a pack fills it, and a boss takes a few seconds (one source: Glory once every 0.5 seconds per monster). Nothing found says either way: test 31.
+- **Skewer: RF said no** (2026-12-31). It was about +3% over a boss fight.
 - **Can't use:** every mark (113 Dexterity at gem level 15) and every curse (113 Intelligence). **Gladiator's Prowess** only beats Bloodied Blade a little after a parry. **Rain of Steel** needs Heavy Stuns to fill.
 
 **Before that:** Mortar Cannon's slot was left open. Once Act 5's Spirit is spent as below, nothing worth a slot is left to pay for.
