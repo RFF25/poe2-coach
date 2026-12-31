@@ -225,7 +225,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 
 **More bounces on Charged Slash** (RF's goal: one slash clears a screen or more; asked again 2026-12-29; level 62 save). It fires 5 bolts that each bounce 3 times, 4 with Volt fully charged, so up to 25 hits. A bounce reaches the nearest enemy within about 6 metres that hasn't been hit (poe2wiki). In order:
 1. **Quality: done, at the 20% cap.** +0.1 bounces per 1% (PoB data), so +1 at 10% and +2 at 20%, with no damage lost.
-2. **Levinstone** (unique Topaz Ring, level 16): Lightning Skills Chain +1. In Wrath Eye's place, never Venopuncture's: -3% boss and clear, -13% toughness today (sim), and it loses 29% mana regeneration. Vengeance Touch covers the leech. Not checked: that the game counts Charged Slash's bolts as a Lightning Skill; the data tags them so.
+2. **Levinstone** (unique Topaz Ring, level 16): Lightning Skills Chain +1. Never in Venopuncture's place. In Ring 2 it cost -3% boss and clear and -13% toughness against Wrath Eye (sim); it costs more against Hate Coil, so score it again first. Vengeance Touch covers the leech. Not checked: that the game counts Charged Slash's bolts as a Lightning Skill; the data tags them so.
 3. **Keep Volt:** 10 metres of moving fills it, for +1 bounce and 40% extra lightning damage. PoB scores it 0.
 4. **Bombardment** as the set 2 mastery: about half a bounce more per bolt, for Determination's Intimidate. A small step, so last of the free ones.
 5. **Chain III** (tier 5, green, +2) only once bolts kill easily: 40% less damage after the first hit, and the support it replaces is worth another 20%, so a bounced bolt does about half of today's.
@@ -254,7 +254,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 - **3. If still short: Soul Drain on Rending Dash** for Cooldown Recovery I. The dash drops from 114 to 88 mana, and each cull gives back about 40 over 4 seconds. The dash recharges in 4.4 seconds instead of 3.4.
 - **The mana flask** gives 285 a use, about 10 uses when full.
 - No mana regeneration passives within 4 points of the tree.
-- Not Clarity II: no Spirit for it. Keep Wrath Eye's 29% mana regeneration.
+- Not Clarity II: no Spirit for it.
 
 **Spirit** (save of 2026-12-30 14:14). RF has 154: 100 from the campaign and 54 from Onslaught Carapace. 150 is spent:
 
