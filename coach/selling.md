@@ -10,11 +10,11 @@ RF wants some return for spare items with almost no effort, not the best price (
 | Drop | Do |
 |---|---|
 | White Heavy Belt or Utility Belt | List for 8 Chaos |
-| Yellow with teal text | Identify. List for 3 exalted **[G]** if it has any one of: +2 skill levels (+3 on a weapon), 30% movement speed, 135% physical damage, 43 Spirit |
-| Unique with any beam except brown | Look it up in the app's Uniques list. 1 Chaos (20 exalted) or more: list a little under that. Six are worth keeping for the anvil |
-| Gear, flask or charm with 5% quality or more, or extra sockets | Salvage, unread. White and blue ones have a gold border |
-| Every other yellow and unique | Disenchant, unread |
-| Every other white and blue | Leave it |
+| Yellow with teal text | Identify. List for 3 exalted **[G]** if it has any one of: +2 skill levels (+3 on a weapon), 30% movement speed, 135% physical damage, 43 Spirit. If not, disenchant it |
+| Unique with any beam except brown | Look it up in the app's Uniques list. 1 Chaos (20 exalted) or more: list a little under that. If not, disenchant it. Six are worth keeping for the anvil |
+| Gold border (5% quality or more), or extra sockets | Salvage, unread |
+| Unique with a brown beam | Disenchant, unread |
+| Any other gear | Leave it. The filter hides it in maps |
 
 - **Once a week:** take the money from Ange's Earnings tab, and disenchant what hasn't sold.
 - **Looks like 1 Divine or more:** stop and ask the coach first.

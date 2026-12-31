@@ -17,11 +17,11 @@ const PlayMode=(()=>{
   // [what it is, what to do, why or how, worth]. The first line that fits wins, so order matters.
   const rows=()=>[
     ['White Heavy Belt or Utility Belt','List for 8 Chaos','Bought for Orb of Chance gambling. Red beam.','8 Chaos'],
-    ['Yellow with teal text','Identify, quick look','List for 3 exalted if it has any one of these: <ul>'+looks.map(l=>'<li>'+l+'</li>').join('')+'</ul>','3 exalted or more'],
-    ['Unique with any beam except brown','Look it up','List it if it’s worth '+S.priced.chaos+' exalted or more. '+go('Unique','Uniques list'),S.priced.chaos+' exalted or more'],
-    ['Gear, flask or charm with 5%+ quality, or extra sockets','Salvage','Don’t read it or identify it. White and blue ones have a gold border.',quality()],
-    ['Every other yellow and unique','Disenchant','Don’t read it.',shard('Regal Orb')+', or '+shard('Orb of Chance')+' for a unique'],
-    ['Every other white and blue','Leave','','Nearly nothing'],
+    ['Yellow with teal text','Identify, quick look','List for 3 exalted if it has any one of these. If not, disenchant it. <ul>'+looks.map(l=>'<li>'+l+'</li>').join('')+'</ul>','3 exalted or more'],
+    ['Unique with any beam except brown','Look it up','List it if it’s worth '+S.priced.chaos+' exalted or more. If not, disenchant it. '+go('Unique','Uniques list'),S.priced.chaos+' exalted or more'],
+    ['Gold border','Salvage','It has 5% quality or more. Don’t read or identify it. Do the same with extra sockets.',quality()],
+    ['Unique with a brown beam','Disenchant','Don’t read it.',shard('Orb of Chance')],
+    ['Any other gear','Leave','In maps the filter already hides it.','Nearly nothing'],
   ];
   const kind=act=>act==='Leave'?'leave':/^(Salvage|Disenchant)$/.test(act)?'break':'sell';
   const html=()=>'<div class="labTitle"><h2>What to do with loot</h2><span class="mode">First line that fits wins</span></div>'+

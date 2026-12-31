@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-31
+- **Plain yellows, and white and blue swords, are hidden in maps** (RF). Teal text means read it, a gold border means salvage it, and nothing else shows. This replaces the 2026-12-30 rule that kept small yellows for their shards. `tools.md`.
 - **The filter was too strict on quality: the line is now 5%, not 10%.** It hid gear that salvages for 1.6 to 2 exalted while showing yellows worth 0.07. `tools.md`.
 - **Gear check at level 74: a ring for Wrath Eye first, then boots; Venopuncture stays** (sim, save of 2026-12-31 00:20, fair rare). Ring 2: +3% boss, +16% survivability; it gives up 7.5% leech and 29% mana regeneration, but Vengeance Touch still leeches and Storm Hunger returns mana. Boots: +13% survivability at the same 30% speed. Off-hand sword +9% boss, everything else under 10%, except Ring 1 and gloves, which would cost damage.
 - **Loot rules cut to six lines, with fixed prices and no repricing** (RF: listing takes too long). Only white belts, teal-text yellows and uniques without a brown beam get looked at. This drops the 1 exalted yellows and the uniques asking 5 to 19. The filter now sorts uniques by beam, and hides the last blue gear. `selling.md`.

@@ -89,24 +89,30 @@ class LootFilter(unittest.TestCase):
                 self.check(True, c, 'Rare', **{kind: 90})
             self.check(True, c, 'Rare', BaseArmour=90, BaseEnergyShield=30)
 
-    def test_small_yellows_show_in_maps_and_tall_ones_do_not(self):
-        big = L.CASTER + L.SHIELDS + L.WEAPONS + ['Body Armours', 'Quivers']
-        for level in (65, 68, 72, 74, 75, 82):
-            at = dict(AreaLevel=level, ItemLevel=level)
-            for c in L.JEWELLERY + ['Boots', 'Gloves', 'Helmets', 'Bucklers']:
-                self.assertTrue(shown(self.new, item(c, 'Rare', **at)), (c, level))
-            self.assertTrue(shown(self.new, item('One Hand Swords', 'Rare', Height=3, **at)), level)
-            for c in big:
-                self.assertFalse(shown(self.new, item(c, 'Rare', Height=3, **at)), (c, level))
-        for c in big:
-            at = dict(AreaLevel=68, ItemLevel=68, Height=3)
-            self.assertTrue(shown(self.old, item(c, 'Rare', **at)), c)
-            self.assertTrue(shown(self.new, item(c, 'Unique', **at)), c)
-            self.assertTrue(shown(self.new, item(c, 'Rare', UnidentifiedItemTier=3, **at)), c)
-        self.assertTrue(shown(self.new, item('Bows', 'Rare', AreaLevel=68, ItemLevel=68, Height=4, Quality=12)))
-        great = dict(BaseType='Soldier Cuirass', Height=3)
-        self.assertFalse(shown(self.new, item('Body Armours', 'Rare', AreaLevel=68, ItemLevel=68, **great)))
-        self.assertTrue(shown(self.new, item('Body Armours', 'Rare', AreaLevel=78, ItemLevel=78, **great)))
+    def look(self, filter_blocks, drop):
+        for kind, lines in filter_blocks:
+            if all(matches(x, drop) for x in lines if x != 'Continue' and not STYLE.match(x)) and 'Continue' not in lines:
+                return kind, ' '.join(lines)
+
+    def test_maps_only_show_yellows_to_read_or_salvage(self):
+        REAL = {'Amulets': ['Gold Amulet', 'Stellar Amulet'], 'Rings': ['Amethyst Ring', 'Prismatic Ring', 'Breach Ring'], 'Belts': ['Heavy Belt', 'Utility Belt'],
+                'One Hand Swords': ['Dark Blade', 'Sabre', 'Falchion'], 'Boots': ['Drakeskin Boots', 'Noble Sabatons'], 'Body Armours': ['Soldier Cuirass']}
+        TEAL, GOLD = 'SetTextColor 0 240 190', 'SetBorderColor 255 200 60'
+        for level in (65, 68, 74, 76, 82):
+            for c in L.GEAR:
+                for base in ('Plain Thing', *REAL.get(c, ())):
+                    for tier in range(6):
+                        at = dict(BaseType=base, AreaLevel=level, ItemLevel=level, UnidentifiedItemTier=tier)
+                        kind, lines = self.look(self.new, item(c, 'Rare', **at))
+                        why = (c, base, level, tier)
+                        self.assertTrue(kind == 'Hide' or TEAL in lines, why)
+                        if tier <= 2:
+                            self.assertEqual(kind, 'Hide', why)
+                        if tier >= 3 and c in L.JEWELLERY or tier >= 4 and base == 'Plain Thing' and level == 68:
+                            self.assertEqual(kind, 'Show', why)
+                        kind, lines = self.look(self.new, item(c, 'Rare', Quality=5, **at))
+                        self.assertTrue(kind == 'Show' and (TEAL in lines or GOLD in lines), why)
+                self.assertTrue(shown(self.new, item(c, 'Unique', AreaLevel=level, ItemLevel=level)), (c, level))
 
     def test_the_beam_says_which_uniques_to_look_up(self):
         def beam(filter_blocks, base, cls):
@@ -156,7 +162,7 @@ class LootFilter(unittest.TestCase):
                 self.assertTrue(shown(self.new, item(c, r, AreaLevel=68, ItemLevel=68, Height=3, Quality=12)), (c, r))
         self.assertTrue(shown(self.new, item('Boots', 'Normal', AreaLevel=68, ItemLevel=68, Sockets=2)))
         for r in ('Normal', 'Magic'):
-            self.assertTrue(shown(self.new, item('One Hand Swords', r, BaseType='Dark Blade', AreaLevel=68, ItemLevel=68)))
+            self.assertFalse(shown(self.new, item('One Hand Swords', r, BaseType='Dark Blade', AreaLevel=68, ItemLevel=68)))
             for c in ('Jewels', 'Charms', 'Life Flasks', 'Mana Flasks'):
                 self.assertEqual(shown(self.old, item(c, r, AreaLevel=68, ItemLevel=68)), shown(self.new, item(c, r, AreaLevel=68, ItemLevel=68)))
 

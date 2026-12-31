@@ -6,9 +6,10 @@ Run it again after updating NeverSink's files. NeverSink's own files are only re
 White and blue gear is hidden in front of NeverSink's leveling section, so anything valuable is already shown by then:
 currency, gems, uniques and exceptional bases. Those rules stop at area level 64. In maps a second set
 goes in front of NeverSink's crafting bases, which show white and blue gear on every good base and all jewellery.
-Yellow gear always shows in the campaign. In maps, anything 3 or more squares tall is hidden unless it's a one-hand sword, has
-quality worth salvaging, or the game rates its modifiers tier 3 or better. That rule goes in front of NeverSink's list of yellow gear, because below
-item level 70 the list shows every yellow. From area level 75 the good tall bases come back. Small yellows always show.
+Yellow gear always shows in the campaign. In maps (RF, 2026-12-31) it only shows if it's worth reading or salvaging:
+  teal text    the game rates its modifiers high, so identify it. NeverSink picks these by base; all jewellery of tier 3 and up is added.
+  gold border  5% quality or more, any colour, so salvage it unread.
+Every other yellow, white and blue is hidden in maps, white and blue swords included.
 Uniques: NeverSink gives cheap bases a brown beam. Any base with a unique worth looking up gets a blue beam instead, from the app's own
 Uniques list, so a brown beam always means disenchant. Run this again after that list is refreshed.
 """
@@ -23,11 +24,9 @@ SELLS = Path(__file__).with_name('web') / 'sells.js'
 LEVELING = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Leveling - Salvagable')
 MAP_GEAR = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] High Unidentified Mod Tier')
 RARE_LIST = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Endgame - Rare - Jewellery')
-RARE_HIDER = re.compile(r'(?m)^#=+\n# \[\[\d+\]\] Hide Layer 2 - Rare Gear')
 CHEAP_UNIQUES = re.compile(r'(?m)^#-+\n#\s+\[\d+\] Low tier exceptions')
 
 SALVAGE = 5  # percent quality. NeverSink's own notes call 10% or more two orbs, and less one.
-TALL = 3  # squares. Rings, amulets, belts, helmets, gloves and boots are all 1 or 2 tall.
 SWORD_LEVEL = 45  # Cutlass. Lower bases do too little damage to craft on.
 WEAPONS = ['Bows', 'Crossbows', 'Daggers', 'One Hand Maces', 'Quarterstaves', 'Spears', 'Talismans', 'Traps',
            'Two Hand Maces', 'Two Hand Swords']
@@ -35,6 +34,8 @@ CASTER = ['Foci', 'Sceptres', 'Staves', 'Wands']
 SHIELDS = ['Bucklers', 'Crest Shields', 'Targes', 'Tower Shields']
 ARMOUR = ['Body Armours', 'Boots', 'Gloves', 'Helmets']
 JEWELLERY = ['Amulets', 'Belts', 'Rings']
+GEAR = WEAPONS + ['One Hand Swords', 'Quivers'] + CASTER + SHIELDS + ARMOUR + JEWELLERY
+MAPS = 'AreaLevel >= 65'
 
 
 def rule(why, classes, *conditions, area=('AreaLevel <= 64',)):
@@ -45,7 +46,7 @@ def rule(why, classes, *conditions, area=('AreaLevel <= 64',)):
 
 def rules():
     return '\n'.join([
-        '# Mithrilborne: RF buys gear, so white and blue gear only shows for swords. In maps, tall yellow gear is hidden.',
+        '# Mithrilborne: RF buys gear, so white and blue gear only shows for swords. In maps, only what is worth reading or salvaging.',
         # Quality gear stays: each 5% salvages into a whetstone, scrap or etcher, worth more than twenty Regal Shards.
         rule('white and blue weapons', WEAPONS, f'Quality < {SALVAGE}', 'Rarity Normal Magic'),
         rule('white and blue swords too weak to craft on', ['One Hand Swords'], f'DropLevel < {SWORD_LEVEL}', f'Quality < {SALVAGE}',
@@ -55,41 +56,33 @@ def rules():
     ])
 
 
-def salvage():
+def show(why, classes, *lines):
+    return '\n\t'.join([f'Show # Mithrilborne: {why}', 'Class == ' + ' '.join(f'"{c}"' for c in sorted(classes)), MAPS, *lines]) + '\n'
+
+
+def salvage(rarity, *conditions):
     # One look for everything to salvage unread. Valuable exceptional items are already shown by this point.
-    kinds = WEAPONS + CASTER + SHIELDS + ARMOUR + ['One Hand Swords', 'Life Flasks', 'Mana Flasks', 'Charms']
-    return '\n\t'.join(['Show # Mithrilborne: quality to salvage', f'Quality >= {SALVAGE}', 'Rarity Normal Magic',
-                        'Class == ' + ' '.join(f'"{c}"' for c in sorted(kinds)), 'AreaLevel >= 65', 'ItemLevel <= 81', 'SetFontSize 38',
-                        'SetBorderColor 255 200 60 255', 'SetBackgroundColor 70 45 0 255']) + '\n'
+    return show(f'{rarity.lower()} with quality to salvage', GEAR + ['Life Flasks', 'Mana Flasks', 'Charms'], f'Quality >= {SALVAGE}',
+                f'Rarity {rarity}', *conditions, 'SetFontSize 38', 'SetBorderColor 255 200 60 255', 'SetBackgroundColor 70 45 0 255')
 
 
 def map_rules():
-    # From item level 82 the bases are worth crafting on, so leave them to NeverSink.
-    maps = dict(area=('AreaLevel >= 65', 'ItemLevel <= 81'))
+    # From item level 82 white and blue bases are worth crafting on, so leave them to NeverSink.
+    teal = ['SetTextColor 0 240 190 255', 'PlayAlertSound 3 300']
     return '\n'.join([
-        '\n\t'.join(['Show # Mithrilborne: anything the game marks as always shown', 'AlwaysShow True', 'Rarity Normal Magic', 'SetFontSize 40',
-                     'SetTextColor 0 240 190 255', 'PlayAlertSound 3 300', 'PlayEffect Blue Temp']) + '\n',
-        salvage(),
-        rule('white and blue weapons in maps', WEAPONS, f'Quality < {SALVAGE}', 'Rarity Normal Magic', **maps),
-        rule('white and blue armour, jewellery and caster gear in maps', ARMOUR + JEWELLERY + CASTER + SHIELDS + ['Quivers'],
-             f'Quality < {SALVAGE}', 'Rarity Normal Magic', **maps),
+        show('anything the game marks as always shown', GEAR, 'AlwaysShow True', 'Rarity Normal Magic Rare', 'SetFontSize 40', *teal, 'PlayEffect Blue Temp'),
+        salvage('Normal Magic', 'ItemLevel <= 81'),
+        rule('white and blue gear in maps', GEAR, f'Quality < {SALVAGE}', 'Rarity Normal Magic', area=(MAPS, 'ItemLevel <= 81')),
+        show('yellow jewellery worth reading', JEWELLERY, 'UnidentifiedItemTier >= 3', 'Rarity Rare', 'SetFontSize 40', *teal, 'PlayEffect Blue',
+             'MinimapIcon 1 Blue Diamond'),
+        salvage('Rare', 'UnidentifiedItemTier <= 2'),
+        rule('plain yellow gear in maps', GEAR, f'Quality < {SALVAGE}', 'UnidentifiedItemTier <= 2', 'Rarity Rare', area=(MAPS,)),
     ])
 
 
-def tall():
-    names = ' '.join(f'"{c}"' for c in sorted(WEAPONS + CASTER + SHIELDS + ARMOUR + JEWELLERY + ['Quivers']))
-    return '\n\t'.join(['Hide # Mithrilborne: tall yellow gear, too big to carry for one Regal Shard', f'Height >= {TALL}', f'Quality < {SALVAGE}',
-                        'UnidentifiedItemTier <= 2', 'Rarity Rare', f'Class == {names}', 'AreaLevel >= 65', 'AreaLevel <= 74',
-                        'DisableDropSound True']) + '\n'
-
-
-def yellow():
-    small = WEAPONS + CASTER + SHIELDS + ARMOUR + JEWELLERY + ['Quivers']
-    show = lambda why, classes, *conditions: '\n\t'.join([
-        f'Show # Mithrilborne: {why}', *conditions, 'Rarity Rare', 'Class == ' + ' '.join(f'"{c}"' for c in sorted(classes)),
-        'AreaLevel >= 65', 'SetFontSize 35', 'SetBackgroundColor 20 20 0 255']) + '\n'
-    return show('small yellow gear, for RF to sell or disenchant', small, f'Height < {TALL}') + '\n' + show('yellow swords', ['One Hand Swords']) \
-        + '\n' + show('yellow gear to salvage', small, f'Quality >= {SALVAGE}')
+def leftover_yellows():
+    """After NeverSink's teal rules: what it didn't colour isn't worth reading."""
+    return salvage('Rare') + '\n' + rule('the other yellow gear in maps', GEAR, f'Quality < {SALVAGE}', 'Rarity Rare', area=(MAPS,))
 
 
 def lookup_bases(text):
@@ -120,8 +113,17 @@ def insert(text, mark, new):
     return text[:found[0]] + new + '\n' + text[found[0]:]
 
 
+def teal_only(text):
+    """NeverSink's modifier tier section also shows weaker yellows in plain text. Drop those rules, so teal is the only thing to read."""
+    start = MAP_GEAR.search(text).start()
+    end = re.compile(r'(?m)^#=+\n# \[\[').search(text, start + 200).start()
+    keep = lambda m: m[0] if 'Rarity Rare' not in m[0] or 'SetTextColor 0 240 190' in m[0] else ''
+    return text[:start] + re.sub(r'(?m)^Show\b.*\n(?:\t.*\n)*', keep, text[start:end]) + text[end:]
+
+
 def trim(text):
-    for mark, new in ((LEVELING, rules()), (MAP_GEAR, map_rules()), (RARE_LIST, tall()), (RARE_HIDER, yellow()), (CHEAP_UNIQUES, uniques(text))):
+    text = teal_only(text)
+    for mark, new in ((LEVELING, rules()), (MAP_GEAR, map_rules()), (RARE_LIST, leftover_yellows()), (CHEAP_UNIQUES, uniques(text))):
         text = insert(text, mark, new)
     return re.sub(r'(?m)^# TYPE:.*$', lambda m: m[0] + ' + Mithrilborne (loot_filter.py)', text, count=1)
 
