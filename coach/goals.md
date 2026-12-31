@@ -42,7 +42,7 @@ RF plays self-found now and is open to trading **if the coach does almost all th
 - **New gloves must not lose damage** (RF, 2026-12-29). Gloves are a good source of flat added damage, so any search or comparison keeps at least what the worn pair adds. Thresholds: `build.md`, Gear.
 - **Regeneration comes before life on gear** while Igniferis is worn (RF, 2026-12-23), because it counts double. It still needs some life beside it.
 - **Strength and Dexterity are one pool** (RF, 2026-12-23). RF swaps attribute passives between them easily, so only the total matters. **Intelligence is the one RF doesn't like spending passives on.** `trade.py` and `unlock.py` follow this: Dexterity or Intelligence on gear counts like Strength, because it frees a passive.
-- **The ring for Wrath Eye** (RF, 2026-12-31): added physical damage first, then regeneration and resistances. Life comes after those. Fire is the resistance to look for: without Wrath Eye it falls to 42%, with cold and lightning at 64%. Leech is only a bonus (`build.md`, Gear).
+- **What RF wants on a ring** (RF, 2026-12-31): added physical damage first, then regeneration and resistances. Life comes after those. Leech is only a bonus (`build.md`, Gear).
 - **Instant buyout only** (RF, 2026-12-21). Never suggest whispering a seller or trading in person. `trade.py` links already filter for it (`securable`); keep it in any link built by hand.
 - **The coach:** notices when a slot is holding the build back, decides exactly what to look for, sets a price ceiling, and hands over one ready search. Only bring it up when the gain is worth stopping for.
 - The tool for this is `trade.py`; see `tools.md`.
