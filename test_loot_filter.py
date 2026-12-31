@@ -129,7 +129,9 @@ class LootFilter(unittest.TestCase):
             self.assertTrue(shown(self.new, item(c, 'Unique', **at)), c)
             self.assertTrue(shown(self.new, item(c, 'Magic', AlwaysShow=1, **at)), c)
         self.assertTrue(shown(self.new, item('Belts', 'Normal', BaseType='Heavy Belt', AreaLevel=68, ItemLevel=68)))
-        self.assertTrue(shown(self.new, item('Bows', 'Magic', AreaLevel=68, ItemLevel=68, Quality=12)))
+        for c in ('Bows', 'Boots', 'Body Armours', 'Helmets', 'Wands', 'Tower Shields'):  # salvage
+            for r in ('Normal', 'Magic', 'Rare'):
+                self.assertTrue(shown(self.new, item(c, r, AreaLevel=68, ItemLevel=68, Height=3, Quality=12)), (c, r))
         self.assertTrue(shown(self.new, item('Boots', 'Normal', AreaLevel=68, ItemLevel=68, Sockets=2)))
         for r in ('Normal', 'Magic'):
             self.assertTrue(shown(self.new, item('One Hand Swords', r, BaseType='Dark Blade', AreaLevel=68, ItemLevel=68)))

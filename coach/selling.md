@@ -27,6 +27,16 @@ There is no single price for a whole Merchant's Tab, so each item gets its own *
 | Unique | 1 Chance Shard, 10 make an Orb of Chance (14.9 exalted) | about 1.5 exalted |
 | Yellow | 1 Regal Shard, or 2 with six modifiers; 10 make a Regal (0.91 exalted) | about 0.1 exalted |
 
+**Salvage anything with quality instead** (2026-12-30), at the Salvage Bench. Two guides say it pays 1 orb for each 5% of quality, with a chance of one more for the remainder; a third disagrees, and RF hasn't checked. Whetstones (weapons), Armourer's Scraps (armour, shields) and Arcanist's Etchers (wands, staves, sceptres) were 1.6 to 1.9 exalted each (`web/sells.js`), so a 10% white is worth about 3 to 4 exalted, some 30 times a yellow's shard. Colour doesn't matter, and it needn't be identified. A socket gives 1 Artificer's Shard, about 0.1 exalted.
+
+| White or blue gear RF still sees | Do |
+|---|---|
+| 5% quality or more | Salvage |
+| Extra sockets, or 21% quality or more | Price-check it first. Salvage if it's cheap |
+| White Heavy or Utility Belt | List it, or use a spare Orb of Chance on it |
+| A blue with nothing special | Disenchant: 1 Transmutation Shard, about 0.03 exalted. Not worth picking up |
+| A plain white | Can't be disenchanted. Leave it |
+
 **Before disenchanting a low-level unique weapon or armour, check its upgraded version.** Uniques that normally drop below level 55 can have their base upgraded to Runeforged or Runemastered at the Verisium Anvil (unlocked in Act 3) **[C]**, by search summary. The upgraded one can be worth far more: on poe.ninja, 2026-12-29, Double Vision asked about 0.2 exalted plain (10,000 listed), 48 Runeforged (40 listed) and 96 Runemastered (70 listed). The upgrade's cost isn't known yet, so compare it with the price first; few listings also means a slow or uncertain sale. The same day an Orb of Chance was about 12 exalted, so a disenchanted unique was about 1.2.
 
 **Enfolding Dawn is one to check at the anvil** (poe.ninja asking prices, 2026-12-30): about 1 exalted plain (8,000 listed), about 4.2 Chaos or roughly 100 exalted Runemastered (200 listed, up 22% in a week). Its own cost isn't known. Two other uniques at a similar tier needed 520 to 590 Verisium and one Crest, from guides. Read the anvil's cost before paying, and don't take the cheap Runeforged step first: one guide says an item can't be upgraded twice.

@@ -105,13 +105,13 @@ The game reads `Documents\My Games\Path of Exile 2\BuildPlanner\Mithrilborne - E
 ## The loot filter
 RF's filter is `Mithrilborne - Strict trimmed`, made by `python loot_filter.py` from NeverSink's `3-STRICT` (1.0.1a, updated 2026-12-21). Both are local files in `Documents\My Games\Path of Exile 2`. The old files are in `.advisor/backup/`. The game has it loaded (its settings file, 2026-12-23).
 - **RF's rule** (2026-12-23): RF buys gear, so white and blue gear only shows if it could beat buying. Up to area level 64:
-  - White and blue: only one-hand swords from Cutlass (level 45) up, plus weapons with 10% quality or more, which salvage into Blacksmith's Whetstones.
+  - White and blue: only one-hand swords from Cutlass (level 45) up, plus anything with 10% quality or more, for salvage (`selling.md`).
   - Yellow: all of it. RF disenchants the ones they don't wear for materials (RF, 2026-12-23).
   - Always shown: uniques, currency, gems, flasks, charms, jewels, bases with extra sockets or quality and special jewellery bases.
   - **White Heavy Belts and Utility Belts show too,** with a sound and a red beam (NeverSink's rule; RF met one on 2026-12-23). They aren't for wearing: an Orb of Chance turns a white item into a unique of its type or destroys it, and these can become Headhunter and Mageblood. The odds are tiny: one guide says 0.05 to 0.1% for Headhunter. Advice to RF: use a spare Orb of Chance or sell the belt, never buy orbs for it, and put no other currency on it.
   - What it costs: fewer white and blue items to sell or salvage, so less gold and fewer Artificer's shards.
 - **White and blue gear in maps** (area level 65 and up; RF, 2026-12-30: too many blues). NeverSink's Strict shows it on every good base and nearly all jewellery, for crafting, which RF doesn't do. So it's hidden, except:
-  - one-hand swords on good bases, weapons with 10% quality or more, extra sockets or very high quality, and white Heavy and Utility Belts;
+  - one-hand swords on good bases, anything with 10% quality or more (salvage), extra sockets, and white Heavy and Utility Belts;
   - blue gear with modifier tier 5, and anything of item level 82 and up, which NeverSink sorts.
   - Blue jewels, charms and flasks are untouched. Charms are the next to hide if RF still sees too many.
 - **Yellows in maps** (RF, 2026-12-30: too many, but don't cut them all; RF suggested hiding the large ones). Every ordinary yellow pays the same one Regal Shard, whatever its size.

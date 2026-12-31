@@ -41,12 +41,12 @@ def rule(why, classes, *conditions, area=('AreaLevel <= 64',)):
 def rules():
     return '\n'.join([
         '# Mithrilborne: RF buys gear, so white and blue gear only shows for swords. In maps, tall yellow gear is hidden.',
-        # Weapons with 10% quality or more stay: they salvage into Blacksmith's Whetstones for RF's swords.
+        # Anything with 10% quality or more stays: it salvages into about 2 whetstones, scraps or etchers, each worth more than a Regal.
         rule('white and blue weapons', WEAPONS, 'Quality < 10', 'Rarity Normal Magic'),
         rule('white and blue swords too weak to craft on', ['One Hand Swords'], f'DropLevel < {SWORD_LEVEL}', 'Quality < 10',
              'Rarity Normal Magic'),
         rule('white and blue armour, jewellery and caster gear',
-             ARMOUR + JEWELLERY + CASTER + SHIELDS + ['Quivers'], 'Rarity Normal Magic'),
+             ARMOUR + JEWELLERY + CASTER + SHIELDS + ['Quivers'], 'Quality < 10', 'Rarity Normal Magic'),
     ])
 
 
@@ -58,7 +58,7 @@ def map_rules():
                      'SetTextColor 0 240 190 255', 'PlayAlertSound 3 300', 'PlayEffect Blue Temp']) + '\n',
         rule('white and blue weapons in maps', WEAPONS, 'Quality < 10', 'Rarity Normal Magic', **maps),
         rule('white and blue armour, jewellery and caster gear in maps', ARMOUR + JEWELLERY + CASTER + SHIELDS + ['Quivers'],
-             'Rarity Normal Magic', **maps),
+             'Quality < 10', 'Rarity Normal Magic', **maps),
     ])
 
 
