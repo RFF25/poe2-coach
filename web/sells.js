@@ -1,5 +1,5 @@
 'use strict';
-// Which spare yellows are worth listing, and what runes, alloys, essences, uncut gems, orbs, white tablets and low Waystones sell for. The yellow numbers live only here; coach/selling.md has the routine around them.
+// Which spare yellows are worth listing, which uniques sell as they are, and what runes, alloys, essences, uncut gems, orbs, white tablets and low Waystones sell for. The yellow numbers live only here; coach/selling.md has the routine around them.
 // They are strong rolls for drops from item level 65 to 75, read from PoB 0.26.0's ModItem.lua.
 // What buyers want is the coach's judgement, so change a line when RF learns what sells.
 const Sells=(()=>{
@@ -142,6 +142,55 @@ const Sells=(()=>{
     ]
   }};
   priced.list=Object.entries(priced.groups).flatMap(([kind,rows])=>rows.map(([name,each,thin])=>({kind,name,each,thin:!!thin})));
+  // Uniques that sell as they are: poe.ninja asking price of 5 exalted or more, upgraded (Runeforged, Runemastered) versions left out.
+  // Name, base, exalted. Replace the whole list and the date together.
+  const uniques={date:'2026-12-30',least:5,divine:350,list:[
+      ['Temporalis','Silk Robe',2389629], ['The Last Flame','Incense Relic',1398400], ['Voices','Sapphire',257655], ['Mageblood','Utility Belt',208560],
+      ['Runeseeker\'s Call','Runic Fork',124855], ['Headhunter','Heavy Belt',103585], ['Rite of Passage','Golden Charm',69065], ['The Gnashing Sash','Wide Belt',61803],
+      ['Kalandra\'s Touch','Ring',23407], ['The Master\'s Reach','Tethering Bands',14824], ['Grand Spectrum','Ruby',14648], ['Pale Sovereign\'s Demand','Diamond',13634],
+      ['The Fallen Formation','Lamellar Mail',12319], ['Grand Spectrum','Sapphire',8740], ['Safrin\'s Resolve','Ring',6952], ['Bursting Decay','Unset Ring',3128],
+      ['The Grand Project','Irradiated Tablet',2535], ['The Vertex','Tribal Mask',2531], ['Grand Spectrum','Emerald',2440], ['The Wanderer','Leather Vest',2194],
+      ['Twisted Empyrean','Aberrant Sledge',2171], ['Heroic Tragedy','Timeless Jewel',2098], ['Morior Invictus','Grand Regalia',1853], ['Makoto','Cursed Blade',1810],
+      ['Sandstorm Visage','Chain Tiara',1482], ['Anoint in Blood','Irradiated Tablet',1398], ['Against the Darkness','Time-Lost Diamond',1391], ['Hateforge','Moulded Mitts',1112],
+      ['The Desperate Alliance','Vase Relic',1049], ['Visions of Paradise','Irradiated Tablet',1000], ['Agnar','Vampiric Longsword',966], ['The Taming','Prismatic Ring',911],
+      ['Svalinn','Crucible Tower Shield',815], ['Death Articulated','Ornate Gauntlets',741], ['Belmund\'s Bane','Winged Dagger',724], ['Undying Hate','Timeless Jewel',699],
+      ['Benevolence','Commander Sword',590], ['The Hallowed Monarch','Lavish Crown',563], ['Unforeseen Consequences','Abyss Tablet',538], ['Cradle of Blood','Anemic Flask',515],
+      ['Lavianga\'s Spirits','Gargantuan Mana Flask',463], ['Astramentis','Stellar Amulet',417], ['Pragmatism','Maji Platemail',385], ['Rathpith Globe','Sacred Focus',362],
+      ['Controlled Metamorphosis','Diamond',350], ['The Adorned','Diamond',350], ['Eshtera\'s Path','Ring',348], ['For Utopia','Stone Charm',346],
+      ['The Fall of the Axe','Silver Charm',346], ['Sine Aequo','Grand Manchettes',339], ['Seven-League Step','Featherweight Boots',337], ['Kaom\'s Heart','Conqueror Plate',292],
+      ['Original Sin','Amethyst Ring',260], ['Zaida\'s Longevity','Ring',260], ['Megalomaniac','Diamond',244], ['Guiding Palm of the Eye','Shrine Sceptre',241],
+      ['Guiding Palm of the Heart','Shrine Sceptre',241], ['Guiding Palm of the Mind','Shrine Sceptre',215], ['Sacred Flame','Shrine Sceptre',188], ['Uhtred\'s Chalice','Transcendent Mana Flask',180],
+      ['Loreweave','Ornate Ringmail',179], ['Brutus\' Lead Sprinkler','Morning Star',161], ['The Hammer of Faith','Giant Maul',161], ['Tabula Rasa','Garment',136],
+      ['Sable Edge','Covetous Blade',134], ['Berek\'s Grip','Two-Stone Ring',130], ['Irongrasp','Knight Armour',130], ['Flesh Crucible','Diamond',122],
+      ['Alpha\'s Howl','Plumed Cap',113], ['Cadiro\'s Gambit','Primed Quiver',113], ['Greymake','Brimmed Helm',113], ['Prism Guardian','Intricate Crest Shield',113],
+      ['The Bringer of Rain','Decorated Helm',113], ['Crown of Eyes','Vermeil Circlet',107], ['Defiance of Destiny','Jade Amulet',104], ['Dream Fragments','Sapphire Ring',104],
+      ['Sunsplinter','Array Buckler',91], ['Constricting Command','Viper Cap',80], ['Doomfletch','Composite Bow',80], ['Blackflame','Amethyst Ring',78],
+      ['Freedom of Faith','Ritual Tablet',73], ['Heart of the Well','Diamond',73], ['Andvarius','Gold Ring',67], ['Fireflower','Solar Amulet',60],
+      ['Greentusk','Sanctuary Sword',54], ['Marohi Erqi','Totemic Greatclub',54], ['Periphery','Heartwood Shortbow',54], ['The Flame of Hope','Tribal Bow',54],
+      ['Byrnabas','Wide Belt',52], ['Coward\'s Legacy','Mail Belt',52], ['Hinekora\'s Will','Stellar Amulet',52], ['Xoph\'s Blood','Amber Amulet',52],
+      ['Yoke of Suffering','Bloodstone Amulet',52], ['Melting Maelstrom','Ultimate Mana Flask',51], ['Nascent Hope','Thawing Charm',51], ['Leopold\'s Applause','Embroidered Gloves',50],
+      ['Chernobog\'s Pillar','Blacksteel Tower Shield',45], ['Hand of Wisdom and Action','Spiral Wraps',45], ['Horror\'s Flight','Engraved Bracers',45], ['Maligaro\'s Virtuosity','Fine Bracers',45],
+      ['Skin of the Loyal','Garment',45], ['Thrillsteel','Spired Greathelm',45], ['Treefingers','Riveted Mitts',45], ['Cloak of Flame','Silk Robe',43],
+      ['Trampletoe','Trimmed Greaves',36], ['Berek\'s Pass','Two-Stone Ring',35], ['Fury of the King','Ashbark Talisman',35], ['Mjölner','Torment Club',35],
+      ['Ryslatha\'s Coil','Ornate Belt',30], ['Winter\'s Bite','Glass Shank',29], ['Saitha\'s Spear','Barbed Spear',27], ['Sylvan\'s Effigy','Stoic Sceptre',27],
+      ['The Searing Touch','Pyrophyte Staff',27], ['Berek\'s Respite','Two-Stone Ring',26], ['Olroth\'s Resolve','Ultimate Life Flask',26], ['Solerai\'s Radiance','Plate Belt',26],
+      ['Strugglescream','Stellar Amulet',26], ['Snakepit','Pearl Ring',25], ['Collapsing Horizon','Aeonic Quarterstaff',24], ['Abyssus','Goliath Greathelm',23],
+      ['Aegis Aurora','Deified Crest Shield',23], ['Bones of Ullr','Lattice Sandals',23], ['Cornathaum','Heavy Crown',23], ['Goldrim','Felt Cap',23],
+      ['Hyrri\'s Ire','Adorned Coat',23], ['Mind of the Council','Death Mask',23], ['Nightfall','Glacial Fortress',23], ['Plaguefinger','Gauze Wraps',23],
+      ['Pledge of Absolution','Burnished Gauntlets',23], ['Saffell\'s Frame','Emblem Crest Shield',23], ['Oro\'s Sacrifice','Twilight Longsword',20], ['Redemption','Trarthan Cannon',20],
+      ['Season of the Hunt','Overseer Tablet',20], ['Splinter of Lorrata','Hardwood Spear',20], ['The Ordained','Grand Spear',20], ['The Raven\'s Flock','Perching Staff',20],
+      ['Zerphi\'s Serape','Reckoner Jacket',20], ['Surefooted Sigil','Jade Amulet',19], ['From Nothing','Diamond',18], ['Zalatl\'s Ire','Condemned Talisman',18],
+      ['Windripper','Greatbow',16], ['Duality','Warding Quarterstaff',15], ['Immaculate Adherence','Solar Amulet',15], ['Opportunity','Ultimate Life Flask',15],
+      ['Atziri\'s Contempt','Pronged Spear',14], ['The Whispering Ice','Permafrost Staff',14], ['Atziri\'s Acuity','Moulded Mitts',13], ['Blood Price','Fierce Greathelm',12],
+      ['Liminal Coil','Twisted Wand',12], ['Forsaken Bangle','Amethyst Charm',11], ['Adonia\'s Ego','Siphoning Wand',10], ['Ashcaller','Searing Wand',10],
+      ['Asphyxia\'s Wrath','Broadhead Quiver',10], ['Crown of the Victor','Iron Crown',10], ['Decree of Acuity','Ancient Visor',10], ['Facebreaker','Stocky Mitts',10],
+      ['Myris Uxor','Covert Hood',10], ['Penance','Conscripted Instrument',10], ['Perfidy','Knight Armour',10], ['Candlemaker','Sombre Gloves',9],
+      ['Essentia Sanguis','Furtive Wraps',9], ['The Sands of Time','Chronal Sceptre',9], ['Ab Aeterno','Grand Cuisses',8], ['Blackbraid','Fur Plate',8],
+      ['The Black Cat','Grounding Charm',7], ['Redblade Banner','Heraldric Tower Shield',6], ['The Pandemonius','Lapis Amulet',6], ['Trenchtimbre','Spiked Club',6],
+      ['Elevore','Hunter Hood',5], ['Ironbound','Warden Bow',5], ['Reverie','Shaman Mantle',5], ['Sands of Silk','Shrouded Vest',5],
+      ['Shattered Moon','Frigid Wand',5], ['Snakebite','Spined Bracers',5], ['The Last Lament','Desolate Crossbow',5], ['The Lethal Draw','Sacral Quiver',5],
+      ['The Watcher in the Dark','Rotwood Oar',5], ['Voltaxic Rift','Fanatic Bow',5], ['Windscream','Feathered Sandals',5]
+    ].map(([name,base,each])=>({name,base,each}))};
   const list=(title,lines)=>lines.length?'<h3>'+title+'</h3><ul>'+lines.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul>':'';
   const card=i=>'<section class="card sellItem"><h2>'+safe(i.name)+'</h2><small>For '+safe(i.who)+'</small>'+(i.need?'<p class="need">'+safe(i.need)+'</p>':'')+
     list('List it with any one of these',i.alone)+list(i.alone.length?'Or with two of these':'List it with two of these',i.two)+'</section>';
@@ -164,6 +213,25 @@ const Sells=(()=>{
       return part.length?'<section class="card runeBand"><h2>'+title+'</h2><ul>'+part.map(r=>'<li><span>'+safe(r.name)+(r.thin?' <small>hardly trades</small>':'')+'</span><b>'+num(r.value)+'</b><small>'+also(r.value)+'</small></li>').join('')+'</ul></section>':'';
     }).join('');
   }
+  function uniqueList(query){
+    const words=String(query||'').replaceAll('’',"'").toLowerCase().split(/\s+/).filter(Boolean);
+    const found=uniques.list.filter(u=>words.every(w=>(u.name+' '+u.base).toLowerCase().includes(w)));
+    if(!found.length)return '<p class="need">Not on the list, so don’t sell it as it is: disenchant it, or keep it for the anvil.</p>';
+    return bands.slice(0,3).map(([title,min],i)=>{
+      const part=found.filter(u=>u.each>=min&&(!i||u.each<bands[i-1][1]));
+      const also=u=>u.each>=uniques.divine?num(u.each/uniques.divine)+' Divine':'';
+      return part.length?'<section class="card runeBand"><h2>'+title+'</h2><ul>'+part.map(u=>'<li><span>'+safe(u.name)+' <small>'+safe(u.base)+'</small></span><b>'+num(u.each)+'</b><small>'+also(u)+'</small></li>').join('')+'</ul></section>':'';
+    }).join('');
+  }
+  function uniquePart(now=Date.now()){
+    const days=Math.floor((now-Date.parse(uniques.date))/864e5);
+    return '<section class="card sellRule"><ol><li><b>On the list:</b> Shift+Alt+click it in town and price it against what similar rolls ask.</li>'+
+      '<li><b>Not on the list:</b> disenchant it, or keep it for the anvil.</li></ol>'+
+      '<label for="uniqueFind">Find a unique by name or base.</label><input id="uniqueFind" type="search" autocomplete="off" placeholder="Name or base"></section>'+
+      (days>7?'<p class="need">These prices are '+days+' days old. Ask the coach to refresh them.</p>':'')+
+      '<div id="uniqueList">'+uniqueList('')+'</div>'+
+      '<p class="limits">Exalted Orbs, from poe.ninja’s asking prices on '+uniques.date+', when 1 Divine was about '+uniques.divine+'. Only uniques asking '+uniques.least+' or more as they drop. One price covers every roll, so a poor roll sells for less and a top roll for more. Anything worth a Divine or more: ask the coach before listing.</p>';
+  }
   function runes(now=Date.now()){
     const days=Math.floor((now-Date.parse(priced.date))/864e5);
     return '<section class="card sellRule"><ol><li><b>Choosing a Runeshape reward?</b> Take the highest number.</li>'+
@@ -174,21 +242,24 @@ const Sells=(()=>{
       '<div id="runeList">'+runeList('')+'</div>'+
       '<p class="limits">Exalted Orbs each: poe.ninja’s daily averages from '+priced.date+', when 1 Chaos was about '+priced.chaos+' and 1 Divine about '+priced.divine+'. “Hardly trades” means the price is a guess and it may not sell. Tablets and Waystones are asking prices, so expect a little less.</p>';
   }
-  const html=()=>'<div class="labTitle"><h2>What sells</h2><div class="sellPick"><button id="sellYellows" aria-pressed="true">Yellow items</button><button id="sellRunes" aria-pressed="false">Runes, gems and more</button></div></div>'+
-    '<div id="yellowPart">'+yellows()+'</div><div id="runePart" hidden>'+runes()+'</div>';
+  const html=()=>'<div class="labTitle"><h2>What sells</h2><div class="sellPick"><button id="sellYellows" aria-pressed="true">Yellow items</button><button id="sellRunes" aria-pressed="false">Runes, gems and more</button><button id="sellUniques" aria-pressed="false">Uniques</button></div></div>'+
+    '<div id="yellowPart">'+yellows()+'</div><div id="runePart" hidden>'+runes()+'</div><div id="uniquePart" hidden>'+uniquePart()+'</div>';
   const yellows=()=>
     '<section class="card sellRule"><ol><li><b>Find the item type below.</b> Ignore every stat that isn’t on its card.</li>'+
     '<li><b>It matches:</b> list it at Ange for 1 exalted. If it beats the card easily, ask 3, then 1 next session.</li>'+
     '<li><b>It doesn’t match:</b> sell it to a vendor if you need gold. Otherwise disenchant it.</li></ol>'+
-    '<p>Looks like a Divine or more? Ask the coach first. Uniques and jewels aren’t covered here.</p></section>'+
+    '<p>Looks like a Divine or more? Ask the coach first. Uniques have their own list; rare jewels aren’t covered.</p></section>'+
     '<div class="sellGrid">'+items.map(card).join('')+'</div>'+
     '<p class="limits">The numbers are strong rolls for drops from item level 65 to 75, from Path of Building 0.26.0’s game data. Which stats buyers pay for is the coach’s judgement, not sales data. Tell the coach what sells and what sits.</p>';
   function show(){const box=document.getElementById('sells');if(!box.children.length){box.innerHTML=html();wire()}}
   function wire(){
     const $=id=>document.getElementById(id);
-    const pick=on=>{$('runePart').hidden=!on;$('yellowPart').hidden=on;$('sellRunes').setAttribute('aria-pressed',String(on));$('sellYellows').setAttribute('aria-pressed',String(!on))};
-    $('sellRunes').onclick=()=>pick(true);
-    $('sellYellows').onclick=()=>pick(false);
+    const pick=chosen=>{for(const part of ['yellow','rune','unique']){
+      $(part+'Part').hidden=part!==chosen;
+      $('sell'+part[0].toUpperCase()+part.slice(1)+'s').setAttribute('aria-pressed',String(part===chosen));
+    }};
+    for(const part of ['yellow','rune','unique'])$('sell'+part[0].toUpperCase()+part.slice(1)+'s').onclick=()=>pick(part);
+    $('uniqueFind').oninput=()=>{$('uniqueList').innerHTML=uniqueList($('uniqueFind').value)};
     let kind='';
     const draw=()=>{$('runeList').innerHTML=runeList($('runeFind').value,kind)};
     $('runeFind').oninput=draw;
@@ -200,6 +271,6 @@ const Sells=(()=>{
       draw();
     };
   }
-  return {items,priced,rows,runeList,runes,html,show};
+  return {items,priced,rows,runeList,runes,uniques,uniqueList,uniquePart,html,show};
 })();
 if(typeof module!=='undefined')module.exports=Sells;

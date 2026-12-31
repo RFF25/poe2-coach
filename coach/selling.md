@@ -5,7 +5,7 @@ RF wants some return for spare items with almost no effort, not the best price (
 **[C]** = a current source says so. **[G]** = the coach's guess, not tested.
 
 ## The routine
-1. **Spare unique:** in town or hideout, hold Shift+Alt and click it. The game's own market opens on that item. Read the first five instant buyout prices.
+1. **Spare unique:** look it up in the **What sells** tab, Uniques. Not there: disenchant it, or keep it for the anvil (RF, 2026-12-30). There: in town or hideout, hold Shift+Alt and click it. The game's own market opens on that item. Read the first five instant buyout prices.
 2. **Spare yellow:** keep it only if it matches the **What sells** tab. Sell the rest to a vendor when gold is short, otherwise disenchant it.
 3. **Hideout, Ange, Manage Shop:** put the keepers in the Merchant's Tab at the prices below. The price box remembers the last price typed, so list all the 1 exalted items together.
 4. **Next session:** take the money from Ange's Earnings tab. Drop anything above 1 exalted that hasn't sold.
@@ -39,6 +39,8 @@ There is no single price for a whole Merchant's Tab, so each item gets its own *
 
 **Before disenchanting a low-level unique weapon or armour, check its upgraded version.** Uniques that normally drop below level 55 can have their base upgraded to Runeforged or Runemastered at the Verisium Anvil (unlocked in Act 3) **[C]**, by search summary. The upgraded one can be worth far more: on poe.ninja, 2026-12-29, Double Vision asked about 0.2 exalted plain (10,000 listed), 48 Runeforged (40 listed) and 96 Runemastered (70 listed). The upgrade's cost isn't known yet, so compare it with the price first; few listings also means a slow or uncertain sale. The same day an Orb of Chance was about 12 exalted, so a disenchanted unique was about 1.2.
 
+**Worth keeping for the anvil** (poe.ninja asking prices, 2026-12-29, upgraded version): Widowhail about 105 exalted, Double Vision 48 to 96, Jarngreipr 50, Doedre's Tenure 50. If the upgrade can't be done yet, stash these rather than disenchant them; check prices again before upgrading, because most were falling. Necromantle (about 7) isn't worth keeping. Thunderstep asked about 220 exalted upgraded on 2026-12-30 (about 2.6 plain), the best found so far. Daresso's Defiance asked about 65 upgraded that day, but had fallen 69% in a week.
+
 **Enfolding Dawn is one to check at the anvil** (poe.ninja asking prices, 2026-12-30): about 1 exalted plain (8,000 listed), about 4.2 Chaos or roughly 100 exalted Runemastered (200 listed, up 22% in a week). Its own cost isn't known. Two other uniques at a similar tier needed 520 to 590 Verisium and one Crest, from guides. Read the anvil's cost before paying, and don't take the cheap Runeforged step first: one guide says an item can't be upgraded twice.
 
 Sell the finished orbs on Ange's Currency Exchange. It needs no paid tab. These are today's numbers, and exalts lose value. Keep a unique's bottom price above a tenth of an Orb of Chance.
@@ -49,6 +51,8 @@ From RF's loaded filter (NeverSink 1.0.1a). It goes by base type, so it is a hin
 - **Blue or purple beam:** the base has both cheap and expensive uniques, or this one has something extra. Always check.
 - **Brown beam:** usually cheap. Check if there's time, or disenchant.
 - Beam forgotten: RF can say the item's name and base, and the coach looks it up in the filter file.
+
+**The Uniques list in the app** (`web/sells.js`, RF, 2026-12-30) holds every plain unique asking 5 exalted or more, upgraded versions left out. To refresh it, read `https://poe.ninja/poe2/api/economy/stash/current/item/overview?league=Conquerors%20of%20Wraeclast&type=UniqueWeapons` and the same for Armours, Accessories, Flasks, Charms, Jewels, SanctumRelics and Tablets; `primaryValue` times `core.rates.exalted` is the price.
 
 ## Yellows: what to look for
 **The list is the app's What sells tab**, and its numbers live in `web/sells.js`. It covers drops from item level 65 to 75. The values are strong rolls from PoB's mod data. What buyers want is the coach's judgement **[G]**: two guides read on 2026-12-29 gave no numbers by item type. Fix the list as RF learns what sells, and raise it when the maps drop item level 75 and up.
