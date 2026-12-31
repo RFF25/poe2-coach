@@ -32,7 +32,7 @@ const NextUnlock=(()=>{
   }
   // Picked by hand, because the engine can't score mana or a buff that comes and goes.
   function hand([top,...rest]){
-    const about=h=>'Level '+h.tier+' uncut support · replaces '+h.out;
+    const about=h=>'Level '+h.tier+' uncut support · '+(h.out?'replaces '+h.out:'goes in the open socket');
     return '<span class="eyebrow">Do this first · picked by hand</span><h2>'+safe(top.name)+' on '+safe(top.skill)+'</h2><p class="nextGain">'+safe(top.gain)+'</p><p>'+safe(top.why)+'</p><p class="nextNotes">'+safe(about(top))+'</p>'+
       (rest.length?'<h3>Then</h3><ol class="picks" start="2">'+rest.map(h=>'<li><span><b>'+safe(h.name)+'</b> on '+safe(h.skill)+'<small>'+safe(about(h))+'</small><small>'+safe(h.gain+'. '+h.why)+'</small></span></li>').join('')+'</ol>':'');
   }

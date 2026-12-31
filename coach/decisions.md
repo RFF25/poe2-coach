@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2026-12-31
+- **Open sockets on the utility skills: Shattering Parry, Bounty, Glorious Carnage, Reprieve** (coach's advice, after RF asked for more than a damage ranking). Shattering Parry reopens the old "armour break isn't worth it" call: that counted only the armour removed (+1% boss), not the 25% more physical damage that comes with it (+18%). `build.md`, Open sockets on the utility skills.
 - **Plain yellows, and white and blue swords, are hidden in maps** (RF). Teal text means read it, a gold border means salvage it, and nothing else shows. This replaces the 2026-12-30 rule that kept small yellows for their shards. `tools.md`.
 - **The filter was too strict on quality: the line is now 5%, not 10%.** It hid gear that salvages for 1.6 to 2 exalted while showing yellows worth 0.07. `tools.md`.
 - **RF turned down Echoing Strikes for the open skill slot:** it competes directly with Charged Slash. RF wants a buff, a big hit on a long cooldown, a conditional replacement for a core skill, or a long boss debuff. RF also said no to Skewer, and is open to Sandblast without a rework into sand. Sandblast is the new advice, Shock and Awe second (`build.md`, The open skill slot).
@@ -176,7 +177,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 | Banner and warcry set in set 3 | War Banner builds no Glory there, and Grandstanding alone is about break-even | A bigger warcry turns up |
 | Splitting set 1 into bleed, parry or other parts | Any skill moved out loses set 1's boss passives, and every loop needs swaps | Set 1 runs out of good nodes, around level 70 |
 | Crossbow primer (Galvanic Rounds, Voltaic Grenade) | Bosses resist Electrocute too well, and Blade Conduit already Shocks | |
-| Armour break, exposure or curses on bosses | Little boss armour at these levels; bosses halve exposure and curses | Boss armour gets large in endgame |
+| Exposure or curses on bosses | Bosses halve them, and most boss damage is physical | |
 | Other totems (ballistas, Ancestral Warrior Totem) | Need passives the build doesn't have | |
 | Spear sets | RF finds spears too slow | |
 | Conduit of the Stormy Seas (Lessons in War) | It throws one of your swords until you recall it, which breaks dual wield mid-fight | A respec is wanted for more lightning |

@@ -156,12 +156,12 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Rage III, Open Wound | +69% with Chaos Attunement in Rage II's place |
 | Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
 | Blade Conduit | Unbound | Elemental Penetration, Elemental Armament II, Lightning Attunement, Innervate, Deliberation | see below |
-| Parry | Set 1 | Steadfast I, Brutality I (unchanged, not simmed) | |
-| Intimidate | Set 1 | Raging Cry, Tireless (unchanged) | |
+| Parry | Set 1 | Steadfast II, Shattering Parry, Prolonged Duration II, Retaliate II | about +18% boss while armour is broken (`build.md`, Open sockets) |
+| Intimidate | Set 1 | Raging Cry, Tireless, Cooldown Recovery II, Reprieve | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I, Heavy Swing, Momentum | see `build.md`, Rending Dash |
-| War Banner | All sets | Magnified Area I, Prolonged Duration I (unchanged) | |
+| War Banner | All sets | Magnified Area II, Prolonged Duration II, Glorious Carnage | |
 | Berserk (replaced Herald of Thunder, 2026-12-29) | All sets | Vitality II: 2% of life a second, doubled by Igniferis | about +11% on every attack at full Rage, +13% at gem level 20 (`build.md`, Spirit) |
-| Herald of Blood | All sets | Magnified Area II, Lightning Attunement | |
+| Herald of Blood | All sets | Magnified Area II, Lightning Attunement, Bounty | |
 
 - **Sword Slash:**
   - **Retaliate II is in the plan** (RF, 2026-12-23). The fourth socket opens by itself at level 64 (RF). Then: Brutality II, Heavy Swing, Heft, Retaliate II. Heft takes Close Combat I's socket. Against today's three that's +26 to 29% boss, counting only the one or two Sword Slashes that land before a parry's stun buildup drains; +10% if none do. Close Combat II goes in the fifth. Until 64 Bloodied Blade's open socket holds Efficiency II for mana (`build.md`, Mana).

@@ -18,6 +18,8 @@ assert.match(N.notes({...v,mana:30,manaWas:57}),/mana cost 57 to 30/);
 const byHand=N.html({...a,hand:[{skill:'Blade',name:'Efficiency II',tier:4,out:'Retaliate II',gain:'40% less mana',why:'You run <dry>.'}]});
 assert.match(byHand,/picked by hand<\/span><h2>Efficiency II on Blade<\/h2>/);
 assert.match(byHand,/You run &lt;dry&gt;/);
+assert.match(byHand,/replaces Retaliate II/);
+assert.match(N.html({...a,hand:[{skill:'Parry',name:'Bounty',tier:2,out:null,gain:'x',why:'y'}]}),/goes in the open socket/);
 assert.match(byHand,/<h3>Next third slot<\/h3>/);
 assert.match(N.card({player:'Someone'}),/Ranking your next supports/);
 console.log('Next unlock card passed.');

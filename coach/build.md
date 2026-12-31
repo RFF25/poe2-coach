@@ -212,7 +212,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
    - Both stay for good. The full five are in `endgame-plan.md`, Gems.
    - RF hasn't said yes or no yet.
 3. **More bounces for Charged Slash:** see "More bounces" below. Chain I is one more bounce for 30% less damage after the first hit.
-4. Third sockets are worth little damage, because the four main attacks already have three. **Herald of Blood can stay at two supports:** nothing adds more than about 1% (level 58). The older list (level 49, `unlock.py`):
+4. Third sockets are worth little damage, because the four main attacks already have three. The older list (level 49, `unlock.py`):
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
    - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
    - Fourth sockets are worth more. In order (level 55 save, sim; the blue Kopis doesn't change it):
@@ -224,7 +224,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - **Only one more blue support fits at 28 Intelligence**, and that is Elemental Focus. A second needs about 30.
 5. **Open Wound** (tier 1, red) on Bloodied Blade in place of Brutality II: **+12% boss**, +1% clear, same mana (level 66 save, 2026-12-29). The sim ran it as 15% increased physical damage taken all fight, because PoB skips the debuff itself. Bloodied Blade's bleed is certain and lasts 8.4 seconds (PoB), far longer than the loop. The older +5% counted only the seconds after a parry. In Rapid Attacks I's place it is +10% boss, -3% clear. **Tier 5 (Open Wound II) only adds bleed duration, which RF doesn't need.** Next unlock shows it by hand.
    - **With sockets full at level 66 there is little else** (every swap scored, no cut-off): Deliberation for Elemental Penetration on Blade Conduit (Penetration is worth 0 in packs), Rapid Attacks II for I on Bloodied Blade (+1% boss), Mobility on Raise Shield. No tier 5 support beats what's in Charged Slash or Sword Slash.
-   - **Plain upgrades, the same support one version higher, same mana and attributes** (all sockets checked, PoB data): Intimidate Cooldown Recovery I to II (30 to 40%, so 6.2 to 5.7 seconds), Bloodied Blade Rapid Attacks I to II (15 to 20%), War Banner Magnified Area I to II (35 to 45%) and Prolonged Duration I to II (30 to 35%), Parry Brutality I to II (25 to 30%) and Steadfast I to II (adds Ailment Threshold while held). Clarity II needs 10 more Spirit. RF caught the first one: Next unlock skipped it because it can't score Intimidate. It now lists these for every skill.
+   - **Plain upgrades, the same support one version higher, same mana and attributes** (all sockets checked, PoB data): Intimidate Cooldown Recovery I to II (30 to 40%, so 6.2 to 5.7 seconds), Bloodied Blade Rapid Attacks I to II (15 to 20%), War Banner Magnified Area I to II (35 to 45%) and Prolonged Duration I to II (30 to 35%) and Parry Steadfast I to II (adds Ailment Threshold while held). Clarity II needs 10 more Spirit. RF caught the first one: Next unlock skipped it because it can't score Intimidate. It now lists these for every skill.
    - **Defy II** (tier 5, red): Lucky hits and no mana needed while 5 enemies are within 3 metres. On Charged Slash it loses 3% to any support it replaces, and is +8% in a fifth socket. In Efficiency II's place on Bloodied Blade it's a fallback if packs still run RF dry, but bosses would cost more mana.
    - **Impaling Blade III** (tier 5, green): a 4.5 metre hit every 5 seconds, about 2 to 4% boss by hand, less than any support it replaces. Ancestral Call II only adds strike targets, no damage.
    - **A fifth socket on Charged Slash** is worth about +8% packs (Heavy Projectiles II, tier 3, no mana; or Close Combat II or Defy II).
@@ -247,10 +247,31 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - **Cooldown Recovery II** (tier 4, green) for Cooldown Recovery I: a dash every 3.2 seconds instead of 3.4. A fair use for a spare level 4.
      - **Skip:** Culling Strike I (the dash already culls everything), Second Wind II (two dashes in a row, but 5.6 seconds each to recharge), Execute II (low life is 35%, where normal enemies are culled anyway), Charge Profusion I (packs already fill all three charges).
      - Cull range: normal 35%, magic 20%, rare 10%, unique 5% (PoB). Set 1's Cull the Hordes makes the last two 14% and 7%.
-   - **Intimidate's two open sockets can stay empty.** Its shockwave is about 860 damage a hit (PoB), 1 to 3% of boss damage, so a damage support adds under 1%. Herald of Blood: under 1% too.
+   - **Intimidate, Herald of Blood, War Banner, Parry and Blood of the Arena:** see "Open sockets on the utility skills" below. Damage supports on Intimidate or Herald of Blood add under 1%.
      - **Leech there doesn't reach the attacks it empowers** (RF asked, 2026-12-23; PoB data). Life Leech covers physical damage "from Supported Skills", so on Intimidate it could only count the shockwaves, about 100 life each at most by hand, and PoB says it doesn't fit a warcry at all. Wrath Eye's 7.54% already covers every attack, empowered or not.
      - Where it works (level 59 save with the new Falchion, sim): Life Leech I on Sword Slash in Close Combat I's place, leech while swinging 142 to 322 life a second, -9% boss. Heft is the better use of that socket. Vampirism (tier 1, green) only fits Strikes: one hit every 6 seconds gets 30% more physical and 30% leech. Not scored.
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
+
+**Open sockets on the utility skills** (RF asked for more than a damage ranking, 2026-12-31). Every support that fits the five skills was read, not just simmed. Level 75 save, area level 68.
+
+| Skill | Add | Why |
+|---|---|---|
+| **Parry** | **Shattering Parry** (tier 1, green) | One parry breaks about 2,880 armour. A monster at area level 68 has 2,413 and at 71 has 2,874 (PoB), so one parry breaks it fully; two do up to level 83. Fully broken: no armour and 25% more physical damage from hits, for 15 seconds (metabot.gg, checked for 1.0.1). **+18% boss while it lasts** (sim). Test 32 |
+| **Herald of Blood** | **Bounty** (tier 2, green) | Each kill by its explosion gives 5 charges to both flasks and every charm, and 10 more after 4 seconds. A flask drink takes 10 and a charm 20 before their own modifiers. An explosion takes only 5 to 20% of a normal monster's life, so expect a kill or two in a big pack |
+| **War Banner** | **Glorious Carnage** (tier 1, red) | 1 Glory a kill: about a quarter faster in packs (by hand). Nothing on a boss alone |
+| **Intimidate** | **Reprieve** (tier 3, blue) | Slows everything within 3.5 metres by 40% for 1 second as the shout starts, every 10 seconds at most. It covers the 0.8 second shout. Bosses may be slowed less |
+| **Blood of the Arena** | Leave it empty | Nearly all that fits costs 10 Spirit or more. Physical Mastery (tier 5, blue) is one gem level, too small to matter |
+
+- **Swap on Parry: Prolonged Duration II (tier 3, red) for Brutality I.** Both are red and Parry costs no mana. Parry's own hit is nothing, but its 2 second window is everything: with Intimidate first, Bloodied Blade lands at about 1.7 seconds. Missing it costs about a quarter of the damage over the first 10 seconds (sim: 61,400 a second against 44,600, with no Frenzy Charge). This should make it 2.7. **Not confirmed:** PoB doesn't apply it. If the Parried time on the tooltip doesn't change, put Brutality I back.
+- **Next best:**
+  - **Corrupting Cry II** on Intimidate (tier 5, red): about +2% boss, and 8 to 23% of a normal monster's life if shouted into a pack. Since 1.0 Corrupted Blood is extra life lost when hit, not damage over time (theclick.gg). A shout inflicts 636 for each point of power, halved on bosses.
+  - **Efficiency II** on Intimidate (tier 4, red): a shout costs 112 mana, and this saves 45. By hand, the boss loop without Blade Conduit outlasts the mana pool for about 40 seconds as it is, so it's for long fights.
+  - **Mana Leech** on Herald of Blood (tier 2, blue): about 4 mana for each enemy an explosion hits. Bounty does more.
+- **Looked good, isn't:**
+  - **Enraged Warcry** skips Intimidate's cooldown for 15 or 20 Rage, but the debuff lasts 8 seconds and the shout is back in 5.7, so it never drops.
+  - **Exposing Cry:** RF's boss damage is mostly physical. **Exploit Weakness** (40% more against broken armour) uses up the break, so it fights Shattering Parry.
+  - **Refraction, Subjugation, Precision** on War Banner need 10 Spirit. **Living Lightning** seems to use the summoned bolt's own small damage, not RF's (PoB data, not tried).
+  - **Leech** on Herald of Blood: monsters resist about 80% of it.
 
 **More bounces on Charged Slash** (RF's goal: one slash clears a screen or more; asked again 2026-12-29; level 62 save). It fires 5 bolts that each bounce 3 times, 4 with Volt fully charged, so up to 25 hits. A bounce reaches the nearest enemy within about 6 metres that hasn't been hit (poe2wiki). In order:
 1. **Quality: done, at the 20% cap.** +0.1 bounces per 1% (PoB data), so +1 at 10% and +2 at 20%, with no damage lost.

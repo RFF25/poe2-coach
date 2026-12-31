@@ -74,6 +74,16 @@ class RankTests(unittest.TestCase):
         self.assertEqual(names('Rage II', 'Efficiency II'), [])
         self.assertEqual(names('Close Combat I', skill='Blade Conduit'), ['Innervate'])
         self.assertEqual(names('Innervate', skill='Blade Conduit'), [])
+        # An open socket: shown until it's filled, with this support or any other.
+        self.assertEqual(names('Magnified Area II', 'Lightning Attunement', skill='Herald of Blood'), ['Bounty'])
+        self.assertEqual(names('Magnified Area II', 'Bounty', skill='Herald of Blood'), [])
+        self.assertEqual(names('Magnified Area II', 'Lightning Attunement', 'Heft', skill='Herald of Blood'), [])
+        self.assertEqual(names('Steadfast II', 'Brutality I', 'Retaliate II', skill='Parry'), ['Shattering Parry', 'Prolonged Duration II'])
+
+    def test_a_granted_skill_keeps_its_supports(self):
+        raw = b'<P><Skill><Gem nameSpec="Parry"/><Gem nameSpec="Steadfast II"/></Skill><Skill><Gem nameSpec="Parry"/></Skill></P>'
+        with unittest.mock.patch.object(unlock.whatif, 'checked', unlock.whatif.ET.fromstring):
+            self.assertEqual(unlock.socketed(raw), [dict(name='Parry', supports=['Steadfast II'])])
 
     def test_strength_and_dexterity_cover_each_other(self):
         had = dict(have=[60, 48, 25])

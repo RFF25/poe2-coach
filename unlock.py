@@ -29,8 +29,19 @@ WORTH = .03   # A new socket costs an orb and a gem, so its support has to add a
 TIE = .05      # Simulated gaps this small don't settle anything, so a swap has to beat it.
 SHORTER = {'Concentrated Area'}  # Halves the skill's reach, which the boss fight can't see, so it loses ties.
 # What the engine can't score, so these are picked by hand and shown first. The reasons are in coach/build.md, Gems and Mana.
-# Each one shows until it's socketed, while the support it replaces is still there.
+# Each one shows until it's socketed, while the support it replaces is still there. No `out` means it goes in an open socket,
+# so it shows while the skill has fewer supports than `sockets`.
 HAND = (
+    dict(skill='Parry', name='Shattering Parry', tier=1, out=None, sockets=4, gain='up to +18% boss damage',
+         why='One parry strips a map boss of its armour, and it takes 25% more physical damage from hits for 15 seconds.'),
+    dict(skill='Parry', name='Prolonged Duration II', tier=3, out='Brutality I', gain='More time to land Bloodied Blade after a parry',
+         why='Missing that window costs about a quarter of your damage in the first 10 seconds. Check that the Parried time on the tooltip goes up from 2 seconds. If it does not, put Brutality back.'),
+    dict(skill='Herald of Blood', name='Bounty', tier=2, out=None, sockets=3, gain='15 flask and charm charges for each explosion kill',
+         why='A drink from either flask costs about 10, so one kill a pack keeps life, mana and charms topped up.'),
+    dict(skill='War Banner', name='Glorious Carnage', tier=1, out=None, sockets=3, gain='The banner fills about a quarter faster in packs',
+         why='Every kill adds 1 Glory. It does nothing on a boss alone.'),
+    dict(skill='Intimidate', name='Reprieve', tier=3, out=None, sockets=4, gain='Slows everything near you by 40% for 1 second',
+         why='It covers the shout, when you can barely move. Every second shout at most.'),
     dict(skill='Bloodied Blade', name='Open Wound', tier=1, out='Brutality II', gain='about +12% boss damage, same mana',
          why='Bosses take 15% more physical damage from everything while this skill keeps them Bleeding. Level 1 does as much as level 5.'),
     dict(skill='Blade Conduit', name='Deliberation', tier=3, out='Elemental Penetration', gain='+20% hit in packs, less mana',
@@ -91,7 +102,9 @@ def best(rows, kind, report, count, least=LEAST):
 def by_hand(rows):
     """The hand picks RF hasn't done yet."""
     held = {r['name']: r['supports'] for r in rows}
-    return [h for h in HAND if h['out'] in held.get(h['skill'], []) and h['name'] not in held[h['skill']]]
+    def due(h, has):
+        return h['name'] not in has and (h['out'] in has if h['out'] else len(has) < h['sockets'])
+    return [h for h in HAND if h['skill'] in held and due(h, held[h['skill']])]
 
 def next_version(name):
     """Heft I to Heft II, and so on. Supports without a number are left alone."""
@@ -112,6 +125,15 @@ def support_data():
             if name and cost:
                 spirit[name[1]] = int(cost[1])
     return tiers, spirit
+
+def socketed(raw):
+    """Every skill in the save with its supports. A granted skill is listed twice, once empty, so the full one is kept."""
+    held = {}
+    for skill in whatif.checked(raw).iter('Skill'):
+        gems = [g.get('nameSpec') for g in skill.findall('Gem')]
+        if gems and len(gems) > len(held.get(gems[0], [])):
+            held[gems[0]] = gems[1:]
+    return [dict(name=name, supports=supports) for name, supports in held.items()]
 
 def upgrades(raw, spare, data):
     """Every socketed support with a higher version, on every skill. The engine skips some skills, so this reads the save itself."""
@@ -139,13 +161,18 @@ def shape(report):
         rows = [dict(r, add=[dict(v, spirit=v['spirit'] - (used if v['spirit'] < report['spirit'] else 0)) for v in r['add'] if not (healing and v['regen'])])
                 for r in slots.get(slot, [])]
         return best(rows, 'add', report, 3, WORTH)
-    return dict(level=report['level'], unscored=report['unscored'], hand=by_hand(report['rows']) + report.get('upgrades', []), third=opened(3), fourth=opened(4), swap=swap)
+    # The engine leaves some skills out of its rows, so hand picks go by the save.
+    hand = by_hand(report.get('held', report['rows']))
+    replaced = {(h['skill'], h['out']) for h in hand}
+    hand += [u for u in report.get('upgrades', []) if (u['skill'], u['out']) not in replaced]
+    return dict(level=report['level'], unscored=report['unscored'], hand=hand, third=opened(3), fourth=opened(4), swap=swap)
 
 def measure(raw, loss=None):
     level = int(whatif.checked(raw).find('Build').get('level'))
     today = dict(level=level, enemy=level, penalty=-10 * (whatif.act_for(level) - 1) if loss is None else loss, gem=None, planned=False, mods=[])
     xml, taken = profiles.build(today, raw)
     report = engine.Engine(xml)._ask('SUPPORTS', taken, None, 0, None)
+    report['held'] = socketed(raw)
     report['upgrades'] = upgrades(raw, report['spirit'], support_data())
     return shape(report)
 
@@ -176,7 +203,7 @@ def lines(a):
     if a['hand']:
         yield 'FIRST, BY HAND (the engine can\'t score these)'
     for h in a['hand']:
-        yield f"  {h['skill']}: {h['name']} (level {h['tier']} uncut support) in place of {h['out']}, {h['gain']}. {h['why']}"
+        yield f"  {h['skill']}: {h['name']} (level {h['tier']} uncut support) {'in place of ' + h['out'] if h['out'] else 'in the open socket'}, {h['gain']}. {h['why']}"
     for title, group in (('THIRD SLOT', a['third']), ('SWAP NOW, NO NEW SLOT', a['swap']), ('FOURTH SLOT', a['fourth'])):
         yield title
         if not group['picks']:
