@@ -38,8 +38,6 @@ HAND = (
          why='Missing that window costs about a quarter of your damage in the first 10 seconds. Check that the Parried time on the tooltip goes up from 2 seconds. If it does not, put Brutality back.'),
     dict(skill='Herald of Blood', name='Bounty', tier=2, out=None, sockets=3, gain='15 flask and charm charges for each explosion kill',
          why='A drink from either flask costs about 10, so one kill a pack keeps life, mana and charms topped up.'),
-    dict(skill='War Banner', name='Glorious Carnage', tier=1, out=None, sockets=3, gain='The banner fills about a quarter faster in packs',
-         why='Every kill adds 1 Glory. It does nothing on a boss alone.'),
     dict(skill='Intimidate', name='Reprieve', tier=3, out=None, sockets=4, gain='Slows everything near you by 40% for 1 second',
          why='It covers the shout, when you can barely move. Every second shout at most.'),
     dict(skill='Bloodied Blade', name='Open Wound', tier=1, out='Brutality II', gain='about +12% boss damage, same mana',

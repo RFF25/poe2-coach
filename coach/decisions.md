@@ -5,6 +5,7 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2027-01-01
+- **Glorious Carnage is a placeholder; Daresso's Passion is War Banner's finished support** (RF: the banner is for bosses, almost never for clearing). The bar is already full from clearing, so Glory on kill is wasted. Not urgent: test 35 first. `build.md`, Open sockets on the utility skills.
 - **Rage III stays on Bloodied Blade** (coach, after RF suggested a skill that hits more enemies). Only one hit every half second gives Rage, so more enemies add nothing. Next idea if packs start low: Rage II on Rending Dash, test 27. `build.md`, Which skill carries Rage.
 - **No second warcry; Intimidate keeps its four supports** (coach, after RF asked about warcries and the armour's 4 Glory). Every shout costs 0.8 seconds, more than another one gives back. RF uses Intimidate on bosses and in thick packs. Determination applies the debuff only, by the game data, so the gem's supports can't build on it. `build.md`, Warcries.
 - **New boss order to test: shout while holding Bloodied Blade.** Warcries keep Ready Stance, which our notes had missed. `open-tests.md`, 3.
