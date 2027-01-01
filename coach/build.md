@@ -252,7 +252,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
      - Where it works (level 59 save with the new Falchion, sim): Life Leech I on Sword Slash in Close Combat I's place, leech while swinging 142 to 322 life a second, -9% boss. Heft is the better use of that socket. Vampirism (tier 1, green) only fits Strikes: one hit every 6 seconds gets 30% more physical and 30% leech. Not scored.
    - Not worth one: Heavy Swing on Charged Slash or Bloodied Blade (about +1%), Clarity II or Cannibalism II (no Spirit for them).
 
-**Open sockets on the utility skills** (RF asked for more than a damage ranking, 2026-12-31). Every support that fits the five skills was read, not just simmed. Level 75 save, area level 68.
+**Open sockets on the utility skills** (RF asked for more than a damage ranking, 2026-12-31). Every support that fits the five skills was read, not just simmed. Level 75 save, area level 68. **All four are in** (save of 2027-01-01).
 
 | Skill | Add | Why |
 |---|---|---|
@@ -262,7 +262,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 | **Intimidate** | **Reprieve** (tier 3, blue) | Slows everything within 3.5 metres by 40% for 1 second as the shout starts, every 10 seconds at most. It covers the 0.8 second shout. Bosses may be slowed less |
 | **Blood of the Arena** | Leave it empty | Nearly all that fits costs 10 Spirit or more. Physical Mastery (tier 5, blue) is one gem level, too small to matter |
 
-- **Swap on Parry: Prolonged Duration II (tier 3, red) for Brutality I.** Both are red and Parry costs no mana. Parry's own hit is nothing, but its 2 second window is everything: with Intimidate first, Bloodied Blade lands at about 1.7 seconds. Missing it costs about a quarter of the damage over the first 10 seconds (sim: 61,400 a second against 44,600, with no Frenzy Charge). This should make it 2.7. **Not confirmed:** PoB doesn't apply it. If the Parried time on the tooltip doesn't change, put Brutality I back.
+- **Swap on Parry: Prolonged Duration II (tier 3, red) for Brutality I.** Both are red and Parry costs no mana. Parry's own hit is nothing, but its 2 second window is everything: with Intimidate first, Bloodied Blade lands at about 1.7 seconds. Missing it costs about a quarter of the damage over the first 10 seconds (sim: 61,400 a second against 44,600, with no Frenzy Charge). This should make it 2.7. **Version I is nearly as good:** 30% longer against 35%, so 2.6 seconds (PoB data). RF runs version I (save of 2027-01-01). **Not confirmed:** PoB doesn't apply it. If the Parried time on the tooltip doesn't change, put Brutality I back.
 - **Next best:**
   - **Corrupting Cry II** on Intimidate (tier 5, red): about +2% boss, and 8 to 23% of a normal monster's life if shouted into a pack. Since 1.0 Corrupted Blood is extra life lost when hit, not damage over time (theclick.gg). A shout inflicts 636 for each point of power, halved on bosses.
   - **Efficiency II** on Intimidate (tier 4, red): a shout costs 112 mana, and this saves 45. By hand, the boss loop without Blade Conduit outlasts the mana pool for about 40 seconds as it is, so it's for long fights.
