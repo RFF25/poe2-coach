@@ -5,6 +5,8 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
 ## 2027-01-01
+- **A handful of exalted for a meaningful skill upgrade is worth it** (RF). Recorded in `goals.md`.
+- **Uruk's Smelting is Parry's finished support, in Retaliate II's place** (coach). +5% boss in a short fight, +13% at its cap, and the sim can't see it. Charged Slash goes to gem level 17 now and 18 at character level 78. Defensive Stance and Salvo are on trial, tests 36 and 37. `build.md`, Supports the sim scores at zero and Skill gem levels.
 - **Intimidate is for bosses only** (RF), because Determination's kills don't fire it. Bound to set 1. Shout about every 8 seconds, when RF can't attack anyway. Corrupting Cry II replaces Tireless in the finished build, about +1%. `build.md`, Warcries.
 - **Glorious Carnage is a placeholder; Daresso's Passion is War Banner's finished support** (RF: the banner is for bosses, almost never for clearing). The bar is already full from clearing, so Glory on kill is wasted. Not urgent: test 35 first. `build.md`, Open sockets on the utility skills.
 - **Rage III stays on Bloodied Blade** (coach, after RF suggested a skill that hits more enemies). Only one hit every half second gives Rage, so more enemies add nothing. Next idea if packs start low: Rage II on Rending Dash, test 27. `build.md`, Which skill carries Rage.

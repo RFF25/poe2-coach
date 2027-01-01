@@ -156,7 +156,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Bloodied Blade | Unbound | Brutality II, Heft, Close Combat II, Rage III, Open Wound | +69% with Chaos Attunement in Rage II's place |
 | Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
 | Blade Conduit | Unbound | Elemental Penetration, Elemental Armament II, Lightning Attunement, Innervate, Deliberation | see below |
-| Parry | Set 1 | Steadfast II, Shattering Parry, Prolonged Duration II, Retaliate II | about +18% boss while armour is broken (`build.md`, Open sockets) |
+| Parry | Set 1 | Steadfast II, Shattering Parry, Prolonged Duration II, Uruk's Smelting (Retaliate II until then) | about +18% boss while armour is broken (`build.md`, Open sockets), and up to +13% more from Uruk's Smelting (`build.md`, Supports the sim scores at zero) |
 | Intimidate | Set 1 | Raging Cry, Corrupting Cry II (Tireless until then), Cooldown Recovery II, Reprieve | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I, Heavy Swing, Momentum | see `build.md`, Rending Dash |
 | War Banner | All sets | Magnified Area II, Prolonged Duration II, Daresso's Passion (Glorious Carnage until then) | |

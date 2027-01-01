@@ -312,13 +312,39 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
   - **Refraction, Subjugation, Precision** on War Banner need 10 Spirit. **Living Lightning** seems to use the summoned bolt's own small damage, not RF's (PoB data, not tried).
   - **Leech** on Herald of Blood: monsters resist about 80% of it.
 
+**Supports the sim scores at zero** (RF asked for these, 2027-01-01). Every support that fits RF's skills was read, and the ones whose effect PoB skips were judged by hand. Level 76 save, prices from poe.ninja that day (1 chaos = 18 exalted).
+
+| Support | Where | What it does | Catch |
+|---|---|---|---|
+| **Defensive Stance** (tier 2, red) | Bloodied Blade, for Rapid Attacks II | Each time RF enters Ready Stance: Guard of 5% of life plus 75, about 159, for 4 seconds. Guard is a layer hits must remove before life. The stance comes back about every 1.5 seconds, so up to about 100 damage a second absorbed, on top of about 260 healed | -5% boss, -6% clear (sim, near a tie). A new Guard replaces the old one, it doesn't add (poe2db). Test 36 |
+| **Salvo** (tier 3, green) | Charged Slash, for Lightning Attunement | See "More bounces" below | Test 37 |
+| **Uruk's Smelting** (bought, red, level 65) | Parry, for Retaliate II, which does nearly nothing there | Each time the parry fully breaks a target's armour, it takes 5% more increased physical damage for good, up to 20%. Each step is +3.3% boss (sim). One break every 15 seconds: about +5% over a 30 second fight, +8% over a minute, +13% at the cap. It also breaks 70% more armour, so one parry still strips higher-level bosses | About 11 exalted |
+| **Amanamu's Tithe** (bought, red, level 65) | Rending Dash, which culls all the time | A random Abyssal monster buff for 20 seconds per cull, so nearly always on in maps | About 1.3 Divine and falling fast. No source read lists the buffs |
+| **Einhar's Beastrite** (bought, red) | Sandblast, if it stays | A rare it kills gives RF two of its modifiers for 5 minutes | Sandblast then only hurts targets on low life. For fun, about 7 exalted |
+
+- **Making room:** Glorious Carnage and Tireless do next to nothing. Without them, one attribute passive can go from Strength to Dexterity, which leaves room for Defensive Stance and for Charged Slash at gem level 17. Check first that nothing worn needs more than 105 Strength.
+- **Looked good, isn't:**
+  - **Haemocrystals** on Charged Slash: 4 fragments, each 8% of Bloodied Blade's remaining bleed, 1.5 seconds late. Roughly +6 to 12% near the bled enemy for 18% of the hit.
+  - **Behead II** (two modifiers from each rare for 20 seconds) also costs Charged Slash 18%. Worth a look only for a fifth socket.
+  - **Vampirism:** Determination already gives the same boost in set 2, and the gloves leech in set 1.
+  - **Surprise Attack** (Blind): RF evades 9% of hits, so less accurate enemies barely matter.
+  - **Rip:** 10% more regeneration for each bleeding enemy killed, but only Bloodied Blade bleeds, one or two at a time.
+  - **Stoicism II:** up to +20% on Sword Slash, lost on every roll or dash. Ties with what's there, so only for a fifth socket.
+  - **Electromagnetism** pulls packs together, but needs three Shocked enemies and a blue socket.
+
+**Skill gem levels** (level 76 save, sim). Uncut skill gems of level 17 and 18 cost about 0.2 exalted each (poe.ninja, 2027-01-01), because few want them.
+- **Charged Slash is the one worth raising:** level 17 (character level 72, 70 Dexterity) is +5% clear, and level 18 (character level 78, 75 Dexterity) is +10%. The mana cost in the sim barely moves.
+- **Bloodied Blade, Blade Conduit and Rending Dash at 17 add about 1% together** and cost more mana. Leave them until Dexterity is spare.
+- Berserk at 17 needs 126 Strength, for about 1%.
+
 **More bounces on Charged Slash** (RF's goal: one slash clears a screen or more; asked again 2026-12-29; level 62 save). It fires 5 bolts that each bounce 3 times, 4 with Volt fully charged, so up to 25 hits. A bounce reaches the nearest enemy within about 6 metres that hasn't been hit (poe2wiki). In order:
 1. **Quality: done, at the 20% cap.** +0.1 bounces per 1% (PoB data), so +1 at 10% and +2 at 20%, with no damage lost.
 2. **Levinstone** (unique Topaz Ring, level 16): Lightning Skills Chain +1. Never in Venopuncture's place. In Ring 2 it cost -3% boss and clear and -13% toughness against Wrath Eye (sim); it costs more against Hate Coil, so score it again first. Vengeance Touch covers the leech. Not checked: that the game counts Charged Slash's bolts as a Lightning Skill; the data tags them so.
 3. **Keep Volt:** 10 metres of moving fills it, for +1 bounce and 40% extra lightning damage. PoB scores it 0.
 4. **Bombardment** as the set 2 mastery: about half a bounce more per bolt, for Determination's Intimidate. A small step, so last of the free ones.
 5. **Chain III** (tier 5, green, +2) only once bolts kill easily: 40% less damage after the first hit, and the support it replaces is worth another 20%, so a bounced bolt does about half of today's.
-- Late chase: Dominus' Grasp, a lineage support, doubles the bounces.
+- **Salvo** (tier 3, green), to test: one extra bolt for every second since the last Charged Slash, up to 6, no damage lost (poe2db). Running to the next pack fills it, so the first slash fires 11 bolts instead of 5, and later ones about 6. The bolts fly in random directions, and one that hits nothing never bounces. In Lightning Attunement's place it costs 17% of the hit (sim). Keep Volt beside it: both fill between packs. Test 37.
+- **Dominus' Grasp** (bought, green) doubles the bounces: about 6 to 12 with Volt full, in Lightning Attunement's place, for the same 17%. It pays only in packs of more than about 7. About 27 exalted (1.5 chaos, poe.ninja, 2027-01-01). Try Salvo first: it costs far less and shows whether more bolts clear the screen.
 - Not Multishot II: +2 bolts, but 40% less damage and a slower spin.
 - **First find out which problem it is:** untouched enemies at the edge need bounces; hurt ones need damage. Test 10.
 

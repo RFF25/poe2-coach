@@ -1153,9 +1153,9 @@
     "Metadata/Items/Gem/SupportGemSteadfastTwo",
     "Metadata/Items/Gems/SupportGemShatteringParry",
     "Metadata/Items/Gems/SupportGemPersistenceTwo",
-    "Metadata/Items/Gem/SupportGemRetaliateTwo"
+    "Metadata/Items/Gems/SupportGemUruksSmelting"
    ],
-   "note": "Set 1. Never set 3: it holds the shield, which grants Raise Shield instead. When nearly dead: hold Raise Shield, drink the life flask, then use any set 1 or 2 skill to get back. Supports: Steadfast II, Shattering Parry (breaks a boss's armour, so your hits do 25% more physical damage for 15 seconds), Prolonged Duration II, Retaliate II. If the tooltip's Parried time doesn't grow with Prolonged Duration II, use Brutality I there."
+   "note": "Set 1. Never set 3: it holds the shield, which grants Raise Shield instead. When nearly dead: hold Raise Shield, drink the life flask, then use any set 1 or 2 skill to get back. Supports: Steadfast II, Shattering Parry (breaks a boss's armour, so your hits do 25% more physical damage for 15 seconds), Prolonged Duration II, Uruk's Smelting (bought; each armour break adds 5% physical damage taken, up to 20%. Retaliate II until then). If the tooltip's Parried time doesn't grow with Prolonged Duration II, use Brutality I there."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemIntimidate",
