@@ -48,6 +48,8 @@ HAND = (
          why='Your old helmet made about 40% of your Rage. Rage III takes this socket much later, after Heft and Close Combat II.'),
     dict(skill='Blade Conduit', name='Innervate', tier=1, out='Close Combat I', gain='+22% Charged Slash while it is up',
          why='Suits an occasional opener: Shocking an enemy with Blade Conduit adds lightning damage to your attacks for 5 seconds. If its buff icon rarely shows in big packs, use Deliberation (level 3) instead.'),
+    dict(skill='Intimidate', name='Corrupting Cry II', tier=5, out='Tireless', gain='about +1% boss damage',
+         why='Small, so only with a spare. Intimidate is for bosses, where Tireless adds even less.'),
 )
 NOT_BETTER = {'Open Wound II'}  # Only lengthens a bleed that already outlasts the loop.
 COLORS = ('Strength', 'Dexterity', 'Intelligence')

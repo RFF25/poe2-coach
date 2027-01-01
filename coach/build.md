@@ -18,7 +18,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Sword Slash | **Set 1 only** (RF) | Boss skill. Pressing it swaps to set 1's boss passives |
 | Charged Slash | **Set 2 only** (RF) | Pack skill. Pressing it swaps to set 2's pack passives |
 | Bloodied Blade, Blade Conduit, Rending Dash | **Sets 1 and 2** | Used in both sequences, so they fire from the sword set in hand. Not set 3: there they would fire with the shield in hand instead of taking you back. Rending Dash culls, and Cull the Hordes is a set 1 passive |
-| Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs, only when thick: see "Warcries" |
+| Intimidate | **Set 1 only** | Boss skill (RF, 2027-01-01). Pressing it brings back set 1's boss passives. See "Warcries" |
 | Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
 | Open skill slot: Sandblast | Sets 1 and 2 | See "The open skill slot" |
 | War Banner, Herald of Blood, Berserk, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
@@ -45,7 +45,7 @@ The first pack after a boss: Bloodied Blade fires from set 1, then Charged Slash
 4. **Bloodied Blade** spends Parried and puts you in Blood Stance.
 5. **Sword Slash** right away. From Blood Stance it releases a blood wave that sets the big bleed.
 
-**Loop:** Bloodied Blade → Sword Slash. Use Blade Conduit and Intimidate on cooldown, after a Sword Slash.
+**Loop:** Bloodied Blade → Sword Slash. Use Blade Conduit on cooldown, after a Sword Slash. **Intimidate about every 8 seconds, in a moment you can't attack anyway:** the boss winding up, or you repositioning, within 4 metres. See "Warcries".
 
 **Finish:** Rending Dash when the boss is in cull range.
 
@@ -72,13 +72,20 @@ Rules:
 - After a parry you're in set 1. Swap by hand to clear with set 2's passives.
 
 ## Warcries
-RF asked whether another one is worth adding, and what Intimidate is for (2027-01-01). RF uses it as a boss opener and in thick packs of blues and yellows, not on trash.
+**Intimidate is for bosses only** (RF, 2027-01-01). RF had also used it in thick packs, believing kills fired it. They don't, by the data, so packs don't need the button.
 
-- **Determination doesn't fire the skill.** A kill puts the Intimidated debuff on everything in RF's Presence: 10% more damage taken and 10% less damage dealt. The stat is `chance_to_intimidate_enemies_in_presence_on_killing_blow`, and two two-handed swords have the same line built in. So no shockwaves, Rage, Glory or cooldown, and no support on the Intimidate gem touches it. RF thought it might; not checked in game (test 34).
-- **So a pressed shout in packs is for the shockwaves and Rage,** since the debuff is free after the first kill. One attack empowered per 10 power, 5 at most, a third more with Tireless. Each releases a wave on the first 6 enemies hit, about 2,200 to a normal monster.
-- **When to press it in packs:** about 20 power or more, such as a yellow in a crowd or two yellows. It costs 0.8 seconds, about half a pack cycle. Hold Bloodied Blade, shout, Charged Slash: the stance survives, and the shout's first empowered attack is the slash.
-- **On bosses it about breaks even on damage** (by hand: debuff and waves about 41,000 a shout, 0.8 seconds costs about 47,000, Raging Cry's 16 Rage makes up the rest). The boss dealing 10% less damage is the real gain.
-- **Its four supports stay:** Raging Cry, Tireless, Cooldown Recovery II, Reprieve. They fit both uses. Infernal Empowerment in Tireless's place is about even in a thick pack (1,500 an explosion) and worse on a boss. Corrupting Cry II for Tireless is about +1% on a boss and worse in packs.
+- **Determination doesn't fire the skill.** A kill puts the Intimidated debuff on everything in RF's Presence: 10% more damage taken and 10% less damage dealt. The stat is `chance_to_intimidate_enemies_in_presence_on_killing_blow`, and two two-handed swords have the same line built in. So no shockwaves, Rage, Glory or cooldown, and no support on the Intimidate gem touches it. Not checked in game (test 34). It still earns set 2's mastery: packs get the debuff free after the first kill.
+- **When to shout on a boss.** The debuff lasts 8 seconds and the shout takes 0.8. By hand, over a 60 second fight against never shouting:
+  - In moments RF couldn't attack anyway, every 8 seconds: **about +13%**.
+  - In place of attacks: +2% every 8 seconds, +1% every 5.7. So never cut off a good attack window for it.
+  - Either way the boss deals 10% less damage.
+- **Supports, for bosses only** (same hand timeline):
+  - **Raging Cry:** the best. 16 Rage at the start, when RF has none: +5% over 20 seconds, +2% over 60.
+  - **Cooldown Recovery II:** ready at 5.7 seconds, so there are 2.3 seconds to wait for a free moment before the debuff drops. Mobility (tier 3, green), which makes RF walk faster while shouting, is the other choice.
+  - **Reprieve:** no better blue. Whether its slow is weaker on bosses isn't known.
+  - **Corrupting Cry II** (tier 5, red) **in Tireless's place:** about +1% against Tireless's 0.3%. Tiny, so only with a spare level 5.
+  - **Exposing Cry:** bosses lose 15% elemental resistance, half the normal amount. That's +1.7% while it's on (sim), 5 seconds in 8, if the shockwaves apply it at all. No.
+  - **Battershout** uses up the broken armour Shattering Parry makes. No.
 - **No second warcry** (level 76 save, area level 68):
   - **Infernal Cry:** +7% on Sword Slash (Brutality II and boss fire resistance), +17% on Charged Slash. A shout gains about 6,000 on a boss and costs 47,000. In packs, at most 12,400 an enemy for 13,400. Gem level 15 needs 113 Strength.
   - **Whispers of the Damned:** the same with chaos, +18%. It needs 62 Intelligence at level 15; RF's reaches gem level 7.
@@ -296,7 +303,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
   - **Daresso's Passion** is the boss pick: half the Glory, red, level 65, same attributes. It's a lineage support, so bought, not cut: about 3.5 exalted (poe.ninja, 2027-01-01, falling), on the Currency Exchange. It adds nothing in a fight where RF hits freely. By hand, about +9% boss damage if RF only hits 40% of the time. Buy it only if the banner runs out before the next is ready (test 35).
   - **Nothing else fits better.** Refraction II (+4% toughness while it stands) and Subjugation need 10 Spirit. Delayed Gratification asks for 250 Glory for two banners. Taking the red support out and ranking every other socket again found no better use for it (sim, level 76 save).
 - **Next best:**
-  - **Corrupting Cry II** on Intimidate (tier 5, red): about +2% boss, and 8 to 23% of a normal monster's life if shouted into a pack. Since 1.0 Corrupted Blood is extra life lost when hit, not damage over time (theclick.gg). A shout inflicts 636 for each point of power, halved on bosses.
+  - **Corrupting Cry II** on Intimidate (tier 5, red), in Tireless's place: about +1% boss, see "Warcries". Since 1.0 Corrupted Blood is extra life lost when hit, not damage over time (theclick.gg). A shout inflicts 636 for each point of power, halved on bosses.
   - **Efficiency II** on Intimidate (tier 4, red): a shout costs 112 mana, and this saves 45. By hand, the boss loop without Blade Conduit outlasts the mana pool for about 40 seconds as it is, so it's for long fights.
   - **Mana Leech** on Herald of Blood (tier 2, blue): about 4 mana for each enemy an explosion hits. Bounty does more.
 - **Looked good, isn't:**

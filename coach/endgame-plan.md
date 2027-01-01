@@ -157,7 +157,7 @@ Unchanged from the first plan, except Sword Slash (2026-12-23). RF has no open s
 | Charged Slash | Unbound (clear from set 2) | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Volt | hit +75% |
 | Blade Conduit | Unbound | Elemental Penetration, Elemental Armament II, Lightning Attunement, Innervate, Deliberation | see below |
 | Parry | Set 1 | Steadfast II, Shattering Parry, Prolonged Duration II, Retaliate II | about +18% boss while armour is broken (`build.md`, Open sockets) |
-| Intimidate | Set 1 | Raging Cry, Tireless, Cooldown Recovery II, Reprieve | |
+| Intimidate | Set 1 | Raging Cry, Corrupting Cry II (Tireless until then), Cooldown Recovery II, Reprieve | |
 | Rending Dash | Unbound | Brutality II, Cooldown Recovery I, Heavy Swing, Momentum | see `build.md`, Rending Dash |
 | War Banner | All sets | Magnified Area II, Prolonged Duration II, Daresso's Passion (Glorious Carnage until then) | |
 | Berserk (replaced Herald of Thunder, 2026-12-29) | All sets | Vitality II: 2% of life a second, doubled by Igniferis | about +11% on every attack at full Rage, +13% at gem level 20 (`build.md`, Spirit) |

@@ -1161,11 +1161,11 @@
    "id": "Metadata/Items/Gems/SkillGemIntimidate",
    "supports": [
     "Metadata/Items/Gem/SupportGemRagingCry",
-    "Metadata/Items/Gem/SupportGemTireless",
+    "Metadata/Items/Gems/SupportGemCorruptingCryTwo",
     "Metadata/Items/Gems/SupportGemIngenuityTwo",
     "Metadata/Items/Gems/SupportGemReprieve"
    ],
-   "note": "Set 1. Right after the parry, so it empowers Bloodied Blade and Sword Slash. If Parried runs out first, use it before the parry. Then on cooldown. Supports in order: Raging Cry, Tireless, Cooldown Recovery II, Reprieve."
+   "note": "Bosses only, set 1. First shout right after the parry. To test: shout while holding Bloodied Blade instead, then Sword Slash. After that about every 8 seconds, when you can't attack anyway. Supports: Raging Cry, Corrupting Cry II (Tireless until you have a spare level 5), Cooldown Recovery II, Reprieve."
   },
   {
    "id": "Metadata/Items/Gems/SkillGemChargedSlash",
