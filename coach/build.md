@@ -18,7 +18,7 @@ Reasons and rejected ideas are in `decisions.md`. Things marked **unverified** a
 | Sword Slash | **Set 1 only** (RF) | Boss skill. Pressing it swaps to set 1's boss passives |
 | Charged Slash | **Set 2 only** (RF) | Pack skill. Pressing it swaps to set 2's pack passives |
 | Bloodied Blade, Blade Conduit, Rending Dash | **Sets 1 and 2** | Used in both sequences, so they fire from the sword set in hand. Not set 3: there they would fire with the shield in hand instead of taking you back. Rending Dash culls, and Cull the Hordes is a set 1 passive |
-| Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs it's rarely needed: set 2's Determination Intimidates on a kill |
+| Intimidate | Sets 1 and 2 | On bosses it follows the parry, so it fires from set 1 anyway. In packs, only when thick: see "Warcries" |
 | Raise Shield (from the shield) | Set 3 only | Nothing else fires from set 3 |
 | Open skill slot: Sandblast | Sets 1 and 2 | See "The open skill slot" |
 | War Banner, Herald of Blood, Berserk, Blood of the Arena | All three sets | War Banner bound to set 3 alone built no Glory (RF tested) |
@@ -56,6 +56,8 @@ Rules:
 
 **The Intimidate question.** RF chose Intimidate after the parry. An earlier sim scored that 25% worse over the first 6 seconds, because the 0.8 second cast eats into the Parried window. That sim doesn't count Intimidate's empowered shockwaves, which are the whole reason for the order, so it can't settle it. If Parried runs out before Bloodied Blade lands, cast Intimidate before the parry instead.
 
+**Better order to try: Parry → hold Bloodied Blade → Intimidate → Sword Slash** (coach, 2027-01-01, test 3). "Warcries and Marks maintain Ready Stance when used", and Blood Stance "otherwise functions identically" (poe2db). So the shout can go inside the stance. Bloodied Blade then lands about 0.7 seconds after the parry instead of 1.7, so the window stops mattering. It costs nothing else: Bloodied Blade misses 10% Intimidate, about 1,500 damage. Keep the old order until RF has seen the blood wave after a shout.
+
 **Frenzy opener:** kill something with Rending Dash just before the boss. The Frenzy Charge lets Bloodied Blade enter Blood Stance with no parry. Open Bloodied Blade → Sword Slash, and save the parry for about 8 seconds in, when the bleed ends. Sim: +19% over the first 10 seconds against opening with neither, about the same as a parry.
 
 ## Pack sequence (set 2)
@@ -69,6 +71,22 @@ Rules:
 - Damage is roughly half spin, half bolts. Area scales the spin; lightning scales both.
 - After a parry you're in set 1. Swap by hand to clear with set 2's passives.
 
+## Warcries
+RF asked whether another one is worth adding, and what Intimidate is for (2027-01-01). RF uses it as a boss opener and in thick packs of blues and yellows, not on trash.
+
+- **Determination doesn't fire the skill.** A kill puts the Intimidated debuff on everything in RF's Presence: 10% more damage taken and 10% less damage dealt. The stat is `chance_to_intimidate_enemies_in_presence_on_killing_blow`, and two two-handed swords have the same line built in. So no shockwaves, Rage, Glory or cooldown, and no support on the Intimidate gem touches it. RF thought it might; not checked in game (test 34).
+- **So a pressed shout in packs is for the shockwaves and Rage,** since the debuff is free after the first kill. One attack empowered per 10 power, 5 at most, a third more with Tireless. Each releases a wave on the first 6 enemies hit, about 2,200 to a normal monster.
+- **When to press it in packs:** about 20 power or more, such as a yellow in a crowd or two yellows. It costs 0.8 seconds, about half a pack cycle. Hold Bloodied Blade, shout, Charged Slash: the stance survives, and the shout's first empowered attack is the slash.
+- **On bosses it about breaks even on damage** (by hand: debuff and waves about 41,000 a shout, 0.8 seconds costs about 47,000, Raging Cry's 16 Rage makes up the rest). The boss dealing 10% less damage is the real gain.
+- **Its four supports stay:** Raging Cry, Tireless, Cooldown Recovery II, Reprieve. They fit both uses. Infernal Empowerment in Tireless's place is about even in a thick pack (1,500 an explosion) and worse on a boss. Corrupting Cry II for Tireless is about +1% on a boss and worse in packs.
+- **No second warcry** (level 76 save, area level 68):
+  - **Infernal Cry:** +7% on Sword Slash (Brutality II and boss fire resistance), +17% on Charged Slash. A shout gains about 6,000 on a boss and costs 47,000. In packs, at most 12,400 an enemy for 13,400. Gem level 15 needs 113 Strength.
+  - **Whispers of the Damned:** the same with chaos, +18%. It needs 62 Intelligence at level 15; RF's reaches gem level 7.
+  - **Seismic Cry:** empowers Slams, and RF has none. It does Heavy Stun a Primed boss, which nobody has scored.
+  - **Fortifying Cry:** needs the shield, so set 3 only. About 240 Guard against a boss.
+  - **Ancestral Cry:** fills from Igniting. The other two need a Talisman.
+- **The body armour's 4 Glory a shout is about 4% faster War Banner on a boss:** one hit gives 10, up to twice a second. Not a reason to shout.
+
 ## Using Frenzy Charges
 RF asked how to get more from them (2026-12-21). A charge does nothing by itself; you hold up to 3 for 15 seconds. Rending Dash is the only source today: 1 per normal or magic kill, 2 per rare, 3 per unique. So packs supply them steadily and a lone boss doesn't. Bloodied Blade spends one per use.
 
@@ -77,7 +95,7 @@ RF asked how to get more from them (2026-12-21). A charge does nothing by itself
   - Rending Dash and Echoing Strikes both keep Ready Stance (PoB data), so that order works on paper. Bloodied Blade eats a charge if it comes after the dash.
   - **RF turned it down for the slot** (2026-12-31): it competes with Charged Slash. At gem level 15: 10 second cooldown, 58 mana; one Charged Slash becomes 3 with one charge, 5 with three.
   - **Slicing Winds** (tier 7, 49 mana, no Spirit). Spends every charge; 6 seconds each. While up, by hand on PoB hits: +3% from added physical, a 4 metre wave on every sword attack worth 4 to 7% on a boss and less in packs, and Wind Blades that take 2 seconds to go off unless Rending Dash sets them off. A lone boss gives no charges to keep it up.
-  - **Not Infernal Cry:** 44% extra fire, but only one attack per 10 enemy power, and Bloodied Blade would use some of them.
+  - **Not Infernal Cry:** see "Warcries".
 - **Bosses:** walk in with a charge and use the Frenzy opener above. Don't plan on refilling.
 - **Eviscerate** (tier 11): three charges before the first parry are +30% over 10 seconds and +14% over 20, if both swords hit. It does nothing without charges, and it's the popular Master at Arms skill, so it's RF's call.
 - **Wind Blades support** (tier 5, green) on Sword Slash, set off by Rending Dash: +17% boss damage over 10 seconds and +24% over 20 as an added support, no charges needed. It costs about 45 mana a second against 30 regenerated. `unlock.py` can't see it.
@@ -214,7 +232,7 @@ Some nodes change name by class. In game: 11037 is Combatant, 44836 is Effortles
 3. **More bounces for Charged Slash:** see "More bounces" below. Chain I is one more bounce for 30% less damage after the first hit.
 4. Third sockets are worth little damage, because the four main attacks already have three. The older list (level 49, `unlock.py`):
    - **Heavy Swing on Rending Dash** (tier 4, red): +3% pack damage.
-   - Not Infernal Empowerment on Intimidate: it only makes enemies burst when they die, and Intimidate is for bosses.
+   - Not Infernal Empowerment on Intimidate: see "Warcries".
    - Fourth sockets are worth more. In order (level 55 save, sim; the blue Kopis doesn't change it):
      1. **Charged Slash:** Elemental Focus (tier 3, blue), +11% pack damage.
      2. **Blade Conduit:** Innervate, then Deliberation (tier 3, green). It's an occasional opener; reasons in `endgame-plan.md`, Gems.

@@ -4,6 +4,10 @@ Newest first. Each line says what was decided and why. Older detail, with the fu
 
 "RF" means RF decided or confirmed it. The rest is coaching advice RF has seen but may not have confirmed.
 
+## 2027-01-01
+- **No second warcry; Intimidate keeps its four supports** (coach, after RF asked about warcries and the armour's 4 Glory). Every shout costs 0.8 seconds, more than another one gives back. RF uses Intimidate on bosses and in thick packs. Determination applies the debuff only, by the game data, so the gem's supports can't build on it. `build.md`, Warcries.
+- **New boss order to test: shout while holding Bloodied Blade.** Warcries keep Ready Stance, which our notes had missed. `open-tests.md`, 3.
+
 ## 2026-12-31
 - **The atlas order goes in the in-game build file, on trial** (RF asked whether the game can show it like the passive tree). GGG's format doesn't say; no guide or planner site read settles it. `open-tests.md`, 33. The file's gem list was also behind and now matches `endgame-plan.md`, with Sandblast added.
 - **Open sockets on the utility skills: Shattering Parry, Bounty, Glorious Carnage, Reprieve** (coach's advice, after RF asked for more than a damage ranking). Shattering Parry reopens the old "armour break isn't worth it" call: that counted only the armour removed (+1% boss), not the 25% more physical damage that comes with it (+18%). `build.md`, Open sockets on the utility skills.
