@@ -87,6 +87,16 @@ RF asked whether another one is worth adding, and what Intimidate is for (2027-0
   - **Ancestral Cry:** fills from Igniting. The other two need a Talisman.
 - **The body armour's 4 Glory a shout is about 4% faster War Banner on a boss:** one hit gives 10, up to twice a second. Not a reason to shout.
 
+## Which skill carries Rage
+RF asked whether Rage III should leave Bloodied Blade for something that hits more enemies (2027-01-01). **No, it stays.**
+
+- **Only one hit every 0.5 seconds can give Rage** (the game's own text, poe2db and metabot.gg, 1.0.1). Ten enemies at once give the same 5 as one, so how often a skill is used matters, not how many it hits. Bloodied Blade is the only skill in both loops. Charged Slash's bolts don't count as melee anyway (PoB data).
+- **On Charged Slash instead** (by hand, Berserk on): -2 to -6% in packs if the spin gains once; anywhere from -2 to +19% if its three hits spread past half a second. Either way it costs a damage socket and leaves bosses with Rage from Intimidate only, about -17%.
+- **On Sword Slash instead:** -1% on a boss, before counting the damage support it would push out.
+- **Bloodied Blade's own damage is small,** so a damage support there is worth about 1% on a boss (sim). Its Rage is worth about 17%.
+- **Rage falls only after 4 seconds without a gain** or a hit taken, then 5 a second.
+- **The one worth adding: Rage II (tier 4, red) on Rending Dash in Heavy Swing's place.** The dash opens each pack, so its 5 Rage lands before the first slash. By hand, about +7 to 15% in most packs 3 to 8 seconds apart, up to +30%, and only +1.5% if RF already arrives full. Heavy Swing there is about +3%. Check test 27 first: below about 20 Rage on arrival, swap.
+
 ## Using Frenzy Charges
 RF asked how to get more from them (2026-12-21). A charge does nothing by itself; you hold up to 3 for 15 seconds. Rending Dash is the only source today: 1 per normal or magic kill, 2 per rare, 3 per unique. So packs supply them steadily and a lone boss doesn't. Bloodied Blade spends one per use.
 
